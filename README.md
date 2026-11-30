@@ -421,3 +421,11 @@ The app uses Supabase email/password authentication. Each device signs in to the
 The Supabase URL and publishable client key embedded in `index.html` are public browser configuration, not secrets. Never place a service-role key, database password, or other secret in this repository. Do not disable row-level security.
 
 The first successful sign-in on a device merges local and cloud entries and K-pop follows. Later updates sync automatically while online; simultaneous edits to the same bet, unit size, or K-pop follow can resolve to the most recently timestamped value.
+
+## Team pages and player databases for every league
+
+`league-hub.js` gives the NFL, MLB, NHL, college football and basketball, the Premier League, La Liga and MLS the same kind of team page the NBA has (#sports/<league>/teams/<ESPN id>: overview, roster, schedule, stats, news), linked from the standings widget and game details. Player databases (#sports/<league>/players) cover the NFL, MLB, NHL, Premier League, La Liga and MLS: a searchable directory of current rosters from `data/players/<league>.json` (`scripts/build_league_players.py`, weekly in the publish workflow; tests: `python3 scripts/test_build_league_players.py`) and live ESPN profiles with bio and season-by-season stats.
+
+## MotoGP, qualifying and driver pages
+
+`scripts/update_motorsports.py` also builds `data/motorsports/motogp.json` (MotoGP, Moto2 and Moto3 from the championship's results API: calendar, race, sprint and Q1/Q2 classifications, rider standings and team totals) and adds F1 qualifying (Q1–Q3) from Jolpica. Driver and team names in F1, MotoGP and NASCAR standings and results link to driver and team pages (#motorsports/<series>/driver/<name> and /team/<name>) built from the season's results.

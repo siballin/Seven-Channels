@@ -133,7 +133,9 @@ function leagueNote(node, text) {
 function leagueRosterGroups(roster) {
   const athletes = roster?.athletes || [];
   if (athletes.length && Array.isArray(athletes[0]?.items)) {
-    return athletes.map((group) => ({ name: String(group.position || "").replace(/^\w/, (c) => c.toUpperCase()), players: group.items || [] })).filter((group) => group.players.length);
+    // "offense", "SpecialTeam", "InjuredReserveOrOut" -> "Offense", "Special Team", "Injured Reserve or Out".
+    const label = (text) => String(text || "").replace(/([a-z])([A-Z])/g, "$1 $2").replace(/^\w/, (c) => c.toUpperCase()).replace(/ Or /g, " or ");
+    return athletes.map((group) => ({ name: label(group.position), players: group.items || [] })).filter((group) => group.players.length);
   }
   const byPosition = new Map();
   for (const athlete of athletes) {
@@ -500,8 +502,23 @@ async function leaguePlayerProfile(container, league, athleteId) {
   if (injury?.status) text.append(element("p", "nba-depth-injury is-out", `${injury.status}${injury.details?.type ? ` · ${injury.details.type}` : ""}`));
   hero.append(text);
   page.append(hero);
+  // This season at a glance (ESPN's summary; for soccer players it's the only season data ESPN publishes).
+  const summary = athlete.statsSummary;
+  if (summary?.statistics?.length) {
+    const section = element("section", "nba-db-section");
+    section.append(element("h3", "", summary.displayName || "This season"));
+    const tiles = element("div", "ms-profile-stats");
+    for (const stat of summary.statistics.slice(0, 10)) {
+      const tile = element("div", "ms-profile-stat");
+      tile.title = stat.description || "";
+      tile.append(element("strong", "", stat.displayValue ?? "—"), element("small", "", stat.displayName || stat.abbreviation || ""));
+      tiles.append(tile);
+    }
+    section.append(tiles);
+    page.append(section);
+  }
   const categories = (stats?.categories || []).filter((category) => Array.isArray(category.labels) && Array.isArray(category.statistics) && category.statistics.length);
-  if (!categories.length) page.append(element("p", "nba-team-hub-note", "ESPN doesn’t list season statistics for this player."));
+  if (!categories.length && !summary?.statistics?.length) page.append(element("p", "nba-team-hub-note", "ESPN doesn’t list season statistics for this player."));
   for (const category of categories) {
     const section = element("section", "nba-db-section");
     section.append(element("h3", "", (category.displayName || category.name || "Statistics").trim()));
@@ -512,7 +529,9 @@ async function leaguePlayerProfile(container, league, athleteId) {
     for (const label of ["Season", "Team", ...category.labels]) headRow.append(element("th", "", label));
     head.append(headRow);
     const body = element("tbody");
-    const teams = new Map((stats.teams || []).map((item) => [String(item.id), item]));
+    // ESPN sends the player's teams as a list or as an object keyed by team id.
+    const teamList = Array.isArray(stats.teams) ? stats.teams : Object.values(stats.teams || {});
+    const teams = new Map(teamList.map((item) => [String(item.id), item]));
     for (const row of [...category.statistics].reverse()) {
       const tr = element("tr");
       const teamInfo = teams.get(String(row.teamId));

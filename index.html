@@ -661,6 +661,7 @@
     .nba-game-time { font-size: .86rem; }
     .nba-game-link { padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: .74rem; font-weight: 700; text-decoration: none; color: var(--ink); white-space: nowrap; }
     .nba-game-link:hover { border-color: var(--signal); color: var(--signal); }
+    button.nba-game-link { background: transparent !important; box-shadow: none !important; min-height: 0; cursor: pointer; font-family: inherit; }
     .nba-team-hub-overview .nba-game { grid-template-columns: 44px minmax(0, 1fr) auto; }
     .nba-team-hub-overview .nba-game-link { grid-column: 2 / -1; justify-self: start; }
     .nba-schedule { display: grid; gap: 14px; }
@@ -4107,7 +4108,7 @@
     "use strict";
     const channels = [
       { id: "sports", number: "02", name: "Sports", description: "Follow your teams, save the games you’re looking forward to, and keep the final scores close.", labels: ["Following", "Coming up", "Final score"], hints: ["Team or game", "Match day, notes"], links: ["League Leaders"] },
-      { id: "motorsports", number: "03", name: "Motorsports", description: "F1, NASCAR, IMSA and WEC: race weekends in your time zone, results, championship standings and live running order.", labels: ["Race weekend", "Up next", "Last winner"], hints: ["Race or series", "Notes"], links: [] },
+      { id: "motorsports", number: "03", name: "Motorsports", description: "F1, MotoGP, NASCAR, IMSA and WEC: race weekends in your time zone, results, championship standings and live running order.", labels: ["Race weekend", "Up next", "Last winner"], hints: ["Race or series", "Notes"], links: [] },
       { id: "betting", number: "04", name: "Betting", description: "Record paper picks and review performance as results are settled.", labels: ["Open bets", "To review", "Settled"], hints: ["Pick or event", "Optional notes"], links: ["Action Network", "OddsShark"] },
       { id: "kpop", number: "05", name: "K-Pop", description: "Keep up with your current rotation, upcoming comebacks, and favorite releases.", labels: ["On repeat", "Coming soon", "Played out"], hints: ["Group, album, or song", "Comeback date, notes"], links: ["Soompi", "allkpop"] },
       { id: "movies", number: "06", name: "Movies", description: "One place for what you’re watching, what you want to see, and your reviews.", labels: ["Watching", "Watchlist", "Seen"], hints: ["Movie title", "Where to watch, thoughts"], links: ["Letterboxd", "JustWatch"] },
