@@ -1,4 +1,4 @@
-name: Temp - probe data sources
+name: Temp - probe data sources 2
 on:
   push:
     branches: [claude/dazzling-hamilton-4jcfnt]
@@ -17,50 +17,20 @@ jobs:
                       return json.load(r)
               except Exception as e:
                   return {"__error": repr(e)}
-          # MLB / NHL divisions
-          for p in ["baseball/mlb", "hockey/nhl"]:
-              d = get(f"https://site.api.espn.com/apis/v2/sports/{p}/standings?level=3")
-              print("STANDINGS", p, [(c.get("abbreviation"), [ (x.get("name"), len((x.get("standings") or {}).get("entries") or [])) for x in c.get("children") or []]) for c in d.get("children") or []], d.get("__error",""))
-          # Soccer season matches
-          for l in ["esp.1", "eng.1"]:
-              cur = get(f"https://site.api.espn.com/apis/site/v2/sports/soccer/{l}/scoreboard")
-              lg = (cur.get("leagues") or [{}])[0]
-              print("SOCCER", l, "season", (lg.get("season") or {}).get("startDate"), (lg.get("season") or {}).get("endDate"), "calendarStart", lg.get("calendarStartDate"))
-              start = ((lg.get("season") or {}).get("startDate") or lg.get("calendarStartDate") or "")[:10].replace("-", "")
-              d = get(f"https://site.api.espn.com/apis/site/v2/sports/soccer/{l}/scoreboard?dates={start}-20261230&limit=1000")
-              ev = d.get("events") or []
-              print("  range", start, "events", len(ev), d.get("__error", ""), "completed", sum(1 for e in ev if (e.get("status") or {}).get("type", {}).get("completed")))
-          # Soccer leader categories (core API)
-          for l in ["esp.1"]:
-              for season in ["2026", "2025"]:
-                  for t in ["1", "2"]:
-                      d = get(f"https://sports.core.api.espn.com/v2/sports/soccer/leagues/{l}/seasons/{season}/types/{t}/leaders?limit=10")
-                      cats = d.get("categories") or []
-                      print("SOCCER LEADERS", l, season, t, len(cats), [c.get("displayName") for c in cats][:30], d.get("__error", "")[:80])
-                      if cats:
-                          print("   sample", json.dumps(cats[0].get("leaders", [{}])[0])[:400])
-          # MotoGP pulselive
+          for rng in ["20261001-20261031", "20260801-20260831", "20260801-20261130"]:
+              d = get(f"https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates={rng}&limit=200")
+              print("SOCCER", rng, len(d.get("events") or []), d.get("__error", ""))
           base = "https://api.motogp.pulselive.com/motogp/v1/results"
-          seasons = get(f"{base}/seasons")
-          print("MOTOGP seasons", json.dumps(seasons)[:300] if not isinstance(seasons, dict) else seasons)
-          if isinstance(seasons, list):
-              cur = next((s for s in seasons if s.get("current")), seasons[0])
-              print("  current", cur)
-              cats = get(f"{base}/categories?seasonUuid={cur['id']}")
-              print("  categories", json.dumps(cats)[:400])
-              moto = next((c for c in cats if "MotoGP" in c.get("name", "")), cats[0]) if isinstance(cats, list) and cats else None
-              events = get(f"{base}/events?seasonUuid={cur['id']}&isFinished=true")
-              print("  events", len(events) if isinstance(events, list) else events, json.dumps(events[-1] if isinstance(events, list) and events else {})[:700])
-              if moto:
-                  st = get(f"{base}/standings?seasonUuid={cur['id']}&categoryUuid={moto['id']}")
-                  print("  standings", json.dumps(st)[:900])
-                  if isinstance(events, list) and events:
-                      ses = get(f"{base}/sessions?eventUuid={events[-1]['id']}&categoryUuid={moto['id']}")
-                      print("  sessions", json.dumps([(s.get("type"), s.get("number"), s.get("id"), s.get("date")) for s in ses] if isinstance(ses, list) else ses)[:500])
-                      if isinstance(ses, list) and ses:
-                          race = next((s for s in ses if s.get("type") == "RAC"), ses[-1])
-                          cl = get(f"{base}/session/{race['id']}/classification?test=false")
-                          print("  classification", json.dumps(cl)[:1200])
-          q = get("https://api.jolpi.ca/ergast/f1/2026/1/qualifying.json")
-          print("F1 QUALI", json.dumps(q)[:600])
+          season = "e88b4e43-2209-47aa-8e83-0e0b1cedde6e"; moto = "e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+          events = [e for e in get(f"{base}/events?seasonUuid={season}&isFinished=true") if not e.get("test")]
+          print("EVENTS", len(events), [(e.get("short_name"), e.get("name"), e.get("date_start")) for e in events][:4])
+          print("EVENT KEYS", list(events[-1]))
+          ev = events[-1]
+          ses = get(f"{base}/sessions?eventUuid={ev['id']}&categoryUuid={moto}")
+          print("SESSIONS", [(s.get("type"), s.get("number"), s.get("status")) for s in ses])
+          for s in ses:
+              if s.get("type") in ("RAC", "SPR", "Q"):
+                  cl = get(f"{base}/session/{s['id']}/classification?test=false")
+                  print("CLASS", s.get("type"), s.get("number"), json.dumps(cl)[:1500])
+          print("ALLEVENTS", json.dumps([(e.get("short_name"), e.get("sponsored_name"), e.get("date_start"), (e.get("circuit") or {}).get("name"), (e.get("country") or {}).get("name"), e.get("status")) for e in get(f"{base}/events?seasonUuid={season}") if not e.get("test")])[:1500])
           PY
