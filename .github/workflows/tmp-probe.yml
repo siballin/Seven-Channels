@@ -1,4 +1,4 @@
-name: Temp - MusicBrainz producer search
+name: Temp - MusicBrainz producer search 2
 on:
   push:
     branches: [claude/dazzling-hamilton-4jcfnt]
@@ -15,21 +15,31 @@ jobs:
           mkdir -p probe
           python3 - <<'PY'
           import json, time, urllib.parse, urllib.request
-          names = ["Dem Jointz", "FRANTS", "EL CAPITXN", "Supreme Boi", "ADORA", "Woozi", "GroovyRoom", "Code Kunst", "Gray", "Cha Cha Malone", "Primary",
-                   "Brave Brothers", "Shinsadong Tiger", "Sweetune", "MonoTree", "e.one", "Full8loom", "Ollipop", "Moonshine", "Cazzi Opeia", "Andreas Öberg",
-                   "Adrian McKinnon", "DEEZ", "TAK", "1Take", "VERSACHOI", "KZ", "LEEZ", "Ollounder", "collapsedone", "GALACTIKA", "Rado", "Choi Kyu-sung",
-                   "DJ R2", "dress", "Cosmic Boy", "BOYCOLD", "GooseBumps", "WOOGIE", "24", "R.Tee", "Choice37", "Future Bounce", "Kush"]
+          names = ["Dem Jointz", "FRANTS", "EL CAPITXN", "Supreme Boi", "ADORA", "Woozi", "GroovyRoom", "Code Kunst", "Gray", "Primary",
+                   "Brave Brothers", "Shinsadong Tiger", "MonoTree", "e.one", "Moonshine", "Cazzi Opeia", "Andreas Öberg",
+                   "Adrian McKinnon", "TAK", "1Take", "VERSACHOI", "KZ", "LEEZ", "Ollounder", "collapsedone", "GALACTIKA", "Rado", "Choi Kyu-sung",
+                   "DJ R2", "Cosmic Boy", "GooseBumps", "WOOGIE", "24", "R.Tee", "Choice37"]
           out = {}
+          def search(query):
+              url = "https://musicbrainz.org/ws/2/artist/?" + urllib.parse.urlencode({"query": query, "fmt": "json", "limit": "6"})
+              for attempt in range(4):
+                  try:
+                      with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "SevenChannels/1.0 (personal music credits site)"}), timeout=60) as r:
+                          return json.load(r)
+                  except Exception as e:
+                      error = e
+                      time.sleep(8 * (attempt + 1))
+              return {"error": repr(error)}
           for name in names:
-              url = "https://musicbrainz.org/ws/2/artist/?" + urllib.parse.urlencode({"query": f'artist:"{name}" OR alias:"{name}"', "fmt": "json", "limit": "8"})
-              try:
-                  with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "SevenChannels/1.0 (personal music credits site)"}), timeout=30) as r:
-                      data = json.load(r)
-              except Exception as e:
-                  out[name] = {"error": repr(e)}; time.sleep(2); continue
+              data = search(f'artist:"{name}" OR alias:"{name}"')
+              time.sleep(2)
+              korean = search(f'(artist:"{name}" OR alias:"{name}") AND country:KR')
+              time.sleep(2)
+              if "error" in data and "error" in korean:
+                  out[name] = {"error": data["error"]}; continue
+              data = {"artists": (korean.get("artists") or []) + (data.get("artists") or [])}
               out[name] = [{"id": a["id"], "name": a.get("name"), "score": a.get("score"), "type": a.get("type"), "country": a.get("country"), "area": (a.get("area") or {}).get("name"),
                             "dis": a.get("disambiguation", ""), "tags": [t["name"] for t in (a.get("tags") or [])][:6], "aliases": [x.get("name") for x in (a.get("aliases") or [])][:5]} for a in data.get("artists", [])]
-              time.sleep(1.2)
           json.dump(out, open("probe/mb-producers.json", "w"), ensure_ascii=False, indent=1)
           PY
       - name: Commit
