@@ -67,8 +67,15 @@ async function soccerSeasonMatches(league) {
   const start = new Date(current.leagues?.[0]?.season?.startDate || current.leagues?.[0]?.calendarStartDate || Date.now() - 200 * 86400000);
   const end = new Date();
   end.setDate(end.getDate() + 30);
-  const data = await soccerFetch(`https://site.api.espn.com/apis/site/v2/sports/${league.path}/scoreboard?dates=${soccerDay(start)}-${soccerDay(end)}&limit=1000`, 600000);
-  return (data.events || []).map((event) => {
+  // ESPN's soccer scoreboard rejects date ranges ("400 Bad Request") but takes a whole month (dates=YYYYMM), so fetch month by month.
+  const months = [];
+  for (let month = new Date(start.getFullYear(), start.getMonth(), 1); month <= end; month = new Date(month.getFullYear(), month.getMonth() + 1, 1)) {
+    months.push(`${month.getFullYear()}${String(month.getMonth() + 1).padStart(2, "0")}`);
+  }
+  const pages = await Promise.all(months.map((month) => soccerFetch(`https://site.api.espn.com/apis/site/v2/sports/${league.path}/scoreboard?dates=${month}`, 600000).catch(() => ({ events: [] }))));
+  const seen = new Set();
+  const events = pages.flatMap((page) => page.events || []).filter((event) => !seen.has(event.id) && seen.add(event.id));
+  return events.map((event) => {
     const competition = event.competitions?.[0] || {};
     const side = (homeAway) => {
       const team = (competition.competitors || []).find((item) => item.homeAway === homeAway) || {};
@@ -260,11 +267,49 @@ async function soccerTablePanel(panel, league) {
 
 // ---------- Stats tab ----------
 
+// More player categories (shots, cards, fouls, passes, saves) from ESPN's core leaders feed. Players and clubs come
+// as links, so each one is looked up once (four at a time) and cached for the visit.
+const soccerCoreCache = new Map();
+function soccerCore(url) {
+  const clean = url.replace(/^http:/, "https:");
+  if (!soccerCoreCache.has(clean)) soccerCoreCache.set(clean, soccerFetch(clean, 3600000).catch((error) => { soccerCoreCache.delete(clean); throw error; }));
+  return soccerCoreCache.get(clean);
+}
+
+async function soccerMoreLeaders(league) {
+  const current = await soccerFetch(`https://site.api.espn.com/apis/site/v2/sports/${league.path}/scoreboard`, 600000);
+  const year = current.leagues?.[0]?.season?.year || new Date().getFullYear();
+  const slug = league.path.split("/")[1];
+  const data = await soccerCore(`https://sports.core.api.espn.com/v2/sports/soccer/leagues/${slug}/seasons/${year}/types/1/leaders?limit=10`);
+  const skip = /^(goals|assists)/i;
+  const categories = (data.categories || []).filter((category) => !skip.test(category.name || category.displayName || "") && (category.leaders || []).length);
+  const refs = [...new Set(categories.flatMap((category) => category.leaders.slice(0, 10).flatMap((leader) => [leader.athlete?.$ref, leader.team?.$ref]).filter(Boolean)))];
+  const found = new Map();
+  let next = 0;
+  await Promise.all(Array.from({ length: 4 }, async () => {
+    while (next < refs.length) {
+      const ref = refs[next++];
+      try { found.set(ref, await soccerCore(ref)); } catch { /* a missing player just drops out */ }
+    }
+  }));
+  return categories.map((category) => ({
+    title: category.displayName || category.name,
+    leaders: category.leaders.slice(0, 10).map((leader) => {
+      const athlete = found.get(leader.athlete?.$ref);
+      const team = found.get(leader.team?.$ref);
+      if (!athlete?.displayName) return null;
+      return { value: Number.isInteger(leader.value) || Number.isInteger(Number(leader.value)) ? Number(leader.value) : leader.value, displayValue: leader.displayValue || "",
+        athlete: { id: String(athlete.id || ""), displayName: athlete.displayName, team: team ? { abbreviation: team.abbreviation, logo: team.logos?.[0]?.href || "" } : null } };
+    }).filter(Boolean),
+  })).filter((category) => category.leaders.length);
+}
+
 async function soccerStatsPanel(panel, league) {
   panel.replaceChildren(element("p", "score-status", `Loading ${league.label} stats…`));
-  const [statistics, matches] = await Promise.all([
+  const [statistics, matches, more] = await Promise.all([
     soccerFetch(`https://site.api.espn.com/apis/site/v2/sports/${league.path}/statistics`).catch(() => null),
     soccerSeasonMatches(league).catch(() => []),
+    soccerMoreLeaders(league).catch((error) => { console.warn("More soccer leaders unavailable.", error); return []; }),
   ]);
   const parts = [];
   const categories = new Map((statistics?.stats || []).map((category) => [category.name, category]));
@@ -304,6 +349,9 @@ async function soccerStatsPanel(panel, league) {
     leaderList("Assists", assists, (item) => item.value, (item) => matchesFrom(item) ? `${matchesFrom(item)} matches` : ""),
     leaderList("Goals + assists", contributions, (item) => item.value, (item) => `${item.g} G · ${item.a} A`),
   );
+  for (const category of more) {
+    grid.append(leaderList(category.title, category.leaders, (item) => item.value, (item) => matchesFrom(item) ? `${matchesFrom(item)} matches` : ""));
+  }
   parts.push(element("h4", "soccer-panel-title", "Players"), grid);
 
   const teams = soccerTeamStats(matches);

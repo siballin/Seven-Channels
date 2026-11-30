@@ -83,6 +83,14 @@ function sportsLeagueDetail(event, league) {
   const status = sportsLeagueStatus(competition);
   const teams = [...(competition.competitors || [])].sort((a) => (a.homeAway === "away" ? -1 : 1));
   box.append(element("h4", "", event.name || event.shortName || "Game"));
+  if (typeof leagueTeamLink === "function" && teams.length) {
+    const links = element("p", "league-detail-teams");
+    teams.forEach((team, index) => {
+      if (index) links.append(league.soccer ? " v " : " @ ");
+      links.append(leagueTeamLink(league.id, team.team, `${team.team?.displayName || "Team"} team page`));
+    });
+    box.append(links);
+  }
   box.append(element("p", "politics-meta", [status.text, competition.venue?.fullName, (competition.broadcasts || []).flatMap((b) => b.names || []).join(", ")].filter(Boolean).join(" · ")));
   const periods = Math.max(0, ...teams.map((team) => (team.linescores || []).length));
   if (periods) {
@@ -259,4 +267,149 @@ async function loadLeagueGames(section, { automatic = false } = {}) {
     section.dataset.loading = "false";
     games.setAttribute("aria-busy", "false");
   }
+}
+
+// ---------- League leaders (#sports-leaders/<league>) ----------
+// Top five in each stat category for any league: ESPN's leaders feed (NBA, NFL, MLB, NHL, college football and
+// basketball) or, for soccer, its goals and assists lists. The NBA also keeps its full player table.
+
+const sportsLeadersCache = new Map();
+
+// ESPN's headshot address for a player id, when the feed leaves the photo out (missing ones fall back to initials).
+function sportsLeadersHeadshot(league, athlete) {
+  if (athlete?.headshot?.href) return athlete.headshot.href;
+  if (!/^\d+$/.test(String(athlete?.id || ""))) return "";
+  const sport = league.soccer ? "soccer" : league.espn;
+  return `https://a.espncdn.com/i/headshots/${sport}/players/full/${athlete.id}.png`;
+}
+
+// The leader's stat: ESPN's display value, unless it's a stat-line summary (MLB sends "179-567, 42 HR, …").
+function sportsLeadersValue(category, leader) {
+  const shown = String(leader.displayValue ?? "");
+  const value = Number(leader.value);
+  if (shown && shown.length <= 8 && !shown.includes(",")) return shown;
+  if (!Number.isFinite(value)) return shown;
+  const abbr = String(category.abbreviation || "").toUpperCase();
+  if (/^(AVG|OBP|SLG|OPS|OAVG|OBA|SV%|SVPCT|FG%|FT%|3P%)$/.test(abbr) || (value > 0 && value < 1.5 && !Number.isInteger(value) && /AVG|PCT|%/.test(abbr))) return value.toFixed(3).replace(/^0(?=\.)/, "");
+  if (/^(ERA|WHIP|GAA)$/.test(abbr)) return value.toFixed(2);
+  return Number.isInteger(value) ? value.toLocaleString() : value.toFixed(1);
+}
+
+function sportsLeadersNormalize(league, data) {
+  const logo = (team) => team?.logos?.find((item) => (item.rel || []).includes("default"))?.href || team?.logos?.[0]?.href || team?.logo || "";
+  if (league.soccer) {
+    return (data.stats || []).map((stat) => ({
+      label: stat.displayName || stat.name, abbr: stat.abbreviation || "",
+      leaders: (stat.leaders || []).slice(0, 5).map((leader) => ({
+        value: Number.isFinite(leader.value) ? String(Math.round(leader.value)) : leader.displayValue || "",
+        detail: (/Matches:\s*(\d+)/.exec(leader.displayValue || "") || [])[1] ? `${/Matches:\s*(\d+)/.exec(leader.displayValue)[1]} matches` : "",
+        name: leader.athlete?.displayName || "", headshot: sportsLeadersHeadshot(league, leader.athlete),
+        team: leader.athlete?.team?.abbreviation || "", teamName: leader.athlete?.team?.displayName || "", logo: logo(leader.athlete?.team),
+      })).filter((leader) => leader.name),
+    })).filter((category) => category.leaders.length);
+  }
+  return (data.leaders?.categories || []).map((category) => ({
+    label: category.displayName || category.name, abbr: category.abbreviation || "",
+    leaders: (category.leaders || []).slice(0, 5).map((leader) => ({
+      value: sportsLeadersValue(category, leader), summary: leader.displayValue && leader.displayValue !== sportsLeadersValue(category, leader) ? leader.displayValue : "",
+      detail: leader.athlete?.position?.abbreviation || "",
+      name: leader.athlete?.displayName || "", headshot: sportsLeadersHeadshot(league, leader.athlete),
+      team: leader.team?.abbreviation || "", teamName: leader.team?.displayName || "", logo: logo(leader.team),
+    })).filter((leader) => leader.name),
+  })).filter((category) => category.leaders.length);
+}
+
+function sportsLeadersFetch(league) {
+  if (!sportsLeadersCache.has(league.id)) {
+    const url = league.soccer
+      ? `https://site.api.espn.com/apis/site/v2/sports/${league.path}/statistics`
+      : `https://site.web.api.espn.com/apis/site/v3/sports/${league.path}/leaders?limit=5`;
+    sportsLeadersCache.set(league.id, fetch(url, { headers: { Accept: "application/json" } }).then((response) => {
+      if (!response.ok) throw new Error(`Leaders request failed (${response.status}).`);
+      return response.json();
+    }).then((data) => {
+      const categories = sportsLeadersNormalize(league, data);
+      if (!categories.length) throw new TypeError("No leaders are listed yet.");
+      const season = data.requestedSeason || data.currentSeason || data.season || {};
+      return { categories, season: season.displayName || season.year || "" , type: season.type?.name || season.type?.abbreviation || "" };
+    }).catch((error) => {
+      sportsLeadersCache.delete(league.id);
+      throw error;
+    }));
+  }
+  return sportsLeadersCache.get(league.id);
+}
+
+function sportsLeadersImage(src, className, fallback) {
+  if (!src) return element("span", `${className} sports-leaders-blank`, fallback);
+  const image = document.createElement("img");
+  image.className = className;
+  image.src = src;
+  image.alt = "";
+  image.loading = "lazy";
+  image.addEventListener("error", () => image.replaceWith(element("span", `${className} sports-leaders-blank`, fallback)), { once: true });
+  return image;
+}
+
+function createLeagueLeadersPage(leagueId) {
+  const league = sportsLeague(leagueId);
+  const page = element("section", "scoreboard league-leaders-page");
+  const heading = element("div", "scoreboard-heading");
+  heading.append(element("h3", "", `${league.label.toUpperCase()} LEAGUE LEADERS`));
+  const back = element("a", "nba-data-back", "← Back to scores");
+  back.href = "#sports";
+  const nav = element("nav", "sports-leaders-nav");
+  nav.setAttribute("aria-label", "League");
+  for (const item of sportsLeagues) {
+    const link = element("a", item.id === league.id ? "is-active" : "", item.label);
+    link.href = `#sports-leaders/${item.id}`;
+    if (item.id === league.id) link.setAttribute("aria-current", "page");
+    nav.append(link);
+  }
+  const status = element("p", "score-status", `Loading ${league.label} leaders…`);
+  status.setAttribute("role", "status");
+  const grid = element("div", "sports-leaders-grid");
+  page.append(heading, back, nav, status, grid);
+  try { localStorage.setItem("seven-channels.sports-league.v1", league.id); } catch { /* optional */ }
+  sportsLeadersFetch(league).then(({ categories, season, type }) => {
+    status.textContent = [`${season ? `${season} ` : ""}${type || "season"}`, "top five per category from ESPN"].join(" · ");
+    grid.replaceChildren(...categories.map((category) => {
+      const card = element("section", "sports-leaders-card");
+      const head = element("header");
+      head.append(element("h4", "", category.label));
+      if (category.abbr) head.append(element("span", "", category.abbr));
+      const list = element("ol");
+      category.leaders.forEach((leader, index) => {
+        const row = element("li", index === 0 ? "is-first" : "");
+        row.append(element("span", "sports-leaders-rank", String(index + 1)),
+          sportsLeadersImage(leader.headshot, "sports-leaders-photo", leader.name.split(/\s+/).map((part) => part[0]).slice(0, 2).join("")));
+        const who = element("div", "sports-leaders-who");
+        who.append(element("strong", "", leader.name));
+        const meta = element("small");
+        if (leader.logo) meta.append(sportsLeadersImage(leader.logo, "sports-leaders-logo", ""));
+        meta.append([leader.team, leader.detail].filter(Boolean).join(" · "));
+        if (leader.teamName) meta.title = leader.teamName;
+        who.append(meta);
+        const value = element("strong", "sports-leaders-value", leader.value);
+        if (leader.summary) { value.title = leader.summary; row.title = `${leader.name}: ${leader.summary}`; }
+        row.append(who, value);
+        list.append(row);
+      });
+      card.append(head, list);
+      return card;
+    }));
+    if (league.id === "nba" && typeof createNbaDataPage === "function") {
+      const more = element("details", "sports-leaders-more");
+      more.append(element("summary", "", "Full NBA player table (double-doubles, shooting and more)"));
+      more.addEventListener("toggle", () => {
+        if (more.open && more.children.length === 1) more.append(createNbaDataPage("sports-leaders"));
+      });
+      grid.append(more);
+    }
+  }).catch((error) => {
+    console.error("Could not load league leaders.", error);
+    status.classList.add("error");
+    status.textContent = `${league.label} leaders are unavailable right now${error.message ? ` (${error.message})` : ""}.`;
+  });
+  return page;
 }

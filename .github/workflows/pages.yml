@@ -124,6 +124,34 @@ jobs:
         with:
           path: data/nba
           key: nba-players-${{ github.run_id }}
+      - name: Restore last team news
+        uses: actions/cache/restore@v4
+        with:
+          path: data/team-news
+          key: team-news-${{ github.run_id }}
+          restore-keys: team-news-
+      - name: Refresh team news from many outlets (Google News per team; every 3 hours)
+        continue-on-error: true
+        run: python scripts/update_team_news.py
+      - name: Cache team news
+        uses: actions/cache/save@v4
+        with:
+          path: data/team-news
+          key: team-news-${{ github.run_id }}
+      - name: Restore last league player directories
+        uses: actions/cache/restore@v4
+        with:
+          path: data/players
+          key: league-players-${{ github.run_id }}
+          restore-keys: league-players-
+      - name: Refresh league player directories (NFL, MLB, NHL, Premier League, La Liga, MLS rosters; weekly)
+        continue-on-error: true
+        run: python scripts/build_league_players.py
+      - name: Cache league player directories
+        uses: actions/cache/save@v4
+        with:
+          path: data/players
+          key: league-players-${{ github.run_id }}
       - name: Refresh Politics news (The Hill, Politico, Punchbowl News, Roll Call, Axios)
         continue-on-error: true
         run: python scripts/update_politics_news.py

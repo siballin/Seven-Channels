@@ -377,30 +377,123 @@ function createNbaTeamPage(slug) {
     return link;
   }
 
-  function gameRow(event) {
+  function teamLogoImage(team, className = "nba-game-logo") {
+    const url = team?.logo || team?.logos?.[0]?.href;
+    if (!url) return element("span", `${className} nba-game-logo-empty`, team?.abbreviation || "");
+    const image = document.createElement("img");
+    image.className = className;
+    image.src = url;
+    image.alt = "";
+    image.loading = "lazy";
+    image.addEventListener("error", () => image.replaceWith(element("span", `${className} nba-game-logo-empty`, team?.abbreviation || "")), { once: true });
+    return image;
+  }
+
+  // Each game: date tile, opponent with logo, then the result (W/L and score), live score, or tip-off time and TV.
+  function gameOutcome(event) {
     const competition = event.competitions?.[0];
-    const opponents = competition?.competitors || [];
-    const own = opponents.find((item) => String(item.team?.id) === id);
-    const opponent = opponents.find((item) => String(item.team?.id) !== id);
-    const row = element("li", "nba-team-hub-game");
-    const date = new Date(event.date);
-    const time = Number.isNaN(date.getTime()) ? "Date unavailable" : date.toLocaleString(undefined, {
-      weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit"
-    });
-    const opponentText = opponent?.team?.displayName || "Opponent unavailable";
-    const opponentLink = nbaTeamLink(opponent?.team, opponentText);
-    const title = element("div", "nba-team-hub-game-title");
-    title.append(element("span", "", own?.homeAway === "home" ? "vs" : "at"), opponentLink);
+    const competitors = competition?.competitors || [];
+    const own = competitors.find((item) => String(item.team?.id) === id);
+    const opponent = competitors.find((item) => String(item.team?.id) !== id);
+    const score = (team) => {
+      const value = Number(team?.score?.value ?? team?.score?.displayValue ?? team?.score);
+      return team?.score != null && team?.score !== "" && Number.isFinite(value) ? value : null;
+    };
     const state = competition?.status?.type?.state;
-    const status = competition?.status?.type?.shortDetail || competition?.status?.type?.description || "Status unavailable";
-    const score = state !== "pre" && own?.score != null && opponent?.score != null
-      ? ` · ${own.score?.displayValue ?? own.score}–${opponent.score?.displayValue ?? opponent.score}` : "";
-    row.append(title, element("small", "", `${time} · ${status}${score}`), gameLink(event));
+    const ownScore = score(own), oppScore = score(opponent);
+    const won = state === "post" && ownScore != null && oppScore != null ? (typeof own?.winner === "boolean" ? own.winner : ownScore > oppScore) : null;
+    return { competition, own, opponent, state, ownScore, oppScore, won, home: own?.homeAway === "home" };
+  }
+
+  function gameRow(event) {
+    const { competition, opponent, state, ownScore, oppScore, won, home } = gameOutcome(event);
+    const row = element("li", `nba-game${won === true ? " is-win" : won === false ? " is-loss" : state === "in" ? " is-live" : ""}`);
+    const date = new Date(event.date);
+    const valid = !Number.isNaN(date.getTime());
+    const when = element("div", "nba-game-when");
+    when.append(element("span", "", valid ? date.toLocaleDateString(undefined, { month: "short" }).toUpperCase() : "—"),
+      element("strong", "", valid ? String(date.getDate()) : "?"), element("small", "", valid ? date.toLocaleDateString(undefined, { weekday: "short" }) : ""));
+    const opp = element("div", "nba-game-opp");
+    const name = element("div", "nba-game-name");
+    name.append(element("span", "nba-game-ha", home ? "vs" : "@"), nbaTeamLink(opponent?.team, opponent?.team?.displayName || "Opponent unavailable"));
+    const tv = competition?.broadcasts?.[0]?.media?.shortName || competition?.broadcasts?.[0]?.names?.[0] || "";
+    const detail = state === "pre" ? (tv ? `TV: ${tv}` : "") : competition?.status?.type?.shortDetail || competition?.status?.type?.description || "";
+    opp.append(teamLogoImage(opponent?.team), name);
+    if (detail) name.append(element("small", "", detail));
+    const result = element("div", "nba-game-result");
+    if (state === "post" && ownScore != null && oppScore != null) {
+      result.append(element("span", `nba-game-badge ${won ? "is-win" : "is-loss"}`, won ? "W" : "L"), element("strong", "", `${ownScore}–${oppScore}`));
+    } else if (state === "in") {
+      result.append(element("span", "nba-game-badge is-live", "LIVE"), element("strong", "", ownScore != null && oppScore != null ? `${ownScore}–${oppScore}` : ""));
+    } else {
+      result.append(element("strong", "nba-game-time", valid ? date.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" }) : "TBD"));
+    }
+    const link = gameLink(event, state === "post" ? "Box score" : state === "in" ? "Live" : "Preview");
+    link.classList.add("nba-game-link");
+    row.append(when, opp, result, link);
     return row;
   }
 
+  // Both teams' box-score totals for one game (ESPN summary), cached for the visit.
+  const boxCache = new Map();
+  function gameBox(event) {
+    if (!boxCache.has(event.id)) {
+      boxCache.set(event.id, boxLimiter(() => nbaHubFetch(`https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=${encodeURIComponent(event.id)}`, signal)).then((data) => {
+        const { ownScore, oppScore } = gameOutcome(event);
+        const teams = data.boxscore?.teams || [];
+        const line = (team) => {
+          const stats = new Map((team?.statistics || []).map((stat) => [stat.name, String(stat.displayValue ?? "")]));
+          const pair = (name) => (stats.get(name) || "").split("-").map(Number);
+          const one = (name) => Number(stats.get(name));
+          const [fgm, fga] = pair("fieldGoalsMade-fieldGoalsAttempted");
+          const [tpm, tpa] = pair("threePointFieldGoalsMade-threePointFieldGoalsAttempted");
+          const [ftm, fta] = pair("freeThrowsMade-freeThrowsAttempted");
+          const values = { fgm, fga, tpm, tpa, ftm, fta, reb: one("totalRebounds"), oreb: one("offensiveRebounds"), dreb: one("defensiveRebounds"),
+            ast: one("assists"), stl: one("steals"), blk: one("blocks"), tov: Number.isFinite(one("totalTurnovers")) ? one("totalTurnovers") : one("turnovers") };
+          if (Object.values(values).some((value) => !Number.isFinite(value))) throw new TypeError("Box score is incomplete.");
+          return values;
+        };
+        const own = teams.find((team) => String(team.team?.id) === id);
+        const opponent = teams.find((team) => String(team.team?.id) !== id);
+        if (!own || !opponent || ownScore == null || oppScore == null) throw new TypeError("Box score is incomplete.");
+        return { date: event.date, own: { ...line(own), pts: ownScore }, opponent: { ...line(opponent), pts: oppScore } };
+      }).catch((error) => {
+        boxCache.delete(event.id);
+        throw error;
+      }));
+    }
+    return boxCache.get(event.id);
+  }
+  // At most four box-score requests at a time.
+  let boxActive = 0;
+  const boxQueue = [];
+  function boxLimiter(task) {
+    return new Promise((resolve, reject) => {
+      const run = () => {
+        boxActive++;
+        task().then(resolve, reject).finally(() => {
+          boxActive--;
+          boxQueue.shift()?.();
+        });
+      };
+      if (boxActive < 4) run();
+      else boxQueue.push(run);
+    });
+  }
+
+  // W–L for a set of games.
+  function recordOf(events) {
+    let wins = 0, losses = 0;
+    for (const event of events) {
+      const { won } = gameOutcome(event);
+      if (won === true) wins++;
+      else if (won === false) losses++;
+    }
+    return wins + losses ? `${wins}–${losses}` : "—";
+  }
+
   function gameList(events) {
-    const list = element("ul", "nba-team-hub-list");
+    const list = element("ul", "nba-team-hub-list nba-game-list");
     for (const event of events) list.append(gameRow(event));
     return list;
   }
@@ -638,7 +731,15 @@ function createNbaTeamPage(slug) {
             option.value = value;
             filter.append(option);
           }
-          const results = element("div");
+          const results = element("div", "nba-schedule");
+          const played = events.filter((event) => event.competitions?.[0]?.status?.type?.state === "post");
+          const summary = element("div", "nba-schedule-summary");
+          for (const [label, games] of [["Record", played], ["Home", played.filter((event) => gameOutcome(event).home)],
+            ["Away", played.filter((event) => !gameOutcome(event).home)], ["Last 10", played.slice(-10)]]) {
+            const chip = element("div", "nba-schedule-chip");
+            chip.append(element("strong", "", recordOf(games)), element("small", "", label));
+            summary.append(chip);
+          }
           function draw() {
             const matching = events.filter((event) => {
               const state = event.competitions?.[0]?.status?.type?.state;
@@ -646,13 +747,30 @@ function createNbaTeamPage(slug) {
                 (filter.value === "all" || (filter.value === "completed" ? state === "post" : state === "pre" || state === "in"));
             });
             results.replaceChildren();
-            if (matching.length) results.append(gameList(matching));
-            else empty(results, "No games match these filters.");
+            if (!matching.length) {
+              empty(results, "No games match these filters.");
+              return;
+            }
+            const byMonth = new Map();
+            for (const event of matching) {
+              const key = event.date?.slice(0, 7) || "";
+              if (!byMonth.has(key)) byMonth.set(key, []);
+              byMonth.get(key).push(event);
+            }
+            for (const [key, games] of byMonth) {
+              const group = element("section", "nba-schedule-month");
+              const head = element("header");
+              head.append(element("h4", "", key ? new Date(`${key}-15T12:00:00`).toLocaleDateString(undefined, { month: "long", year: "numeric" }) : "Date unavailable"));
+              const record = recordOf(games);
+              if (record !== "—") head.append(element("span", "", record));
+              group.append(head, gameList(games));
+              results.append(group);
+            }
           }
           month.addEventListener("change", draw);
           filter.addEventListener("change", draw);
           filters.append(month, filter);
-          box.append(filters, results);
+          box.append(summary, filters, results);
           draw();
           panel.replaceChildren(box);
           return;
@@ -662,7 +780,7 @@ function createNbaTeamPage(slug) {
         const upcoming = events.filter((event) => {
           const state = event.competitions?.[0]?.status?.type?.state;
           return state === "in" || (state === "pre" && Date.parse(event.date) >= Date.now());
-        }).slice(0, 3);
+        }).slice(0, 5);
         if (upcoming.length) next.append(gameList(upcoming));
         else empty(next, "No upcoming games are available.");
         const recent = section("Recent results");
@@ -837,25 +955,11 @@ function createNbaTeamPage(slug) {
         const data = await api(`/teams/${id}/roster`);
         if (!Array.isArray(data.athletes)) throw new TypeError("Roster data is incomplete.");
         if (current !== tabRequest || signal.aborted) return;
-        const box = section(name === "roster" ? "Current roster" : "Roster position groups");
-        if (name === "depth") empty(box, "Positions are roster designations, not a confirmed depth chart or starter order.");
+        const box = section(name === "roster" ? "Current roster" : "Depth chart");
         const athletes = data.athletes.flatMap((item) => Array.isArray(item.items) ? item.items : [item]).filter((item) => item?.displayName);
         if (!athletes.length) empty(box, "Roster information is unavailable.");
         else if (name === "depth") {
-          const groups = new Map();
-          for (const athlete of athletes) {
-            const position = athlete.position?.displayName || "Position unavailable";
-            if (!groups.has(position)) groups.set(position, []);
-            groups.get(position).push(athlete);
-          }
-          for (const [position, players] of groups) {
-            const group = element("section");
-            group.append(element("h4", "", position));
-            const list = element("ul", "nba-team-hub-roster");
-            for (const athlete of players) list.append(playerCard(athlete));
-            group.append(list);
-            box.append(group);
-          }
+          depthChart(box, athletes, () => current === tabRequest);
         } else {
           const sort = document.createElement("select");
           sort.setAttribute("aria-label", "Sort roster");
@@ -866,7 +970,7 @@ function createNbaTeamPage(slug) {
           }
           const status = element("p", "nba-team-hub-note", "Loading player season averages…");
           status.setAttribute("role", "status");
-          const list = element("ul", "nba-team-hub-roster");
+          const list = element("ul", "nba-roster-grid");
           let averages = new Map();
           let loaded = false;
           function draw() {
@@ -882,7 +986,7 @@ function createNbaTeamPage(slug) {
               if (!Number.isFinite(left) || !Number.isFinite(right)) return !Number.isFinite(left) && !Number.isFinite(right) ? a.displayName.localeCompare(b.displayName) : !Number.isFinite(left) ? 1 : -1;
               return right - left || a.displayName.localeCompare(b.displayName);
             });
-            list.replaceChildren(...sorted.map((athlete) => playerCard(athlete, averages.get(String(athlete.id)) || (loaded ? new Map() : null))));
+            list.replaceChildren(...sorted.map((athlete) => rosterCard(athlete, averages.get(String(athlete.id)) || (loaded ? new Map() : null))));
           }
           sort.addEventListener("change", draw);
           box.append(sort, status, list);
@@ -913,18 +1017,85 @@ function createNbaTeamPage(slug) {
         }
         const period = document.createElement("select");
         period.setAttribute("aria-label", "Statistics period");
-        const full = element("option", "", "Full regular season");
-        period.append(full);
-        for (const text of ["Last 5 games", "Last 10 games", "Last 15 games", "Last 20 games", "Home", "Away"]) {
-          const option = element("option", "", `${text} — unavailable`);
-          option.disabled = true;
+        for (const [value, text] of [["season", "Full regular season"], ["last5", "Last 5 games"], ["last10", "Last 10 games"], ["last15", "Last 15 games"],
+          ["last20", "Last 20 games"], ["home", "Home"], ["away", "Away"]]) {
+          const option = element("option", "", text);
+          option.value = value;
           period.append(option);
         }
+        // Splits are totalled from each game's box score (fetched once, then cached for the visit).
+        const scheduleEvents = api(`/teams/${id}/schedule`).then((schedule) => (schedule.events || [])
+          .filter((event) => event.competitions?.[0]?.status?.type?.state === "post" && (event.seasonType?.type ?? 2) === 2)
+          .sort((a, b) => Date.parse(a.date) - Date.parse(b.date)));
+        let split = null;
         const controls = element("div", "nba-team-hub-filters");
         controls.append(view, period);
         const list = element("dl", "nba-team-hub-stats");
         const note = element("p", "nba-team-hub-note");
+        function drawSplit() {
+          list.replaceChildren();
+          const t = split.totals, o = split.opponent, g = split.games;
+          const per = (value) => (value / g).toFixed(1);
+          const pct = (made, attempted) => attempted > 0 ? `${(100 * made / attempted).toFixed(1)}%` : "—";
+          const possessions = (side) => side.fga - side.oreb + side.tov + 0.44 * side.fta;
+          const poss = (possessions(t) + possessions(o)) / 2;
+          const rating = (points) => poss > 0 ? (100 * points / poss).toFixed(1) : "—";
+          const net = poss > 0 ? 100 * (t.pts - o.pts) / poss : null;
+          const rows = view.value === "advanced" ? [
+            ["Offensive rating", rating(t.pts)], ["Defensive rating", rating(o.pts)], ["Net rating", net == null ? "—" : `${net > 0 ? "+" : ""}${net.toFixed(1)}`],
+            ["Pace", (poss / g).toFixed(1)], ["Effective FG%", pct(t.fgm + 0.5 * t.tpm, t.fga)], ["True shooting %", pct(t.pts, 2 * (t.fga + 0.44 * t.fta))],
+            ["Turnover %", pct(t.tov, t.fga + 0.44 * t.fta + t.tov)], ["Offensive rebound %", pct(t.oreb, t.oreb + o.dreb)],
+            ["Free throw rate", t.fga > 0 ? (t.fta / t.fga).toFixed(3) : "—"]
+          ] : [
+            ["Points per game", per(t.pts)], ["Opponent points per game", per(o.pts)], ["Rebounds per game", per(t.reb)], ["Assists per game", per(t.ast)],
+            ["Steals per game", per(t.stl)], ["Blocks per game", per(t.blk)], ["Field goal %", pct(t.fgm, t.fga)], ["3-point %", pct(t.tpm, t.tpa)],
+            ["Free throw %", pct(t.ftm, t.fta)]
+          ];
+          for (const [label, value] of rows) list.append(element("dt", "", label), element("dd", "", value));
+          const first = new Date(split.first), last = new Date(split.last);
+          const range = [first, last].map((date) => date.toLocaleDateString(undefined, { month: "short", day: "numeric" })).join(" – ");
+          note.textContent = `${split.label}: totalled from ESPN box scores of ${g} game${g === 1 ? "" : "s"} (${range}), record ${split.record}.${split.missing ? ` ${split.missing} box score${split.missing === 1 ? " was" : "s were"} unavailable.` : ""}` +
+            (view.value === "advanced" ? " Possessions ≈ FGA − OREB + TOV + 0.44 × FTA, averaged for both teams." : "");
+        }
+
+        async function loadSplit() {
+          const choice = period.value;
+          if (choice === "season") {
+            split = null;
+            draw();
+            return;
+          }
+          const label = period.selectedOptions[0].textContent;
+          note.textContent = `Loading box scores for ${label.toLowerCase()}…`;
+          list.replaceChildren();
+          try {
+            const played = await scheduleEvents;
+            const games = choice.startsWith("last") ? played.slice(-Number(choice.slice(4)))
+              : played.filter((event) => gameOutcome(event).home === (choice === "home"));
+            if (!games.length) throw new TypeError("No completed games for this split yet.");
+            const boxes = await Promise.all(games.map((event) => gameBox(event).catch((error) => { console.warn("Box score unavailable.", event.id, error); return null; })));
+            if (period.value !== choice || current !== tabRequest || signal.aborted) return;
+            const usable = boxes.filter(Boolean);
+            if (!usable.length) throw new TypeError("Box scores are unavailable.");
+            const sum = (side) => usable.reduce((total, box) => {
+              for (const [key, value] of Object.entries(box[side])) total[key] = (total[key] || 0) + value;
+              return total;
+            }, {});
+            split = { label, games: usable.length, totals: sum("own"), opponent: sum("opponent"), missing: boxes.length - usable.length,
+              first: usable[0].date, last: usable.at(-1).date, record: recordOf(games.filter((_, index) => boxes[index])) };
+            drawSplit();
+          } catch (error) {
+            if (signal.aborted) return;
+            console.error("Could not load the team split.", error);
+            note.textContent = `${label} statistics are unavailable right now (${error.message || "request failed"}).`;
+          }
+        }
+
         function draw() {
+          if (split) {
+            drawSplit();
+            return;
+          }
           list.replaceChildren();
           const number = (key) => {
             const value = stats.get(key)?.value;
@@ -953,21 +1124,25 @@ function createNbaTeamPage(slug) {
             list.append(element("dt", "", label), element("dd", "", value ?? "—"));
           }
           note.textContent = view.value === "advanced"
-            ? "Calculated from ESPN season totals: eFG% = (FGM + 0.5 × 3PM) / FGA; TS% = points / (2 × (FGA + 0.44 × FTA)); turnover % = turnovers / (FGA + 0.44 × FTA + turnovers); free throw rate = FTA / FGA. Possessions ≈ FGA − OREB + TOV + 0.44 × FTA; offensive and defensive ratings are points scored and allowed per 100 possessions (treating the opponent's possessions as equal), net rating is the difference and pace is possessions per game, so they can differ slightly from NBA.com. Opponent rebound data, league comparisons and splits are unavailable."
-            : "Regular-season averages from ESPN. League ranks, league averages and game-window splits are unavailable.";
+            ? "Calculated from ESPN season totals: eFG% = (FGM + 0.5 × 3PM) / FGA; TS% = points / (2 × (FGA + 0.44 × FTA)); turnover % = turnovers / (FGA + 0.44 × FTA + turnovers); free throw rate = FTA / FGA. Possessions ≈ FGA − OREB + TOV + 0.44 × FTA; offensive and defensive ratings are points scored and allowed per 100 possessions (treating the opponent's possessions as equal), net rating is the difference and pace is possessions per game, so they can differ slightly from NBA.com. Offensive rebound % needs opponent rebounds, so it shows for the game splits in the period menu."
+            : "Regular-season averages from ESPN. Pick a period above for last-N-games, home or away splits.";
         }
         view.addEventListener("change", draw);
+        period.addEventListener("change", loadSplit);
         box.append(controls, list, note);
         draw();
         panel.replaceChildren(box);
       } else if (name === "news") {
-        const data = await api(`/news?team=${id}`);
-        if (!Array.isArray(data.articles)) throw new TypeError("Team news is incomplete.");
+        const data = await api(`/news?team=${id}`).catch(() => ({ articles: [] }));
         if (current !== tabRequest || signal.aborted) return;
         const box = section("Team news");
-        const list = renderNews(data.articles);
-        if (list.children.length) box.append(list);
-        else empty(box, "No team news is currently available.");
+        if (typeof teamNewsView === "function") box.append(await teamNewsView("nba", id, data.articles || []));
+        else {
+          const list = renderNews(data.articles || []);
+          if (list.children.length) box.append(list);
+          else empty(box, "No team news is currently available.");
+        }
+        if (current !== tabRequest || signal.aborted) return;
         panel.replaceChildren(box);
       }
     } catch (error) {
@@ -1011,6 +1186,109 @@ function createNbaTeamPage(slug) {
       list.append(item);
     }
     return list;
+  }
+
+  // Depth chart: guards, forwards and centers side by side, each ranked by minutes per game this season
+  // (an estimate of the rotation; ESPN doesn't publish an official NBA depth chart). Injured players sit at the bottom.
+  function depthChart(box, athletes, isActive) {
+    const columns = [["Guards", "G"], ["Forwards", "F"], ["Centers", "C"]];
+    const columnOf = (athlete) => {
+      const code = String(athlete.position?.abbreviation || athlete.position?.displayName || "").toUpperCase();
+      if (code.startsWith("C") || code === "CENTER") return "C";
+      if (code.includes("F")) return "F";
+      if (code.includes("G")) return "G";
+      return "F";
+    };
+    const out = (athlete) => (athlete.injuries || []).some((injury) => /out/i.test(injury.status || ""));
+    const note = element("p", "nba-team-hub-note", "Ranked by minutes per game this season. Positions are ESPN roster designations, not an official depth chart.");
+    note.setAttribute("role", "status");
+    const board = element("div", "nba-depth");
+    box.append(note, board);
+    let averages = new Map();
+    const minutes = (athlete) => Number.parseFloat(averages.get(String(athlete.id))?.get("MIN"));
+    function draw() {
+      board.replaceChildren(...columns.map(([label, code]) => {
+        const players = athletes.filter((athlete) => columnOf(athlete) === code).sort((a, b) => {
+          if (out(a) !== out(b)) return out(a) ? 1 : -1;
+          const left = minutes(a);
+          const right = minutes(b);
+          if (Number.isFinite(left) || Number.isFinite(right)) return (Number.isFinite(right) ? right : -1) - (Number.isFinite(left) ? left : -1);
+          return a.displayName.localeCompare(b.displayName);
+        });
+        const column = element("section", "nba-depth-column");
+        const head = element("header", "nba-depth-head");
+        head.append(element("h4", "", label), element("span", "", String(players.length)));
+        const list = element("ol", "nba-depth-list");
+        players.forEach((athlete, index) => list.append(depthRow(athlete, index + 1, averages.get(String(athlete.id)), out(athlete))));
+        if (!players.length) list.append(element("li", "nba-team-hub-note", "No players listed."));
+        column.append(head, list);
+        return column;
+      }));
+    }
+    draw();
+    loadRosterAverages(athletes, isActive, (values, failed) => {
+      if (!isActive() || !box.isConnected) return;
+      averages = values;
+      if (failed) note.textContent = `Ranked by minutes per game this season (unavailable for ${failed} player${failed === 1 ? "" : "s"}). Positions are ESPN roster designations, not an official depth chart.`;
+      draw();
+    });
+  }
+
+  function depthRow(athlete, rank, averages, isOut) {
+    const row = element("li", `nba-depth-player${isOut ? " is-out" : ""}${rank === 1 && !isOut ? " is-first" : ""}`);
+    row.append(element("span", "nba-depth-rank", isOut ? "–" : String(rank)));
+    row.append(createPlayerPortrait(athlete, athlete.position?.abbreviation || "NBA"));
+    const info = element("div", "nba-depth-info");
+    const name = athlete.id ? element("button", "nba-depth-name", athlete.displayName) : element("strong", "nba-depth-name", athlete.displayName);
+    if (athlete.id) {
+      name.type = "button";
+      name.addEventListener("click", () => openPlayerProfile(String(athlete.id)));
+    }
+    info.append(name, element("small", "", [athlete.jersey ? `#${athlete.jersey}` : "", athlete.position?.abbreviation, athlete.displayHeight, athlete.age ? `Age ${athlete.age}` : ""].filter(Boolean).join(" · ")));
+    const stats = averages ? [["MIN", "min"], ["PTS", "pts"], ["REB", "reb"], ["AST", "ast"]].map(([key, unit]) => averages.get(key) != null ? `${averages.get(key)} ${unit}` : "").filter(Boolean) : [];
+    if (stats.length) info.append(element("small", "nba-depth-stats", stats.join(" · ")));
+    row.append(info);
+    const injury = (athlete.injuries || []).find((item) => item.status);
+    if (injury) {
+      const chip = element("span", `nba-depth-injury${/out/i.test(injury.status) ? " is-out" : ""}`, injury.status);
+      const updated = injury.date ? new Date(injury.date) : null;
+      if (updated && !Number.isNaN(updated.getTime())) chip.title = `Updated ${updated.toLocaleDateString()}`;
+      row.append(chip);
+    }
+    return row;
+  }
+
+  // Roster card: headshot, name and bio line, injury tag, and season averages as three stat boxes.
+  function rosterCard(athlete, averages) {
+    const injury = (athlete.injuries || []).find((item) => item.status);
+    const isOut = injury && /out/i.test(injury.status);
+    const card = element("li", `nba-roster-card${isOut ? " is-out" : ""}`);
+    const top = element("div", "nba-roster-top");
+    top.append(createPlayerPortrait(athlete, athlete.position?.abbreviation || "NBA"));
+    const info = element("div", "nba-roster-info");
+    const name = athlete.id ? element("button", "nba-depth-name", athlete.displayName) : element("strong", "nba-depth-name", athlete.displayName);
+    if (athlete.id) {
+      name.type = "button";
+      name.addEventListener("click", () => openPlayerProfile(String(athlete.id)));
+    }
+    info.append(name, element("small", "", [athlete.jersey ? `#${athlete.jersey}` : "", athlete.position?.abbreviation || athlete.position?.displayName,
+      athlete.displayHeight, athlete.age ? `Age ${athlete.age}` : ""].filter(Boolean).join(" · ")));
+    top.append(info);
+    if (injury) {
+      const chip = element("span", `nba-depth-injury${isOut ? " is-out" : ""}`, injury.status);
+      const updated = injury.date ? new Date(injury.date) : null;
+      if (updated && !Number.isNaN(updated.getTime())) chip.title = `Updated ${updated.toLocaleDateString()}`;
+      top.append(chip);
+    }
+    card.append(top);
+    const stats = element("div", "nba-roster-stats");
+    for (const [key, label] of [["PTS", "PPG"], ["REB", "RPG"], ["AST", "APG"]]) {
+      const box = element("div");
+      box.append(element("strong", "", averages ? averages.get(key) ?? "—" : "…"), element("small", "", label));
+      stats.append(box);
+    }
+    card.append(stats);
+    return card;
   }
 
   function playerCard(athlete, averages) {

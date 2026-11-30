@@ -73,8 +73,9 @@ function idolsBirthdayIn(birth, today = idolsToday()) {
   return null;
 }
 
+// Photos: your own (any https image link), Deezer artist photos, or Wikimedia Commons.
 function idolsPhoto(url, name, className = "idol-photo") {
-  const safe = idolsSafeUrl(url, ["upload.wikimedia.org"]);
+  const safe = idolsSafeUrl(url);
   const initials = (name || "?").split(/\s+/).filter(Boolean).slice(0, 2).map((part) => [...part][0]).join("").toUpperCase();
   const box = element("span", `${className} idol-initials`, initials);
   box.setAttribute("aria-hidden", "true");
@@ -94,7 +95,45 @@ function idolsPhoto(url, name, className = "idol-photo") {
 function idolsWithEdits(record, kind) {
   const edit = typeof idolEditFor === "function" ? idolEditFor(record.id) : null;
   if (!edit || edit.kind !== kind) return { ...record, mine: [] };
-  return { ...record, ...edit.fields, mine: Object.keys(edit.fields) };
+  const { photo, photoCredit, photoSource, ...fields } = edit.fields;
+  const merged = { ...record, ...fields, mine: Object.keys(edit.fields) };
+  if (photo) merged.photo = { url: photo, page: photoSource || "", author: photoCredit || "", license: "", source: "yours" };
+  return merged;
+}
+
+// The photo a directory card shows: your edit first, then the published one.
+function idolsRowPhoto(row) {
+  return (typeof idolEditFor === "function" ? idolEditFor(row.id)?.fields?.photo : "") || row.p;
+}
+
+// "Photo: …" under the hero photo, naming where it came from.
+function idolsPhotoCredit(photo) {
+  if (!photo?.url) return null;
+  const credit = element("figcaption");
+  const page = idolsSafeUrl(photo.page);
+  let text;
+  let title;
+  if (photo.source === "Deezer") {
+    text = "Deezer";
+    title = "Artist photo on Deezer";
+  } else if (photo.source === "yours" || photo.source === "override") {
+    text = photo.author || (page ? new URL(page).hostname.replace(/^www\./, "") : "official post");
+    title = photo.source === "yours" ? "Your photo (saved to your account)" : "Official photo";
+  } else {
+    if (!page) return null;
+    text = [photo.author, photo.license].filter(Boolean).join(" · ") || "Wikimedia Commons";
+    title = "Photo on Wikimedia Commons";
+  }
+  const link = element(page ? "a" : "span", "", text);
+  if (page) {
+    link.href = page;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+  }
+  link.title = title;
+  credit.append("Photo: ", link);
+  if (photo.source === "yours") credit.append(" ", element("span", "idol-mine", "your edit"));
+  return credit;
 }
 
 // ---------- K-pop calendar, follows and tours ----------
@@ -346,16 +385,8 @@ function idolsHero(record, subtitleParts, extraButtons) {
   const hero = element("div", "idol-hero");
   const figure = element("figure", "idol-hero-photo");
   figure.append(idolsPhoto(record.photo?.url, record.name, "idol-photo-large"));
-  if (record.photo?.page) {
-    const credit = element("figcaption");
-    const link = element("a", "", [record.photo.author, record.photo.license].filter(Boolean).join(" · ") || "Wikimedia Commons");
-    link.href = idolsSafeUrl(record.photo.page, ["commons.wikimedia.org", "wikimedia.org"]) || "https://commons.wikimedia.org/";
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.title = "Photo on Wikimedia Commons";
-    credit.append("Photo: ", link);
-    figure.append(credit);
-  }
+  const credit = idolsPhotoCredit(record.photo);
+  if (credit) figure.append(credit);
   const text = element("div", "idol-hero-text");
   const title = element("h2", "", record.name);
   title.id = "idol-title";
@@ -382,7 +413,7 @@ function idolsEditor(record, kind, onSaved) {
     const label = element("label", "field", rule.label);
     const input = element(rule.multiline ? "textarea" : "input");
     if (!rule.multiline) input.type = rule.number ? "number" : "text";
-    const current = edit?.fields[field] ?? record[field];
+    const current = edit?.fields[field] ?? (field.startsWith("photo") ? "" : record[field]);
     input.value = Array.isArray(current) ? current.join(", ") : current ?? "";
     if (rule.hint) input.placeholder = rule.hint;
     if (field === "mbti") input.placeholder = "e.g. ENFP";
@@ -404,7 +435,7 @@ function idolsEditor(record, kind, onSaved) {
     const rejected = [];
     for (const [field, input] of Object.entries(inputs)) {
       const raw = input.value.trim();
-      const original = record[field];
+      const original = field.startsWith("photo") ? "" : record[field];
       const originalText = Array.isArray(original) ? original.join(", ") : original ?? "";
       if (!raw || raw === String(originalText)) continue;
       const value = idolNormalizeValue(field, raw);
@@ -604,7 +635,7 @@ function idolsCardGrid(rows, index, kind) {
     const item = element("li");
     const link = element("a", "idol-card");
     link.href = `#kpop/${kind === "group" ? "group" : "idol"}/${row.id}`;
-    link.append(idolsPhoto(row.p, row.n));
+    link.append(idolsPhoto(idolsRowPhoto(row), row.n));
     const body = element("span", "idol-card-body");
     body.append(element("strong", "", row.n));
     if (row.k) body.append(element("small", "idol-hangul-small", row.k));
@@ -683,7 +714,7 @@ function idolsDirectoryPage(container, index) {
       const item = element("li");
       const link = element("a", "");
       link.href = `#kpop/idol/${row.id}`;
-      link.append(idolsPhoto(row.p, row.n, "idol-photo-small"));
+      link.append(idolsPhoto(idolsRowPhoto(row), row.n, "idol-photo-small"));
       const groupName = (row.g || []).map((id) => groupsById.get(id)?.n).filter(Boolean)[0];
       const text = element("span");
       text.append(element("strong", "", row.n), element("small", "", [groupName, days === 0 ? "Today" : days === 1 ? "Tomorrow" : new Date(`${new Date().getFullYear() + (row.b.slice(5) < idolsToday().slice(5) ? 1 : 0)}-${row.b.slice(5)}T12:00:00`).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" })].filter(Boolean).join(" · ")));
@@ -776,7 +807,7 @@ function idolsDirectoryPage(container, index) {
     page.append(box);
   }
   const credit = element("p", "idol-muted idol-credit");
-  credit.textContent = "Facts from Wikidata (CC0), bios from Wikipedia (CC BY-SA 4.0), photos from Wikimedia Commons, positions and MBTI from Namu Wiki (CC BY-NC-SA 2.0 KR) and Kpop Wiki (CC BY-SA), each credited on the profile. Positions and MBTI are fan-edited and can be out of date; fix anything on its profile.";
+  credit.textContent = "Facts from Wikidata (CC0), bios from Wikipedia (CC BY-SA 4.0), photos from Deezer, official posts and Wikimedia Commons, positions and MBTI from Namu Wiki (CC BY-NC-SA 2.0 KR) and Kpop Wiki (CC BY-SA), each credited on the profile. Positions and MBTI are fan-edited and can be out of date; fix anything on its profile.";
   page.append(credit);
   container.replaceChildren(page);
 }
