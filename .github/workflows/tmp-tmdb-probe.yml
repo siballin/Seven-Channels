@@ -1,0 +1,52 @@
+name: Temp - TMDB docs and samples
+on:
+  push:
+    branches: [claude/dazzling-hamilton-4jcfnt]
+    paths: [.github/workflows/tmp-tmdb-probe.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/dazzling-hamilton-4jcfnt
+      - name: Docs
+        run: |
+          pip install -q html2text
+          mkdir -p tmdb-probe
+          for page in "docs/rate-limiting" "docs/faq" "docs/getting-started" "docs/authentication-application" "docs/append-to-response" "docs/image-basics" "docs/search-and-query-for-details" "reference/discover-movie" "reference/search-multi" "reference/movie-details" "reference/person-details" "reference/person-movie-credits" "reference/movie-watch-providers" "reference/trending-movies" "reference/person-popular-list" "reference/movie-release-dates" "reference/search-person" "reference/watch-providers-movie-list" "reference/configuration-countries" "reference/collection-details"; do
+            name=$(echo "$page" | tr '/' '_')
+            curl -sL --max-time 30 "https://developer.themoviedb.org/$page" | html2text --ignore-images --body-width=0 > "tmdb-probe/$name.md" || true
+          done
+          for page in "api-terms-of-use" "about/logos-attribution"; do
+            name=$(echo "$page" | tr '/' '_')
+            curl -sL --max-time 30 -A "Mozilla/5.0" "https://www.themoviedb.org/$page" | html2text --ignore-images --body-width=0 > "tmdb-probe/site_$name.md" || true
+          done
+          wc -c tmdb-probe/*
+      - name: Samples (only when the TMDB_TOKEN secret exists)
+        env:
+          TMDB_TOKEN: ${{ secrets.TMDB_TOKEN }}
+        run: |
+          if [ -z "$TMDB_TOKEN" ]; then echo "no TMDB_TOKEN secret" > tmdb-probe/samples-status.txt; exit 0; fi
+          get() { curl -s --max-time 30 -H "Authorization: Bearer $TMDB_TOKEN" -H "accept: application/json" "https://api.themoviedb.org/3/$1" > "tmdb-probe/$2.json"; }
+          get "configuration" configuration
+          get "movie/496243?append_to_response=credits,videos,images,release_dates,watch/providers,similar,recommendations,keywords,external_ids&include_image_language=en,null" movie-parasite
+          get "movie/27205?append_to_response=credits,videos,release_dates,watch/providers,recommendations" movie-inception
+          get "person/525?append_to_response=combined_credits,movie_credits,external_ids,images" person-nolan
+          get "person/6193?append_to_response=movie_credits" person-dicaprio
+          get "search/multi?query=nolan&include_adult=false" search-nolan
+          get "search/movie?query=Heat&year=1995" search-heat
+          get "trending/movie/week" trending
+          get "discover/movie?with_original_language=ko&sort_by=vote_average.desc&vote_count.gte=200" discover-korean
+          get "genre/movie/list" genres
+          get "watch/providers/movie?watch_region=US" providers
+          get "person/popular" person-popular
+          get "collection/263" collection
+          echo "ok" > tmdb-probe/samples-status.txt
+      - name: Commit
+        run: |
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git add -f tmdb-probe && git commit -qm "Temp: TMDB docs and samples" && git pull --rebase -q && git push
