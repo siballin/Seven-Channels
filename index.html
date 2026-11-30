@@ -1995,6 +1995,7 @@
     .sports-hub > .resources { grid-column: 1 / -1; grid-row: 3; margin: 0; }
     .sports-hub { grid-template-rows: repeat(7, auto) 1fr; }
     .sports-hub .nba-db-entry { grid-column: 2; grid-row: 4; margin: 0; }
+    .sports-hub .nba-db-entry[hidden] { display: none; }
     .sports-hub .sports-featured { grid-column: 2; grid-row: 5; }
     .sports-hub .game-detail-area { grid-column: 2; grid-row: 6; }
     .sports-hub .channel-planner { grid-column: 2; grid-row: 7; }
@@ -6237,6 +6238,15 @@
       const playerDbLink = element("a", "idol-entry nba-db-entry");
       playerDbLink.href = "#sports/players";
       playerDbLink.append(element("strong", "", "NBA player database"), element("span", "", "Every player’s season-by-season stats, all-time leaders and side-by-side comparisons"));
+      // The player database card follows the league tab (only leagues with a database show one).
+      const updatePlayerDbLink = () => {
+        const db = typeof sportsPlayerDatabases === "object" ? sportsPlayerDatabases[activeSport] : (activeSport === "nba" ? { label: "NBA player database", href: "#sports/players" } : null);
+        playerDbLink.hidden = !db;
+        if (db) {
+          playerDbLink.href = db.href;
+          playerDbLink.querySelector("strong").textContent = db.label;
+        }
+      };
       main.append(playerDbLink, featured, scoreboard, planner);
       const sideColumn = element("div", "sports-hub-side-column");
       sideColumn.append(left, right);
@@ -6692,6 +6702,7 @@
 
       document.addEventListener("sports-league", (event) => {
         activeSport = event.detail;
+        updatePlayerDbLink();
         selectedId = selections.get(activeSport) || null;
         selectedSummary = summaries.get(activeSport) || null;
         renderInjuries();
