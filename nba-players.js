@@ -105,7 +105,7 @@ function nbaDbTable(rows) {
   const table = element("table", "nba-db-table");
   const head = element("thead");
   const headRow = element("tr");
-  for (const label of ["Player", "Seasons", "Teams", "GP", "PPG", "RPG", "APG", "PTS"]) headRow.append(element("th", "", label));
+  for (const label of ["Player", "Seasons", "Teams", "GP", "PPG", "RPG", "APG", "PTS"]) headRow.append(element("th", label === "Teams" ? "nba-db-teams" : "", label));
   head.append(headRow);
   const body = element("tbody");
   for (const row of rows) {
