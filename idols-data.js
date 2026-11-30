@@ -8,7 +8,12 @@ const idolEditFields = {
   fandom: { label: "Fandom name", max: 60 },
   mbti: { label: "MBTI", max: 4, pattern: /^[EI][NS][TF][JP]$/i },
   height: { label: "Height (cm)", number: true, min: 120, max: 220 },
-  note: { label: "Your note", max: 600, multiline: true }
+  note: { label: "Your note", max: 600, multiline: true },
+  // Your own photo (e.g. a comeback concept photo from an official post). X and agency-site image links last;
+  // Instagram's image links expire after a few days.
+  photo: { label: "Photo (image link)", max: 600, url: true, hint: "https://… link to the image itself" },
+  photoCredit: { label: "Photo credit", max: 80, hint: "e.g. SM Entertainment" },
+  photoSource: { label: "Photo source (post link)", max: 600, url: true, hint: "https://… the official post it’s from" }
 };
 let idolEditsState = null;
 let idolEditsOnChange = null;
@@ -28,6 +33,14 @@ function idolNormalizeValue(field, value) {
   const text = String(value).replace(rule.multiline ? /[ \t]+/g : /\s+/g, " ").trim().slice(0, rule.max);
   if (!text) return undefined;
   if (rule.pattern && !rule.pattern.test(text)) return undefined;
+  if (rule.url) {
+    try {
+      const url = new URL(text);
+      return url.protocol === "https:" ? url.href : undefined;
+    } catch {
+      return undefined;
+    }
+  }
   return field === "mbti" ? text.toUpperCase() : text;
 }
 

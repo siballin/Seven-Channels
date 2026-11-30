@@ -6,7 +6,9 @@ Sources
   group's P527 "has part", with start and end dates), K-pop soloists, and each profile's facts: names in
   English and Hangul, birth date and place, nationality, height, agency, debut, occupations, links.
 - English Wikipedia (CC BY-SA 4.0): the first paragraph of each article, credited on the page.
-- Wikimedia Commons: a photo when the profile has one (P18), with its author and license.
+- Deezer: the artist's current photo (usually their latest promo shot) for groups and soloists whose Wikidata
+  profile has a Deezer artist id (P2722); credited and linked to Deezer.
+- Wikimedia Commons: a photo when the profile has one (P18), with its author and license, for everyone else.
 - data/idols/overrides.json (yours): positions, fandom names, MBTI and anything else, by Wikidata id or by
   name. Overrides win over the sources.
 
@@ -41,6 +43,8 @@ SPARQL = "https://query.wikidata.org/sparql"
 WIKIDATA_API = "https://www.wikidata.org/w/api.php"
 WIKIPEDIA_API = "https://en.wikipedia.org/w/api.php"
 COMMONS_API = "https://commons.wikimedia.org/w/api.php"
+DEEZER_ARTIST = "https://api.deezer.com/artist/{}"
+DEEZER_ID = "P2722"
 KPOPWIKI_API = "https://kpop.fandom.com/api.php"
 KPOPWIKI_CACHE = ROOT / "data" / "idols" / "kpopwiki.json"
 NAMU_DUMP = ROOT / "data" / "idols" / "namu-positions.json"
@@ -319,16 +323,45 @@ def commons_images(files, fetcher=None):
         renamed = {item["to"]: item["from"] for item in query.get("normalized", [])}
         for page in query.get("pages", []):
             info = (page.get("imageinfo") or [None])[0]
-            if not info or not str(info.get("thumburl", "")).startswith("https://upload.wikimedia.org/"):
+            # Commons serves thumbnails from thumb.wikimedia.org (formerly upload.wikimedia.org), with tracking parameters.
+            thumb = re.sub(r"\?utm_[^#]*$", "", str((info or {}).get("thumburl", "")))
+            if not re.match(r"https://(upload|thumb)\.wikimedia\.org/", thumb):
                 continue
             meta = info.get("extmetadata") or {}
             artist = re.sub(r"<[^>]+>", "", html.unescape((meta.get("Artist") or {}).get("value", ""))).strip()
             title = renamed.get(page["title"], page["title"])
             out[title.removeprefix("File:")] = {
-                "url": info["thumburl"], "page": info.get("descriptionurl", ""),
+                "url": thumb, "page": info.get("descriptionurl", ""),
                 "author": re.sub(r"\s+", " ", artist)[:120], "license": (meta.get("LicenseShortName") or {}).get("value", "")[:60]}
         if not fetcher:
             time.sleep(0.3)
+    return out
+
+
+def deezer_pictures(ids, fetcher=None, log=print):
+    """{Deezer artist id: photo} for artists with a real photo (Deezer shows a placeholder when there's none)."""
+    out = {}
+    for number, deezer_id in enumerate(sorted(set(ids), key=int), 1):
+        for attempt in range(3):
+            try:
+                data = fetch_json(DEEZER_ARTIST.format(deezer_id), None, fetcher, tries=2)
+            except Exception as error:
+                log(f"  Deezer {deezer_id}: {error}")
+                data = {}
+                break
+            # Deezer answers 200 with an error object; code 4 is its 50-requests-per-5-seconds quota.
+            if (data.get("error") or {}).get("code") == 4 and not fetcher:
+                time.sleep(5)
+                continue
+            break
+        picture = data.get("picture_big") or ""
+        if data.get("md5_image") and picture.startswith("https://") and "/artist//" not in picture:
+            out[deezer_id] = {"url": picture, "page": data.get("link") or f"https://www.deezer.com/artist/{deezer_id}",
+                              "author": "Deezer", "license": "", "source": "Deezer"}
+        if not fetcher:
+            time.sleep(0.12)
+        if number % 200 == 0:
+            log(f"  Deezer: {number}/{len(set(ids))}")
     return out
 
 
@@ -447,6 +480,13 @@ def apply_override(record, overrides, kind):
         for key, value in extra.items():
             if not key.startswith("_") and key != "removeMembers":
                 record[key] = value
+        # A photo override is an image link, with photoCredit (e.g. the agency) and photoSource (the official post).
+        if isinstance(record.get("photo"), str):
+            url = record["photo"]
+            source = record.pop("photoSource", "")
+            credit = record.pop("photoCredit", "")
+            record["photo"] = {"url": url, "page": source if str(source).startswith("https://") else "",
+                               "author": str(credit)[:80], "license": "", "source": "override"} if url.startswith("https://") else None
         record["edited"] = sorted(key for key in extra if not key.startswith("_") and key != "removeMembers")
     return record
 
@@ -517,8 +557,20 @@ def build(fetcher=None, limit=None, log=lambda *args: print(*args, flush=True)):
     bios = wikipedia_intros(titles, fetcher)
     files = [strings(entity, "P18")[0] for entity in list(groups.values()) + list(people.values()) if strings(entity, "P18")]
     images = commons_images(files, fetcher)
+    deezer_ids = [strings(entity, DEEZER_ID)[0] for entity in list(groups.values()) + list(people.values())
+                  if strings(entity, DEEZER_ID) and re.fullmatch(r"\d+", strings(entity, DEEZER_ID)[0])]
+    log(f"Fetching {len(set(deezer_ids))} Deezer artist photos…")
+    try:
+        deezer = deezer_pictures(deezer_ids, fetcher, log)
+    except Exception as error:  # optional: Commons photos still cover many profiles
+        log(f"  Deezer unavailable ({error})")
+        deezer = {}
+    log(f"  Deezer: {len(deezer)} artist photos")
 
     def photo(entity):
+        found = strings(entity, DEEZER_ID)
+        if found and found[0] in deezer:
+            return deezer[found[0]]
         found = strings(entity, "P18")
         return images.get(found[0].replace("_", " ")) or images.get(found[0]) if found else None
 
@@ -613,6 +665,7 @@ def write(group_records, person_records, now=None):
             {"name": "Wikidata", "url": "https://www.wikidata.org/", "license": "CC0"},
             {"name": "Wikipedia", "url": "https://en.wikipedia.org/", "license": "CC BY-SA 4.0"},
             {"name": "Wikimedia Commons", "url": "https://commons.wikimedia.org/", "license": "per photo"},
+            {"name": "Deezer", "url": "https://www.deezer.com/", "license": "artist photos, credited"},
         ],
         "shards": SHARDS,
         "overrides": overrides_hash(),

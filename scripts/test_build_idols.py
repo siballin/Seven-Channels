@@ -30,13 +30,13 @@ def entity(qid, en, ko="", claims=None, enwiki="", aliases=()):
 ENTITIES = {
     "Q1": entity("Q1", "aespa", "에스파", {
         "P2031": [date("+2020-11-17T00:00:00Z")], "P264": [item("Q95"), {**item("Q90"), "qualifiers": {}}], "P18": [text("Aespa 2024.jpg")],
-        "P434": [text("dbb3c1a7-0a4c-4e2b-9bcd-7e4e1d6a1a11")], "P2003": [text("aespa_official")], "P495": [item("Q884")]}, "Aespa"),
+        "P434": [text("dbb3c1a7-0a4c-4e2b-9bcd-7e4e1d6a1a11")], "P2003": [text("aespa_official")], "P495": [item("Q884")], "P2722": [text("13283063")]}, "Aespa"),
     "Q2": entity("Q2", "aespa sub-unit", "", {"P361": [item("Q1")]}),
     "Q10": entity("Q10", "Karina", "카리나", {
         "P569": [date("+2000-04-11T00:00:00Z")], "P1477": [text({"text": "유지민", "language": "ko"}), text({"text": "Yu Ji-min", "language": "en"})],
         "P19": [item("Q91")], "P27": [item("Q884")], "P106": [item("Q177220"), item("Q5716684")],
         "P2048": [text({"amount": "+168", "unit": "http://www.wikidata.org/entity/Q174728"})],
-        "P264": [item("Q90")], "P18": [text("Karina 2024.jpg")], "P463": [item("Q1")]}, "Karina (singer)", aliases=["Yu Ji-min"]),
+        "P264": [item("Q90")], "P18": [text("Karina 2024.jpg")], "P463": [item("Q1")], "P2722": [text("999")]}, "Karina (singer)", aliases=["Yu Ji-min"]),
     "Q11": {**entity("Q11", "", "지젤", {"P569": [date("+2000-10-30T00:00:00Z")], "P27": [item("Q17")]}), "labels": {"ko": {"value": "지젤"}, "mul": {"value": "Giselle\u200e"}}},
     "Q3": entity("Q3", "XG", "", {"P527": [{**item("Q31"), "qualifiers": {"P580": [{"datavalue": {"value": {"time": "+2022-03-18T00:00:00Z", "precision": 11}}}]}}]}),
     "Q31": entity("Q31", "Cocona", "", {}),
@@ -82,9 +82,14 @@ def fetcher(url, params):
         return {"query": {"pages": [{"title": title, "revisions": [{"slots": {"main": {"content": wiki[title]}}}]} for title in titles if title in wiki]}}
     if url == build_idols.COMMONS_API:
         return {"query": {"pages": [{"title": f"File:{name}", "imageinfo": [{
-            "thumburl": f"https://upload.wikimedia.org/thumb/{name}", "descriptionurl": f"https://commons.wikimedia.org/wiki/File:{name}",
+            "thumburl": f"https://thumb.wikimedia.org/thumb/{name}?utm_source=commons.wikimedia.org&utm_campaign=imageinfo", "descriptionurl": f"https://commons.wikimedia.org/wiki/File:{name}",
             "extmetadata": {"Artist": {"value": "<a href='x'>Photographer</a>"}, "LicenseShortName": {"value": "CC BY 4.0"}}}]}
             for name in [title.removeprefix("File:") for title in params["titles"].split("|")]]}}
+    if url == build_idols.DEEZER_ARTIST.format("13283063"):
+        return {"id": 13283063, "link": "https://www.deezer.com/artist/13283063", "md5_image": "abc",
+                "picture_big": "https://cdn-images.dzcdn.net/images/artist/abc/500x500-000000-80-0-0.jpg"}
+    if url == build_idols.DEEZER_ARTIST.format("999"):  # Deezer's placeholder: no image hash
+        return {"id": 999, "md5_image": "", "picture_big": "https://cdn-images.dzcdn.net/images/artist//500x500-000000-80-0-0.jpg"}
     raise AssertionError(url)
 
 
@@ -110,7 +115,17 @@ def main():
     assert [agency["name"] for agency in aespa["agencies"]] == ["SM Entertainment", "Capitol Records"], aespa["agencies"]
     assert aespa["agencies"][0]["korean"] and not aespa["agencies"][1]["korean"]
     assert people["Q11"]["name"] == "Giselle", people["Q11"]["name"]  # multilingual label, invisible mark removed
-    assert aespa["photo"]["author"] == "Photographer" and aespa["photo"]["license"] == "CC BY 4.0"
+    # Deezer's current artist photo first; Commons when Deezer has only its placeholder (thumb.wikimedia.org, no tracking).
+    assert aespa["photo"] == {"url": "https://cdn-images.dzcdn.net/images/artist/abc/500x500-000000-80-0-0.jpg", "page": "https://www.deezer.com/artist/13283063",
+                              "author": "Deezer", "license": "", "source": "Deezer"}, aespa["photo"]
+    assert people["Q10"]["photo"]["url"] == "https://thumb.wikimedia.org/thumb/Karina 2024.jpg", people["Q10"]["photo"]
+    assert people["Q10"]["photo"]["author"] == "Photographer" and people["Q10"]["photo"]["license"] == "CC BY 4.0"
+    # A photo override (e.g. a comeback concept photo) with its credit and source post.
+    record = build_idols.apply_override({"id": "Q10", "name": "Karina", "photo": people["Q10"]["photo"]}, {"people": {"Karina": {
+        "photo": "https://pbs.twimg.com/media/concept.jpg", "photoCredit": "SM Entertainment", "photoSource": "https://x.com/aespa_official/status/1"}}, "groups": {}}, "people")
+    assert record["photo"] == {"url": "https://pbs.twimg.com/media/concept.jpg", "page": "https://x.com/aespa_official/status/1",
+                               "author": "SM Entertainment", "license": "", "source": "override"}, record
+    assert "photoCredit" not in record and "photoSource" not in record
     assert aespa["bio"]["text"].startswith("Aespa is a South Korean girl group"), aespa["bio"]
     assert aespa["subunits"] == [{"id": "Q2", "name": "aespa sub-unit"}]
     assert aespa["links"]["instagram"] == "https://www.instagram.com/aespa_official/"
@@ -138,7 +153,7 @@ def main():
         index = json.loads((Path(folder) / "index.json").read_text())
         assert {row["id"] for row in index["groups"]} == {"Q1", "Q2", "Q3"}
         karina_row = next(row for row in index["people"] if row["id"] == "Q10")
-        assert karina_row["g"] == ["Q1"] and karina_row["k"] == "카리나" and karina_row["p"].startswith("https://upload.wikimedia.org/")
+        assert karina_row["g"] == ["Q1"] and karina_row["k"] == "카리나" and karina_row["p"].startswith("https://thumb.wikimedia.org/")
         shard = json.loads((Path(folder) / "people" / f"{10 % 64:02d}.json").read_text())
         assert shard["people"]["Q10"]["name"] == "Karina"
         assert len(list((Path(folder) / "people").glob("*.json"))) == 64
