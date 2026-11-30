@@ -843,6 +843,12 @@
     .boxscore-team h4 { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; }
     .boxscore-team h5 { margin: 12px 0 6px; color: var(--muted); font-size: .75rem; text-transform: uppercase; }
     .boxscore-team h4 img { width: 27px; height: 27px; object-fit: contain; }
+    .boxscore-switch { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 12px; }
+    .boxscore-switch-button { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font-size: .8rem; font-weight: 700; cursor: pointer; }
+    .boxscore-switch-button img { width: 18px; height: 18px; object-fit: contain; }
+    .boxscore-switch-button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--screen); }
+    .boxscore-row-logo { width: 16px; height: 16px; object-fit: contain; margin-left: 2px; opacity: .9; }
+    .boxscore-team[hidden] { display: none; }
     .boxscore-scroll { overflow-x: auto; background: var(--panel); }
     .boxscore-table, .plays-table { width: 100%; border-collapse: collapse; font-size: .88rem; font-variant-numeric: tabular-nums; }
     .boxscore-table { min-width: 700px; }
@@ -4962,6 +4968,8 @@
         );
         if (!groups.length) continue;
         const section = element("section", "boxscore-team");
+        section.dataset.team = team.team?.displayName || "Team";
+        if (team.team?.logo) section.dataset.logo = team.team.logo;
         section.append(element("h4", "", team.team?.displayName || "Team"));
         for (const group of groups) {
           section.append(element("h5", "", group.displayName || group.name || "Statistics"));
@@ -4996,7 +5004,91 @@
         panel.append(section);
       }
       if (!tableCount) panel.append(element("p", "flow-note", "Player statistics are not available for this game yet."));
+      else {
+        // Combined: each category in one table with both teams' players (a team logo on each row).
+        const combined = element("section", "boxscore-team boxscore-combined");
+        combined.dataset.team = "both";
+        const order = [];
+        for (const team of teams) for (const group of team.statistics || []) if (Array.isArray(group.athletes) && group.athletes.length && !order.includes(group.name)) order.push(group.name);
+        for (const name of order) {
+          const parts = teams.map((team) => ({ team, group: (team.statistics || []).find((item) => item.name === name && Array.isArray(item.athletes) && item.athletes.length) })).filter((part) => part.group);
+          const labels = parts[0].group.labels || [];
+          combined.append(element("h5", "", parts[0].group.displayName || name || "Statistics"));
+          const scroll = element("div", "boxscore-scroll");
+          scroll.tabIndex = 0;
+          const table = element("table", "boxscore-table");
+          const head = document.createElement("thead");
+          const header = document.createElement("tr");
+          header.append(element("th", "", "PLAYER"));
+          labels.forEach((label) => header.append(element("th", "", label)));
+          head.append(header);
+          const body = document.createElement("tbody");
+          for (const { team, group } of parts) {
+            for (const player of group.athletes) {
+              const row = document.createElement("tr");
+              const nameCell = document.createElement("th");
+              nameCell.scope = "row";
+              const identity = element("span", "player-name-cell");
+              identity.append(createPlayerPortrait(player.athlete, team.team?.abbreviation || "NFL", "nfl"), element("span", "", player.athlete?.displayName || "Player"));
+              if (team.team?.logo) {
+                const logo = document.createElement("img");
+                logo.className = "boxscore-row-logo";
+                logo.src = team.team.logo;
+                logo.alt = team.team?.abbreviation || "";
+                logo.title = team.team?.displayName || "";
+                identity.append(logo);
+              }
+              nameCell.append(identity);
+              row.append(nameCell);
+              labels.forEach((_, index) => row.append(element("td", "", player.stats?.[index] ?? "—")));
+              body.append(row);
+            }
+          }
+          table.append(head, body);
+          scroll.append(table);
+          combined.append(scroll);
+        }
+        panel.append(combined);
+        addBoxscoreSwitch(panel);
+      }
       return panel;
+    }
+
+    // Box score view switch: both teams (combined) or one team at a time; remembered for the visit.
+    let boxscoreView = { game: "", view: "both" };
+    function addBoxscoreSwitch(panel) {
+      const sections = [...panel.querySelectorAll(":scope > .boxscore-team")];
+      const teams = sections.filter((section) => section.dataset.team && section.dataset.team !== "both");
+      if (teams.length < 2) return;
+      const combined = sections.find((section) => section.dataset.team === "both");
+      const bar = element("div", "boxscore-switch");
+      bar.setAttribute("role", "group");
+      bar.setAttribute("aria-label", "Box score view");
+      const options = [["both", "Both teams", ""], ...teams.map((section, index) => [String(index), section.dataset.team, section.dataset.logo || ""])];
+      const game = teams.map((section) => section.dataset.team).join("|");
+      const show = (value) => {
+        if (!options.some(([key]) => key === value)) value = "both";
+        boxscoreView = { game, view: value };
+        for (const button of bar.children) button.setAttribute("aria-pressed", String(button.dataset.view === value));
+        teams.forEach((section, index) => { section.hidden = value === "both" ? Boolean(combined) : value !== String(index); });
+        if (combined) combined.hidden = value !== "both";
+      };
+      for (const [key, label, logo] of options) {
+        const button = element("button", "boxscore-switch-button");
+        button.type = "button";
+        button.dataset.view = key;
+        if (logo) {
+          const image = document.createElement("img");
+          image.src = logo;
+          image.alt = "";
+          button.append(image);
+        }
+        button.append(label);
+        button.addEventListener("click", () => show(key));
+        bar.append(button);
+      }
+      panel.querySelector(":scope > h3").after(bar);
+      show(boxscoreView.game === game ? boxscoreView.view : "both");
     }
 
     function renderPlayerProfileHero(athlete, sport) {
@@ -5377,6 +5469,8 @@
         const group = team.statistics?.[0];
         if (!group) continue;
         const section = element("section", "boxscore-team");
+        section.dataset.team = team.team?.displayName || "Team";
+        if (team.team?.logo) section.dataset.logo = team.team.logo;
         const heading = document.createElement("h4");
         if (team.team?.logo) {
           const logo = document.createElement("img");
@@ -5418,6 +5512,7 @@
         section.append(scroll);
         panel.append(section);
       }
+      addBoxscoreSwitch(panel);
       return panel;
     }
 
