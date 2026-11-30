@@ -3,7 +3,7 @@
 
 const mdbSorts = [["popularity.desc", "Popularity"], ["primary_release_date.desc", "Release date (newest)"], ["primary_release_date.asc", "Release date (oldest)"],
   ["vote_average.desc", "Rating"], ["vote_count.desc", "Vote count"], ["title.asc", "Title (A–Z)"]];
-const mdbFilterKeys = ["genres", "from", "to", "country", "lang", "rmin", "rmax", "rating", "votes", "pop", "director", "directorName", "actor", "actorName", "provider", "avail", "sort"];
+const mdbFilterKeys = ["excl", "genres", "from", "to", "country", "lang", "rmin", "rmax", "rating", "votes", "pop", "director", "directorName", "actor", "actorName", "provider", "avail", "sort"];
 const mdbDiscoverUi = { includeWatched: false, decade: "" };
 
 function mdbCatalog() {
@@ -25,7 +25,7 @@ async function mdbHomeData() {
   const lists = await Promise.all([
     tmdb("trending/movie/week"), tmdb("movie/popular", { region: "US" }), tmdb("movie/top_rated"),
     tmdb("discover/movie", { "primary_release_date.gte": today, "primary_release_date.lte": later, region: "US", with_release_type: "2|3", sort_by: "popularity.desc" }),
-    tmdb("discover/movie", { "vote_average.gte": 7.2, "vote_count.gte": 150, "vote_count.lte": 3000, sort_by: "vote_average.desc" }),
+    tmdb("discover/movie", { "vote_average.gte": 7.2, "vote_count.gte": 150, "vote_count.lte": 3000, sort_by: "vote_average.desc", without_genres: mdbCuratedExclude }),
     tmdb("movie/now_playing", { region: "US" }),
   ].map((promise) => promise.catch(() => null)));
   const [trending, popular, top, upcoming, gems, playing] = lists.map((list) => list?.results || []);
@@ -38,6 +38,13 @@ async function mdbHomeData() {
     ],
     international: null, underrated: null,
   };
+}
+
+// Curated rows leave out documentaries, concert films and TV movies, and rank by a vote-weighted score.
+const mdbCuratedExclude = "99,10402,10770";
+function mdbWeighted(movie) {
+  const votes = movie.vote_count ?? movie.vc ?? 0;
+  return (votes * (movie.vote_average ?? movie.va ?? 0) + 500 * 6.8) / (votes + 500);
 }
 
 const mdbInternational = [
@@ -55,6 +62,7 @@ function mdbDiscoverHref(filters) {
 function mdbDiscoverParams(filters, page = 1) {
   const params = { include_adult: "false", page, sort_by: filters.sort || "popularity.desc" };
   if (filters.genres) params.with_genres = filters.genres;
+  if (filters.excl) params.without_genres = filters.excl;
   if (filters.from) params["primary_release_date.gte"] = `${filters.from}-01-01`;
   if (filters.to) params["primary_release_date.lte"] = `${filters.to}-12-31`;
   if (filters.country) params.with_origin_country = filters.country;
@@ -192,7 +200,7 @@ function createDiscoverFilters(filters) {
     const next = {
       genres: [...selectedGenres].join(","), from: from.value, to: to.value, country: country.value, lang: lang.value, rmin: rmin.value, rmax: rmax.value,
       rating: rating.value, votes: votes.value, pop: pop.value, director: director.value.id, directorName: director.value.name, actor: actor.value.id, actorName: actor.value.name,
-      provider: provider.value, avail: avail.value, sort: sort.value === "popularity.desc" ? "" : sort.value,
+      provider: provider.value, avail: avail.value, sort: sort.value === "popularity.desc" ? "" : sort.value, excl: filters.excl || "",
     };
     location.hash = mdbDiscoverHref(next);
   });
@@ -231,7 +239,7 @@ function createDiscoverResults(filters) {
   const chips = mdbNode("div", "mdb-chips");
   const describe = [filters.directorName && `Directed by ${filters.directorName}`, filters.actorName && `With ${filters.actorName}`, filters.lang && `Language: ${filters.lang.includes("|") ? "Nordic" : mdbLanguage(filters.lang)}`,
     filters.country && `From ${mdbCountry(filters.country)}`, (filters.from || filters.to) && `${filters.from || "…"}–${filters.to || "…"}`, filters.rating && `${filters.rating}+ rating`,
-    filters.avail === "streaming" && "Streaming now", filters.avail === "theaters" && "Theatrical", filters.pop === "lesser" && "Lesser known", filters.pop === "popular" && "Widely seen"].filter(Boolean);
+    filters.excl && "No documentaries, concert films or TV movies", filters.avail === "streaming" && "Streaming now", filters.avail === "theaters" && "Theatrical", filters.pop === "lesser" && "Lesser known", filters.pop === "popular" && "Widely seen"].filter(Boolean);
   for (const text of describe) chips.append(mdbNode("span", "mdb-chip is-on", text));
   const status = mdbNode("p", "mdb-note");
   status.setAttribute("aria-live", "polite");
@@ -289,7 +297,7 @@ function createDiscoverHome() {
     if (featured) rows.append(mdbFeature(featured));
     rows.append(mdbRow("Trending movies", section("trending_week")), mdbRow("Popular this week", section("popular")),
       mdbRow("Highly rated films", section("top_rated"), { href: mdbDiscoverHref({ sort: "vote_average.desc", votes: "1000" }) }),
-      mdbRow("Hidden gems", section("hidden_gems"), { note: "Rated 7.2+ by 150–3,000 TMDB voters and not currently popular — liked by the people who found them, but not widely seen." }));
+      mdbRow("Hidden gems", section("hidden_gems"), { note: "Rated 7.2+ by 150–3,000 TMDB voters and not currently popular, ranked by a vote-weighted score (documentaries and concert films left out) — liked by the people who found them, but not widely seen." }));
     rows.append(createInternational(home), mdbRow("Upcoming releases", section("upcoming"), { note: "US theatrical releases in the next three months." }));
     rows.append(await createPeopleDiscovery(), createUnderrated(home));
     rows.append(mdbNode("p", "mdb-note", home.source === "snapshot" ? `Lists refreshed ${mdbDate(home.generatedAt)}.` : "Live from TMDB."));
@@ -319,11 +327,11 @@ function createInternational(home) {
   const show = async (key) => {
     for (const button of tabs.children) button.setAttribute("aria-selected", String(button.dataset.key === key));
     const [, label, filters] = mdbInternational.find(([item]) => item === key);
-    const href = mdbDiscoverHref({ ...filters, sort: "vote_average.desc", votes: "150" });
+    const href = mdbDiscoverHref({ ...filters, excl: mdbCuratedExclude, sort: "vote_average.desc", votes: "300" });
     let movies = home.international?.find((item) => item.key === key)?.movies;
     body.replaceChildren(mdbSkeletonGrid(6));
     if (!movies) {
-      try { movies = (await tmdb("discover/movie", mdbDiscoverParams({ ...filters, sort: "vote_average.desc", votes: "150" }))).results; } catch (error) { body.replaceChildren(mdbError(error)); return; }
+      try { movies = (await tmdb("discover/movie", mdbDiscoverParams({ ...filters, excl: mdbCuratedExclude, sort: "vote_average.desc", votes: "300" }))).results.sort((a, b) => mdbWeighted(b) - mdbWeighted(a)); } catch (error) { body.replaceChildren(mdbError(error)); return; }
     }
     const track = mdbNode("div", "mdb-track");
     for (const movie of movies.slice(0, 20)) track.append(mdbCard(movie));
@@ -358,7 +366,7 @@ function createUnderrated(home) {
     body.replaceChildren(mdbSkeletonGrid(6));
     if (!movies) {
       try {
-        movies = (await tmdb("discover/movie", { "primary_release_date.gte": `${decade}-01-01`, "primary_release_date.lte": `${decade + 9}-12-31`, "vote_average.gte": 7, "vote_count.gte": 100, "vote_count.lte": 1500, sort_by: "vote_average.desc" })).results;
+        movies = (await tmdb("discover/movie", { "primary_release_date.gte": `${decade}-01-01`, "primary_release_date.lte": `${decade + 9}-12-31`, "vote_average.gte": 7, "vote_count.gte": 100, "vote_count.lte": 1500, sort_by: "vote_average.desc", without_genres: mdbCuratedExclude })).results.sort((a, b) => mdbWeighted(b) - mdbWeighted(a));
       } catch (error) { body.replaceChildren(mdbError(error)); return; }
     }
     const track = mdbNode("div", "mdb-track");

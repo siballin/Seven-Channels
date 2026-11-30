@@ -154,6 +154,20 @@ def pages(client, path, params, count):
     return results
 
 
+EXCLUDED_GENRES = "99,10402,10770"  # Documentary, Music, TV Movie
+
+
+def weighted_score(movie, prior_votes=500, prior_mean=6.8):
+    """Bayesian average: ratings with few votes are pulled toward a typical score."""
+    votes = movie.get("vote_count") or 0
+    return (votes * (movie.get("vote_average") or 0) + prior_votes * prior_mean) / (votes + prior_votes)
+
+
+def rank(movies):
+    unique = {movie["id"]: movie for movie in movies if movie.get("id")}
+    return sorted(unique.values(), key=weighted_score, reverse=True)
+
+
 def build_home(client, today):
     discover = lambda params, count=1: pages(client, "discover/movie", {"include_adult": "false", **params}, count)
     month_ahead = (today + timedelta(days=90)).isoformat()
@@ -166,19 +180,21 @@ def build_home(client, today):
         ("upcoming", "Upcoming releases", discover({"primary_release_date.gte": today.isoformat(), "primary_release_date.lte": month_ahead,
                                                     "region": "US", "with_release_type": "2|3", "sort_by": "popularity.desc"}, 2)),
     ]
-    # Hidden gems: well rated by a meaningful but modest number of voters, and not currently popular.
-    gems = discover({"vote_average.gte": "7.2", "vote_count.gte": "150", "vote_count.lte": "3000", "sort_by": "vote_average.desc"}, 5)
-    gems = [movie for movie in gems if (movie.get("vote_average") or 0) >= 7.2 and 150 <= (movie.get("vote_count") or 0) <= 3000
-            and (movie.get("popularity") or 0) <= 25][:40]
+    # Curated rows leave out documentaries, concert films and TV movies (fan-voted concert films otherwise top them)
+    # and rank by a vote-weighted score, so a 9.3 from 180 votes doesn't outrank an 8.4 from 2,000.
+    curated = {"without_genres": EXCLUDED_GENRES}
+    gems = discover({**curated, "vote_average.gte": "7.2", "vote_count.gte": "150", "vote_count.lte": "3000", "sort_by": "vote_average.desc"}, 6)
+    gems = rank([movie for movie in gems if (movie.get("vote_average") or 0) >= 7.2 and 150 <= (movie.get("vote_count") or 0) <= 3000
+                 and (movie.get("popularity") or 0) <= 25])[:40]
     sections.append(("hidden_gems", "Hidden gems", gems))
     international = []
     for key, label, params in INTERNATIONAL:
-        rows = discover({**params, "vote_count.gte": "150", "sort_by": "vote_average.desc"}, 2)
+        rows = rank(discover({**params, **curated, "vote_count.gte": "300", "sort_by": "vote_average.desc"}, 3))
         international.append({"key": key, "label": label, "params": params, "movies": [compact_movie(movie) for movie in rows[:40]]})
     decades = []
     for start in range(1950, (today.year // 10) * 10, 10):
-        rows = discover({"primary_release_date.gte": f"{start}-01-01", "primary_release_date.lte": f"{start + 9}-12-31",
-                         "vote_average.gte": "7.0", "vote_count.gte": "100", "vote_count.lte": "1500", "sort_by": "vote_average.desc"}, 1)
+        rows = rank(discover({**curated, "primary_release_date.gte": f"{start}-01-01", "primary_release_date.lte": f"{start + 9}-12-31",
+                              "vote_average.gte": "7.0", "vote_count.gte": "100", "vote_count.lte": "1500", "sort_by": "vote_average.desc"}, 2))
         decades.append({"decade": start, "movies": [compact_movie(movie) for movie in rows[:20]]})
     return {"sections": [{"key": key, "label": label, "movies": [compact_movie(movie) for movie in rows if movie.get("id")][:40]}
                          for key, label, rows in sections],
