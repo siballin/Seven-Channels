@@ -837,25 +837,11 @@ function createNbaTeamPage(slug) {
         const data = await api(`/teams/${id}/roster`);
         if (!Array.isArray(data.athletes)) throw new TypeError("Roster data is incomplete.");
         if (current !== tabRequest || signal.aborted) return;
-        const box = section(name === "roster" ? "Current roster" : "Roster position groups");
-        if (name === "depth") empty(box, "Positions are roster designations, not a confirmed depth chart or starter order.");
+        const box = section(name === "roster" ? "Current roster" : "Depth chart");
         const athletes = data.athletes.flatMap((item) => Array.isArray(item.items) ? item.items : [item]).filter((item) => item?.displayName);
         if (!athletes.length) empty(box, "Roster information is unavailable.");
         else if (name === "depth") {
-          const groups = new Map();
-          for (const athlete of athletes) {
-            const position = athlete.position?.displayName || "Position unavailable";
-            if (!groups.has(position)) groups.set(position, []);
-            groups.get(position).push(athlete);
-          }
-          for (const [position, players] of groups) {
-            const group = element("section");
-            group.append(element("h4", "", position));
-            const list = element("ul", "nba-team-hub-roster");
-            for (const athlete of players) list.append(playerCard(athlete));
-            group.append(list);
-            box.append(group);
-          }
+          depthChart(box, athletes, () => current === tabRequest);
         } else {
           const sort = document.createElement("select");
           sort.setAttribute("aria-label", "Sort roster");
@@ -1011,6 +997,76 @@ function createNbaTeamPage(slug) {
       list.append(item);
     }
     return list;
+  }
+
+  // Depth chart: guards, forwards and centers side by side, each ranked by minutes per game this season
+  // (an estimate of the rotation; ESPN doesn't publish an official NBA depth chart). Injured players sit at the bottom.
+  function depthChart(box, athletes, isActive) {
+    const columns = [["Guards", "G"], ["Forwards", "F"], ["Centers", "C"]];
+    const columnOf = (athlete) => {
+      const code = String(athlete.position?.abbreviation || athlete.position?.displayName || "").toUpperCase();
+      if (code.startsWith("C") || code === "CENTER") return "C";
+      if (code.includes("F")) return "F";
+      if (code.includes("G")) return "G";
+      return "F";
+    };
+    const out = (athlete) => (athlete.injuries || []).some((injury) => /out/i.test(injury.status || ""));
+    const note = element("p", "nba-team-hub-note", "Ranked by minutes per game this season. Positions are ESPN roster designations, not an official depth chart.");
+    note.setAttribute("role", "status");
+    const board = element("div", "nba-depth");
+    box.append(note, board);
+    let averages = new Map();
+    const minutes = (athlete) => Number.parseFloat(averages.get(String(athlete.id))?.get("MIN"));
+    function draw() {
+      board.replaceChildren(...columns.map(([label, code]) => {
+        const players = athletes.filter((athlete) => columnOf(athlete) === code).sort((a, b) => {
+          if (out(a) !== out(b)) return out(a) ? 1 : -1;
+          const left = minutes(a);
+          const right = minutes(b);
+          if (Number.isFinite(left) || Number.isFinite(right)) return (Number.isFinite(right) ? right : -1) - (Number.isFinite(left) ? left : -1);
+          return a.displayName.localeCompare(b.displayName);
+        });
+        const column = element("section", "nba-depth-column");
+        const head = element("header", "nba-depth-head");
+        head.append(element("h4", "", label), element("span", "", String(players.length)));
+        const list = element("ol", "nba-depth-list");
+        players.forEach((athlete, index) => list.append(depthRow(athlete, index + 1, averages.get(String(athlete.id)), out(athlete))));
+        if (!players.length) list.append(element("li", "nba-team-hub-note", "No players listed."));
+        column.append(head, list);
+        return column;
+      }));
+    }
+    draw();
+    loadRosterAverages(athletes, isActive, (values, failed) => {
+      if (!isActive() || !box.isConnected) return;
+      averages = values;
+      if (failed) note.textContent = `Ranked by minutes per game this season (unavailable for ${failed} player${failed === 1 ? "" : "s"}). Positions are ESPN roster designations, not an official depth chart.`;
+      draw();
+    });
+  }
+
+  function depthRow(athlete, rank, averages, isOut) {
+    const row = element("li", `nba-depth-player${isOut ? " is-out" : ""}${rank === 1 && !isOut ? " is-first" : ""}`);
+    row.append(element("span", "nba-depth-rank", isOut ? "–" : String(rank)));
+    row.append(createPlayerPortrait(athlete, athlete.position?.abbreviation || "NBA"));
+    const info = element("div", "nba-depth-info");
+    const name = athlete.id ? element("button", "nba-depth-name", athlete.displayName) : element("strong", "nba-depth-name", athlete.displayName);
+    if (athlete.id) {
+      name.type = "button";
+      name.addEventListener("click", () => openPlayerProfile(String(athlete.id)));
+    }
+    info.append(name, element("small", "", [athlete.jersey ? `#${athlete.jersey}` : "", athlete.position?.abbreviation, athlete.displayHeight, athlete.age ? `Age ${athlete.age}` : ""].filter(Boolean).join(" · ")));
+    const stats = averages ? [["MIN", "min"], ["PTS", "pts"], ["REB", "reb"], ["AST", "ast"]].map(([key, unit]) => averages.get(key) != null ? `${averages.get(key)} ${unit}` : "").filter(Boolean) : [];
+    if (stats.length) info.append(element("small", "nba-depth-stats", stats.join(" · ")));
+    row.append(info);
+    const injury = (athlete.injuries || []).find((item) => item.status);
+    if (injury) {
+      const chip = element("span", `nba-depth-injury${/out/i.test(injury.status) ? " is-out" : ""}`, injury.status);
+      const updated = injury.date ? new Date(injury.date) : null;
+      if (updated && !Number.isNaN(updated.getTime())) chip.title = `Updated ${updated.toLocaleDateString()}`;
+      row.append(chip);
+    }
+    return row;
   }
 
   function playerCard(athlete, averages) {
