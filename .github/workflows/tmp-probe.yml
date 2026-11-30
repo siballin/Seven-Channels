@@ -1,4 +1,4 @@
-name: Temp - probe data sources 2
+name: Temp - probe soccer scoreboard
 on:
   push:
     branches: [claude/dazzling-hamilton-4jcfnt]
@@ -16,21 +16,11 @@ jobs:
                   with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=40) as r:
                       return json.load(r)
               except Exception as e:
-                  return {"__error": repr(e)}
-          for rng in ["20261001-20261031", "20260801-20260831", "20260801-20261130"]:
-              d = get(f"https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates={rng}&limit=200")
-              print("SOCCER", rng, len(d.get("events") or []), d.get("__error", ""))
-          base = "https://api.motogp.pulselive.com/motogp/v1/results"
-          season = "e88b4e43-2209-47aa-8e83-0e0b1cedde6e"; moto = "e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
-          events = [e for e in get(f"{base}/events?seasonUuid={season}&isFinished=true") if not e.get("test")]
-          print("EVENTS", len(events), [(e.get("short_name"), e.get("name"), e.get("date_start")) for e in events][:4])
-          print("EVENT KEYS", list(events[-1]))
-          ev = events[-1]
-          ses = get(f"{base}/sessions?eventUuid={ev['id']}&categoryUuid={moto}")
-          print("SESSIONS", [(s.get("type"), s.get("number"), s.get("status")) for s in ses])
-          for s in ses:
-              if s.get("type") in ("RAC", "SPR", "Q"):
-                  cl = get(f"{base}/session/{s['id']}/classification?test=false")
-                  print("CLASS", s.get("type"), s.get("number"), json.dumps(cl)[:1500])
-          print("ALLEVENTS", json.dumps([(e.get("short_name"), e.get("sponsored_name"), e.get("date_start"), (e.get("circuit") or {}).get("name"), (e.get("country") or {}).get("name"), e.get("status")) for e in get(f"{base}/events?seasonUuid={season}") if not e.get("test")])[:1500])
+                  return {"__error": repr(e) + (e.read()[:200].decode("utf-8", "replace") if hasattr(e, "read") else "")}
+          b = "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1"
+          for q in ["scoreboard?dates=20261025", "scoreboard?dates=20261001-20261031", "scoreboard?dates=20261001-20261031&limit=100", "scoreboard?dates=202610",
+                    "scoreboard?dates=2026", "scoreboard?dates=20260801-20261130&limit=500", "teams/83/schedule", "teams/83/schedule?fixture=false"]:
+              d = get(f"{b}/{q}")
+              ev = d.get("events") or []
+              print("Q", q, len(ev), sum(1 for e in ev if ((e.get("status") or e.get("competitions", [{}])[0].get("status") or {}).get("type") or {}).get("completed")), d.get("__error", "")[:300])
           PY
