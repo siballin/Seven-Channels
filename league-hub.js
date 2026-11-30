@@ -280,7 +280,7 @@ async function leagueTeamTab(league, team, name) {
     }
     const columns = element("div", "nba-team-hub-overview");
     const upcoming = leagueCard("Upcoming games");
-    const next = events.filter((event) => ["pre", "in"].includes(event.competitions?.[0]?.status?.type?.state)).slice(0, 3);
+    const next = events.filter((event) => ["pre", "in"].includes(event.competitions?.[0]?.status?.type?.state)).slice(0, 5);
     if (next.length) upcoming.append(leagueGameList(league, next, id));
     else leagueNote(upcoming, "No upcoming games are listed.");
     const recent = leagueCard("Recent results");

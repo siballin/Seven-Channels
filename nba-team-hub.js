@@ -780,7 +780,7 @@ function createNbaTeamPage(slug) {
         const upcoming = events.filter((event) => {
           const state = event.competitions?.[0]?.status?.type?.state;
           return state === "in" || (state === "pre" && Date.parse(event.date) >= Date.now());
-        }).slice(0, 3);
+        }).slice(0, 5);
         if (upcoming.length) next.append(gameList(upcoming));
         else empty(next, "No upcoming games are available.");
         const recent = section("Recent results");

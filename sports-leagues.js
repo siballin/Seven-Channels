@@ -275,6 +275,26 @@ async function loadLeagueGames(section, { automatic = false } = {}) {
 
 const sportsLeadersCache = new Map();
 
+// ESPN's headshot address for a player id, when the feed leaves the photo out (missing ones fall back to initials).
+function sportsLeadersHeadshot(league, athlete) {
+  if (athlete?.headshot?.href) return athlete.headshot.href;
+  if (!/^\d+$/.test(String(athlete?.id || ""))) return "";
+  const sport = league.soccer ? "soccer" : league.espn;
+  return `https://a.espncdn.com/i/headshots/${sport}/players/full/${athlete.id}.png`;
+}
+
+// The leader's stat: ESPN's display value, unless it's a stat-line summary (MLB sends "179-567, 42 HR, …").
+function sportsLeadersValue(category, leader) {
+  const shown = String(leader.displayValue ?? "");
+  const value = Number(leader.value);
+  if (shown && shown.length <= 8 && !shown.includes(",")) return shown;
+  if (!Number.isFinite(value)) return shown;
+  const abbr = String(category.abbreviation || "").toUpperCase();
+  if (/^(AVG|OBP|SLG|OPS|OAVG|OBA|SV%|SVPCT|FG%|FT%|3P%)$/.test(abbr) || (value > 0 && value < 1.5 && !Number.isInteger(value) && /AVG|PCT|%/.test(abbr))) return value.toFixed(3).replace(/^0(?=\.)/, "");
+  if (/^(ERA|WHIP|GAA)$/.test(abbr)) return value.toFixed(2);
+  return Number.isInteger(value) ? value.toLocaleString() : value.toFixed(1);
+}
+
 function sportsLeadersNormalize(league, data) {
   const logo = (team) => team?.logos?.find((item) => (item.rel || []).includes("default"))?.href || team?.logos?.[0]?.href || team?.logo || "";
   if (league.soccer) {
@@ -283,7 +303,7 @@ function sportsLeadersNormalize(league, data) {
       leaders: (stat.leaders || []).slice(0, 5).map((leader) => ({
         value: Number.isFinite(leader.value) ? String(Math.round(leader.value)) : leader.displayValue || "",
         detail: (/Matches:\s*(\d+)/.exec(leader.displayValue || "") || [])[1] ? `${/Matches:\s*(\d+)/.exec(leader.displayValue)[1]} matches` : "",
-        name: leader.athlete?.displayName || "", headshot: leader.athlete?.headshot?.href || "",
+        name: leader.athlete?.displayName || "", headshot: sportsLeadersHeadshot(league, leader.athlete),
         team: leader.athlete?.team?.abbreviation || "", teamName: leader.athlete?.team?.displayName || "", logo: logo(leader.athlete?.team),
       })).filter((leader) => leader.name),
     })).filter((category) => category.leaders.length);
@@ -291,8 +311,9 @@ function sportsLeadersNormalize(league, data) {
   return (data.leaders?.categories || []).map((category) => ({
     label: category.displayName || category.name, abbr: category.abbreviation || "",
     leaders: (category.leaders || []).slice(0, 5).map((leader) => ({
-      value: leader.displayValue || String(leader.value ?? ""), detail: leader.athlete?.position?.abbreviation || "",
-      name: leader.athlete?.displayName || "", headshot: leader.athlete?.headshot?.href || "",
+      value: sportsLeadersValue(category, leader), summary: leader.displayValue && leader.displayValue !== sportsLeadersValue(category, leader) ? leader.displayValue : "",
+      detail: leader.athlete?.position?.abbreviation || "",
+      name: leader.athlete?.displayName || "", headshot: sportsLeadersHeadshot(league, leader.athlete),
       team: leader.team?.abbreviation || "", teamName: leader.team?.displayName || "", logo: logo(leader.team),
     })).filter((leader) => leader.name),
   })).filter((category) => category.leaders.length);
@@ -369,7 +390,9 @@ function createLeagueLeadersPage(leagueId) {
         meta.append([leader.team, leader.detail].filter(Boolean).join(" · "));
         if (leader.teamName) meta.title = leader.teamName;
         who.append(meta);
-        row.append(who, element("strong", "sports-leaders-value", leader.value));
+        const value = element("strong", "sports-leaders-value", leader.value);
+        if (leader.summary) { value.title = leader.summary; row.title = `${leader.name}: ${leader.summary}`; }
+        row.append(who, value);
         list.append(row);
       });
       card.append(head, list);
