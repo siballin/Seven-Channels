@@ -350,6 +350,14 @@
     .nba-db-line.series-0, .nba-db-legend .series-0 i { stroke: var(--signal); background: var(--signal); }
     .nba-db-line.series-1, .nba-db-legend .series-1 i { stroke: #f5a623; background: #f5a623; }
     .nba-db-line.series-2, .nba-db-legend .series-2 i { stroke: #12a594; background: #12a594; }
+    .nba-db-chart-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .nba-db-chart-head h3 { margin: 0; }
+    .nba-db-chart-head select { width: auto; min-width: 220px; }
+    .nba-db-dot { stroke: var(--screen); stroke-width: 1.5; cursor: default; }
+    .nba-db-dot.series-0 { fill: var(--signal); }
+    .nba-db-dot.series-1 { fill: #f5a623; }
+    .nba-db-dot.series-2 { fill: #12a594; }
+    .nba-db-dot:hover { r: 5.5; }
     .nba-db-legend { display: flex; gap: 16px; flex-wrap: wrap; color: var(--muted); font-size: .85rem; }
     .nba-db-legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
     .nba-db-table-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
