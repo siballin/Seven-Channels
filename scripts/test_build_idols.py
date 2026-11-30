@@ -86,10 +86,10 @@ def fetcher(url, params):
             "extmetadata": {"Artist": {"value": "<a href='x'>Photographer</a>"}, "LicenseShortName": {"value": "CC BY 4.0"}}}]}
             for name in [title.removeprefix("File:") for title in params["titles"].split("|")]]}}
     if url == build_idols.DEEZER_ARTIST.format("13283063"):
-        return {"id": 13283063, "link": "https://www.deezer.com/artist/13283063", "md5_image": "abc",
-                "picture_big": "https://cdn-images.dzcdn.net/images/artist/abc/500x500-000000-80-0-0.jpg"}
+        return {"id": 13283063, "link": "https://www.deezer.com/artist/13283063",
+                "picture_big": "https://cdn-images.dzcdn.net/images/artist/c963d7469a999feb764ad6f16c31dd74/500x500-000000-80-0-0.jpg"}
     if url == build_idols.DEEZER_ARTIST.format("999"):  # Deezer's placeholder: no image hash
-        return {"id": 999, "md5_image": "", "picture_big": "https://cdn-images.dzcdn.net/images/artist//500x500-000000-80-0-0.jpg"}
+        return {"id": 999, "picture_big": "https://cdn-images.dzcdn.net/images/artist//500x500-000000-80-0-0.jpg"}
     raise AssertionError(url)
 
 
@@ -116,7 +116,7 @@ def main():
     assert aespa["agencies"][0]["korean"] and not aespa["agencies"][1]["korean"]
     assert people["Q11"]["name"] == "Giselle", people["Q11"]["name"]  # multilingual label, invisible mark removed
     # Deezer's current artist photo first; Commons when Deezer has only its placeholder (thumb.wikimedia.org, no tracking).
-    assert aespa["photo"] == {"url": "https://cdn-images.dzcdn.net/images/artist/abc/500x500-000000-80-0-0.jpg", "page": "https://www.deezer.com/artist/13283063",
+    assert aespa["photo"] == {"url": "https://cdn-images.dzcdn.net/images/artist/c963d7469a999feb764ad6f16c31dd74/500x500-000000-80-0-0.jpg", "page": "https://www.deezer.com/artist/13283063",
                               "author": "Deezer", "license": "", "source": "Deezer"}, aespa["photo"]
     assert people["Q10"]["photo"]["url"] == "https://thumb.wikimedia.org/thumb/Karina 2024.jpg", people["Q10"]["photo"]
     assert people["Q10"]["photo"]["author"] == "Photographer" and people["Q10"]["photo"]["license"] == "CC BY 4.0"

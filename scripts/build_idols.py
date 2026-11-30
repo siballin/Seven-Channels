@@ -355,7 +355,8 @@ def deezer_pictures(ids, fetcher=None, log=print):
                 continue
             break
         picture = data.get("picture_big") or ""
-        if data.get("md5_image") and picture.startswith("https://") and "/artist//" not in picture:
+        # A real photo has an image hash in its URL (…/images/artist/<hash>/500x500…); the placeholder's is empty.
+        if picture.startswith("https://") and re.search(r"/images/artist/[0-9a-f]{8,}/", picture):
             out[deezer_id] = {"url": picture, "page": data.get("link") or f"https://www.deezer.com/artist/{deezer_id}",
                               "author": "Deezer", "license": "", "source": "Deezer"}
         if not fetcher:
