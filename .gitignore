@@ -6,3 +6,4 @@ node_modules/
 data/steam.json
 # SportsLogos.Net thumbnails: downloaded during the Pages deploy and kept in its cache, not in git.
 data/sportslogos/
+data/nba-props/cache/

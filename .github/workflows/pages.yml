@@ -124,6 +124,20 @@ jobs:
         with:
           path: data/nba
           key: nba-players-${{ github.run_id }}
+      - name: Restore NBA box-score cache for prop research
+        uses: actions/cache/restore@v4
+        with:
+          path: data/nba-props/cache
+          key: nba-props-${{ github.run_id }}
+          restore-keys: nba-props-
+      - name: Refresh NBA prop research data (box scores, defense allowed, today's slate)
+        continue-on-error: true
+        run: python scripts/build_nba_props.py
+      - name: Cache NBA box scores
+        uses: actions/cache/save@v4
+        with:
+          path: data/nba-props/cache
+          key: nba-props-${{ github.run_id }}
       - name: Restore last team news
         uses: actions/cache/restore@v4
         with:
