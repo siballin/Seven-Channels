@@ -1,0 +1,59 @@
+name: Temp - probe ESPN team and player endpoints
+on:
+  push:
+    branches: [claude/dazzling-hamilton-4jcfnt]
+    paths: [.github/workflows/tmp-probe.yml]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe
+        run: |
+          mkdir -p probe
+          python3 - <<'PY'
+          import json, urllib.request
+          def get(url):
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=40) as r:
+                      return json.load(r)
+              except Exception as e:
+                  return {"__error": repr(e)}
+          def keys(d, depth=0):
+              if isinstance(d, dict): return {k: keys(v, depth + 1) if depth < 2 else type(v).__name__ for k, v in list(d.items())[:25]}
+              if isinstance(d, list): return [keys(d[0], depth + 1)] if d else []
+              return type(d).__name__
+          leagues = {"nfl": ("football/nfl", "12"), "mlb": ("baseball/mlb", "19"), "nhl": ("hockey/nhl", "1"), "cfb": ("football/college-football", "333"),
+                     "cbb": ("basketball/mens-college-basketball", "150"), "epl": ("soccer/eng.1", "359")}
+          out = {}
+          for key, (path, team) in leagues.items():
+              base = f"https://site.api.espn.com/apis/site/v2/sports/{path}"
+              t = get(f"{base}/teams/{team}")
+              roster = get(f"{base}/teams/{team}/roster")
+              stats = get(f"{base}/teams/{team}/statistics")
+              sched = get(f"{base}/teams/{team}/schedule")
+              teams = get(f"{base}/teams?limit=200")
+              ath = roster.get("athletes") or []
+              first = ath[0] if ath else {}
+              athlete = (first.get("items") or [first])[0] if isinstance(first, dict) else {}
+              aid = athlete.get("id")
+              web = f"https://site.web.api.espn.com/apis/common/v3/sports/{path}/athletes/{aid}"
+              a = get(web)
+              ast = get(f"{web}/stats")
+              out[key] = {"team": keys(t), "teamRecord": (t.get("team") or {}).get("record"), "roster": keys(roster), "rosterFirstGroup": {k: v for k, v in first.items() if k != "items"} if "items" in first else "flat",
+                          "athleteSample": {k: athlete.get(k) for k in ("id", "displayName", "jersey", "position", "age", "displayHeight", "headshot", "injuries", "experience", "college")},
+                          "statsKeys": keys(stats), "statsCats": [(c.get("name"), [s.get("name") for s in c.get("stats", [])][:12]) for c in ((stats.get("results") or {}).get("stats") or {}).get("categories", [])][:8] if isinstance(stats, dict) else None,
+                          "statsErr": stats.get("__error"), "schedEvents": len(sched.get("events") or []), "schedErr": sched.get("__error"),
+                          "teamsCount": len((((teams.get("sports") or [{}])[0].get("leagues") or [{}])[0].get("teams") or [])),
+                          "athleteKeys": keys(a), "athleteStatsKeys": keys(ast),
+                          "athleteStatsCats": [(c.get("name"), c.get("displayName"), c.get("labels"), (c.get("statistics") or [{}])[-1] if c.get("statistics") else None, c.get("totals")) for c in ast.get("categories", [])][:4] if isinstance(ast, dict) else None}
+          json.dump(out, open("probe/espn-teams.json", "w"), indent=1, default=str)
+          print(json.dumps(out, default=str)[:3000])
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add probe && git commit -m "Temp: ESPN team probe" && git pull --rebase -q && git push
