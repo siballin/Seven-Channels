@@ -410,14 +410,24 @@ async function nbaDbRecordsPage(container) {
       const card = element("div", "nba-db-record");
       card.append(element("h4", "", label));
       const ol = element("ol");
-      for (const item of list.slice(0, 10)) {
+      list.slice(0, 10).forEach((item, index) => {
+        // Rank · headshot · name (with season or "active" underneath) · value.
         const li = element("li");
+        const row = byId.get(item[0]);
         const link = element("a", "", item[1]);
         link.href = `#sports/players/${item[0]}`;
-        const extra = key === "season" ? ` ${item[2]} ${item[3]}` : byId.get(item[0])?.a ? " · active" : "";
-        li.append(link, element("small", "", extra), element("strong", "", nbaDbFormat(item[item.length - 1], digits)));
+        const who = element("span", "nba-db-record-who");
+        who.append(link);
+        const extra = key === "season" ? `${item[2]} ${item[3]}` : row?.a ? "active" : "";
+        if (extra) who.append(element("small", "", extra));
+        const photo = element("a", "nba-db-record-photo-link");
+        photo.href = link.href;
+        photo.setAttribute("aria-hidden", "true");
+        photo.tabIndex = -1;
+        photo.append(nbaDbHeadshot(item[0], Boolean(row?.h), item[1], "nba-db-record-photo"));
+        li.append(element("span", "nba-db-record-rank", String(index + 1)), photo, who, element("strong", "", nbaDbFormat(item[item.length - 1], digits)));
         ol.append(li);
-      }
+      });
       card.append(ol);
       grid.append(card);
     }

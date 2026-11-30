@@ -357,12 +357,19 @@
     .nba-db-seasons tr.is-split td, .nba-db-seasons tr.is-split th { color: var(--muted); font-size: .85rem; }
     .nba-db-seasons tr.is-total th, .nba-db-seasons tr.is-total td { font-weight: 600; }
     .nba-db-table td.is-best { color: var(--signal); font-weight: 700; }
-    .nba-db-record-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+    .nba-db-record-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr)); gap: 12px; }
     .nba-db-record { padding: 12px 14px; border-radius: var(--glass-radius-small, 12px); border: 1px solid var(--glass-edge, var(--line)); background: var(--glass-base, var(--panel)); }
     .nba-db-record h4 { margin: 0 0 6px; font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
-    .nba-db-record ol { margin: 0; padding-left: 22px; display: grid; gap: 3px; font-size: .9rem; }
-    .nba-db-record li small { color: var(--muted); margin-left: 4px; }
-    .nba-db-record li strong { float: right; font-variant-numeric: tabular-nums; }
+    .nba-db-record ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: .9rem; }
+    .nba-db-record li { display: grid; grid-template-columns: 1.4em 34px minmax(0, 1fr) auto; align-items: center; gap: 8px; }
+    .nba-db-record-rank { color: var(--muted); font-size: .78rem; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+    .nba-db-record-photo-link { display: block; width: 34px; height: 34px; }
+    .nba-db-record-photo { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; object-position: 50% 15%; background: color-mix(in srgb, var(--ink) 7%, transparent); }
+    .nba-db-record-photo.nba-db-initials { display: grid; place-items: center; font-size: .62rem; }
+    .nba-db-record-who { display: grid; min-width: 0; line-height: 1.2; }
+    .nba-db-record-who a { overflow-wrap: anywhere; }
+    .nba-db-record li small { color: var(--muted); font-size: .72rem; }
+    .nba-db-record li strong { font-variant-numeric: tabular-nums; }
     .nba-db-picker { display: grid; gap: 4px; max-width: 420px; }
     .nba-db-suggestions { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
     .nba-db-suggestions a { display: block; padding: 6px 10px; border-radius: 8px; text-decoration: none; }
