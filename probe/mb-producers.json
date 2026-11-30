@@ -1,0 +1,642 @@
+{
+ "Dem Jointz": {
+  "error": "TimeoutError('The read operation timed out')"
+ },
+ "FRANTS": {
+  "error": "TimeoutError('The read operation timed out')"
+ },
+ "EL CAPITXN": {
+  "error": "TimeoutError('The read operation timed out')"
+ },
+ "Supreme Boi": {
+  "error": "TimeoutError('The read operation timed out')"
+ },
+ "ADORA": {
+  "error": "TimeoutError('The read operation timed out')"
+ },
+ "Woozi": {
+  "error": "<HTTPError 502: 'Bad Gateway'>"
+ },
+ "GroovyRoom": {
+  "error": "<HTTPError 503: 'Service Temporarily Unavailable'>"
+ },
+ "Code Kunst": {
+  "error": "<HTTPError 503: 'Service Temporarily Unavailable'>"
+ },
+ "Gray": {
+  "error": "<HTTPError 502: 'Bad Gateway'>"
+ },
+ "Cha Cha Malone": [
+  {
+   "id": "b2911f51-289b-48b9-b226-8b9b73f98b6d",
+   "name": "Cha Cha Malone",
+   "score": 100,
+   "type": "Person",
+   "country": "US",
+   "area": "United States",
+   "dis": "",
+   "tags": [],
+   "aliases": [
+    "차 차 말론"
+   ]
+  }
+ ],
+ "Primary": {
+  "error": "TimeoutError('The read operation timed out')"
+ },
+ "Brave Brothers": {
+  "error": "TimeoutError('The read operation timed out')"
+ },
+ "Shinsadong Tiger": {
+  "error": "TimeoutError('The read operation timed out')"
+ },
+ "Sweetune": [
+  {
+   "id": "cf893a78-181a-403e-a1d4-5d85a6f837f2",
+   "name": "Sweetune",
+   "score": 100,
+   "type": "Group",
+   "country": "KR",
+   "area": "South Korea",
+   "dis": "",
+   "tags": [],
+   "aliases": []
+  }
+ ],
+ "MonoTree": {
+  "error": "TimeoutError('The read operation timed out')"
+ },
+ "e.one": {
+  "error": "TimeoutError('The read operation timed out')"
+ },
+ "Full8loom": [
+  {
+   "id": "f18ed25c-21b8-4075-a860-248cba9a8c48",
+   "name": "Full8loom",
+   "score": 100,
+   "type": "Group",
+   "country": "KR",
+   "area": "South Korea",
+   "dis": "KR production & songwriting team",
+   "tags": [],
+   "aliases": [
+    "영광의얼굴들"
+   ]
+  }
+ ],
+ "Ollipop": [
+  {
+   "id": "21ec3c30-2c3e-4076-8fdd-9ff293926d45",
+   "name": "Ollipop",
+   "score": 100,
+   "type": "Person",
+   "country": "SE",
+   "area": "Sweden",
+   "dis": "",
+   "tags": [],
+   "aliases": [
+    "Ollipop",
+    "Olof Lindskog",
+    "Olof Mårten Lindskog"
+   ]
+  }
+ ],
+ "Moonshine": [
+  {
+   "id": "73512d18-cd05-44a9-b327-e955b488ca41",
+   "name": "Micky Moonshine",
+   "score": 100,
+   "type": "Person",
+   "country": "GB",
+   "area": "United Kingdom",
+   "dis": "",
+   "tags": [],
+   "aliases": [
+    "Mickey Moonshine"
+   ]
+  },
+  {
+   "id": "b98ac491-b767-401e-8090-bc26590853a3",
+   "name": "Sunny Moonshine",
+   "score": 99,
+   "type": "Person",
+   "country": "US",
+   "area": "United States",
+   "dis": "",
+   "tags": [],
+   "aliases": [
+    "Sunny Moonshine"
+   ]
+  },
+  {
+   "id": "e09beeeb-7542-4daf-a938-5b3a96b42d4c",
+   "name": "KC & the Moonshine Band",
+   "score": 83,
+   "type": "Group",
+   "country": "GB",
+   "area": "United Kingdom",
+   "dis": "Irish anarcho punk",
+   "tags": [
+    "punk"
+   ],
+   "aliases": [
+    "KC and the Moonshine Band",
+    "K.C. and the Moonshine Band"
+   ]
+  },
+  {
+   "id": "7608c545-8638-4a1f-bf3f-ec67350d4843",
+   "name": "Moonshine Bandits",
+   "score": 78,
+   "type": "Group",
+   "country": "US",
+   "area": "United States",
+   "dis": "",
+   "tags": [
+    "hick hop"
+   ],
+   "aliases": []
+  },
+  {
+   "id": "48b04005-b4d1-4167-b92f-ee2fe2d3e704",
+   "name": "Moonshine",
+   "score": 78,
+   "type": "Group",
+   "country": "KR",
+   "area": "South Korea",
+   "dis": "Korean metal band",
+   "tags": [],
+   "aliases": []
+  },
+  {
+   "id": "80eeb06a-a258-4a12-a978-13e2f6bfd591",
+   "name": "Moonshine",
+   "score": 75,
+   "type": "Person",
+   "country": null,
+   "area": null,
+   "dis": "hip hop artist J. Moronta",
+   "tags": [],
+   "aliases": []
+  },
+  {
+   "id": "f77ffbaa-44ae-4ba1-807f-d9ee32faaacb",
+   "name": "Moonshine",
+   "score": 75,
+   "type": "Group",
+   "country": null,
+   "area": null,
+   "dis": "Gothenburg punk",
+   "tags": [
+    "punk"
+   ],
+   "aliases": []
+  },
+  {
+   "id": "eb613fcf-accf-48e7-ada3-2d4d11747cbb",
+   "name": "The Anonymous",
+   "score": 75,
+   "type": "Group",
+   "country": "US",
+   "area": "United States",
+   "dis": "hip hop group fka Moonshine, Vertigo",
+   "tags": [
+    "hip hop"
+   ],
+   "aliases": [
+    "Vertigo",
+    "The Anonymous",
+    "Moonshine"
+   ]
+  }
+ ],
+ "Cazzi Opeia": {
+  "error": "TimeoutError('The read operation timed out')"
+ },
+ "Andreas Öberg": {
+  "error": "TimeoutError('The read operation timed out')"
+ },
+ "Adrian McKinnon": {
+  "error": "TimeoutError('The read operation timed out')"
+ },
+ "DEEZ": [
+  {
+   "id": "757b0ca4-8783-41e6-9675-b29575051ea6",
+   "name": "Five Deez",
+   "score": 100,
+   "type": "Group",
+   "country": "US",
+   "area": "United States",
+   "dis": "",
+   "tags": [
+    "hip hop"
+   ],
+   "aliases": [
+    "5 Deez"
+   ]
+  },
+  {
+   "id": "1819fbfd-188e-40eb-ae09-865a4b20ae7b",
+   "name": "Deez",
+   "score": 93,
+   "type": "Person",
+   "country": "KR",
+   "area": "South Korea",
+   "dis": "Korean rapper",
+   "tags": [],
+   "aliases": [
+    "DEEZ",
+    "조현철",
+    "디즈"
+   ]
+  },
+  {
+   "id": "46c9f808-3ad7-4ac1-85ae-705ec528f30a",
+   "name": "Jewel",
+   "score": 72,
+   "type": "Group",
+   "country": "JP",
+   "area": "Japan",
+   "dis": "Japanese group, formerly J☆Dee'Z",
+   "tags": [],
+   "aliases": [
+    "J Dee'Z",
+    "J DeeZ",
+    "JDeeZ",
+    "Jewel",
+    "J☆Dee'Z"
+   ]
+  },
+  {
+   "id": "9946d737-38d1-4625-94ea-0cf1f8cce8be",
+   "name": "Darwin Deez",
+   "score": 70,
+   "type": "Person",
+   "country": "US",
+   "area": "United States",
+   "dis": "",
+   "tags": [
+    "indie rock",
+    "indie pop"
+   ],
+   "aliases": [
+    "Darwin Merwan Smith"
+   ]
+  },
+  {
+   "id": "aa82ff2a-77ea-4f64-a342-8cb12a985c6c",
+   "name": "Deez Nuts",
+   "score": 69,
+   "type": "Group",
+   "country": "AU",
+   "area": "Australia",
+   "dis": "",
+   "tags": [
+    "rapcore",
+    "hardcore punk",
+    "metal"
+   ],
+   "aliases": []
+  },
+  {
+   "id": "a54f9ee2-f414-43e0-badb-1a73c23d9eac",
+   "name": "DeeZ",
+   "score": 68,
+   "type": "Person",
+   "country": "US",
+   "area": "United States",
+   "dis": "US-based electronic producer",
+   "tags": [],
+   "aliases": [
+    "Andy Widdecomb"
+   ]
+  },
+  {
+   "id": "17909c00-d846-4d9d-a133-dbdcb2fec639",
+   "name": "Deez",
+   "score": 67,
+   "type": "Person",
+   "country": "US",
+   "area": "United States",
+   "dis": "rapper",
+   "tags": [],
+   "aliases": []
+  },
+  {
+   "id": "b4dcbb86-f72d-4359-859c-089a34cd3850",
+   "name": "Deez",
+   "score": 67,
+   "type": null,
+   "country": null,
+   "area": null,
+   "dis": "appears on a No Border support compilation",
+   "tags": [],
+   "aliases": []
+  }
+ ],
+ "TAK": {
+  "error": "TimeoutError('The read operation timed out')"
+ },
+ "1Take": {
+  "error": "TimeoutError('The read operation timed out')"
+ },
+ "VERSACHOI": [],
+ "KZ": {
+  "error": "TimeoutError('The read operation timed out')"
+ },
+ "LEEZ": {
+  "error": "TimeoutError('The read operation timed out')"
+ },
+ "Ollounder": {
+  "error": "TimeoutError('The read operation timed out')"
+ },
+ "collapsedone": [],
+ "GALACTIKA": {
+  "error": "TimeoutError('The read operation timed out')"
+ },
+ "Rado": {
+  "error": "TimeoutError('The read operation timed out')"
+ },
+ "Choi Kyu-sung": {
+  "error": "TimeoutError('The read operation timed out')"
+ },
+ "DJ R2": {
+  "error": "TimeoutError('The read operation timed out')"
+ },
+ "dress": [
+  {
+   "id": "2fb9dd9f-d6c0-4a3e-92bc-6f8d642e82cd",
+   "name": "Dress To Kill",
+   "score": 100,
+   "type": "Group",
+   "country": null,
+   "area": "Liverpool",
+   "dis": "Liverpool synth-pop",
+   "tags": [],
+   "aliases": [
+    "Dress To Kill UK"
+   ]
+  },
+  {
+   "id": "4604d226-bc8e-484d-95a0-a3410616e9b6",
+   "name": "Funeral Dress",
+   "score": 92,
+   "type": "Group",
+   "country": "BE",
+   "area": "Belgium",
+   "dis": "Belgian punk band",
+   "tags": [
+    "oi!",
+    "street punk",
+    "oi",
+    "punk"
+   ],
+   "aliases": []
+  },
+  {
+   "id": "4b03e240-daa8-4214-828b-368f7a591ee9",
+   "name": "dress",
+   "score": 87,
+   "type": "Person",
+   "country": "KR",
+   "area": "South Korea",
+   "dis": "Korean producer",
+   "tags": [],
+   "aliases": []
+  },
+  {
+   "id": "9055d854-82bb-4ec9-ab84-534ebc5f20e3",
+   "name": "Head Dress",
+   "score": 86,
+   "type": "Person",
+   "country": "US",
+   "area": "United States",
+   "dis": "electronic musician",
+   "tags": [],
+   "aliases": [
+    "Ted James Butler"
+   ]
+  },
+  {
+   "id": "85571913-62fe-4f02-aa1f-26b7d1168037",
+   "name": "Dress",
+   "score": 86,
+   "type": "Group",
+   "country": null,
+   "area": "Lausanne",
+   "dis": "Swiss funk/jazz/pop rock band, Brigitte & Laurent Poget",
+   "tags": [],
+   "aliases": []
+  },
+  {
+   "id": "f00e7a07-8e0c-4e94-a240-ac4066c29aad",
+   "name": "Dress",
+   "score": 86,
+   "type": "Group",
+   "country": "NL",
+   "area": "Netherlands",
+   "dis": "Dutch indie band",
+   "tags": [],
+   "aliases": []
+  },
+  {
+   "id": "730340ac-b0fb-4c90-ae12-f645d18057e5",
+   "name": "ドレスコード",
+   "score": 85,
+   "type": "Group",
+   "country": "JP",
+   "area": "Japan",
+   "dis": "Japanese idol group",
+   "tags": [
+    "jpop",
+    "idol",
+    "idol pop"
+   ],
+   "aliases": [
+    "Dress Code"
+   ]
+  },
+  {
+   "id": "9f61afe8-7142-44ee-b518-4dbb1caefb82",
+   "name": "Static Dress",
+   "score": 84,
+   "type": "Group",
+   "country": null,
+   "area": "Leeds",
+   "dis": "English post-hardcore/rock band",
+   "tags": [
+    "post-hardcore",
+    "metalcore",
+    "emo"
+   ],
+   "aliases": []
+  }
+ ],
+ "Cosmic Boy": {
+  "error": "TimeoutError('The read operation timed out')"
+ },
+ "BOYCOLD": [
+  {
+   "id": "55414630-9d08-40da-b881-81eb97154bda",
+   "name": "BOYCOLD",
+   "score": 100,
+   "type": "Person",
+   "country": "KR",
+   "area": "South Korea",
+   "dis": "Korean producer",
+   "tags": [],
+   "aliases": [
+    "정성원"
+   ]
+  }
+ ],
+ "GooseBumps": {
+  "error": "TimeoutError('The read operation timed out')"
+ },
+ "WOOGIE": {
+  "error": "URLError(ConnectionResetError(104, 'Connection reset by peer'))"
+ },
+ "24": {
+  "error": "TimeoutError('The read operation timed out')"
+ },
+ "R.Tee": {
+  "error": "TimeoutError('The read operation timed out')"
+ },
+ "Choice37": {
+  "error": "TimeoutError('The read operation timed out')"
+ },
+ "Future Bounce": [
+  {
+   "id": "36ce89f1-0224-4693-a2cb-f021e13ca6d0",
+   "name": "FUTURE BOUNCE",
+   "score": 100,
+   "type": "Group",
+   "country": "KR",
+   "area": "South Korea",
+   "dis": "",
+   "tags": [],
+   "aliases": [
+    "퓨처바운스"
+   ]
+  }
+ ],
+ "Kush": [
+  {
+   "id": "88aa7be8-2b1c-4bbd-a4d9-55f9c26e7cbf",
+   "name": "Hindu Kush",
+   "score": 100,
+   "type": "Person",
+   "country": "US",
+   "area": "United States",
+   "dis": "Meatmen",
+   "tags": [],
+   "aliases": [
+    "OG Hindu Kush",
+    "Kevin Roberts"
+   ]
+  },
+  {
+   "id": "a7f26ee2-d970-400e-b6b9-e960ce783cae",
+   "name": "KUSH",
+   "score": 99,
+   "type": "Person",
+   "country": "KR",
+   "area": "South Korea",
+   "dis": "South Korean rapper, vocalist and producer",
+   "tags": [],
+   "aliases": [
+    "쿠시",
+    "e.knock",
+    "김병훈",
+    "Kim Byeong-hoon",
+    "S-Kush"
+   ]
+  },
+  {
+   "id": "c6febc1d-ddd5-48cd-8020-c8ee7c6c4dc1",
+   "name": "Kushkusshhh",
+   "score": 86,
+   "type": "Person",
+   "country": null,
+   "area": null,
+   "dis": "",
+   "tags": [
+    "india",
+    "australia",
+    "sydney",
+    "kush",
+    "kushkusshhh"
+   ],
+   "aliases": [
+    "Kush"
+   ]
+  },
+  {
+   "id": "d2ea3b81-487d-4cf0-bb44-c67db97a277b",
+   "name": "Kush Kush",
+   "score": 85,
+   "type": "Group",
+   "country": "DE",
+   "area": "Germany",
+   "dis": "German DJ and producer duo",
+   "tags": [
+    "germany",
+    "english",
+    "german pop",
+    "dance-pop",
+    "pop",
+    "german dance"
+   ],
+   "aliases": []
+  },
+  {
+   "id": "c8d441c3-3223-4d33-a412-cb05092f0649",
+   "name": "Kush Jones",
+   "score": 84,
+   "type": "Person",
+   "country": null,
+   "area": "The Bronx",
+   "dis": "",
+   "tags": [],
+   "aliases": []
+  },
+  {
+   "id": "e1f3a888-ea3e-497b-b530-e55d2719c9df",
+   "name": "Kush",
+   "score": 84,
+   "type": "Group",
+   "country": "GB",
+   "area": "United Kingdom",
+   "dis": "UK electronic duo Sacha Collisson & Zoe Durrant",
+   "tags": [],
+   "aliases": []
+  },
+  {
+   "id": "5447974f-f2ac-4672-9697-2c9ef268171c",
+   "name": "Kush",
+   "score": 82,
+   "type": "Group",
+   "country": "AU",
+   "area": "Australia",
+   "dis": "Australian Rock from 70es",
+   "tags": [
+    "progressive rock",
+    "jazz rock"
+   ],
+   "aliases": []
+  },
+  {
+   "id": "17e7f9b3-0d39-4937-870f-15e8775a0379",
+   "name": "KRMA",
+   "score": 81,
+   "type": "Person",
+   "country": null,
+   "area": null,
+   "dis": "trap producer; krmamakesbeats",
+   "tags": [],
+   "aliases": [
+    "Kush Varma"
+   ]
+  }
+ ]
+}
