@@ -405,6 +405,28 @@ The interface uses the existing theme, background, and accent settings to tint i
 
 Pointer lighting is limited to selected interactive controls on fine-pointer devices and is disabled for reduced-motion preferences. Native select menus continue to use the browser's platform rendering.
 
+## NBA prop research (Betting channel)
+
+The Betting channel opens on **Prop Research**, with tabs for **Today’s Slate**, **Watchlist**, **Bet Import**, **My Bets** and **Performance** (the existing importer, saved bets and analytics, unchanged).
+
+- **Analyzer** (`#betting/props?id=<ESPN id>&market=pra&line=50.5&side=over&odds=-115&book=Fanatics`): 14 markets (PTS, REB, AST, 3PM, P+R, P+A, R+A, PRA, STL, BLK, STL+BLK, TO, FGA, 3PA). L5 / L10 / L20 / season hit rates, averages, medians, over / under / push counts and sample sizes update as you type the line. It also has a game-by-game chart (green over, red under, grey push, the line, home / away, tooltips), home / away and back-to-back splits, minutes and FGA / 3PA trends, starter vs bench and teammate-absence splits, ESPN’s injury report with timestamps, the opponent’s defense (allowed per game, pace, defensive rating, positional splits by listed position, season and last 10, with ranks), head-to-head history, odds math (break-even, best price for the same line, line moves vs price moves), a projection calculator labelled as an estimate, and **Save to watchlist** with notes.
+- **Today’s Slate** screens every rotation player in today’s games. It has filters for team, game, player, market, L5 / L10 / L20 hit rate, minutes, average, opponent matchup and odds range, and the table sorts by any column. Without live odds it uses a reference line (season average rounded to .5) and says so; that isn’t a sportsbook line.
+- **Watchlist / research journal**: saved props with the numbers at save time, notes, status (watching, bet, passed, won, lost, push) and a link to a recorded bet. It syncs with your account. Saved prices (for example Fanatics lines you enter by hand) sync too.
+- **Bet Import** and saved bets have **Research this prop** links. From the importer the link opens a new tab, so a review in progress isn’t lost. Ambiguous player names show a choice instead of a guess. Bets now also support P+R, P+A, PRA and STL+BLK props, including grading from box scores.
+
+Data: ESPN game logs, athlete, schedule and injury endpoints (in the browser). `scripts/build_nba_props.py` builds `data/nba-props/` daily from ESPN box scores: `defense.json` (opponent-allowed stats and ranks), `teams/<id>.json` (starters, who played, inactive / DNP) and `slate.json` (today’s rotation players’ game lines). Box scores are cached between runs in the Actions cache. Tests: `python3 scripts/test_build_nba_props.py`, `node scripts/test_prop_data.js` (prop math in `prop-data.js`).
+
+### Live odds (optional)
+
+`scripts/update_nba_odds.py` fetches player-prop odds from [The Odds API](https://the-odds-api.com) in the publish workflow and writes `data/odds/nba-player-props.json`. The key is never in the site or the repository:
+
+1. Get a key from the-odds-api.com (the free plan has 500 credits a month).
+2. In GitHub, go to **Settings → Secrets and variables → Actions → New repository secret**. Name it `ODDS_API_KEY` and paste the key.
+3. Optional **variables** on the same page: `ODDS_MARKETS` (default `player_points,player_points_rebounds_assists`), `ODDS_BOOKMAKERS` (up to 10 keys; default is major US books), `ODDS_MAX_EVENTS` (default 8) and `ODDS_MIN_REMAINING` (default 40).
+4. Odds are bought only on the midday schedule (17:40 UTC) or a manual **Run workflow**, never on pushes. The defaults cost at most 16 credits a run, about 480 a month. The last file is cached, so other deploys keep showing it with its timestamp.
+
+Fanatics: The Odds API only includes the `fanatics` bookmaker on paid plans, so on the free plan it never appears. Enter Fanatics prices by hand in the analyzer instead. With a paid plan, add `fanatics` to `ODDS_BOOKMAKERS`. Prices are always labelled with the bookmaker named by the API. FGA and 3PA have no Odds API market. Test: `python3 scripts/test_update_nba_odds.py`.
+
 ## Betting unit size
 
 Set the dollar value of one unit in the betting dashboard (default $5). Stakes and performance remain stored in units; dollar equivalents use the current setting, including for previously recorded bets. When importing a slip, review the stake in units: extracted dollar amounts are not converted automatically.
