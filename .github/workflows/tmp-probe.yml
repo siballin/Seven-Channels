@@ -1,0 +1,39 @@
+name: Temp - MusicBrainz producer search
+on:
+  push:
+    branches: [claude/dazzling-hamilton-4jcfnt]
+    paths: [.github/workflows/tmp-probe.yml]
+permissions:
+  contents: write
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Search
+        run: |
+          mkdir -p probe
+          python3 - <<'PY'
+          import json, time, urllib.parse, urllib.request
+          names = ["Dem Jointz", "FRANTS", "EL CAPITXN", "Supreme Boi", "ADORA", "Woozi", "GroovyRoom", "Code Kunst", "Gray", "Cha Cha Malone", "Primary",
+                   "Brave Brothers", "Shinsadong Tiger", "Sweetune", "MonoTree", "e.one", "Full8loom", "Ollipop", "Moonshine", "Cazzi Opeia", "Andreas Öberg",
+                   "Adrian McKinnon", "DEEZ", "TAK", "1Take", "VERSACHOI", "KZ", "LEEZ", "Ollounder", "collapsedone", "GALACTIKA", "Rado", "Choi Kyu-sung",
+                   "DJ R2", "dress", "Cosmic Boy", "BOYCOLD", "GooseBumps", "WOOGIE", "24", "R.Tee", "Choice37", "Future Bounce", "Kush"]
+          out = {}
+          for name in names:
+              url = "https://musicbrainz.org/ws/2/artist/?" + urllib.parse.urlencode({"query": f'artist:"{name}" OR alias:"{name}"', "fmt": "json", "limit": "8"})
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "SevenChannels/1.0 (personal music credits site)"}), timeout=30) as r:
+                      data = json.load(r)
+              except Exception as e:
+                  out[name] = {"error": repr(e)}; time.sleep(2); continue
+              out[name] = [{"id": a["id"], "name": a.get("name"), "score": a.get("score"), "type": a.get("type"), "country": a.get("country"), "area": (a.get("area") or {}).get("name"),
+                            "dis": a.get("disambiguation", ""), "tags": [t["name"] for t in (a.get("tags") or [])][:6], "aliases": [x.get("name") for x in (a.get("aliases") or [])][:5]} for a in data.get("artists", [])]
+              time.sleep(1.2)
+          json.dump(out, open("probe/mb-producers.json", "w"), ensure_ascii=False, indent=1)
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add probe && git commit -m "Temp: MusicBrainz producer search" && git pull --rebase -q && git push

@@ -403,7 +403,7 @@ function createMusicLab() {
 
 // ---------- Dashboard ----------
 
-function musicLabRecentAlbums(snapshot, limit = 8) {
+function musicLabRecentAlbums(snapshot, limit = 14) {
   const albums = new Map();
   for (const person of snapshot.people) {
     for (const song of person.songs) {
