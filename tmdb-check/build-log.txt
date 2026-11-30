@@ -1,0 +1,24 @@
+1970 films, 1854 actors, 925 directors; fetching 2734 profiles
+Movies snapshot: 1970 films, 1836 actors, 911 directors; 4903 TMDB requests.
+data/movies:
+total 632
+drwxr-xr-x 4 runner runner   4096 Nov 30 23:07 .
+drwxr-xr-x 9 runner runner   4096 Nov 30 23:04 ..
+drwxr-xr-x 2 runner runner   4096 Nov 30 23:07 cache
+-rw-r--r-- 1 runner runner  19583 Nov 30 23:07 catalog.json
+-rw-r--r-- 1 runner runner    112 Nov 30 23:07 config.json
+-rw-r--r-- 1 runner runner 174972 Nov 30 23:07 home.json
+-rw-r--r-- 1 runner runner 428380 Nov 30 23:07 movies.json
+drwxr-xr-x 2 runner runner   4096 Nov 30 23:07 people
+
+data/movies/people:
+total 764
+drwxr-xr-x 2 runner runner   4096 Nov 30 23:07 .
+drwxr-xr-x 4 runner runner   4096 Nov 30 23:07 ..
+-rw-r--r-- 1 runner runner 518639 Nov 30 23:07 actors.json
+-rw-r--r-- 1 runner runner 250074 Nov 30 23:07 directors.json
+home [('trending_week', 40), ('trending_day', 20), ('popular', 40), ('top_rated', 40), ('now_playing', 20), ('upcoming', 40), ('hidden_gems', 40)]
+catalog {'genres': 19, 'providers': 60, 'languages': 187, 'countries': 251}
+movies {'movies': 1970}
+people/actors {'people': 1836}
+people/directors {'people': 911}

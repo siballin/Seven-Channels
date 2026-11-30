@@ -1,0 +1,8 @@
+configuration 200
+movie-parasite 200
+person-nolan 200
+search-multi 200
+search-heat 200
+discover 200
+find-heat 200
+collection 200
