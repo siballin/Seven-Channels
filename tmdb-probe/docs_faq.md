@@ -102,7 +102,7 @@ It's currently available API wide. This includes both the API endpoints and asse
 
 Is there a commercial service?
 
-Yes. You can contact our sales team by emailing [](/cdn-cgi/l/email-protection#35465459504675415d50585a435c5051571b5a47520a4640575f50564108765a58585047565c545910070574657c100705604650)[[email protected]](/cdn-cgi/l/email-protection#e49785888197a4908c81898b928d818086ca8b9683). Please include the country you're from to help us expedite your request.
+Yes. You can contact our sales team by emailing [](/cdn-cgi/l/email-protection#f182909d9482b18599949c9e8798949593df9e8396ce8284939b949285ccb29e9c9c94839298909dd4c3c1b0a1b8d4c3c1a48294)[[email protected]](/cdn-cgi/l/email-protection#99eaf8f5fcead9edf1fcf4f6eff0fcfdfbb7f6ebfe). Please include the country you're from to help us expedite your request.
 
 You can also visit our [API sales page](https://www.themoviedb.org/api-for-business) for more information.
 
@@ -116,7 +116,7 @@ A commercial API is for commercial projects and a developer API is for developer
 
 Does the API key cost anything?
 
-Our API is free to use for non-commercial purposes as long as you attribute TMDB as the source of the data and/or images. If you are interested in obtaining a license to use our API and/or our data/images for commercial purposes, please contact [](/cdn-cgi/l/email-protection#5724363b322417233f323a38213e32333579382530682422353d3234236a14383a3a3225343e363b72656716071e726567022432)[[email protected]](/cdn-cgi/l/email-protection#7b081a171e083b0f131e16140d121e1f195514091c). Please include the country you're from to help us expedite your request.
+Our API is free to use for non-commercial purposes as long as you attribute TMDB as the source of the data and/or images. If you are interested in obtaining a license to use our API and/or our data/images for commercial purposes, please contact [](/cdn-cgi/l/email-protection#e89b89848d9ba89c808d85879e818d8c8ac6879a8fd79b9d8a828d8b9cd5ab8785858d9a8b818984cddad8a9b8a1cddad8bd9b8d)[[email protected]](/cdn-cgi/l/email-protection#3043515c5543704458555d5f46595554521e5f4257). Please include the country you're from to help us expedite your request.
 
 ### 
 
