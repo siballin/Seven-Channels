@@ -140,6 +140,26 @@ jobs:
         with:
           path: data/nba-props/cache
           key: nba-props-${{ github.run_id }}
+      - name: Restore TMDB response cache for Movies
+        uses: actions/cache/restore@v4
+        with:
+          path: data/movies/cache
+          key: tmdb-movies-${{ github.run_id }}
+          restore-keys: tmdb-movies-
+      # Needs the TMDB_TOKEN repository secret (TMDB API Read Access Token); without it only config.json is written.
+      # TMDB_PROXY_URL (repository variable) is the deployed Supabase function URL for live pages and search.
+      - name: Build Movies snapshot (TMDB)
+        continue-on-error: true
+        env:
+          TMDB_TOKEN: ${{ secrets.TMDB_TOKEN }}
+          TMDB_PROXY_URL: ${{ vars.TMDB_PROXY_URL }}
+        run: python scripts/build_movies.py
+      - name: Cache TMDB responses
+        if: hashFiles('data/movies/cache/responses.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: data/movies/cache
+          key: tmdb-movies-${{ github.run_id }}
       - name: Restore last live odds
         uses: actions/cache/restore@v4
         with:
@@ -277,7 +297,7 @@ jobs:
       - name: Build minified site
         # Copies the site into _site/ and minifies JS and CSS; any file that can't be minified is published as is.
         run: |
-          python scripts/build_site.py || { rm -rf _site && mkdir _site && cp -r index.html *.js assets data docs _site/ && rm -rf _site/data/nba-props/cache _site/data/odds/cache; }
+          python scripts/build_site.py || { rm -rf _site && mkdir _site && cp -r index.html *.js assets data docs _site/ && rm -rf _site/data/nba-props/cache _site/data/odds/cache _site/data/movies/cache; }
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload site files

@@ -405,6 +405,41 @@ The interface uses the existing theme, background, and accent settings to tint i
 
 Pointer lighting is limited to selected interactive controls on fine-pointer devices and is disabled for reduced-motion preferences. Native select menus continue to use the browser's platform rendering.
 
+## Movies database (TMDB)
+
+The Movies channel has tabs for **Discover** (the default), **Movies**, **People**, **Diary**, **Watchlist**, **Lists** and **Statistics**, plus a search bar for movies, actors and directors with grouped results and keyboard navigation.
+
+- **Routes:** `#movies` (Discover), `#movies/discover?genres=18&lang=ko&sort=vote_average.desc` (filters), `#movies/films`, `#movies/movie/<TMDB id>`, `#movies/person/<TMDB id>`, `#movies/people/actors` and `#movies/people/directors`, `#movies/search?q=…`, `#movies/diary`, `#movies/watchlist`, `#movies/lists` and `#movies/list/<id>`, `#movies/shared?d=…` (shared list), `#movies/stats` and `#movies/about`.
+- **Movie pages:** backdrop, poster, titles, year, runtime, US certification, language, country, TMDB rating and votes, director, writers, cast with characters, key crew and the full crew, trailers, stills, US streaming (JustWatch through TMDB), the franchise in release order, recommended and similar films. Your controls are status, a 1–10 rating, favorite, diary viewings with reviews, and lists. Every person links to their page.
+- **People pages:** biography, birth details, career timeline and the filmography split into acting, directing, writing, producing and other crew. It sorts by date, chronological order, rating, popularity or your rating, and filters to seen or unseen. Completion shows seen, remaining, percent and your favorite. You can rate seen titles in place or add unseen ones to your watchlist. Pages also show most popular, highest rated, upcoming, and frequent collaborators (co-stars and directors for actors; actors and crew for directors).
+- **Discover:** filters for genre, years or decade, country, language, runtime, minimum rating and votes, popularity, director, actor, US streaming service and theatrical vs streaming. You can combine filters and sort the results. Rows show trending, popular, highly rated, hidden gems (rated 7.2+ by 150–3,000 voters and not currently popular), international cinema (Korean, Japanese, Hong Kong, French, Chinese-language, Indian, Spanish-language, Italian, German, Nordic), upcoming releases, discover by director or actor, and underrated films by decade.
+- **Recommendations:** rule-based and explained. They start from movies you rated 8+ or marked as favorites, and each pick is labelled with its real connection: same director, TMDB recommendations ("Popular among fans of"), TMDB similar films, or your favorite genres. Seen movies are left out unless you include them.
+- **Diary:** several viewings per movie, each with a date, rating, review (it can be marked as a spoiler), rewatch, format and notes. It filters by year, month, genre and rating, and exports to CSV.
+- **Lists:** ranked or unranked, with descriptions and poster covers. Reorder by drag and drop or the arrow buttons. Share a list as a link that carries it in the address (nothing is uploaded), or export it as CSV or JSON.
+- **Statistics:** watched this year and by month, average rating, rating distribution, runtime, rewatches, an activity heatmap, top genres, directors, actors, countries, languages and decades, and completion of your top directors' filmographies.
+
+**Your data:** saved movies stay where they were, as Movies entries with status and rating. They're never rewritten. Diary, reviews, lists, favorites and TMDB links are stored as `movieLibrary` and synced with your account like the rest of the app.
+
+Older Wikipedia/Wikidata entries are connected on the Watchlist tab. Only clear matches connect automatically: the same IMDb id, or exactly one film with the same title and year. Anything ambiguous waits for you to pick, search again, or skip. You can disconnect a link at any time.
+
+**Data sources:** [TMDB](https://www.themoviedb.org), with streaming availability from JustWatch through TMDB. The release calendar and older entries use Wikidata and Wikipedia. This product uses the TMDB API but is not endorsed or certified by TMDB. TMDB's API is free for non-commercial use with attribution, and data isn't cached longer than its 6-month limit.
+
+### Setting up TMDB
+
+No TMDB credential is ever in the site or the repository.
+
+1. Create a TMDB account and request an API key (Settings → API). Copy the **API Read Access Token**.
+2. **Daily snapshot.** Add a repository secret `TMDB_TOKEN` (Settings → Secrets and variables → Actions). The publish workflow then runs `scripts/build_movies.py`, which writes `data/movies/` (discovery rows, a pool of about 2,500 widely seen films, and the actor and director directories). Without live access, the site uses these files for Discover, the directories and offline search.
+3. **Live pages, full search and filters.** Deploy the proxy in `supabase/functions/tmdb`:
+   - `supabase secrets set TMDB_TOKEN=…`
+   - `supabase functions deploy tmdb --no-verify-jwt`
+   - Add a repository **variable** `TMDB_PROXY_URL` with the function URL (`https://<project>.supabase.co/functions/v1/tmdb`).
+
+   The proxy only forwards read-only movie and person endpoints, and only for the site's origins (set `TMDB_ALLOWED_ORIGINS` to change them).
+4. Alternatively, anyone can paste their own token under **Movies → About & data**. It's kept in that browser only, never synced, and sent only to api.themoviedb.org.
+
+Tests: `node scripts/test_movies_data.js` and `python3 scripts/test_build_movies.py`.
+
 ## NBA prop research (Betting channel)
 
 The Betting channel opens on **Prop Research**, with tabs for **Today’s Slate**, **Watchlist**, **Bet Import**, **My Bets** and **Performance** (the existing importer, saved bets and analytics, unchanged).

@@ -4195,6 +4195,7 @@
   <script src="channel-news.js"></script>
   <script src="betting-stats.js"></script>
   <script src="prop-data.js"></script>
+  <script src="movies-data.js"></script>
   <script src="sports-leagues.js"></script>
   <script src="league-hub.js"></script>
   <script src="soccer.js"></script>
@@ -8064,7 +8065,8 @@
         creator: creatorGetState(),
         live: liveGetState(),
         idolEdits: idolEditsGet(),
-        propResearch: propGetState()
+        propResearch: propGetState(),
+        movieLibrary: movieLibGet()
       };
       try {
         localStorage.setItem(`${syncBackupPrefix}${userId}`, JSON.stringify(state));
@@ -8102,7 +8104,8 @@
         (value.creator === undefined || creatorValidState(value.creator)) &&
         (value.live === undefined || liveValidState(value.live)) &&
         (value.idolEdits === undefined || idolValidState(value.idolEdits)) &&
-        (value.propResearch === undefined || propValidState(value.propResearch));
+        (value.propResearch === undefined || propValidState(value.propResearch)) &&
+        (value.movieLibrary === undefined || movieLibValidState(value.movieLibrary));
     }
 
     function mergeAccountState(localState, remoteState) {
@@ -8137,7 +8140,8 @@
         creator: creatorMergeState(localState?.creator, remoteState?.creator),
         live: liveMergeState(localState?.live, remoteState?.live),
         idolEdits: idolMergeState(localState?.idolEdits, remoteState?.idolEdits),
-        propResearch: propMergeState(localState?.propResearch, remoteState?.propResearch)
+        propResearch: propMergeState(localState?.propResearch, remoteState?.propResearch),
+        movieLibrary: movieLibMerge(localState?.movieLibrary, remoteState?.movieLibrary)
       };
     }
 
@@ -8155,7 +8159,8 @@
         creator: creatorGetState(),
         live: liveGetState(),
         idolEdits: idolEditsGet(),
-        propResearch: propGetState()
+        propResearch: propGetState(),
+        movieLibrary: movieLibGet()
       };
     }
 
@@ -8176,6 +8181,7 @@
       liveReplaceState(state.live);
       if (state.idolEdits) idolEditsReplace(state.idolEdits);
       if (state.propResearch) propReplaceState(state.propResearch);
+      if (state.movieLibrary) movieLibReplace(state.movieLibrary);
       Object.assign(appearance, loadAppearanceFromValue(state.appearance));
       try {
         localStorage.setItem(storageKey, JSON.stringify(entries));
@@ -8259,6 +8265,8 @@
           if (JSON.stringify(mergedIdolEdits) !== JSON.stringify(idolEditsGet())) idolEditsReplace(mergedIdolEdits);
           const mergedProps = propMergeState(propGetState(), remoteBeforeWrite?.propResearch);
           if (JSON.stringify(mergedProps) !== JSON.stringify(propGetState())) propReplaceState(mergedProps);
+          const mergedMovies = movieLibMerge(movieLibGet(), remoteBeforeWrite?.movieLibrary);
+          if (JSON.stringify(mergedMovies) !== JSON.stringify(movieLibGet())) movieLibReplace(mergedMovies);
           const state = { ...currentAccountState(), updatedAt: new Date().toISOString() };
           const { error } = await syncClient.from("seven_channels_state").upsert(
             { user_id: userId, data: state, updated_at: state.updatedAt },
@@ -8593,6 +8601,7 @@
       if (/^sports\/players(\/(\d+|records|compare(\/[\d,]*)?))?$/.test(route)) return "sports";
       if (/^sports\/(nfl|mlb|nhl|cfb|cbb|epl|laliga|mls)\/(teams\/\d+|players(\/\d+)?)$/.test(route)) return "sports";
       if (/^betting\/(props|slate|watchlist|import|bets|performance)(\?.*)?$/.test(route)) return "betting";
+      if (/^movies\/.+/.test(route)) return "movies";
       if (/^creator\/.+/.test(route)) return "creator";
       if (/^live\/.+/.test(route)) return "live";
       if (/^motorsports\/(f1|motogp|nascar|imsa|wec)(\/[\w-]+)?$/.test(route) || /^motorsports\/(f1|motogp|nascar)\/(driver|team)\/[\w-]+$/.test(route)) return "motorsports";
@@ -12172,8 +12181,8 @@
     }
 
     const mediaLookupChannels = new Set(["movies", "anime"]);
-    const mediaPosterHosts = new Set(["s4.anilist.co", "upload.wikimedia.org", "thumb.wikimedia.org"]);
-    const mediaLinkHosts = new Set(["anilist.co", "en.wikipedia.org", "www.imdb.com"]);
+    const mediaPosterHosts = new Set(["s4.anilist.co", "upload.wikimedia.org", "thumb.wikimedia.org", "image.tmdb.org"]);
+    const mediaLinkHosts = new Set(["anilist.co", "en.wikipedia.org", "www.imdb.com", "www.themoviedb.org"]);
     const animeFormatLabels = { TV: "TV", TV_SHORT: "TV short", MOVIE: "Movie", SPECIAL: "Special", OVA: "OVA", ONA: "ONA", MUSIC: "Music" };
     const mediaLookupCache = new Map();
     let mediaLookupController;
@@ -12200,9 +12209,11 @@
     // Entries can arrive from cloud sync, so stored metadata is re-validated before every use.
     function cleanMediaMeta(meta, channelId) {
       if (!meta || typeof meta !== "object") return null;
-      const source = channelId === "anime" ? "anilist" : "wikidata";
+      // Movies: Wikidata (older entries) or TMDB (added from the movie database pages).
+      const source = channelId === "anime" ? "anilist" : meta.source === "tmdb" ? "tmdb" : "wikidata";
       if (meta.source !== source) return null;
       const id = cleanMediaText(meta.id, 20);
+      if (source === "tmdb" && !/^\d{1,9}$/.test(id)) return null;
       const title = cleanMediaText(meta.title, 140);
       if (!id || !title) return null;
       const cleaned = { source, id, title };
@@ -12547,6 +12558,7 @@
 
     function renderMediaDetails(entry, channel, meta, container) {
       const facts = mediaFacts(meta);
+      const tmdbId = channel.id === "movies" ? movieEntryTmdbId(entry) : null;
       const rating = boundedInteger(entry.rating, 1, 10);
       if (facts || rating) {
         const line = element("p", "media-facts", facts);
@@ -12586,6 +12598,11 @@
         }
         container.append(progress);
       }
+      if (tmdbId) {
+        const page = element("a", "media-db-link", "Movie page");
+        page.href = `#movies/movie/${tmdbId}`;
+        container.append(page);
+      }
       if (meta?.url || meta?.imdb) {
         const links = element("div", "media-links");
         const addLink = (text, href) => {
@@ -12595,7 +12612,7 @@
           link.rel = "noopener noreferrer";
           links.append(link);
         };
-        if (meta.url) addLink(meta.source === "anilist" ? "AniList ↗" : "Wikipedia ↗", meta.url);
+        if (meta.url) addLink(meta.source === "anilist" ? "AniList ↗" : meta.source === "tmdb" ? "TMDB ↗" : "Wikipedia ↗", meta.url);
         if (meta.imdb) addLink("IMDb ↗", `https://www.imdb.com/title/${meta.imdb}/`);
         container.append(links);
       }
@@ -13079,7 +13096,8 @@
       wrapped: ["year-in-review.js"],
       idols: ["idols.js"],
       nbaPlayers: ["nba-players.js"],
-      props: ["prop-research.js"]
+      props: ["prop-research.js"],
+      moviesDb: ["movies-db.js", "movies-discover.js", "movies-personal.js"]
     };
     const lazyReady = new Set();
     const lazyPending = new Map();
@@ -13119,6 +13137,7 @@
       Object.keys(lazyScripts).forEach((key, index) => setTimeout(() => idle(() => loadLazy(key).catch(() => {})), 4000 + index * 800));
     }
 
+    let lastMoviesRoute = "";
     const bettingTabs = [["props", "Prop Research"], ["slate", "Today’s Slate"], ["watchlist", "Watchlist"], ["import", "Bet Import"], ["bets", "My Bets"], ["performance", "Performance"]];
     function bettingTab() {
       const match = /^betting\/([a-z]+)/.exec(location.hash.slice(1));
@@ -13754,6 +13773,20 @@
         view.replaceChildren(heading, description, withChannelNews("kpop", [dashboard]));
       } else if (channel.id === "sports" && scoreboard) {
         view.replaceChildren(heading, description, withChannelNews("sports", [createSportsHub(scoreboard, planner, resources)]));
+      } else if (channel.id === "movies") {
+        // Movies: Discover, Movies, People, Diary, Watchlist (the original list), Lists and Statistics (movies-db.js).
+        if (needsLazy("moviesDb", heading, description)) return;
+        const route = location.hash.slice(1) || "movies";
+        const tab = moviesTabFor(route);
+        if (route.split("?")[0] !== lastMoviesRoute) window.scrollTo({ top: 0 });
+        lastMoviesRoute = route.split("?")[0];
+        const top = [createMoviesNav(tab), createMovieSearch()];
+        if (tab === "watchlist") {
+          const content = [createMediaHub(channel.id, entries), createMovieMatcher(), planner];
+          view.replaceChildren(heading, description, ...top, withChannelNews(channel.id, [resources, withRedditSidebar(channel.id, content)]));
+        } else {
+          view.replaceChildren(heading, description, ...top, createMoviesView(route), ...(tab === "discover" ? [createChannelNews("movies")] : []));
+        }
       } else if (isBetting) {
         // Betting sub-tabs: research views first; the importer, saved bets and performance analytics keep their own tabs.
         const tab = bettingTab();
@@ -13854,6 +13887,7 @@
     liveOnChange = scheduleCloudSync;
     idolEditsOnChange = scheduleCloudSync;
     propOnChange = scheduleCloudSync;
+    movieLibOnChange = scheduleCloudSync;
     window.addEventListener("hashchange", render);
     const masthead = document.querySelector(".masthead");
     new ResizeObserver(() => {
