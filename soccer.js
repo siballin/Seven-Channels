@@ -67,8 +67,15 @@ async function soccerSeasonMatches(league) {
   const start = new Date(current.leagues?.[0]?.season?.startDate || current.leagues?.[0]?.calendarStartDate || Date.now() - 200 * 86400000);
   const end = new Date();
   end.setDate(end.getDate() + 30);
-  const data = await soccerFetch(`https://site.api.espn.com/apis/site/v2/sports/${league.path}/scoreboard?dates=${soccerDay(start)}-${soccerDay(end)}&limit=1000`, 600000);
-  return (data.events || []).map((event) => {
+  // ESPN's soccer scoreboard rejects date ranges ("400 Bad Request") but takes a whole month (dates=YYYYMM), so fetch month by month.
+  const months = [];
+  for (let month = new Date(start.getFullYear(), start.getMonth(), 1); month <= end; month = new Date(month.getFullYear(), month.getMonth() + 1, 1)) {
+    months.push(`${month.getFullYear()}${String(month.getMonth() + 1).padStart(2, "0")}`);
+  }
+  const pages = await Promise.all(months.map((month) => soccerFetch(`https://site.api.espn.com/apis/site/v2/sports/${league.path}/scoreboard?dates=${month}`, 600000).catch(() => ({ events: [] }))));
+  const seen = new Set();
+  const events = pages.flatMap((page) => page.events || []).filter((event) => !seen.has(event.id) && seen.add(event.id));
+  return events.map((event) => {
     const competition = event.competitions?.[0] || {};
     const side = (homeAway) => {
       const team = (competition.competitors || []).find((item) => item.homeAway === homeAway) || {};
