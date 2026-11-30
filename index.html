@@ -682,6 +682,32 @@
     .nba-team-hub-roster { grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); }
     .nba-team-hub-player { display: flex; align-items: center; gap: 10px; padding: 10px; border: 1px solid var(--line); border-radius: 8px; }
     .nba-team-hub-player-link { min-height: 0; padding: 0; background: transparent; color: var(--ink); text-align: left; text-decoration: underline; }
+    /* League team pages and player databases (league-hub.js) */
+    .league-team-logo { width: 96px; height: 96px; object-fit: contain; flex: none; }
+    .league-team-page .nba-team-hub-hero { border-left: 4px solid var(--team-color, var(--signal)); }
+    .league-team-link { color: inherit; font-weight: 700; text-decoration: none; }
+    .league-team-link:hover { color: var(--signal); text-decoration: underline; }
+    .nba-game-badge.is-draw { background: color-mix(in srgb, var(--ink) 12%, transparent); color: var(--muted); }
+    .league-roster-group { margin-top: 14px; }
+    .league-roster-group h4 { margin: 0 0 8px; font-size: .9rem; }
+    .league-stat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 12px; }
+    .league-stat-card { padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+    .league-stat-card h4 { margin: 0 0 8px; font-size: .92rem; }
+    .league-stat-card dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; margin: 0; font-size: .84rem; }
+    .league-stat-card dt { color: var(--muted); }
+    .league-stat-card dd { margin: 0; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .league-stat-card dd small { margin-left: 6px; color: var(--muted); font-weight: 500; font-size: .72rem; }
+    .league-news { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .league-news a { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px; align-items: start; color: inherit; text-decoration: none; }
+    .league-news a:hover strong { color: var(--signal); text-decoration: underline; }
+    .league-news img { width: 120px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; }
+    .league-news span { display: grid; gap: 3px; }
+    .league-news small { color: var(--muted); font-size: .78rem; }
+    .league-db-controls { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+    .league-db-team { display: flex; align-items: center; gap: 5px; }
+    .league-detail-teams { margin: 0 0 8px; font-size: .85rem; }
+    .league-injury-list { margin-top: 4px; }
+    @media (max-width: 560px) { .league-db-controls { grid-template-columns: minmax(0, 1fr); } .league-news a { grid-template-columns: 84px minmax(0, 1fr); } .league-news img { width: 84px; } }
     /* Roster cards */
     .nba-roster-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
     .nba-roster-card { display: grid; gap: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
@@ -4067,6 +4093,7 @@
   <script src="channel-news.js"></script>
   <script src="betting-stats.js"></script>
   <script src="sports-leagues.js"></script>
+  <script src="league-hub.js"></script>
   <script src="soccer.js"></script>
   <script src="media-hub.js"></script>
   <script src="this-week.js"></script>
@@ -6607,7 +6634,7 @@
               if (logo) row.append(logo);
               const followed = isFollowingTeamId(sport, entry.team?.id);
               const label = `${followed ? "★ " : ""}${entry.team?.abbreviation || entry.team?.displayName || "Team"}`;
-              row.append(sport === "nba" ? nbaTeamLink(entry.team, label) : element("span", "", label));
+              row.append(typeof leagueTeamLink === "function" ? leagueTeamLink(sport, entry.team, label) : sport === "nba" ? nbaTeamLink(entry.team, label) : element("span", "", label));
               const wins = statOf(entry, "wins")?.displayValue;
               const losses = statOf(entry, "losses")?.displayValue;
               if (soccer) {
@@ -8446,6 +8473,7 @@
       if (/^music\/.+/.test(route)) return "music";
       if (/^kpop\/(idols|idol\/Q\d+|group\/Q\d+)$/.test(route)) return "kpop";
       if (/^sports\/players(\/(\d+|records|compare(\/[\d,]*)?))?$/.test(route)) return "sports";
+      if (/^sports\/(nfl|mlb|nhl|cfb|cbb|epl|laliga|mls)\/(teams\/\d+|players(\/\d+)?)$/.test(route)) return "sports";
       if (/^creator\/.+/.test(route)) return "creator";
       if (/^live\/.+/.test(route)) return "live";
       if (/^motorsports\/(f1|motogp|nascar|imsa|wec)(\/[\w-]+)?$/.test(route) || /^motorsports\/(f1|motogp|nascar)\/(driver|team)\/[\w-]+$/.test(route)) return "motorsports";
@@ -8457,6 +8485,7 @@
     function currentSportsPage() {
       const route = location.hash.slice(1);
       if (/^sports\/nba\/teams\//.test(route)) return "sports-team";
+      if (/^sports\/(nfl|mlb|nhl|cfb|cbb|epl|laliga|mls)\/(teams|players)/.test(route)) return "sports-league-page";
       if (/^sports-leaders(\/[a-z]+)?$/.test(route)) return "sports-leaders";
       return route === "sports-standings" ? route : "sports-scores";
     }
@@ -13015,6 +13044,11 @@
       if (channel.id === "sports" && page === "sports-team") {
         const slug = location.hash.slice("#sports/nba/teams/".length);
         view.replaceChildren(heading, description, createNbaTeamPage(slug));
+        return;
+      }
+
+      if (channel.id === "sports" && page === "sports-league-page") {
+        view.replaceChildren(heading, description, createLeagueHubPage(location.hash.slice("#sports/".length)));
         return;
       }
 

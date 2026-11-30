@@ -83,6 +83,14 @@ function sportsLeagueDetail(event, league) {
   const status = sportsLeagueStatus(competition);
   const teams = [...(competition.competitors || [])].sort((a) => (a.homeAway === "away" ? -1 : 1));
   box.append(element("h4", "", event.name || event.shortName || "Game"));
+  if (typeof leagueTeamLink === "function" && teams.length) {
+    const links = element("p", "league-detail-teams");
+    teams.forEach((team, index) => {
+      if (index) links.append(league.soccer ? " v " : " @ ");
+      links.append(leagueTeamLink(league.id, team.team, `${team.team?.displayName || "Team"} team page`));
+    });
+    box.append(links);
+  }
   box.append(element("p", "politics-meta", [status.text, competition.venue?.fullName, (competition.broadcasts || []).flatMap((b) => b.names || []).join(", ")].filter(Boolean).join(" · ")));
   const periods = Math.max(0, ...teams.map((team) => (team.linescores || []).length));
   if (periods) {

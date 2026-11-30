@@ -1,8 +1,0 @@
-f1: 23 rounds
-nascar: 36 rounds
-motogp: 22 rounds
-imsa: 11 rounds
-wec: 8 rounds
-logos: 93 of 116 teams
-headshots: 391 of 463 drivers
-track maps: 65 of 67 circuits
