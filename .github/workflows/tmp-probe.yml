@@ -1,0 +1,38 @@
+name: Temp - probe odds docs and ESPN prop data
+on:
+  push:
+    branches: [claude/dazzling-hamilton-4jcfnt]
+    paths: [.github/workflows/tmp-probe.yml]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Odds API docs as text
+        run: |
+          mkdir -p probe
+          pip install -q html2text >/dev/null 2>&1 || true
+          for u in "https://the-odds-api.com/liveapi/guides/v4/" "https://the-odds-api.com/" "https://the-odds-api.com/sports-odds-data/bookmaker-apis.html" "https://the-odds-api.com/sports-odds-data/betting-markets.html"; do
+            f=probe/odds-$(echo "$u" | sed 's#https://the-odds-api.com/##; s#[^a-z0-9]#_#g').txt
+            curl -sL -m 40 -A "Mozilla/5.0" "$u" | python3 -c "import sys,html2text; h=html2text.HTML2Text(); h.ignore_images=True; h.body_width=0; print(h.handle(sys.stdin.read()))" > "$f" || true
+            wc -c "$f"
+          done
+      - name: ESPN samples
+        run: |
+          W=https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba
+          S=https://site.api.espn.com/apis/site/v2/sports/basketball/nba
+          curl -s "$W/athletes/3112335/gamelog" -o probe/gamelog-jokic.json
+          curl -s "$W/athletes/3112335/gamelog?season=2026" -o probe/gamelog-jokic-2026.json
+          curl -s "$W/athletes/3112335/splits" -o probe/splits-jokic.json
+          curl -s "$S/injuries" -o probe/injuries.json
+          curl -s "$S/teams/7/statistics" -o probe/team-stats-den.json
+          curl -s "$S/scoreboard" -o probe/scoreboard.json
+          curl -s "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2027/types/2/teams/7/statistics?lang=en&region=us" -o probe/core-team-stats.json
+          ls -la probe
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -f probe && git commit -m "Temp: odds docs and ESPN prop data samples" && git pull --rebase -q && git push
