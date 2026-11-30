@@ -1133,13 +1133,16 @@ function createNbaTeamPage(slug) {
         draw();
         panel.replaceChildren(box);
       } else if (name === "news") {
-        const data = await api(`/news?team=${id}`);
-        if (!Array.isArray(data.articles)) throw new TypeError("Team news is incomplete.");
+        const data = await api(`/news?team=${id}`).catch(() => ({ articles: [] }));
         if (current !== tabRequest || signal.aborted) return;
         const box = section("Team news");
-        const list = renderNews(data.articles);
-        if (list.children.length) box.append(list);
-        else empty(box, "No team news is currently available.");
+        if (typeof teamNewsView === "function") box.append(await teamNewsView("nba", id, data.articles || []));
+        else {
+          const list = renderNews(data.articles || []);
+          if (list.children.length) box.append(list);
+          else empty(box, "No team news is currently available.");
+        }
+        if (current !== tabRequest || signal.aborted) return;
         panel.replaceChildren(box);
       }
     } catch (error) {

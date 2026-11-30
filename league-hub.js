@@ -181,6 +181,82 @@ function leaguePlayerCard(league, athlete) {
   return card;
 }
 
+// ---------- team news (ESPN + many outlets) ----------
+
+const teamNewsFiles = new Map();
+function teamNewsFile(leagueId) {
+  if (!teamNewsFiles.has(leagueId)) {
+    teamNewsFiles.set(leagueId, fetch(new URL(`data/team-news/${leagueId}.json`, location.href)).then((response) => (response.ok ? response.json() : { teams: {} }))
+      .catch(() => ({ teams: {} })));
+  }
+  return teamNewsFiles.get(leagueId);
+}
+
+// ESPN's team stories plus the day's stories from other outlets (data/team-news, Google News), newest first,
+// duplicates (the same headline) dropped, ten at a time.
+async function teamNewsView(leagueId, teamId, espnArticles = []) {
+  const file = await teamNewsFile(leagueId);
+  const fold = (text) => String(text || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const items = [];
+  const seen = new Set();
+  for (const article of espnArticles || []) {
+    const url = article.links?.web?.href;
+    if (!url || !article.headline || seen.has(fold(article.headline))) continue;
+    seen.add(fold(article.headline));
+    items.push({ title: article.headline, url, source: "ESPN", published: article.published || "", image: article.images?.[0]?.url || "", summary: article.description || "" });
+  }
+  for (const item of file.teams?.[String(teamId)] || []) {
+    if (!item.title || !/^https:\/\//.test(item.url || "") || seen.has(fold(item.title))) continue;
+    seen.add(fold(item.title));
+    items.push(item);
+  }
+  items.sort((a, b) => String(b.published).localeCompare(String(a.published)));
+  const wrap = element("div", "team-news");
+  if (!items.length) {
+    wrap.append(element("p", "nba-team-hub-note", "No team news right now."));
+    return wrap;
+  }
+  const sources = [...new Set(items.map((item) => item.source).filter(Boolean))];
+  wrap.append(element("p", "nba-team-hub-note", `${items.length} stories from ${sources.length} outlet${sources.length === 1 ? "" : "s"}${sources.length > 1 ? `: ${sources.slice(0, 6).join(", ")}${sources.length > 6 ? " and more" : ""}` : ""}.`));
+  const list = element("ul", "league-news");
+  const more = element("button", "secondary", "Show more");
+  more.type = "button";
+  let shown = 10;
+  const ago = (stamp) => {
+    const time = Date.parse(stamp || "");
+    if (!Number.isFinite(time)) return "";
+    const hours = Math.floor((Date.now() - time) / 3600000);
+    return hours < 1 ? "just now" : hours < 24 ? `${hours} h ago` : new Date(time).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+  };
+  const draw = () => {
+    list.replaceChildren(...items.slice(0, shown).map((item) => {
+      const li = element("li", item.image ? "" : "no-image");
+      const link = element("a");
+      link.href = item.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      if (item.image) {
+        const img = element("img", "");
+        img.src = item.image;
+        img.alt = "";
+        img.loading = "lazy";
+        img.addEventListener("error", () => { img.remove(); li.classList.add("no-image"); }, { once: true });
+        link.append(img);
+      }
+      const text = element("span");
+      text.append(element("strong", "", item.title), element("small", "", [item.source, ago(item.published)].filter(Boolean).join(" · ")));
+      link.append(text);
+      li.append(link);
+      return li;
+    }));
+    more.hidden = items.length <= shown;
+  };
+  more.addEventListener("click", () => { shown += 10; draw(); });
+  wrap.append(list, more);
+  draw();
+  return wrap;
+}
+
 // ---------- team page ----------
 
 async function leagueTeamPage(container, league, teamId) {
@@ -344,33 +420,9 @@ async function leagueTeamTab(league, team, name) {
     return [box];
   }
   if (name === "news") {
-    const data = await leagueHubFetch(`${base}/news?team=${id}&limit=12`);
+    const data = await leagueHubFetch(`${base}/news?team=${id}&limit=12`).catch(() => ({ articles: [] }));
     const box = leagueCard("Team news");
-    const list = element("ul", "league-news");
-    for (const article of data.articles || []) {
-      const url = article.links?.web?.href;
-      if (!url || !article.headline) continue;
-      const item = element("li");
-      const link = element("a");
-      link.href = url;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      const image = article.images?.[0]?.url;
-      if (image) {
-        const img = element("img", "");
-        img.src = image;
-        img.alt = "";
-        img.loading = "lazy";
-        link.append(img);
-      }
-      const text = element("span");
-      text.append(element("strong", "", article.headline), element("small", "", [article.description, article.published ? new Date(article.published).toLocaleDateString(undefined, { month: "short", day: "numeric" }) : ""].filter(Boolean).join(" · ")));
-      link.append(text);
-      item.append(link);
-      list.append(item);
-    }
-    if (list.childElementCount) box.append(list);
-    else leagueNote(box, "No team news right now.");
+    box.append(await teamNewsView(league.id, id, data.articles || []));
     return [box];
   }
   return [];
