@@ -44,7 +44,9 @@ def copy_site(out):
         source = os.path.join(ROOT, name)
         target = os.path.join(out, name)
         if os.path.isdir(source):
-            shutil.copytree(source, target, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+            # Builder caches (data/nba-props/cache, data/odds/cache) stay out of the published site.
+            patterns = ("__pycache__", "*.pyc", "cache") if name == "data" else ("__pycache__", "*.pyc")
+            shutil.copytree(source, target, ignore=shutil.ignore_patterns(*patterns))
         else:
             shutil.copy2(source, target)
 

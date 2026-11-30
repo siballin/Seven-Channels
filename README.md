@@ -405,6 +405,63 @@ The interface uses the existing theme, background, and accent settings to tint i
 
 Pointer lighting is limited to selected interactive controls on fine-pointer devices and is disabled for reduced-motion preferences. Native select menus continue to use the browser's platform rendering.
 
+## Movies database (TMDB)
+
+The Movies channel has tabs for **Discover** (the default), **Movies**, **People**, **Diary**, **Watchlist**, **Lists** and **Statistics**, plus a search bar for movies, actors and directors with grouped results and keyboard navigation.
+
+- **Routes:** `#movies` (Discover), `#movies/discover?genres=18&lang=ko&sort=vote_average.desc` (filters), `#movies/films`, `#movies/movie/<TMDB id>`, `#movies/person/<TMDB id>`, `#movies/people/actors` and `#movies/people/directors`, `#movies/search?q=…`, `#movies/diary`, `#movies/watchlist`, `#movies/lists` and `#movies/list/<id>`, `#movies/shared?d=…` (shared list), `#movies/stats` and `#movies/about`.
+- **Movie pages:** backdrop, poster, titles, year, runtime, US certification, language, country, TMDB rating and votes, director, writers, cast with characters, key crew and the full crew, trailers, stills, US streaming (JustWatch through TMDB), the franchise in release order, recommended and similar films. Your controls are status, a 1–10 rating, favorite, diary viewings with reviews, and lists. Every person links to their page.
+- **People pages:** biography, birth details, career timeline and the filmography split into acting, directing, writing, producing and other crew. It sorts by date, chronological order, rating, popularity or your rating, and filters to seen or unseen. Completion shows seen, remaining, percent and your favorite. You can rate seen titles in place or add unseen ones to your watchlist. Pages also show most popular, highest rated, upcoming, and frequent collaborators (co-stars and directors for actors; actors and crew for directors).
+- **Discover:** filters for genre, years or decade, country, language, runtime, minimum rating and votes, popularity, director, actor, US streaming service and theatrical vs streaming. You can combine filters and sort the results. Rows show trending, popular, highly rated, hidden gems (rated 7.2+ by 150–3,000 voters and not currently popular), international cinema (Korean, Japanese, Hong Kong, French, Chinese-language, Indian, Spanish-language, Italian, German, Nordic), upcoming releases, discover by director or actor, and underrated films by decade.
+- **Recommendations:** rule-based and explained. They start from movies you rated 8+ or marked as favorites, and each pick is labelled with its real connection: same director, TMDB recommendations ("Popular among fans of"), TMDB similar films, or your favorite genres. Seen movies are left out unless you include them.
+- **Diary:** several viewings per movie, each with a date, rating, review (it can be marked as a spoiler), rewatch, format and notes. It filters by year, month, genre and rating, and exports to CSV.
+- **Lists:** ranked or unranked, with descriptions and poster covers. Reorder by drag and drop or the arrow buttons. Share a list as a link that carries it in the address (nothing is uploaded), or export it as CSV or JSON.
+- **Statistics:** watched this year and by month, average rating, rating distribution, runtime, rewatches, an activity heatmap, top genres, directors, actors, countries, languages and decades, and completion of your top directors' filmographies.
+
+**Your data:** saved movies stay where they were, as Movies entries with status and rating. They're never rewritten. Diary, reviews, lists, favorites and TMDB links are stored as `movieLibrary` and synced with your account like the rest of the app.
+
+Older Wikipedia/Wikidata entries are connected on the Watchlist tab. Only clear matches connect automatically: the same IMDb id, or exactly one film with the same title and year. Anything ambiguous waits for you to pick, search again, or skip. You can disconnect a link at any time.
+
+**Data sources:** [TMDB](https://www.themoviedb.org), with streaming availability from JustWatch through TMDB. The release calendar and older entries use Wikidata and Wikipedia. This product uses the TMDB API but is not endorsed or certified by TMDB. TMDB's API is free for non-commercial use with attribution, and data isn't cached longer than its 6-month limit.
+
+### Setting up TMDB
+
+No TMDB credential is ever in the site or the repository.
+
+1. Create a TMDB account and request an API key (Settings → API). Copy the **API Read Access Token**.
+2. **Daily snapshot.** Add a repository secret `TMDB_TOKEN` (Settings → Secrets and variables → Actions). The publish workflow then runs `scripts/build_movies.py`, which writes `data/movies/` (discovery rows, a pool of about 2,500 widely seen films, and the actor and director directories). Without live access, the site uses these files for Discover, the directories and offline search.
+3. **Live pages, full search and filters.** Deploy the proxy in `supabase/functions/tmdb`:
+   - `supabase secrets set TMDB_TOKEN=…`
+   - `supabase functions deploy tmdb --no-verify-jwt`
+   - Add a repository **variable** `TMDB_PROXY_URL` with the function URL (`https://<project>.supabase.co/functions/v1/tmdb`).
+
+   The proxy only forwards read-only movie and person endpoints, and only for the site's origins (set `TMDB_ALLOWED_ORIGINS` to change them).
+4. Alternatively, anyone can paste their own token under **Movies → About & data**. It's kept in that browser only, never synced, and sent only to api.themoviedb.org.
+
+Tests: `node scripts/test_movies_data.js` and `python3 scripts/test_build_movies.py`.
+
+## NBA prop research (Betting channel)
+
+The Betting channel opens on **Prop Research**, with tabs for **Today’s Slate**, **Watchlist**, **Bet Import**, **My Bets** and **Performance** (the existing importer, saved bets and analytics, unchanged).
+
+- **Analyzer** (`#betting/props?id=<ESPN id>&market=pra&line=50.5&side=over&odds=-115&book=Fanatics`): 14 markets (PTS, REB, AST, 3PM, P+R, P+A, R+A, PRA, STL, BLK, STL+BLK, TO, FGA, 3PA). L5 / L10 / L20 / season hit rates, averages, medians, over / under / push counts and sample sizes update as you type the line. It also has a game-by-game chart (green over, red under, grey push, the line, home / away, tooltips), home / away and back-to-back splits, minutes and FGA / 3PA trends, starter vs bench and teammate-absence splits, ESPN’s injury report with timestamps, the opponent’s defense (allowed per game, pace, defensive rating, positional splits by listed position, season and last 10, with ranks), head-to-head history, odds math (break-even, best price for the same line, line moves vs price moves), a projection calculator labelled as an estimate, and **Save to watchlist** with notes.
+- **Today’s Slate** screens every rotation player in today’s games. It has filters for team, game, player, market, L5 / L10 / L20 hit rate, minutes, average, opponent matchup and odds range, and the table sorts by any column. Without live odds it uses a reference line (season average rounded to .5) and says so; that isn’t a sportsbook line.
+- **Watchlist / research journal**: saved props with the numbers at save time, notes, status (watching, bet, passed, won, lost, push) and a link to a recorded bet. It syncs with your account. Saved prices (for example Fanatics lines you enter by hand) sync too.
+- **Bet Import** and saved bets have **Research this prop** links. From the importer the link opens a new tab, so a review in progress isn’t lost. Ambiguous player names show a choice instead of a guess. Bets now also support P+R, P+A, PRA and STL+BLK props, including grading from box scores.
+
+Data: ESPN game logs, athlete, schedule and injury endpoints (in the browser). `scripts/build_nba_props.py` builds `data/nba-props/` daily from ESPN box scores: `defense.json` (opponent-allowed stats and ranks), `teams/<id>.json` (starters, who played, inactive / DNP) and `slate.json` (today’s rotation players’ game lines). Box scores are cached between runs in the Actions cache. Tests: `python3 scripts/test_build_nba_props.py`, `node scripts/test_prop_data.js` (prop math in `prop-data.js`).
+
+### Live odds (optional)
+
+`scripts/update_nba_odds.py` fetches player-prop odds from [The Odds API](https://the-odds-api.com) in the publish workflow and writes `data/odds/nba-player-props.json`. The key is never in the site or the repository:
+
+1. Get a key from the-odds-api.com (the free plan has 500 credits a month).
+2. In GitHub, go to **Settings → Secrets and variables → Actions → New repository secret**. Name it `ODDS_API_KEY` and paste the key.
+3. Optional **variables** on the same page: `ODDS_MARKETS` (default `player_points,player_points_rebounds_assists`), `ODDS_BOOKMAKERS` (up to 10 keys; default is major US books), `ODDS_MAX_EVENTS` (default 8) and `ODDS_MIN_REMAINING` (default 40).
+4. Odds are bought only on the midday schedule (17:40 UTC) or a manual **Run workflow**, never on pushes. The defaults cost at most 16 credits a run, about 480 a month. The last file is cached, so other deploys keep showing it with its timestamp.
+
+Fanatics: The Odds API only includes the `fanatics` bookmaker on paid plans, so on the free plan it never appears. Enter Fanatics prices by hand in the analyzer instead. With a paid plan, add `fanatics` to `ODDS_BOOKMAKERS`. Prices are always labelled with the bookmaker named by the API. FGA and 3PA have no Odds API market. Test: `python3 scripts/test_update_nba_odds.py`.
+
 ## Betting unit size
 
 Set the dollar value of one unit in the betting dashboard (default $5). Stakes and performance remain stored in units; dollar equivalents use the current setting, including for previously recorded bets. When importing a slip, review the stake in units: extracted dollar amounts are not converted automatically.

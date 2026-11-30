@@ -5,6 +5,8 @@ on:
     branches: [main]
   schedule:
     - cron: "15 5 * * *"
+    # Midday (US Eastern) run: sportsbooks post that night's player props by then; this is the only run that buys odds.
+    - cron: "40 17 * * *"
   workflow_dispatch:
 
 permissions:
@@ -124,6 +126,64 @@ jobs:
         with:
           path: data/nba
           key: nba-players-${{ github.run_id }}
+      - name: Restore NBA box-score cache for prop research
+        uses: actions/cache/restore@v4
+        with:
+          path: data/nba-props/cache
+          key: nba-props-${{ github.run_id }}
+          restore-keys: nba-props-
+      - name: Refresh NBA prop research data (box scores, defense allowed, today's slate)
+        continue-on-error: true
+        run: python scripts/build_nba_props.py
+      - name: Cache NBA box scores
+        uses: actions/cache/save@v4
+        with:
+          path: data/nba-props/cache
+          key: nba-props-${{ github.run_id }}
+      - name: Restore TMDB response cache for Movies
+        uses: actions/cache/restore@v4
+        with:
+          path: data/movies/cache
+          key: tmdb-movies-${{ github.run_id }}
+          restore-keys: tmdb-movies-
+      # Needs the TMDB_TOKEN repository secret (TMDB API Read Access Token); without it only config.json is written.
+      # TMDB_PROXY_URL (repository variable) is the deployed Supabase function URL for live pages and search.
+      - name: Build Movies snapshot (TMDB)
+        continue-on-error: true
+        env:
+          TMDB_TOKEN: ${{ secrets.TMDB_TOKEN }}
+          TMDB_PROXY_URL: ${{ vars.TMDB_PROXY_URL }}
+        run: python scripts/build_movies.py
+      - name: Cache TMDB responses
+        if: hashFiles('data/movies/cache/responses.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: data/movies/cache
+          key: tmdb-movies-${{ github.run_id }}
+      - name: Restore last live odds
+        uses: actions/cache/restore@v4
+        with:
+          path: data/odds
+          key: nba-odds-${{ github.run_id }}
+          restore-keys: nba-odds-
+      # Spends Odds API credits, so it only runs on the midday schedule or a manual run (not on every push).
+      # The key is a repository secret passed as an environment variable; it never reaches the published files.
+      - name: Fetch NBA player-prop odds (The Odds API, needs the ODDS_API_KEY secret)
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '40 17 * * *'
+        continue-on-error: true
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          ODDS_MARKETS: ${{ vars.ODDS_MARKETS }}
+          ODDS_BOOKMAKERS: ${{ vars.ODDS_BOOKMAKERS }}
+          ODDS_MAX_EVENTS: ${{ vars.ODDS_MAX_EVENTS }}
+          ODDS_MIN_REMAINING: ${{ vars.ODDS_MIN_REMAINING }}
+        run: python scripts/update_nba_odds.py
+      - name: Cache live odds
+        if: hashFiles('data/odds/nba-player-props.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: data/odds
+          key: nba-odds-${{ github.run_id }}
       - name: Restore last team news
         uses: actions/cache/restore@v4
         with:
@@ -237,7 +297,7 @@ jobs:
       - name: Build minified site
         # Copies the site into _site/ and minifies JS and CSS; any file that can't be minified is published as is.
         run: |
-          python scripts/build_site.py || { rm -rf _site && mkdir _site && cp -r index.html *.js assets data docs _site/; }
+          python scripts/build_site.py || { rm -rf _site && mkdir _site && cp -r index.html *.js assets data docs _site/ && rm -rf _site/data/nba-props/cache _site/data/odds/cache _site/data/movies/cache; }
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload site files

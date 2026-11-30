@@ -350,6 +350,14 @@
     .nba-db-line.series-0, .nba-db-legend .series-0 i { stroke: var(--signal); background: var(--signal); }
     .nba-db-line.series-1, .nba-db-legend .series-1 i { stroke: #f5a623; background: #f5a623; }
     .nba-db-line.series-2, .nba-db-legend .series-2 i { stroke: #12a594; background: #12a594; }
+    .nba-db-chart-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .nba-db-chart-head h3 { margin: 0; }
+    .nba-db-chart-head select { width: auto; min-width: 220px; }
+    .nba-db-dot { stroke: var(--screen); stroke-width: 1.5; cursor: default; }
+    .nba-db-dot.series-0 { fill: var(--signal); }
+    .nba-db-dot.series-1 { fill: #f5a623; }
+    .nba-db-dot.series-2 { fill: #12a594; }
+    .nba-db-dot:hover { r: 5.5; }
     .nba-db-legend { display: flex; gap: 16px; flex-wrap: wrap; color: var(--muted); font-size: .85rem; }
     .nba-db-legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
     .nba-db-table-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
@@ -357,12 +365,19 @@
     .nba-db-seasons tr.is-split td, .nba-db-seasons tr.is-split th { color: var(--muted); font-size: .85rem; }
     .nba-db-seasons tr.is-total th, .nba-db-seasons tr.is-total td { font-weight: 600; }
     .nba-db-table td.is-best { color: var(--signal); font-weight: 700; }
-    .nba-db-record-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+    .nba-db-record-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr)); gap: 12px; }
     .nba-db-record { padding: 12px 14px; border-radius: var(--glass-radius-small, 12px); border: 1px solid var(--glass-edge, var(--line)); background: var(--glass-base, var(--panel)); }
     .nba-db-record h4 { margin: 0 0 6px; font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
-    .nba-db-record ol { margin: 0; padding-left: 22px; display: grid; gap: 3px; font-size: .9rem; }
-    .nba-db-record li small { color: var(--muted); margin-left: 4px; }
-    .nba-db-record li strong { float: right; font-variant-numeric: tabular-nums; }
+    .nba-db-record ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: .9rem; }
+    .nba-db-record li { display: grid; grid-template-columns: 1.4em 34px minmax(0, 1fr) auto; align-items: center; gap: 8px; }
+    .nba-db-record-rank { color: var(--muted); font-size: .78rem; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+    .nba-db-record-photo-link { display: block; width: 34px; height: 34px; }
+    .nba-db-record-photo { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; object-position: 50% 15%; background: color-mix(in srgb, var(--ink) 7%, transparent); }
+    .nba-db-record-photo.nba-db-initials { display: grid; place-items: center; font-size: .62rem; }
+    .nba-db-record-who { display: grid; min-width: 0; line-height: 1.2; }
+    .nba-db-record-who a { overflow-wrap: anywhere; }
+    .nba-db-record li small { color: var(--muted); font-size: .72rem; }
+    .nba-db-record li strong { font-variant-numeric: tabular-nums; }
     .nba-db-picker { display: grid; gap: 4px; max-width: 420px; }
     .nba-db-suggestions { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
     .nba-db-suggestions a { display: block; padding: 6px 10px; border-radius: 8px; text-decoration: none; }
@@ -1983,6 +1998,8 @@
     .sports-widget-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
     .sports-widget-row > span { min-width: 0; flex: 1; }
     .sports-widget-row img { width: 28px; height: 28px; flex: none; object-fit: contain; }
+    .sports-widget-row > strong:first-child { min-width: 1.5em; text-align: right; font-variant-numeric: tabular-nums; }
+    .sports-widget-row.is-table-row { padding-left: 10px; border-radius: 2px; }
     .sports-widget-row small { display: block; }
     .sports-widget .injury-player-link { min-height: 0; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; font-weight: 700; text-align: left; text-decoration: underline; text-underline-offset: 2px; }
     .sports-widget .injury-player-link:hover { color: var(--signal); filter: none; }
@@ -3366,6 +3383,87 @@
     .betting-table .positive { color: #3fb27f; } .betting-table .negative { color: #e0645a; }
     :root[data-theme="light"] .betting-table .positive, :root[data-theme="light"] .betting-dot.is-won { color: #137a45; fill: #137a45; }
     :root[data-theme="light"] .betting-table .negative, :root[data-theme="light"] .betting-dot.is-lost { color: #b3261e; fill: #b3261e; }
+    /* NBA prop research (prop-research.js) */
+    .betting-tabs { margin: 4px 0 16px; }
+    .bet-research-link { color: var(--glass-accent-ink); font-size: .78rem; font-weight: 700; white-space: nowrap; }
+    .bet-import-leg .bet-research-link, .bet-import-row > .bet-research-link { justify-self: start; }
+    .pr-research, .pr-slate, .pr-watchlist, .pr-body { display: grid; gap: 16px; min-width: 0; }
+    .pr-panel { min-width: 0; }
+    .pr-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px 12px; align-items: start; }
+    .pr-field { display: grid; gap: 4px; min-width: 0; }
+    .pr-field-label { color: var(--muted); font-size: .72rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+    .pr-field :is(input, select, textarea) { width: 100%; min-width: 0; }
+    .pr-field input[aria-invalid] { border-color: #e0645a; }
+    .pr-search-field { position: relative; grid-column: span 2; }
+    .pr-suggestions { position: absolute; z-index: 15; top: 100%; left: 0; right: 0; margin: 4px 0 0; padding: 4px; list-style: none; border: 1px solid var(--glass-edge); border-radius: var(--glass-radius-small); background: var(--screen); box-shadow: 0 12px 30px rgb(0 0 0 / .3); }
+    .pr-suggestion { display: flex; justify-content: space-between; gap: 10px; padding: 8px 10px; border-radius: 8px; cursor: pointer; }
+    .pr-suggestion span { color: var(--muted); font-size: .78rem; }
+    .pr-suggestion:hover, .pr-suggestion[aria-selected="true"] { background: color-mix(in srgb, var(--signal) 18%, var(--surface)); }
+    .pr-choices { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pr-choices:empty { display: none; }
+    .pr-choices p { flex-basis: 100%; margin: 0; }
+    .pr-header { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+    .pr-photo { width: 76px; height: 76px; overflow: hidden; border-radius: 50%; background: var(--surface); }
+    .pr-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .pr-header-text { display: grid; gap: 4px; }
+    .pr-header-text h3 { margin: 0; font: 700 1.3rem/1.2 var(--font-heading); }
+    .pr-header-text p { margin: 0; }
+    .pr-next { font-weight: 700; }
+    .pr-window strong.pr-good, .pr-good { color: #3fb27f; }
+    .pr-window strong.pr-bad, .pr-bad { color: #e0645a; }
+    :root[data-theme="light"] .pr-good, :root[data-theme="light"] .pr-window strong.pr-good { color: #137a45; }
+    :root[data-theme="light"] .pr-bad, :root[data-theme="light"] .pr-window strong.pr-bad { color: #b3261e; }
+    .pr-note { color: var(--muted); font-style: italic; }
+    .pr-source { margin: 0; color: var(--muted); font-size: .72rem; }
+    .pr-table td small { font-size: .7rem; }
+    .pr-filters button { min-height: 32px; padding: 4px 12px; font-size: .8rem; }
+    .pr-filters button[aria-pressed="true"] { border-color: var(--signal); background: color-mix(in srgb, var(--signal) 18%, var(--surface)); color: var(--ink); }
+    .pr-chart-scroll { overflow-x: auto; }
+    .pr-chart { display: block; min-width: 100%; height: 220px; }
+    .pr-bar { cursor: pointer; }
+    .pr-bar:focus { outline: none; stroke: var(--ink); stroke-width: 2; }
+    .pr-bar.is-over, .pr-key.is-over { fill: #3fb27f; background: #3fb27f; }
+    .pr-bar.is-under, .pr-key.is-under { fill: #e0645a; background: #e0645a; }
+    .pr-bar.is-push, .pr-key.is-push { fill: #9aa3b8; background: #9aa3b8; }
+    .pr-bar.is-neutral { fill: var(--signal); }
+    .pr-bar-value { fill: var(--ink); font: 700 10px var(--font-body); }
+    .pr-venue { font: 800 9px var(--font-body); }
+    .pr-venue.is-home { fill: var(--glass-accent-ink); } .pr-venue.is-away { fill: var(--muted); }
+    .pr-line { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .pr-line-label { fill: var(--ink); font: 800 11px var(--font-body); }
+    .pr-chart-detail { min-height: 1.4em; margin: 0; }
+    .pr-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 0; }
+    .pr-key { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-left: 6px; }
+    .pr-spark { display: block; width: 100%; max-width: 480px; height: 70px; }
+    .pr-injuries, .pr-h2h, .pr-quotes { display: grid; gap: 8px; }
+    .pr-injury-list, .pr-h2h-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; font-size: .84rem; }
+    .pr-injury-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+    .pr-injury-list small { flex-basis: 100%; color: var(--muted); }
+    .pr-status { padding: 1px 7px; border-radius: 999px; font-size: .7rem; font-weight: 800; }
+    .pr-status.is-out { background: color-mix(in srgb, #e0645a 30%, transparent); }
+    .pr-status.is-doubt { background: color-mix(in srgb, #c98500 30%, transparent); }
+    .pr-relevant th, .pr-relevant td { font-weight: 800; }
+    .pr-table td.pr-soft { color: #3fb27f; } .pr-table td.pr-tough { color: #e0645a; }
+    .pr-quote-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; align-items: end; }
+    .pr-small { min-height: 28px; padding: 2px 10px; font-size: .74rem; }
+    .pr-check { display: flex; align-items: center; gap: 8px; font-size: .84rem; }
+    .pr-projection-output { display: grid; gap: 10px; }
+    .pr-sort { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+    .pr-slate-row { cursor: pointer; }
+    .pr-slate-row:hover { background: color-mix(in srgb, var(--signal) 8%, transparent); }
+    .pr-slate-table a { color: var(--ink); font-weight: 700; }
+    .pr-watch-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+    .pr-watch-item { display: grid; gap: 6px; padding: 12px; border: 1px solid var(--glass-edge); border-radius: var(--glass-radius-small); background: var(--surface); }
+    .pr-watch-item p { margin: 0; }
+    .pr-watch-title { color: var(--ink); font-weight: 800; text-decoration: none; }
+    .pr-watch-title:hover { text-decoration: underline; }
+    .pr-snapshot { font-size: .8rem; }
+    .pr-watch-item textarea, .pr-panel textarea { width: 100%; padding: 8px 9px; border: 1px solid var(--glass-edge); border-radius: var(--glass-radius-small); color: var(--ink); resize: vertical; }
+    .pr-watch-item .le-actions { align-items: end; }
+    @media (max-width: 560px) {
+      .pr-search-field { grid-column: 1 / -1; }
+      .pr-header { grid-template-columns: 1fr; }
+    }
     /* News row at the top of channels (channel-news.js) */
     .news-stack { display: grid; gap: 16px; min-width: 0; }
     .news-stack > * { min-width: 0; }
@@ -4096,6 +4194,8 @@
   <script src="motorsports-data.js"></script>
   <script src="channel-news.js"></script>
   <script src="betting-stats.js"></script>
+  <script src="prop-data.js"></script>
+  <script src="movies-data.js"></script>
   <script src="sports-leagues.js"></script>
   <script src="league-hub.js"></script>
   <script src="soccer.js"></script>
@@ -6016,7 +6116,7 @@
       openBetting.type = "button";
       openBetting.addEventListener("click", () => {
         selectedNbaGameId = String(event.id);
-        location.hash = "#betting";
+        location.hash = "#betting/bets";
       });
       tracker.append(openBetting);
       tracker.addEventListener("change", (changeEvent) => {
@@ -6049,15 +6149,21 @@
         for (const athlete of team.statistics?.[0]?.athletes || []) {
           if (normalize(athlete.athlete?.displayName || athlete.athlete?.fullName) !== playerName) continue;
           const labels = team.statistics?.[0]?.labels || [];
-          if (prop.stat === "rebounds-assists") {
+          const combo = {
+            "rebounds-assists": [["REB", "REBOUNDS"], ["AST", "ASSISTS"]],
+            "points-rebounds": [["PTS", "POINTS"], ["REB", "REBOUNDS"]],
+            "points-assists": [["PTS", "POINTS"], ["AST", "ASSISTS"]],
+            pra: [["PTS", "POINTS"], ["REB", "REBOUNDS"], ["AST", "ASSISTS"]],
+            "steals-blocks": [["STL", "STEALS"], ["BLK", "BLOCKS"]]
+          }[prop.stat];
+          if (combo) {
             const readStat = (aliases) => {
               const statIndex = labels.findIndex((label) => aliases.includes(String(label).toUpperCase().replace(/[\s.]/g, "")));
               const value = Number(statIndex >= 0 ? athlete.stats?.[statIndex] : NaN);
               return Number.isFinite(value) ? value : null;
             };
-            const rebounds = readStat(["REB", "REBOUNDS"]);
-            const assists = readStat(["AST", "ASSISTS"]);
-            return rebounds !== null && assists !== null ? rebounds + assists : null;
+            const parts = combo.map(readStat);
+            return parts.every((value) => value !== null) ? parts.reduce((sum, value) => sum + value, 0) : null;
           }
           const index = labels.findIndex((label) => statLabels.includes(String(label).toUpperCase().replace(/[\s.]/g, "")) ||
             statLabels.includes(String(label).toUpperCase()));
@@ -6642,6 +6748,8 @@
               const wins = statOf(entry, "wins")?.displayValue;
               const losses = statOf(entry, "losses")?.displayValue;
               if (soccer) {
+                // Zone bar (Champions League, relegation…) on the row's left edge; every table row is padded so the position clears it.
+                row.classList.add("is-table-row");
                 if (entry.note?.color) row.style.boxShadow = `inset 3px 0 0 ${soccerNoteColor(entry.note.color)}`;
                 const gd = statOf(entry, "pointDifferential")?.displayValue;
                 row.append(element("small", "sports-widget-gd", gd != null ? `GD ${gd}` : ""), element("strong", "", `${statOf(entry, "points")?.displayValue ?? "—"} pts`));
@@ -7956,7 +8064,9 @@
         musicLab: musicLabGetState(),
         creator: creatorGetState(),
         live: liveGetState(),
-        idolEdits: idolEditsGet()
+        idolEdits: idolEditsGet(),
+        propResearch: propGetState(),
+        movieLibrary: movieLibGet()
       };
       try {
         localStorage.setItem(`${syncBackupPrefix}${userId}`, JSON.stringify(state));
@@ -7993,7 +8103,9 @@
         (value.musicLab === undefined || musicLabValidState(value.musicLab)) &&
         (value.creator === undefined || creatorValidState(value.creator)) &&
         (value.live === undefined || liveValidState(value.live)) &&
-        (value.idolEdits === undefined || idolValidState(value.idolEdits));
+        (value.idolEdits === undefined || idolValidState(value.idolEdits)) &&
+        (value.propResearch === undefined || propValidState(value.propResearch)) &&
+        (value.movieLibrary === undefined || movieLibValidState(value.movieLibrary));
     }
 
     function mergeAccountState(localState, remoteState) {
@@ -8027,7 +8139,9 @@
         musicLab: musicLabMergeState(localState?.musicLab, remoteState?.musicLab),
         creator: creatorMergeState(localState?.creator, remoteState?.creator),
         live: liveMergeState(localState?.live, remoteState?.live),
-        idolEdits: idolMergeState(localState?.idolEdits, remoteState?.idolEdits)
+        idolEdits: idolMergeState(localState?.idolEdits, remoteState?.idolEdits),
+        propResearch: propMergeState(localState?.propResearch, remoteState?.propResearch),
+        movieLibrary: movieLibMerge(localState?.movieLibrary, remoteState?.movieLibrary)
       };
     }
 
@@ -8044,7 +8158,9 @@
         musicLab: musicLabGetState(),
         creator: creatorGetState(),
         live: liveGetState(),
-        idolEdits: idolEditsGet()
+        idolEdits: idolEditsGet(),
+        propResearch: propGetState(),
+        movieLibrary: movieLibGet()
       };
     }
 
@@ -8064,6 +8180,8 @@
       creatorReplaceState(state.creator);
       liveReplaceState(state.live);
       if (state.idolEdits) idolEditsReplace(state.idolEdits);
+      if (state.propResearch) propReplaceState(state.propResearch);
+      if (state.movieLibrary) movieLibReplace(state.movieLibrary);
       Object.assign(appearance, loadAppearanceFromValue(state.appearance));
       try {
         localStorage.setItem(storageKey, JSON.stringify(entries));
@@ -8145,6 +8263,10 @@
           }
           const mergedIdolEdits = idolMergeState(idolEditsGet(), remoteBeforeWrite?.idolEdits);
           if (JSON.stringify(mergedIdolEdits) !== JSON.stringify(idolEditsGet())) idolEditsReplace(mergedIdolEdits);
+          const mergedProps = propMergeState(propGetState(), remoteBeforeWrite?.propResearch);
+          if (JSON.stringify(mergedProps) !== JSON.stringify(propGetState())) propReplaceState(mergedProps);
+          const mergedMovies = movieLibMerge(movieLibGet(), remoteBeforeWrite?.movieLibrary);
+          if (JSON.stringify(mergedMovies) !== JSON.stringify(movieLibGet())) movieLibReplace(mergedMovies);
           const state = { ...currentAccountState(), updatedAt: new Date().toISOString() };
           const { error } = await syncClient.from("seven_channels_state").upsert(
             { user_id: userId, data: state, updated_at: state.updatedAt },
@@ -8478,6 +8600,8 @@
       if (/^kpop\/(idols|idol\/Q\d+|group\/Q\d+)$/.test(route)) return "kpop";
       if (/^sports\/players(\/(\d+|records|compare(\/[\d,]*)?))?$/.test(route)) return "sports";
       if (/^sports\/(nfl|mlb|nhl|cfb|cbb|epl|laliga|mls)\/(teams\/\d+|players(\/\d+)?)$/.test(route)) return "sports";
+      if (/^betting\/(props|slate|watchlist|import|bets|performance)(\?.*)?$/.test(route)) return "betting";
+      if (/^movies\/.+/.test(route)) return "movies";
       if (/^creator\/.+/.test(route)) return "creator";
       if (/^live\/.+/.test(route)) return "live";
       if (/^motorsports\/(f1|motogp|nascar|imsa|wec)(\/[\w-]+)?$/.test(route) || /^motorsports\/(f1|motogp|nascar)\/(driver|team)\/[\w-]+$/.test(route)) return "motorsports";
@@ -8686,7 +8810,12 @@
         assist: "assists", ast: "assists",
         "3pt": "three-pointers", "3pm": "three-pointers", "3-pointers": "three-pointers", "3-pointers-made": "three-pointers",
         "three-pointer": "three-pointers", "three-pointers-made": "three-pointers",
-        "rebounds-assists": "rebounds-assists", "rebound-assist": "rebounds-assists",
+        "rebounds-assists": "rebounds-assists", "rebound-assist": "rebounds-assists", "reb-ast": "rebounds-assists", ra: "rebounds-assists",
+        "points-rebounds": "points-rebounds", "point-rebound": "points-rebounds", "pts-reb": "points-rebounds", pr: "points-rebounds",
+        "points-assists": "points-assists", "point-assist": "points-assists", "pts-ast": "points-assists", pa: "points-assists",
+        "points-rebounds-assists": "pra", "point-rebound-assist": "pra", "pts-reb-ast": "pra", pra: "pra",
+        "steals-blocks": "steals-blocks", "steal-block": "steals-blocks", "blocks-steals": "steals-blocks", "block-steal": "steals-blocks",
+        "stl-blk": "steals-blocks", "blk-stl": "steals-blocks", stocks: "steals-blocks",
         "field-goals-attempted": "field-goals-attempted", "field-goal-attempted": "field-goals-attempted", fga: "field-goals-attempted",
         "three-pointers-attempted": "three-pointers-attempted", "three-pointer-attempted": "three-pointers-attempted", "3pa": "three-pointers-attempted",
         "two-pointers-attempted": "two-pointers-attempted", "two-pointer-attempted": "two-pointers-attempted", "2pa": "two-pointers-attempted",
@@ -8762,7 +8891,7 @@
       if (!Number.isFinite(entry.stake) || entry.stake <= 0 || entry.stake > 1000000000 ||
         Number(entry.stake.toFixed(2)) !== entry.stake) errors.push("Stake must be positive and use at most two decimal places.");
       if (!["open", "won", "lost", "push"].includes(entry.status)) errors.push("Result must be open, won, lost, or push.");
-      const allowedStats = ["points", "rebounds", "assists", "rebounds-assists", "three-pointers", "three-pointers-attempted", "two-pointers-attempted", "two-pointers-made", "field-goals-attempted", "steals", "blocks", "turnovers"];
+      const allowedStats = ["points", "rebounds", "assists", "rebounds-assists", "points-rebounds", "points-assists", "pra", "steals-blocks", "three-pointers", "three-pointers-attempted", "two-pointers-attempted", "two-pointers-made", "field-goals-attempted", "steals", "blocks", "turnovers"];
       const validateProp = (prop) => {
         if (!prop.player) errors.push("Each player prop needs a player.");
         if (!allowedStats.includes(prop.stat)) errors.push("Choose a supported player-prop stat.");
@@ -8818,7 +8947,7 @@
 
     function parseBetScreenshotText(text) {
       const lines = text.split(/\r?\n/).map((line) => line.replace(/\s+/g, " ").trim()).filter(Boolean);
-      const statPattern = "(rebounds?\\s*\\+\\s*assists?|points?|pts|rebounds?|reb|assists?|ast|field[ -]goals?[ -]attempted|fga|three[ -]pointers?[ -]attempted|3pa|two[ -]pointers?[ -](?:attempted|made)|2p[am]|three[ -]pointers?(?:[ -]made)?|3(?:pt|pm)|steals?|stl|blocks?|blk|turnovers?|tov|to)";
+      const statPattern = "((?:points?|pts)\\s*\\+\\s*(?:rebounds?|reb)\\s*\\+\\s*(?:assists?|ast)|pra|(?:points?|pts)\\s*\\+\\s*(?:rebounds?|reb)|(?:points?|pts)\\s*\\+\\s*(?:assists?|ast)|(?:steals?|stl)\\s*\\+\\s*(?:blocks?|blk)|(?:blocks?|blk)\\s*\\+\\s*(?:steals?|stl)|rebounds?\\s*\\+\\s*assists?|reb\\s*\\+\\s*ast|points?|pts|rebounds?|reb|assists?|ast|field[ -]goals?[ -]attempted|fga|three[ -]pointers?[ -]attempted|3pa|two[ -]pointers?[ -](?:attempted|made)|2p[am]|three[ -]pointers?(?:[ -]made)?|3(?:pt|pm)|steals?|stl|blocks?|blk|turnovers?|tov|to)";
       const propPattern = new RegExp(`^(.+?)\\s*[-–—]\\s*${statPattern}\\s*$`, "i");
       const linePattern = /^(?:(over|under)\s*)?(\d+(?:\.\d+)?)\s*\+?(?:\s+[+-]\s?\d{2,5})?$/i;
       const oddsIn = (value) => value.match(/(?:^|[^\d.])([+-]\s?\d{2,5})\b/)?.[1]?.replace(/\s/g, "") || "";
@@ -9092,7 +9221,7 @@
       fields.player.maxLength = 100;
       fields.player.placeholder = "Player name";
       addInput("stat", "Stat category", "select", values.stat || "points", {
-        choices: [["points", "Points"], ["rebounds", "Rebounds"], ["assists", "Assists"], ["rebounds-assists", "Rebounds + Assists"], ["three-pointers", "3-pointers made"], ["three-pointers-attempted", "Three Pointers Attempted"], ["two-pointers-attempted", "Two Pointers Attempted"], ["two-pointers-made", "Two Pointers Made"], ["field-goals-attempted", "Field Goals Attempted"], ["steals", "Steals"], ["blocks", "Blocks"], ["turnovers", "Turnovers"]]
+        choices: [["points", "Points"], ["rebounds", "Rebounds"], ["assists", "Assists"], ["rebounds-assists", "Rebounds + Assists"], ["points-rebounds", "Points + Rebounds"], ["points-assists", "Points + Assists"], ["pra", "Points + Rebounds + Assists"], ["steals-blocks", "Steals + Blocks"], ["three-pointers", "3-pointers made"], ["three-pointers-attempted", "Three Pointers Attempted"], ["two-pointers-attempted", "Two Pointers Attempted"], ["two-pointers-made", "Two Pointers Made"], ["field-goals-attempted", "Field Goals Attempted"], ["steals", "Steals"], ["blocks", "Blocks"], ["turnovers", "Turnovers"]]
       });
       addInput("line", "Line", "number", values.line, { min: 0, max: 999, step: "any" });
       addInput("side", "Over / Under", "select", values.side || "over", {
@@ -9105,12 +9234,35 @@
       const side = leg.side === "under" ? "Under" : "Over";
       const stat = ({
         "rebounds-assists": "Rebounds + Assists",
+        "points-rebounds": "Points + Rebounds",
+        "points-assists": "Points + Assists",
+        pra: "Points + Rebounds + Assists",
+        "steals-blocks": "Steals + Blocks",
         "field-goals-attempted": "Field Goals Attempted",
         "three-pointers-attempted": "Three Pointers Attempted",
         "two-pointers-attempted": "Two Pointers Attempted",
         "two-pointers-made": "Two Pointers Made"
       })[leg.stat] || leg.stat || "points";
       return `${leg.player || "Player"} ${side} ${leg.line ?? "—"} ${stat}`;
+    }
+
+    // "Research this prop" link into the prop analyzer. getLeg is read on use, so it follows edits to the leg.
+    function betResearchLink(getLeg, { odds = () => null, newTab = false } = {}) {
+      const link = element("a", "bet-research-link", "Research this prop");
+      const update = () => {
+        const leg = getLeg() || {};
+        link.href = propResearchHref({ player: leg.player, market: leg.stat, line: Number.isFinite(Number(leg.line)) ? leg.line : "", side: leg.side, odds: odds() });
+        const supported = Boolean(propMarketFrom(leg.stat));
+        link.title = supported ? `Open ${leg.player || "this player"} in Prop Research` : "This stat isn’t in Prop Research; the analyzer will open on points.";
+      };
+      update();
+      for (const type of ["pointerdown", "focus", "click"]) link.addEventListener(type, update);
+      if (newTab) {
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.textContent = "Research this prop ↗";
+      }
+      return link;
     }
 
     function createBetImporter() {
@@ -9287,7 +9439,7 @@
               input.addEventListener("input", update);
               input.addEventListener("change", update);
             }
-            fieldset.append(result.container);
+            fieldset.append(result.container, betResearchLink(() => leg, { newTab: true }));
           } else {
             const pickField = element("label", "field");
             pickField.append(document.createTextNode("Pick"));
@@ -9416,7 +9568,7 @@
             makeField(index, "player", "Prop player", "text", { value: entry.prop?.player || "" }),
             makeField(index, "stat", "Prop stat", "select", {
               value: entry.prop?.stat || "",
-              choices: [["", "Choose stat"], ["points", "Points"], ["rebounds", "Rebounds"], ["assists", "Assists"], ["rebounds-assists", "Rebounds + Assists"], ["three-pointers", "3-pointers made"], ["three-pointers-attempted", "Three Pointers Attempted"], ["two-pointers-attempted", "Two Pointers Attempted"], ["two-pointers-made", "Two Pointers Made"], ["field-goals-attempted", "Field Goals Attempted"], ["steals", "Steals"], ["blocks", "Blocks"], ["turnovers", "Turnovers"]]
+              choices: [["", "Choose stat"], ["points", "Points"], ["rebounds", "Rebounds"], ["assists", "Assists"], ["rebounds-assists", "Rebounds + Assists"], ["points-rebounds", "Points + Rebounds"], ["points-assists", "Points + Assists"], ["pra", "Points + Rebounds + Assists"], ["steals-blocks", "Steals + Blocks"], ["three-pointers", "3-pointers made"], ["three-pointers-attempted", "Three Pointers Attempted"], ["two-pointers-attempted", "Two Pointers Attempted"], ["two-pointers-made", "Two Pointers Made"], ["field-goals-attempted", "Field Goals Attempted"], ["steals", "Steals"], ["blocks", "Blocks"], ["turnovers", "Turnovers"]]
             }),
             makeField(index, "line", "Prop line", "number", { value: entry.prop?.line ?? "", min: "0", max: "999", step: "any" }),
             makeField(index, "side", "Prop side", "select", {
@@ -9424,6 +9576,7 @@
               choices: [["", "Choose side"], ["over", "Over"], ["under", "Under"]]
             })
           );
+          if (entry.betType === "prop") card.append(betResearchLink(() => entry.prop, { odds: () => entry.odds, newTab: true }));
           if (entry.betType === "parlay") {
             card.append(renderImportedLegEditor(index, row));
             card.append(element("small", "bet-import-legs-help", "Review each recognized leg, change its type, or add and remove legs before importing."));
@@ -9902,12 +10055,16 @@
           details.append(element("span", "bet-item-legacy", "Add odds and stake to include this pick in performance stats."));
         }
         if (betType(entry) === "prop" && entry.prop) {
-          details.append(element("span", "", formatPropLeg(entry.prop)));
+          const propLine = element("span", "", formatPropLeg(entry.prop));
+          propLine.append(" ", betResearchLink(() => entry.prop, { odds: () => entry.odds }));
+          details.append(propLine);
         } else if (betType(entry) === "parlay" && Array.isArray(entry.legs)) {
           const legs = element("span", "bet-item-legs");
           entry.legs.forEach((leg, index) => {
             const summary = leg.type === "prop" ? formatPropLeg(leg) : leg.pick || "Pick";
-            legs.append(element("span", "bet-item-leg", `${index + 1}. ${summary}`));
+            const legLine = element("span", "bet-item-leg", `${index + 1}. ${summary}`);
+            if (leg.type === "prop") legLine.append(" ", betResearchLink(() => leg));
+            legs.append(legLine);
           });
           details.append(legs);
         }
@@ -12024,8 +12181,8 @@
     }
 
     const mediaLookupChannels = new Set(["movies", "anime"]);
-    const mediaPosterHosts = new Set(["s4.anilist.co", "upload.wikimedia.org", "thumb.wikimedia.org"]);
-    const mediaLinkHosts = new Set(["anilist.co", "en.wikipedia.org", "www.imdb.com"]);
+    const mediaPosterHosts = new Set(["s4.anilist.co", "upload.wikimedia.org", "thumb.wikimedia.org", "image.tmdb.org"]);
+    const mediaLinkHosts = new Set(["anilist.co", "en.wikipedia.org", "www.imdb.com", "www.themoviedb.org"]);
     const animeFormatLabels = { TV: "TV", TV_SHORT: "TV short", MOVIE: "Movie", SPECIAL: "Special", OVA: "OVA", ONA: "ONA", MUSIC: "Music" };
     const mediaLookupCache = new Map();
     let mediaLookupController;
@@ -12052,9 +12209,11 @@
     // Entries can arrive from cloud sync, so stored metadata is re-validated before every use.
     function cleanMediaMeta(meta, channelId) {
       if (!meta || typeof meta !== "object") return null;
-      const source = channelId === "anime" ? "anilist" : "wikidata";
+      // Movies: Wikidata (older entries) or TMDB (added from the movie database pages).
+      const source = channelId === "anime" ? "anilist" : meta.source === "tmdb" ? "tmdb" : "wikidata";
       if (meta.source !== source) return null;
       const id = cleanMediaText(meta.id, 20);
+      if (source === "tmdb" && !/^\d{1,9}$/.test(id)) return null;
       const title = cleanMediaText(meta.title, 140);
       if (!id || !title) return null;
       const cleaned = { source, id, title };
@@ -12399,6 +12558,7 @@
 
     function renderMediaDetails(entry, channel, meta, container) {
       const facts = mediaFacts(meta);
+      const tmdbId = channel.id === "movies" ? movieEntryTmdbId(entry) : null;
       const rating = boundedInteger(entry.rating, 1, 10);
       if (facts || rating) {
         const line = element("p", "media-facts", facts);
@@ -12438,6 +12598,11 @@
         }
         container.append(progress);
       }
+      if (tmdbId) {
+        const page = element("a", "media-db-link", "Movie page");
+        page.href = `#movies/movie/${tmdbId}`;
+        container.append(page);
+      }
       if (meta?.url || meta?.imdb) {
         const links = element("div", "media-links");
         const addLink = (text, href) => {
@@ -12447,7 +12612,7 @@
           link.rel = "noopener noreferrer";
           links.append(link);
         };
-        if (meta.url) addLink(meta.source === "anilist" ? "AniList ↗" : "Wikipedia ↗", meta.url);
+        if (meta.url) addLink(meta.source === "anilist" ? "AniList ↗" : meta.source === "tmdb" ? "TMDB ↗" : "Wikipedia ↗", meta.url);
         if (meta.imdb) addLink("IMDb ↗", `https://www.imdb.com/title/${meta.imdb}/`);
         container.append(links);
       }
@@ -12930,7 +13095,9 @@
       motorsports: ["motorsports.js"],
       wrapped: ["year-in-review.js"],
       idols: ["idols.js"],
-      nbaPlayers: ["nba-players.js"]
+      nbaPlayers: ["nba-players.js"],
+      props: ["prop-research.js"],
+      moviesDb: ["movies-db.js", "movies-discover.js", "movies-personal.js"]
     };
     const lazyReady = new Set();
     const lazyPending = new Map();
@@ -12968,6 +13135,24 @@
     function preloadLazy() {
       const idle = window.requestIdleCallback || ((callback) => setTimeout(callback, 1500));
       Object.keys(lazyScripts).forEach((key, index) => setTimeout(() => idle(() => loadLazy(key).catch(() => {})), 4000 + index * 800));
+    }
+
+    let lastMoviesRoute = "";
+    const bettingTabs = [["props", "Prop Research"], ["slate", "Today’s Slate"], ["watchlist", "Watchlist"], ["import", "Bet Import"], ["bets", "My Bets"], ["performance", "Performance"]];
+    function bettingTab() {
+      const match = /^betting\/([a-z]+)/.exec(location.hash.slice(1));
+      return match && bettingTabs.some(([id]) => id === match[1]) ? match[1] : "props";
+    }
+    function createBettingTabs(active) {
+      const nav = element("nav", "le-tabs betting-tabs");
+      nav.setAttribute("aria-label", "Betting sections");
+      for (const [id, label] of bettingTabs) {
+        const link = element("a", "", label);
+        link.href = `#betting/${id}`;
+        if (id === active) link.setAttribute("aria-current", "page");
+        nav.append(link);
+      }
+      return nav;
     }
 
     function renderChannel(channel, page = null) {
@@ -13588,8 +13773,35 @@
         view.replaceChildren(heading, description, withChannelNews("kpop", [dashboard]));
       } else if (channel.id === "sports" && scoreboard) {
         view.replaceChildren(heading, description, withChannelNews("sports", [createSportsHub(scoreboard, planner, resources)]));
+      } else if (channel.id === "movies") {
+        // Movies: Discover, Movies, People, Diary, Watchlist (the original list), Lists and Statistics (movies-db.js).
+        if (needsLazy("moviesDb", heading, description)) return;
+        const route = location.hash.slice(1) || "movies";
+        const tab = moviesTabFor(route);
+        if (route.split("?")[0] !== lastMoviesRoute) window.scrollTo({ top: 0 });
+        lastMoviesRoute = route.split("?")[0];
+        const top = [createMoviesNav(tab), createMovieSearch()];
+        if (tab === "watchlist") {
+          const content = [createMediaHub(channel.id, entries), createMovieMatcher(), planner];
+          view.replaceChildren(heading, description, ...top, withChannelNews(channel.id, [resources, withRedditSidebar(channel.id, content)]));
+        } else {
+          view.replaceChildren(heading, description, ...top, createMoviesView(route), ...(tab === "discover" ? [createChannelNews("movies")] : []));
+        }
+      } else if (isBetting) {
+        // Betting sub-tabs: research views first; the importer, saved bets and performance analytics keep their own tabs.
+        const tab = bettingTab();
+        const tabs = createBettingTabs(tab);
+        if (["props", "slate", "watchlist"].includes(tab)) {
+          if (needsLazy("props", heading, description, tabs)) return;
+          const research = tab === "props" ? createPropResearch(location.hash) : tab === "slate" ? createPropSlate() : createPropWatchlist(entries);
+          view.replaceChildren(heading, description, tabs, research);
+          return;
+        }
+        const content = tab === "import" ? [betImporter] : tab === "performance" ? [renderBetDashboard()] : [planner];
+        const withReddit = redditDefaults[channel.id] ? [withRedditSidebar(channel.id, content)] : content;
+        view.replaceChildren(heading, description, tabs, withChannelNews(channel.id, [resources, ...withReddit]));
       } else {
-        const content = [...(isBetting ? [betImporter, renderBetDashboard()] : []), ...(mediaLookupChannels.has(channel.id) ? [createMediaHub(channel.id, entries)] : []), ...(scoreboard ? [scoreboard] : []), planner];
+        const content = [...(mediaLookupChannels.has(channel.id) ? [createMediaHub(channel.id, entries)] : []), ...(scoreboard ? [scoreboard] : []), planner];
         const withReddit = redditDefaults[channel.id] ? [withRedditSidebar(channel.id, content)] : content;
         view.replaceChildren(heading, description, ...(["betting", "movies", "anime"].includes(channel.id) ? [withChannelNews(channel.id, [resources, ...withReddit])] : [resources, ...withReddit]));
       }
@@ -13674,6 +13886,8 @@
     creatorOnChange = scheduleCloudSync;
     liveOnChange = scheduleCloudSync;
     idolEditsOnChange = scheduleCloudSync;
+    propOnChange = scheduleCloudSync;
+    movieLibOnChange = scheduleCloudSync;
     window.addEventListener("hashchange", render);
     const masthead = document.querySelector(".masthead");
     new ResizeObserver(() => {

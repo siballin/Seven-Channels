@@ -105,7 +105,7 @@ function nbaDbTable(rows) {
   const table = element("table", "nba-db-table");
   const head = element("thead");
   const headRow = element("tr");
-  for (const label of ["Player", "Seasons", "Teams", "GP", "PPG", "RPG", "APG", "PTS"]) headRow.append(element("th", "", label));
+  for (const label of ["Player", "Seasons", "Teams", "GP", "PPG", "RPG", "APG", "PTS"]) headRow.append(element("th", label === "Teams" ? "nba-db-teams" : "", label));
   head.append(headRow);
   const body = element("tbody");
   for (const row of rows) {
@@ -410,14 +410,24 @@ async function nbaDbRecordsPage(container) {
       const card = element("div", "nba-db-record");
       card.append(element("h4", "", label));
       const ol = element("ol");
-      for (const item of list.slice(0, 10)) {
+      list.slice(0, 10).forEach((item, index) => {
+        // Rank · headshot · name (with season or "active" underneath) · value.
         const li = element("li");
+        const row = byId.get(item[0]);
         const link = element("a", "", item[1]);
         link.href = `#sports/players/${item[0]}`;
-        const extra = key === "season" ? ` ${item[2]} ${item[3]}` : byId.get(item[0])?.a ? " · active" : "";
-        li.append(link, element("small", "", extra), element("strong", "", nbaDbFormat(item[item.length - 1], digits)));
+        const who = element("span", "nba-db-record-who");
+        who.append(link);
+        const extra = key === "season" ? `${item[2]} ${item[3]}` : row?.a ? "active" : "";
+        if (extra) who.append(element("small", "", extra));
+        const photo = element("a", "nba-db-record-photo-link");
+        photo.href = link.href;
+        photo.setAttribute("aria-hidden", "true");
+        photo.tabIndex = -1;
+        photo.append(nbaDbHeadshot(item[0], Boolean(row?.h), item[1], "nba-db-record-photo"));
+        li.append(element("span", "nba-db-record-rank", String(index + 1)), photo, who, element("strong", "", nbaDbFormat(item[item.length - 1], digits)));
         ol.append(li);
-      }
+      });
       card.append(ol);
       grid.append(card);
     }
@@ -429,6 +439,8 @@ async function nbaDbRecordsPage(container) {
 }
 
 // ---------- compare ----------
+
+let nbaDbCompareStat = "pts"; // remembered while you switch players
 
 async function nbaDbComparePage(container, ids) {
   const index = await nbaDbIndex();
@@ -505,52 +517,98 @@ async function nbaDbComparePage(container, ids) {
   scroll.append(table);
   page.append(scroll);
 
-  // Points per game by season of career (1st season, 2nd season…), one line each.
+  // A stat (points per game by default) by season of career (1st season, 2nd season…), one line per player.
   if (players.length > 1) {
     const series = players.map((player) => player.seasons.filter((season) => season.team === "TOT" || !player.seasons.some((other) => other.year === season.year && other.team === "TOT")));
     const longest = Math.max(...series.map((list) => list.length));
     if (longest > 1) {
-      const width = window.innerWidth < 600 ? 380 : 900;
-      const height = 220;
-      const pad = { left: 34, right: 12, top: 14, bottom: 26 };
-      const max = Math.max(5, ...series.flat().map((season) => season.pts || 0));
-      const x = (index) => pad.left + (index / (longest - 1)) * (width - pad.left - pad.right);
-      const y = (value) => pad.top + (1 - value / max) * (height - pad.top - pad.bottom);
-      const ns = "http://www.w3.org/2000/svg";
-      const svg = document.createElementNS(ns, "svg");
-      svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
-      svg.setAttribute("class", "nba-db-chart");
-      svg.setAttribute("role", "img");
-      svg.setAttribute("aria-label", "Points per game by season of career");
-      for (const tick of [0, Math.round(max / 2), Math.round(max)]) {
-        const line = document.createElementNS(ns, "line");
-        line.setAttribute("x1", pad.left); line.setAttribute("x2", width - pad.right); line.setAttribute("y1", y(tick)); line.setAttribute("y2", y(tick));
-        line.setAttribute("class", "nba-db-grid");
-        const text = document.createElementNS(ns, "text");
-        text.setAttribute("x", pad.left - 6); text.setAttribute("y", y(tick) + 4); text.setAttribute("text-anchor", "end"); text.textContent = tick;
-        svg.append(line, text);
-      }
-      for (const index of [0, longest - 1]) {
-        const text = document.createElementNS(ns, "text");
-        text.setAttribute("x", x(index)); text.setAttribute("y", height - 6); text.setAttribute("text-anchor", index ? "end" : "start");
-        text.textContent = `Season ${index + 1}`;
-        svg.append(text);
-      }
-      series.forEach((list, position) => {
-        const path = document.createElementNS(ns, "polyline");
-        path.setAttribute("points", list.map((season, index) => `${x(index).toFixed(1)},${y(season.pts || 0).toFixed(1)}`).join(" "));
-        path.setAttribute("class", `nba-db-line series-${position}`);
-        svg.append(path);
-      });
+      const stats = [
+        ["pts", "Points per game", 1], ["reb", "Rebounds per game", 1], ["ast", "Assists per game", 1], ["stl", "Steals per game", 1],
+        ["blk", "Blocks per game", 1], ["min", "Minutes per game", 1], ["tov", "Turnovers per game", 1],
+        ["fg3pg", "3-pointers made per game", 1, (season) => (season.gp ? (season.fg3m || 0) / season.gp : null)],
+        ["fgp", "Field goal %", 1], ["fg3p", "3-point %", 1], ["ftp", "Free throw %", 1],
+        ["gp", "Games played", 0], ["tpts", "Total points", 0], ["treb", "Total rebounds", 0], ["tast", "Total assists", 0],
+      ];
       const figure = element("figure", "nba-db-chart-wrap");
+      const head = element("div", "nba-db-chart-head");
+      const title = element("h3");
+      const picker = element("select");
+      picker.setAttribute("aria-label", "Stat to compare");
+      for (const [key, label] of stats) {
+        const option = element("option", "", label);
+        option.value = key;
+        picker.append(option);
+      }
+      picker.value = stats.some(([key]) => key === nbaDbCompareStat) ? nbaDbCompareStat : "pts";
+      head.append(title, picker);
+      const chart = element("div");
       const legend = element("figcaption", "nba-db-legend");
       players.forEach((player, position) => {
         const item = element("span", `series-${position}`);
         item.append(element("i"), player.name);
         legend.append(item);
       });
-      figure.append(element("h3", "", "Points per game by season of career"), svg, legend);
+      const draw = () => {
+        nbaDbCompareStat = picker.value;
+        const [key, label, digits, compute] = stats.find(([name]) => name === picker.value);
+        const valueOf = (season) => {
+          const value = compute ? compute(season) : season[key];
+          return typeof value === "number" && Number.isFinite(value) ? value : null;
+        };
+        title.textContent = `${label} by season of career`;
+        const width = window.innerWidth < 600 ? 380 : 900;
+        const height = 220;
+        const pad = { left: 44, right: 12, top: 14, bottom: 26 };
+        const values = series.flat().map(valueOf).filter((value) => value != null);
+        const top = Math.max(digits ? 1 : 5, ...values);
+        const max = top > 100 ? Math.ceil(top / 100) * 100 : top > 10 ? Math.ceil(top / 5) * 5 : Math.ceil(top * 2) / 2;
+        const x = (index) => pad.left + (index / (longest - 1)) * (width - pad.left - pad.right);
+        const y = (value) => pad.top + (1 - value / max) * (height - pad.top - pad.bottom);
+        const format = (value) => (digits ? value.toFixed(digits) : Math.round(value).toLocaleString());
+        const ns = "http://www.w3.org/2000/svg";
+        const svg = document.createElementNS(ns, "svg");
+        svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+        svg.setAttribute("class", "nba-db-chart");
+        svg.setAttribute("role", "img");
+        svg.setAttribute("aria-label", title.textContent);
+        for (const tick of [0, max / 2, max]) {
+          const line = document.createElementNS(ns, "line");
+          line.setAttribute("x1", pad.left); line.setAttribute("x2", width - pad.right); line.setAttribute("y1", y(tick)); line.setAttribute("y2", y(tick));
+          line.setAttribute("class", "nba-db-grid");
+          const text = document.createElementNS(ns, "text");
+          text.setAttribute("x", pad.left - 6); text.setAttribute("y", y(tick) + 4); text.setAttribute("text-anchor", "end");
+          text.textContent = Number.isInteger(tick) ? tick.toLocaleString() : tick.toFixed(1);
+          svg.append(line, text);
+        }
+        for (const index of [0, longest - 1]) {
+          const text = document.createElementNS(ns, "text");
+          text.setAttribute("x", x(index)); text.setAttribute("y", height - 6); text.setAttribute("text-anchor", index ? "end" : "start");
+          text.textContent = `Season ${index + 1}`;
+          svg.append(text);
+        }
+        series.forEach((list, position) => {
+          const points = list.map((season, index) => ({ season, index, value: valueOf(season) })).filter((point) => point.value != null);
+          const path = document.createElementNS(ns, "polyline");
+          path.setAttribute("points", points.map((point) => `${x(point.index).toFixed(1)},${y(point.value).toFixed(1)}`).join(" "));
+          path.setAttribute("class", `nba-db-line series-${position}`);
+          svg.append(path);
+          // A dot per season with its value on hover.
+          for (const point of points) {
+            const dot = document.createElementNS(ns, "circle");
+            dot.setAttribute("cx", x(point.index).toFixed(1)); dot.setAttribute("cy", y(point.value).toFixed(1)); dot.setAttribute("r", "3.5");
+            dot.setAttribute("class", `nba-db-dot series-${position}`);
+            const tip = document.createElementNS(ns, "title");
+            tip.textContent = `${players[position].name}, ${point.season.season || point.season.year} (season ${point.index + 1}): ${format(point.value)}`;
+            dot.append(tip);
+            svg.append(dot);
+          }
+        });
+        chart.replaceChildren(svg);
+      };
+      picker.addEventListener("change", draw);
+      figure.append(head, chart, legend);
       page.append(figure);
+      draw();
     }
   }
   page.append(nbaDbCredit());

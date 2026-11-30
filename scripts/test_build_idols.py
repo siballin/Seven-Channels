@@ -77,9 +77,15 @@ def fetcher(url, params):
         wiki = {
             "Karina (aespa)": "{{Infobox\n| birth_date = {{Birth date and age|2000|4|11}}\n}}\n== Trivia ==\n* Her MBTI was INFP.<ref>x ENTJ</ref> She later said it is now ENFP.\n",
             "Giselle (aespa)": "{{Infobox\n| birth_date = {{Birth date and age|1999|1|1}}\n}}\n* Her MBTI is ISTP.\n",
+            "aespa": "{{Infobox group\n| name = aespa\n}}\n",
         }
+        photos = {"Karina (aespa)": "https://static.wikia.nocookie.net/kpop/images/k/karina.jpg/revision/latest/scale-to-width-down/500",
+                  "Giselle (aespa)": "https://static.wikia.nocookie.net/kpop/images/g/giselle.jpg/revision/latest/scale-to-width-down/500",  # birth date differs: not used
+                  "aespa": "https://static.wikia.nocookie.net/kpop/images/a/aespa.jpg/revision/latest/scale-to-width-down/500"}
+        assert "pageimages" in params["prop"], params
         titles = params["titles"].split("|")
-        return {"query": {"pages": [{"title": title, "revisions": [{"slots": {"main": {"content": wiki[title]}}}]} for title in titles if title in wiki]}}
+        return {"query": {"pages": [{"title": title, "revisions": [{"slots": {"main": {"content": wiki[title]}}}], **({"thumbnail": {"source": photos[title]}} if title in photos else {})}
+                                    for title in titles if title in wiki]}}
     if url == build_idols.COMMONS_API:
         return {"query": {"pages": [{"title": f"File:{name}", "imageinfo": [{
             "thumburl": f"https://thumb.wikimedia.org/thumb/{name}?utm_source=commons.wikimedia.org&utm_campaign=imageinfo", "descriptionurl": f"https://commons.wikimedia.org/wiki/File:{name}",
@@ -115,11 +121,17 @@ def main():
     assert [agency["name"] for agency in aespa["agencies"]] == ["SM Entertainment", "Capitol Records"], aespa["agencies"]
     assert aespa["agencies"][0]["korean"] and not aespa["agencies"][1]["korean"]
     assert people["Q11"]["name"] == "Giselle", people["Q11"]["name"]  # multilingual label, invisible mark removed
-    # Deezer's current artist photo first; Commons when Deezer has only its placeholder (thumb.wikimedia.org, no tracking).
-    assert aespa["photo"] == {"url": "https://cdn-images.dzcdn.net/images/artist/c963d7469a999feb764ad6f16c31dd74/500x500-000000-80-0-0.jpg", "page": "https://www.deezer.com/artist/13283063",
-                              "author": "Deezer", "license": "", "source": "Deezer"}, aespa["photo"]
-    assert people["Q10"]["photo"]["url"] == "https://thumb.wikimedia.org/thumb/Karina 2024.jpg", people["Q10"]["photo"]
-    assert people["Q10"]["photo"]["author"] == "Photographer" and people["Q10"]["photo"]["license"] == "CC BY 4.0"
+    # Kpop Wiki's page photo first (idols only when the page's birth date matches), then Deezer, then Commons.
+    assert aespa["photo"] == {"url": "https://static.wikia.nocookie.net/kpop/images/a/aespa.jpg/revision/latest/scale-to-width-down/500", "page": "https://kpop.fandom.com/wiki/aespa",
+                              "author": "Kpop Wiki", "license": "", "source": "Kpop Wiki"}, aespa["photo"]
+    assert people["Q10"]["photo"]["source"] == "Kpop Wiki" and people["Q10"]["photo"]["page"] == "https://kpop.fandom.com/wiki/Karina_%28aespa%29", people["Q10"]["photo"]
+    assert (people["Q11"].get("photo") or {}).get("source") != "Kpop Wiki", people["Q11"].get("photo")  # Giselle's page has another birth date
+    assert people["Q10"]["mbti"] == "ENFP"  # MBTI still read from the same page
+    deezer = build_idols.deezer_pictures(["13283063", "999"], fetcher, log=lambda *_: None)
+    assert deezer == {"13283063": {"url": "https://cdn-images.dzcdn.net/images/artist/c963d7469a999feb764ad6f16c31dd74/500x500-000000-80-0-0.jpg", "page": "https://www.deezer.com/artist/13283063",
+                                   "author": "Deezer", "license": "", "source": "Deezer"}}, deezer  # Deezer's placeholder (no image hash) is skipped
+    commons = build_idols.commons_images(["Karina 2024.jpg"], fetcher)["Karina 2024.jpg"]
+    assert commons["url"] == "https://thumb.wikimedia.org/thumb/Karina 2024.jpg" and commons["author"] == "Photographer" and commons["license"] == "CC BY 4.0", commons
     # A photo override (e.g. a comeback concept photo) with its credit and source post.
     record = build_idols.apply_override({"id": "Q10", "name": "Karina", "photo": people["Q10"]["photo"]}, {"people": {"Karina": {
         "photo": "https://pbs.twimg.com/media/concept.jpg", "photoCredit": "SM Entertainment", "photoSource": "https://x.com/aespa_official/status/1"}}, "groups": {}}, "people")
@@ -153,7 +165,7 @@ def main():
         index = json.loads((Path(folder) / "index.json").read_text())
         assert {row["id"] for row in index["groups"]} == {"Q1", "Q2", "Q3"}
         karina_row = next(row for row in index["people"] if row["id"] == "Q10")
-        assert karina_row["g"] == ["Q1"] and karina_row["k"] == "카리나" and karina_row["p"].startswith("https://thumb.wikimedia.org/")
+        assert karina_row["g"] == ["Q1"] and karina_row["k"] == "카리나" and karina_row["p"].startswith("https://static.wikia.nocookie.net/")
         shard = json.loads((Path(folder) / "people" / f"{10 % 64:02d}.json").read_text())
         assert shard["people"]["Q10"]["name"] == "Karina"
         assert len(list((Path(folder) / "people").glob("*.json"))) == 64
