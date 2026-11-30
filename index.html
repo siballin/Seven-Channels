@@ -6526,8 +6526,8 @@
         newsLoading.setAttribute("aria-label", "Loading sports news");
         standingBody.replaceChildren(standingsLoading);
         newsBody.replaceChildren(newsLoading);
-        // The NFL comes with divisions (level=3): each conference holds its four divisions.
-        const withDivisions = sport === "nfl";
+        // The NFL, MLB and NHL come with divisions (level=3): each conference or league holds its divisions.
+        const withDivisions = ["nfl", "mlb", "nhl"].includes(sport);
         const standingsTask = fetchWidget(`https://site.api.espn.com/apis/v2/sports/${path}/standings${withDivisions ? "?level=3" : ""}`).then((data) => {
           if (requestId !== widgetRequestId || signal.aborted) return;
           const hasEntries = (group) => Array.isArray(group?.standings?.entries) && group.standings.entries.length > 0;
