@@ -1,4 +1,4 @@
-name: Temp - probe ESPN leaders and box scores
+name: Temp - probe ESPN soccer leaders
 on:
   push:
     branches: [claude/dazzling-hamilton-4jcfnt]
@@ -13,37 +13,27 @@ jobs:
       - name: Probe
         run: |
           mkdir -p probe
-          for p in basketball/nba football/nfl baseball/mlb hockey/nhl football/college-football basketball/mens-college-basketball soccer/eng.1 soccer/esp.1 soccer/usa.1; do
-            f=$(echo $p | tr '/.' '__')
-            curl -s -m 30 "https://site.web.api.espn.com/apis/site/v3/sports/$p/leaders?limit=5" -o probe/v3-$f.json
-            echo "$p v3: $(wc -c < probe/v3-$f.json) bytes $(head -c 200 probe/v3-$f.json)"
+          for l in eng.1 usa.1; do
+            curl -s -m 30 "https://site.api.espn.com/apis/site/v2/sports/soccer/$l/statistics" -o probe/soccer-stats-$l.json
+            echo "$l stats: $(wc -c < probe/soccer-stats-$l.json) $(head -c 300 probe/soccer-stats-$l.json)"
+            curl -s -m 30 "https://site.web.api.espn.com/apis/site/v3/sports/soccer/$l/leaders" -o /dev/null -w "$l v3 %{http_code}\n"
           done
-          curl -s -m 30 "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/24/schedule" -o probe/sched.json
-          EVENT=$(python3 -c "import json;d=json.load(open('probe/sched.json'));print([e['id'] for e in d['events'] if e['competitions'][0]['status']['type']['state']=='post'][-1])")
-          echo "event $EVENT"
-          curl -s -m 30 "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=$EVENT" -o probe/summary-full.json
           python3 - <<'PY'
           import json
-          d=json.load(open('probe/summary-full.json'))
-          teams=d.get('boxscore',{}).get('teams',[])
-          out={'teams':[{'team':t.get('team',{}).get('id'),'homeAway':t.get('homeAway'),'statistics':t.get('statistics')} for t in teams]}
-          json.dump(out,open('probe/summary-box.json','w'),indent=1)
-          print(json.dumps(out)[:1500])
+          for l in ['eng.1','usa.1']:
+              try: d=json.load(open(f'probe/soccer-stats-{l}.json'))
+              except Exception as e: print(l,'not json'); continue
+              print(l, list(d))
+              stats=d.get('stats') or []
+              for s in stats[:4]:
+                  ls=s.get('leaders') or []
+                  print(' ', s.get('name'), s.get('displayName'), len(ls))
+                  if ls:
+                      x=dict(ls[0]); a=x.pop('athlete',{}) or {}
+                      print('   leader', {k:v for k,v in x.items() if k!='links'}, {k:a.get(k) for k in ('displayName','headshot','team','position')})
           PY
-          python3 - <<'PY'
-          import json,glob
-          for f in sorted(glob.glob('probe/v3-*.json')):
-              try: d=json.load(open(f))
-              except Exception as e: print(f,'not json'); continue
-              cats=(d.get('leaders') or {}).get('categories') or d.get('categories') or []
-              print(f, list(d)[:6], len(cats), [ (c.get('name'),c.get('displayName')) for c in cats][:12])
-              if cats:
-                  l=(cats[0].get('leaders') or [{}])[0]
-                  print('  first leader keys', list(l), json.dumps(l)[:600])
-          PY
-          rm -f probe/summary-full.json
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add probe && git commit -m "Temp: ESPN probe output" && git pull --rebase -q && git push
+          git add probe && git commit -m "Temp: ESPN soccer probe" && git pull --rebase -q && git push
