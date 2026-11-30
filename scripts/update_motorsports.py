@@ -6,6 +6,8 @@ Sources
   driver and constructor standings.
 - NASCAR: NASCAR's public feeds (cf.nascar.com): Cup, O'Reilly Auto Parts and Truck schedules with session
   times, full results (start, laps led, status, points, stage winners) and points standings.
+- MotoGP: the championship's own results API (api.motogp.pulselive.com): MotoGP, Moto2 and Moto3 calendars,
+  race, sprint and qualifying classifications, and rider standings.
 - IMSA and WEC: the season articles on English Wikipedia (CC BY-SA 4.0): calendar, class winners per round and
   class drivers' standings. Al Kamel's timing sites don't offer a usable index for either series.
 
@@ -34,6 +36,7 @@ OUT = ROOT / "data" / "motorsports"
 USER_AGENT = "SevenChannels/1.0 (personal static site; motorsports channel)"
 JOLPICA = "https://api.jolpi.ca/ergast/f1"
 NASCAR = "https://cf.nascar.com/cacher"
+MOTOGP = "https://api.motogp.pulselive.com/motogp/v1/results"
 WIKIPEDIA = "https://en.wikipedia.org/w/api.php"
 NASCAR_SERIES = {1: "Cup Series", 2: "O'Reilly Auto Parts Series", 3: "Truck Series"}
 
@@ -103,12 +106,24 @@ def f1_row(item):
             "points": float(item.get("points") or 0), "fastest": (item.get("FastestLap") or {}).get("rank") == "1"}
 
 
+def f1_quali_row(item):
+    driver = item.get("Driver", {})
+    return {"pos": int(item["position"]) if str(item.get("position", "")).isdigit() else None, "number": item.get("number", ""),
+            "driver": f"{driver.get('givenName', '')} {driver.get('familyName', '')}".strip(), "cc": country_code(driver.get("nationality")),
+            "team": item.get("Constructor", {}).get("name", ""), "q1": item.get("Q1", ""), "q2": item.get("Q2", ""), "q3": item.get("Q3", "")}
+
+
 def build_f1(year, fetcher=None):
     schedule = fetch_json(f"{JOLPICA}/{year}.json", None, fetcher)["MRData"]["RaceTable"]["Races"]
     if not schedule:
         raise RuntimeError(f"No F1 calendar for {year}")
     results = jolpica_pages(f"{year}/results", "Results", fetcher)
     sprints = jolpica_pages(f"{year}/sprint", "SprintResults", fetcher)
+    try:
+        qualifying = jolpica_pages(f"{year}/qualifying", "QualifyingResults", fetcher)
+    except Exception as error:  # optional: race results still build
+        print(f"  F1 qualifying: {error}", file=sys.stderr)
+        qualifying = {}
     drivers = fetch_json(f"{JOLPICA}/{year}/driverstandings.json", None, fetcher)["MRData"]["StandingsTable"]["StandingsLists"]
     teams = fetch_json(f"{JOLPICA}/{year}/constructorstandings.json", None, fetcher)["MRData"]["StandingsTable"]["StandingsLists"]
     rounds = []
@@ -122,6 +137,7 @@ def build_f1(year, fetcher=None):
             "location": ", ".join(part for part in [location.get("locality"), location.get("country")] if part),
             "start": sessions[-1]["start"], "sessions": sorted(sessions, key=lambda item: item["start"]), "wiki": race.get("url", ""),
             "results": [f1_row(item) for item in done], "sprint": [f1_row(item) for item in sprints.get(race["round"], {}).get("SprintResults", [])],
+            "qualifying": [f1_quali_row(item) for item in qualifying.get(race["round"], {}).get("QualifyingResults", [])],
         })
     standing = drivers[0] if drivers else {}
     team_standing = teams[0] if teams else {}
@@ -151,6 +167,124 @@ def build_f1(year, fetcher=None):
                                                 "points": float(row.get("points") or 0), "wins": int(row.get("wins") or 0)} for row in team_standing.get("ConstructorStandings", [])]},
         ],
     }
+
+
+# ---------- MotoGP ----------
+
+MOTOGP_CLASSES = [("MotoGP", "motogp"), ("Moto2", "moto2"), ("Moto3", "moto3")]
+
+
+def motogp_title(text):
+    """'GRAND PRIX OF THAILAND ' -> 'Grand Prix of Thailand'."""
+    words = (text or "").strip().lower().split()
+    small = {"of", "the", "de", "del", "and"}
+    return " ".join(word if index and word in small else word[:1].upper() + word[1:] for index, word in enumerate(words))
+
+
+def motogp_row(item, kind):
+    rider = item.get("rider") or {}
+    gap = item.get("gap") or {}
+    pos = item.get("position")
+    row = {"pos": pos if isinstance(pos, int) else None, "number": str(rider.get("number") or ""), "driver": rider.get("full_name", ""),
+           "cc": ((rider.get("country") or {}).get("iso") or "").lower(), "team": (item.get("team") or {}).get("name", ""),
+           "make": (item.get("constructor") or {}).get("name", "")}
+    if kind == "race":
+        first = str(gap.get("first") or "")
+        row.update({"laps": item.get("total_laps"), "points": float(item.get("points") or 0), "status": item.get("status", ""),
+                    "time": item.get("time") if row["pos"] == 1 else (f"+{first}" if first and first not in ("0.000", "0") else (item.get("status") or ""))})
+        if row["pos"] is None:
+            row["time"] = "DNF" if item.get("status") == "OUTSTND" else item.get("status", "")
+    else:
+        row.update({"best": (item.get("best_lap") or {}).get("time", ""), "gap": "" if str(gap.get("first")) in ("0.000", "", "None") else f"+{gap.get('first')}",
+                    "laps": item.get("total_laps")})
+    return row
+
+
+def build_motogp(year, fetcher=None, previous=None):
+    seasons = fetch_json(f"{MOTOGP}/seasons", None, fetcher)
+    season = next((item for item in seasons if item.get("year") == year), None) or next((item for item in seasons if item.get("current")), None)
+    if not season:
+        raise RuntimeError(f"No MotoGP season for {year}")
+    categories = fetch_json(f"{MOTOGP}/categories", {"seasonUuid": season["id"]}, fetcher)
+    events = [event for event in fetch_json(f"{MOTOGP}/events", {"seasonUuid": season["id"]}, fetcher) if not event.get("test")]
+    events.sort(key=lambda event: event.get("date_start") or "")
+    kept = {}
+    for group in (previous or {}).get("series", []):
+        for entry in group.get("rounds", []):
+            if entry.get("results"):
+                kept[(group["id"], entry.get("eventId"))] = entry
+    out = []
+    for label, key in MOTOGP_CLASSES:
+        category = next((item for item in categories if item.get("name", "").startswith(label) and not item.get("name", "").startswith(f"{label}E")), None)
+        if not category:
+            continue
+        rounds = []
+        for number, event in enumerate(events, 1):
+            circuit = event.get("circuit") or {}
+            entry = {"round": number, "eventId": event["id"], "name": motogp_title(event.get("name")), "circuit": circuit.get("name", ""),
+                     "location": ", ".join(part for part in [circuit.get("place"), (event.get("country") or {}).get("name")] if part),
+                     "start": event.get("date_end") or event.get("date_start") or "", "sessions": [], "results": [], "sprint": [], "qualifying": []}
+            old = kept.get((key, event["id"]))
+            if old and event.get("status") == "FINISHED":
+                rounds.append({**old, "round": number})
+                continue
+            if event.get("status") in ("FINISHED", "CURRENT"):
+                try:
+                    sessions = fetch_json(f"{MOTOGP}/sessions", {"eventUuid": event["id"], "categoryUuid": category["id"]}, fetcher)
+                except Exception as error:
+                    print(f"  MotoGP {label} {event.get('short_name')}: {error}", file=sys.stderr)
+                    sessions = []
+                names = {"FP": "Practice", "PR": "Practice", "Q": "Qualifying", "SPR": "Sprint", "WUP": "Warm up", "RAC": "Race"}
+                entry["sessions"] = [{"name": " ".join(part for part in [names.get(item.get("type"), item.get("type") or ""), str(item.get("number") or "")] if part),
+                                      "start": item.get("date", "")} for item in sessions if item.get("date")]
+                for item in sessions:
+                    if item.get("status") != "FINISHED" or item.get("type") not in ("RAC", "SPR", "Q"):
+                        continue
+                    try:
+                        rows = fetch_json(f"{MOTOGP}/session/{item['id']}/classification", {"test": "false"}, fetcher).get("classification") or []
+                    except Exception as error:
+                        print(f"  MotoGP {label} {event.get('short_name')} {item.get('type')}: {error}", file=sys.stderr)
+                        continue
+                    if item["type"] == "RAC":
+                        entry["results"] = [motogp_row(row, "race") for row in rows]
+                    elif item["type"] == "SPR":
+                        entry["sprint"] = [motogp_row(row, "race") for row in rows]
+                    else:
+                        entry["qualifying"].append({"name": f"Q{item.get('number') or ''}", "rows": [motogp_row(row, "quali") for row in rows]})
+                    if not fetcher:
+                        time.sleep(0.25)
+                entry["qualifying"].sort(key=lambda part: part["name"], reverse=True)
+            else:
+                entry["sessions"] = [{"name": "Race weekend", "start": event.get("date_start", "")}]
+            rounds.append(entry)
+        try:
+            standing = fetch_json(f"{MOTOGP}/standings", {"seasonUuid": season["id"], "categoryUuid": category["id"]}, fetcher).get("classification") or []
+        except Exception as error:
+            print(f"  MotoGP {label} standings: {error}", file=sys.stderr)
+            standing = []
+        riders = [{"pos": row.get("position"), "name": (row.get("rider") or {}).get("full_name", ""),
+                   "cc": (((row.get("rider") or {}).get("country") or {}).get("iso") or "").lower(), "team": (row.get("team") or {}).get("name", ""),
+                   "points": float(row.get("points") or 0), "wins": int(row.get("race_wins") or 0), "podiums": int(row.get("podiums") or 0)} for row in standing]
+        teams = {}
+        for row in riders:
+            if row["team"]:
+                team = teams.setdefault(row["team"], {"name": row["team"], "points": 0.0, "wins": 0})
+                team["points"] += row["points"]
+                team["wins"] += row["wins"]
+        team_rows = sorted(teams.values(), key=lambda item: -item["points"])
+        for index, row in enumerate(team_rows, 1):
+            row["pos"] = index
+        out.append({"id": key, "name": label, "rounds": rounds,
+                    "standings": [{"title": "Riders", "rows": riders}, {"title": "Teams", "rows": team_rows}]})
+        if not fetcher:
+            time.sleep(0.3)
+    if not out:
+        raise RuntimeError("No MotoGP classes found")
+    names = {row["driver"] for group in out for entry in group["rounds"] for row in entry["results"] if row.get("driver")}
+    names |= {row["name"] for group in out for table in group["standings"][:1] for row in table["rows"] if row.get("name")}
+    return {"id": "motogp", "name": "MotoGP", "season": season.get("year", year), "complete": all(entry["results"] for entry in out[0]["rounds"]),
+            "source": {"name": "MotoGP results", "url": "https://www.motogp.com/en/world-standing"}, "series": out,
+            "driverArticles": {name: name for name in sorted(names)}}
 
 
 # ---------- NASCAR ----------
@@ -842,6 +976,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     built = []
     for key, builder in [("f1", lambda: build_f1(args.year)), ("nascar", lambda: build_nascar(args.year, previous=load_previous("nascar"))),
+                         ("motogp", lambda: build_motogp(args.year, previous=load_previous("motogp"))),
                          ("imsa", lambda: build_imsa(args.year)), ("wec", lambda: build_wec(args.year))]:
         try:
             data = builder()

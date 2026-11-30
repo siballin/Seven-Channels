@@ -275,6 +275,49 @@ def main():
     assert heads["William Byron"]["url"] == "https://thumb.wikimedia.org/b.jpg", heads["William Byron"]
     assert heads["Lando Norris"]["url"] == "https://thumb.wikimedia.org/n.jpg" and heads["John Smith"]["url"] == "" and heads["Max Verstappen"]["url"] == "", heads
     assert ms.build_f1(2026, fetcher)["driverArticles"] == {} or True
+    # F1 qualifying rows (Q1–Q3 times)
+    assert ms.f1_quali_row({"position": "1", "number": "63", "Driver": {"givenName": "George", "familyName": "Russell", "nationality": "British"},
+                            "Constructor": {"name": "Mercedes"}, "Q1": "1:16.2", "Q2": "1:15.9", "Q3": "1:15.1"}) == {
+        "pos": 1, "number": "63", "driver": "George Russell", "cc": "gb", "team": "Mercedes", "q1": "1:16.2", "q2": "1:15.9", "q3": "1:15.1"}
+    # MotoGP: classes, race/sprint/qualifying classifications, standings with team totals; tests skipped
+    rider = lambda name, cc, number: {"full_name": name, "country": {"iso": cc}, "number": number}
+    def moto(url, params):
+        if url.endswith("/seasons"):
+            return [{"id": "S26", "year": 2026, "current": True}]
+        if url.endswith("/categories"):
+            return [{"id": "C1", "name": "MotoGP\u2122"}, {"id": "C2", "name": "Moto2\u2122"}]
+        if url.endswith("/events"):
+            return [{"id": "E0", "test": True, "name": "BARCELONA TEST", "date_start": "2026-01-01", "status": "FINISHED"},
+                    {"id": "E1", "name": "GRAND PRIX OF THAILAND ", "short_name": "THA", "date_start": "2026-02-27", "date_end": "2026-03-01", "status": "FINISHED",
+                     "circuit": {"name": "Chang International Circuit", "place": "Buriram"}, "country": {"name": "Thailand"}},
+                    {"id": "E2", "name": "GRAND PRIX OF BRAZIL", "short_name": "BRA", "date_start": "2026-03-20", "status": "NOT-STARTED", "circuit": {"name": "Goiânia"}, "country": {"name": "Brazil"}}]
+        if url.endswith("/sessions"):
+            assert params["eventUuid"] == "E1"
+            return [{"id": f"{params['categoryUuid']}-Q2", "type": "Q", "number": 2, "status": "FINISHED", "date": "2026-02-28T10:50:00+00:00"},
+                    {"id": f"{params['categoryUuid']}-RAC", "type": "RAC", "status": "FINISHED", "date": "2026-03-01T08:00:00+00:00"}]
+        if "/classification" in url:
+            if url.endswith("-RAC/classification"):
+                return {"classification": [{"position": 1, "rider": rider("Raul Fernandez", "ES", 25), "team": {"name": "Trackhouse"}, "constructor": {"name": "Aprilia"},
+                                            "total_laps": 27, "time": "40:46.900", "points": 25, "gap": {"first": "0.000"}, "status": "INSTND"},
+                                           {"position": 2, "rider": rider("Marc Marquez", "ES", 93), "team": {"name": "Ducati Lenovo Team"}, "constructor": {"name": "Ducati"},
+                                            "total_laps": 27, "points": 20, "gap": {"first": "1.204"}, "status": "INSTND"},
+                                           {"position": None, "rider": rider("Joan Mir", "ES", 36), "team": {"name": "Honda HRC"}, "total_laps": 3, "points": 0, "gap": {}, "status": "OUTSTND"}]}
+            return {"classification": [{"position": 1, "rider": rider("Marco Bezzecchi", "IT", 72), "team": {"name": "Aprilia Racing"}, "best_lap": {"time": "01:27.844"}, "gap": {"first": "0.000"}}]}
+        if url.endswith("/standings"):
+            return {"classification": [{"position": 1, "rider": rider("Marc Marquez", "ES", 93), "team": {"name": "Ducati Lenovo Team"}, "points": 459, "race_wins": 7, "podiums": 9},
+                                       {"position": 2, "rider": rider("Pecco Bagnaia", "IT", 63), "team": {"name": "Ducati Lenovo Team"}, "points": 300, "race_wins": 2, "podiums": 6}]}
+        raise AssertionError(url)
+    motogp = ms.build_motogp(2026, moto)
+    assert [group["id"] for group in motogp["series"]] == ["motogp", "moto2"], motogp["series"]
+    rounds = motogp["series"][0]["rounds"]
+    assert [entry["name"] for entry in rounds] == ["Grand Prix of Thailand", "Grand Prix of Brazil"], rounds  # the test is left out
+    race = rounds[0]["results"]
+    assert race[0]["time"] == "40:46.900" and race[1]["time"] == "+1.204" and race[2]["pos"] is None and race[2]["time"] == "DNF", race
+    assert rounds[0]["qualifying"][0]["name"] == "Q2" and rounds[0]["qualifying"][0]["rows"][0]["best"] == "01:27.844", rounds[0]["qualifying"]
+    assert rounds[1]["results"] == [] and rounds[1]["sessions"][0]["name"] == "Race weekend"
+    standings = motogp["series"][0]["standings"]
+    assert standings[0]["rows"][0]["name"] == "Marc Marquez" and standings[0]["rows"][0]["cc"] == "es"
+    assert standings[1]["rows"] == [{"name": "Ducati Lenovo Team", "points": 759.0, "wins": 9, "pos": 1}], standings[1]
     print("update_motorsports tests passed")
 
 
