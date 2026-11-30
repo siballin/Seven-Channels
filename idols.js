@@ -113,9 +113,9 @@ function idolsPhotoCredit(photo) {
   const page = idolsSafeUrl(photo.page);
   let text;
   let title;
-  if (photo.source === "Deezer") {
-    text = "Deezer";
-    title = "Artist photo on Deezer";
+  if (photo.source === "Deezer" || photo.source === "Kpop Wiki") {
+    text = photo.source;
+    title = photo.source === "Deezer" ? "Artist photo on Deezer" : "Photo from the Kpop Wiki page";
   } else if (photo.source === "yours" || photo.source === "override") {
     text = photo.author || (page ? new URL(page).hostname.replace(/^www\./, "") : "official post");
     title = photo.source === "yours" ? "Your photo (saved to your account)" : "Official photo";
@@ -807,7 +807,7 @@ function idolsDirectoryPage(container, index) {
     page.append(box);
   }
   const credit = element("p", "idol-muted idol-credit");
-  credit.textContent = "Facts from Wikidata (CC0), bios from Wikipedia (CC BY-SA 4.0), photos from Deezer, official posts and Wikimedia Commons, positions and MBTI from Namu Wiki (CC BY-NC-SA 2.0 KR) and Kpop Wiki (CC BY-SA), each credited on the profile. Positions and MBTI are fan-edited and can be out of date; fix anything on its profile.";
+  credit.textContent = "Facts from Wikidata (CC0), bios from Wikipedia (CC BY-SA 4.0), photos from Kpop Wiki, Deezer, official posts and Wikimedia Commons, positions and MBTI from Namu Wiki (CC BY-NC-SA 2.0 KR) and Kpop Wiki (CC BY-SA), each credited on the profile. Positions and MBTI are fan-edited and can be out of date; fix anything on its profile.";
   page.append(credit);
   container.replaceChildren(page);
 }

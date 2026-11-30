@@ -8,6 +8,9 @@ Sources
 - English Wikipedia (CC BY-SA 4.0): the first paragraph of each article, credited on the page.
 - Deezer: the artist's current photo (usually their latest promo shot) for groups and soloists whose Wikidata
   profile has a Deezer artist id (P2722); credited and linked to Deezer.
+- Kpop Wiki (kpop.fandom.com): the page photo, usually the latest comeback profile shot, for idols (matched by
+  birth date, like the MBTI) and groups; credited and linked to the page. Fan-uploaded official photos, used as the
+  first choice after your own.
 - Wikimedia Commons: a photo when the profile has one (P18), with its author and license, for everyone else.
 - data/idols/overrides.json (yours): positions, fandom names, MBTI and anything else, by Wikidata id or by
   name. Overrides win over the sources.
@@ -382,10 +385,11 @@ def overrides_hash():
 # ---------- Kpop Wiki (MBTI from trivia) and Namu Wiki imports ----------
 
 def kpopwiki_pages(titles, fetcher=None):
-    """{requested title: (page title, wikitext)}, 50 titles a request, following redirects."""
+    """{requested title: (page title, wikitext, photo url)}, 50 titles a request, following redirects."""
     out = {}
     for batch in chunks(sorted(set(titles)), 50):
-        data = fetch_json(KPOPWIKI_API, {"action": "query", "prop": "revisions", "rvprop": "content", "rvslots": "main", "redirects": "1",
+        data = fetch_json(KPOPWIKI_API, {"action": "query", "prop": "revisions|pageimages", "rvprop": "content", "rvslots": "main", "redirects": "1",
+                                         "piprop": "thumbnail", "pithumbsize": "500", "pilimit": "50",
                                          "titles": "|".join(batch), "format": "json", "formatversion": "2"}, fetcher)
         query = data.get("query") or {}
         back = {}
@@ -393,8 +397,11 @@ def kpopwiki_pages(titles, fetcher=None):
             back[item["to"]] = back.get(item["from"], item["from"])
         for page in query.get("pages", []):
             text = ((page.get("revisions") or [{}])[0].get("slots") or {}).get("main", {}).get("content", "")
+            thumb = (page.get("thumbnail") or {}).get("source", "")
+            if not thumb.startswith("https://static.wikia.nocookie.net/"):
+                thumb = ""
             if text:
-                out[back.get(page["title"], page["title"])] = (page["title"], text)
+                out[back.get(page["title"], page["title"])] = (page["title"], text, thumb)
         if not fetcher:
             time.sleep(0.5)
     return out
@@ -431,10 +438,33 @@ def kpopwiki_mbti(person_records, fetcher=None):
             page_birth = kpopwiki_birth(page[1])
             if (len(birth) == 10 and page_birth == birth) or (len(birth) != 10 and "(" in title):
                 mbti = kpopwiki_mbti_from(page[1])
-                if mbti:
-                    out[qid] = {"mbti": mbti, "title": page[0]}
+                entry = {"title": page[0], **({"mbti": mbti} if mbti else {}), **({"photo": page[2]} if len(page) > 2 and page[2] else {})}
+                if mbti or entry.get("photo"):
+                    out[qid] = entry
                 break
     return out
+
+
+def kpopwiki_group_photos(names, fetcher=None):
+    """{qid: {"title", "photo"}} from each group's Kpop Wiki page (an infobox article, not a disambiguation page)."""
+    pages = kpopwiki_pages(list(names.values()), fetcher)
+    out = {}
+    for qid, name in names.items():
+        page = pages.get(name)
+        if not page or len(page) < 3 or not page[2]:
+            continue
+        if re.search(r"\{\{\s*disambig", page[1], re.I) or not re.search(r"\{\{\s*Infobox", page[1], re.I):
+            continue
+        out[qid] = {"title": page[0], "photo": page[2]}
+    return out
+
+
+def kpopwiki_photo(entry):
+    """A Kpop Wiki page photo as a record's photo, credited to the page."""
+    if not entry or not entry.get("photo"):
+        return None
+    return {"url": entry["photo"], "page": f"https://kpop.fandom.com/wiki/{quote(entry['title'].replace(' ', '_'))}",
+            "author": "Kpop Wiki", "license": "", "source": "Kpop Wiki"}
 
 
 def load_json(path):
@@ -579,6 +609,14 @@ def build(fetcher=None, limit=None, log=lambda *args: print(*args, flush=True)):
         title = sitelink(entity, "enwiki")
         return {"text": bios[title], "title": title, "url": f"https://en.wikipedia.org/wiki/{quote(title.replace(' ', '_'))}"} if title in bios else None
 
+    log("Fetching Kpop Wiki group photos…")
+    try:
+        group_kpop = kpopwiki_group_photos({qid: display_name(entity) for qid, entity in groups.items() if display_name(entity)}, fetcher)
+    except Exception as error:  # optional: reuse last week's photos
+        log(f"  Kpop Wiki unavailable ({error}); using the last saved group photos")
+        group_kpop = load_json(KPOPWIKI_CACHE).get("groups", {})
+    log(f"  Kpop Wiki: {len(group_kpop)} group photos")
+
     by_group = {}
     by_person = {}
     for item in memberships:
@@ -603,7 +641,7 @@ def build(fetcher=None, limit=None, log=lambda *args: print(*args, flush=True)):
             "agencies": agency_list(entity),
             "country": [labels[item] for item in item_ids(entity, "P495") if labels.get(item)],
             "parents": [{"id": parent, "name": labels.get(parent, "")} for parent in parents],
-            "members": members, "links": links(entity), "photo": photo(entity), "bio": bio(entity),
+            "members": members, "links": links(entity), "photo": kpopwiki_photo(group_kpop.get(qid)) or photo(entity), "bio": bio(entity),
         }
         group_records[qid] = apply_override(record, overrides, "groups")
     for record in group_records.values():
@@ -637,15 +675,19 @@ def build(fetcher=None, limit=None, log=lambda *args: print(*args, flush=True)):
     try:
         kpopwiki = kpopwiki_mbti(person_records, fetcher)
         if not fetcher:
-            KPOPWIKI_CACHE.write_text(json.dumps({"fetchedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"), "people": kpopwiki}, ensure_ascii=False, separators=(",", ":")))
+            KPOPWIKI_CACHE.write_text(json.dumps({"fetchedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"), "people": kpopwiki, "groups": group_kpop},
+                                                 ensure_ascii=False, separators=(",", ":")))
     except Exception as error:  # Kpop Wiki is optional; reuse last week's answers
         log(f"  Kpop Wiki unavailable ({error}); using the last saved MBTI list")
         kpopwiki = load_json(KPOPWIKI_CACHE).get("people", {})
     namu_dump = load_json(NAMU_DUMP).get("people", {})
     namu_live = load_json(NAMU_LIVE).get("people", {})
-    log(f"  MBTI from Kpop Wiki for {len(kpopwiki)}; Namu Wiki dump {len(namu_dump)}, live {len(namu_live)}")
+    log(f"  MBTI from Kpop Wiki for {sum(1 for item in kpopwiki.values() if item.get('mbti'))}, photos for {sum(1 for item in kpopwiki.values() if item.get('photo'))}; "
+        f"Namu Wiki dump {len(namu_dump)}, live {len(namu_live)}")
     for qid, record in person_records.items():
         record = apply_facts(record, namu_dump, kpopwiki, namu_live)
+        # Kpop Wiki's page photo (latest profile shot) comes before Deezer and Commons; your own photo override still wins.
+        record["photo"] = kpopwiki_photo(kpopwiki.get(qid)) or record["photo"]
         record = apply_override(record, overrides, "people")
         for field in record.get("edited", []):
             record.get("factSources", {}).pop(field, None)
@@ -667,6 +709,7 @@ def write(group_records, person_records, now=None):
             {"name": "Wikipedia", "url": "https://en.wikipedia.org/", "license": "CC BY-SA 4.0"},
             {"name": "Wikimedia Commons", "url": "https://commons.wikimedia.org/", "license": "per photo"},
             {"name": "Deezer", "url": "https://www.deezer.com/", "license": "artist photos, credited"},
+            {"name": "Kpop Wiki", "url": "https://kpop.fandom.com/", "license": "page photos, credited"},
         ],
         "shards": SHARDS,
         "overrides": overrides_hash(),
