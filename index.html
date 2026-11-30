@@ -1983,6 +1983,8 @@
     .sports-widget-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
     .sports-widget-row > span { min-width: 0; flex: 1; }
     .sports-widget-row img { width: 28px; height: 28px; flex: none; object-fit: contain; }
+    .sports-widget-row > strong:first-child { min-width: 1.5em; text-align: right; font-variant-numeric: tabular-nums; }
+    .sports-widget-row.is-table-row { padding-left: 10px; border-radius: 2px; }
     .sports-widget-row small { display: block; }
     .sports-widget .injury-player-link { min-height: 0; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; font-weight: 700; text-align: left; text-decoration: underline; text-underline-offset: 2px; }
     .sports-widget .injury-player-link:hover { color: var(--signal); filter: none; }
@@ -6642,6 +6644,8 @@
               const wins = statOf(entry, "wins")?.displayValue;
               const losses = statOf(entry, "losses")?.displayValue;
               if (soccer) {
+                // Zone bar (Champions League, relegation…) on the row's left edge; every table row is padded so the position clears it.
+                row.classList.add("is-table-row");
                 if (entry.note?.color) row.style.boxShadow = `inset 3px 0 0 ${soccerNoteColor(entry.note.color)}`;
                 const gd = statOf(entry, "pointDifferential")?.displayValue;
                 row.append(element("small", "sports-widget-gd", gd != null ? `GD ${gd}` : ""), element("strong", "", `${statOf(entry, "points")?.displayValue ?? "—"} pts`));
