@@ -1,0 +1,78 @@
+/* Music Lab producer research (music-lab-research.js). Uses the site's theme tokens and the existing .music-* styles. */
+.music-role-lyrics { --role: #6aa8ff; }
+.music-role-mixing { --role: #f0c24a; }
+.music-role-mastering { --role: #c99a2e; }
+.music-src-curated { background: color-mix(in srgb, #2fbf9f 26%, transparent); color: var(--ink); }
+
+.music-subtabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.music-subtabs a { padding: 6px 12px; border: 1px solid var(--glass-edge); border-radius: 999px; background: var(--surface); color: var(--ink); font-size: .8rem; font-weight: 700; text-decoration: none; }
+.music-subtabs a:hover { background: var(--surface-hover); }
+.music-subtabs a[aria-current="page"] { border-color: color-mix(in srgb, var(--signal) 45%, var(--glass-edge)); background: color-mix(in srgb, var(--signal) 17%, var(--surface)); color: var(--glass-accent-ink); }
+.music-tab-body, .music-research, .music-research-home { display: grid; gap: 16px; min-width: 0; }
+.music-research-hero { display: grid; gap: 10px; }
+.music-research-hero h3 { margin: 0; font: 600 clamp(1.1rem, 2vw, 1.4rem)/1.25 var(--font-heading); }
+.music-producer-search input { font-size: 1rem; }
+
+.music-coverage { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; padding: 0; list-style: none; }
+.music-coverage li { padding: 2px 8px; border: 1px solid var(--glass-edge); border-radius: 999px; font-size: .72rem; font-weight: 700; }
+.music-coverage li.is-linked { border-color: color-mix(in srgb, #2fbf9f 55%, var(--glass-edge)); background: color-mix(in srgb, #2fbf9f 14%, var(--surface)); }
+.music-coverage li.is-missing { color: var(--muted); border-style: dashed; }
+.music-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.music-evidence { display: inline-flex; border-radius: 999px; text-decoration: none; }
+.music-evidence:hover .music-role, .music-evidence:focus-visible .music-role { outline: 2px solid var(--signal); outline-offset: 1px; }
+.music-evidence-list { display: grid; gap: 4px; margin: 0; padding-left: 18px; font-size: .82rem; }
+.music-version { display: inline-flex; padding: 1px 7px; border: 1px solid var(--glass-edge); border-radius: 999px; color: var(--muted); font-size: .68rem; font-weight: 800; letter-spacing: .02em; }
+.music-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.music-dispute { display: grid; gap: 4px; margin-top: 6px; padding: 8px 10px; border: 1px solid color-mix(in srgb, #e0645a 55%, var(--glass-edge)); border-radius: var(--glass-radius-small); font-size: .8rem; }
+.music-dispute ul { margin: 0; padding-left: 18px; }
+
+.music-range { display: grid; grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 6px; }
+.music-range-label { grid-column: 1 / -1; font-size: .78rem; font-weight: 700; }
+.music-range input { min-width: 0; width: 100%; }
+.music-copy { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.music-mini { min-height: 30px; padding: 3px 10px; font-size: .74rem; }
+
+.music-panel > *, .music-credit-results, .music-tab-body > * { min-width: 0; }
+.music-table-wrap { max-width: 100%; overflow-x: auto; border: 1px solid var(--glass-edge); border-radius: var(--glass-radius-small); }
+.music-table { width: 100%; border-collapse: collapse; font-size: .82rem; }
+.music-table caption { padding: 8px 10px; text-align: left; color: var(--muted); font-size: .76rem; }
+.music-table :is(th, td) { padding: 8px 10px; border-bottom: 1px solid var(--glass-edge); text-align: left; vertical-align: top; }
+.music-table thead th { position: sticky; top: 0; background: var(--surface); color: var(--muted); font-size: .7rem; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+.music-table tr.is-continued td { border-top: 0; padding-top: 0; }
+.music-table td small { color: var(--muted); }
+.music-table a { color: var(--ink); font-weight: 700; }
+.music-tracked { color: var(--glass-accent-ink); font-weight: 800; }
+.music-song-cell details summary { cursor: pointer; font-weight: 800; }
+.music-inline-songs { display: grid; gap: 3px; margin: 4px 0 0; padding: 0; list-style: none; }
+.music-career-table .music-bar { display: inline-block; width: calc(var(--value) * 80px); min-width: 3px; height: 8px; margin-right: 8px; border-radius: 4px; background: var(--signal); vertical-align: middle; }
+.music-milestone { margin: 0 0 4px; }
+
+.music-start-list { display: grid; gap: 12px; margin: 0; padding-left: 22px; }
+.music-start { display: grid; gap: 4px; }
+.music-start p { margin: 0; color: var(--muted); font-size: .86rem; }
+.music-link-list, .music-pair-list, .music-observation-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.music-link-list li, .music-observation-list li { display: grid; gap: 3px; }
+.music-pair-list li small { color: var(--muted); }
+.music-link-list p, .music-observation-list p { margin: 0; }
+
+.music-observation-form { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; align-items: end; }
+.music-observation-form textarea { width: 100%; min-height: 70px; }
+.music-span-all { grid-column: 1 / -1; }
+.music-tags { display: flex; flex-wrap: wrap; gap: 6px 12px; margin: 0; padding: 8px 10px; border: 1px solid var(--glass-edge); border-radius: var(--glass-radius-small); }
+.music-tags legend { padding: 0 4px; font-size: .78rem; font-weight: 700; }
+.music-tag { display: inline-flex; align-items: center; gap: 4px; font-size: .8rem; }
+.music-observation-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.music-timestamp { padding: 1px 7px; border-radius: 6px; background: color-mix(in srgb, var(--signal) 18%, var(--surface)); font: 700 .74rem var(--data, monospace); }
+.music-tag-chip { padding: 1px 7px; border: 1px solid var(--glass-edge); border-radius: 999px; color: var(--muted); font-size: .7rem; }
+
+.music-tool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.music-tool-card { display: grid; gap: 4px; padding: 14px; border: 1px solid var(--glass-edge); border-radius: var(--glass-radius-small); background: var(--surface); color: var(--ink); text-decoration: none; }
+.music-tool-card:hover, .music-tool-card:focus-visible { border-color: var(--signal); }
+.music-tool-card span { color: var(--muted); font-size: .84rem; }
+.music-network-table { margin-top: 12px; max-height: 420px; overflow: auto; }
+
+@media (max-width: 640px) {
+  .music-table :is(th, td) { padding: 6px 8px; }
+  .music-research-hero .music-actions { gap: 6px 12px; }
+}

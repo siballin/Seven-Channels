@@ -319,6 +319,40 @@ Optional repository secrets: `DISCOGS_TOKEN` (a Discogs personal access token fr
 
 Your library (ratings, saved items, follows, notes, lists, discoveries and credit additions) is stored in this browser and syncs through your Seven Channels account, merging per record so edits on different devices don't overwrite each other. Recently explored pages sync along with your next library change.
 
+### Producer research
+
+Music Lab opens on producer research: a producer search, recently researched and followed producers, recent releases by followed producers, recently added credits (labeled as additions to the catalog, not new music), unexplored tracks and saved lists.
+
+- **Identities.** Every tracked producer, songwriter or team has a stable internal id in `scripts/music_lab_people.json` (e.g. `teddy-park`). MusicBrainz, Discogs, Genius and website IDs are optional mappings, so a missing MusicBrainz ID means incomplete coverage, not a missing profile. Profiles without one are built from Discogs and Genius links, the curated layer, and catalog credits that name them by name or alias, and say so.
+- **Teams.** `kind` is `person`, `team` (production or songwriting team) or `group` (performing group). Unset kinds fall back to the MusicBrainz type.
+- **Old links still work.** `#music/person/<MusicBrainz ID>` opens the same profile under `#music/person/<id>`.
+- **Saved data is migrated.** Follows, notes, history, lists, corrections and observations saved under MusicBrainz IDs move to the stable id the first time the snapshot loads. Two records for the same person merge (newest edit wins; two different notes are both kept). The migration is safe to repeat, and it also runs on data synced from other devices.
+- **Profiles** have tabs:
+  - Overview: identity, aliases, credited-as names, team affiliations, database coverage, last refresh, main roles, frequent artists and collaborators.
+  - Start here: curated picks, or a clearly labeled automatic selection from documented credits.
+  - Credits: filter by role, performing artist, year range, source, release type and version. Shown as cards or a compact table, with a link that keeps the filters.
+  - Career: documented credits by year, with an artist focus and sourced milestones. "Earliest credit in this catalog" is not "career began".
+  - Interviews & breakdowns.
+  - Notes: profile notes plus timestamped, tagged listening observations tied to songs, kept apart from credits.
+- **Research tools** (`#music/research`), all linkable:
+  - Artist → producers: contributors on an artist's songs, by role and years, with the songs behind each count.
+  - Compare producers: shared songs with each one's role, plus shared artists, with an optional artist filter.
+  - Shared producers: people credited with two artists, with supporting tracks.
+  - Unexplored work: a followed producer's documented songs you haven't rated, noted or marked explored, with a Listening queue list.
+- **Collaborations** (`#music/pair/<id>/<person>`): shared songs with both people's exact roles, dates and source links. Relationships are classed as co-production, co-writing, arrangement, engineering (mixing, mastering) or performance. The network has a relationship filter and an accessible table. Connections are described as shared documented credits, which don't by themselves show that two people worked together in a studio.
+- **Credit evidence.** Each credit keeps its source link, source type, retrieval date, the credited-as name and the source's own wording. Production, songwriting, lyrics, composition, arrangement, vocal production, mixing and mastering are kept apart.
+- **Versions and duplicates.** The same song from several databases or pressings (including remasters and explicit/clean edits) counts once, with its entries listed. Remixes, live, acoustic, instrumental and other-language versions are separate songs in the same version group, each with its own credits. Conflicting claims appear only when recorded as disputes; different roles are not conflicts. No confidence scores are shown.
+
+#### Adding producers and curated data
+
+- **Add a producer.** Add `{"name": "…"}` to `scripts/music_lab_people.json` (plus `mbid`, `discogs`, `genius`, `website`, `aliases`, `kind`, `note` when known). Then run `python3 scripts/music_lab_identity.py --add-ids`, which assigns the stable id and validates the file. Never change an existing id.
+- **Add an external identity later.** Fill in `mbid`, `discogs` (artist number) or `genius` on the existing entry. The id stays the same, so saved data and links keep working.
+- **Add a credit, representative track, interview, milestone or team affiliation.** Add it to `scripts/music_lab_curated.json` under the producer's id. The `_howto` block lists every field. Each credit needs the exact credited role, a category and a source with an `https://` URL (type, publisher, retrieval date and the original wording are optional). Representative tracks need a short note on why they're included. Interviews need a title and URL, with optional outlet or channel, date, timestamp and description. Entries missing a required field or a source are skipped by the build, never guessed at.
+- **Record a dispute.** Add a top-level `disputes` entry with two sourced claims.
+- **Run the tests:**
+  - `python3 -m unittest scripts/test_update_music_lab.py scripts/test_music_lab_sources.py`
+  - `node scripts/test_music_lab_data.js`
+
 ### K-Pop links
 
 **K-pop-adjacent artists:** KPOP OFFICIAL doesn't cover every artist K-pop fans follow (XG is a Japanese group based in South Korea). Artists listed in `scripts/kpop_extra_artists.json` get their releases from MusicBrainz (`scripts/update_kpop_extra.py`, saved to `data/kpop-extra.json` each time the site is published). They appear in the K-Pop release calendar and upcoming releases, labeled as added from MusicBrainz and linked to their credits in Music Lab, and show under your followed artists. XG is also a Music Lab profile (`scripts/music_lab_people.json`).

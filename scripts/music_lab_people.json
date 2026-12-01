@@ -1,340 +1,416 @@
 [
   {
+    "id": "tayla-parx",
     "name": "Tayla Parx",
     "mbid": "d1a6f4f1-fbda-4898-80a2-9226d54bbd17"
   },
   {
+    "id": "kiddo-a-i",
     "name": "Kiddo A.I.",
     "mbid": "45384a4a-81af-4f38-890c-2914af608b36"
   },
   {
+    "id": "roy-lenzo",
     "name": "Roy Lenzo",
     "mbid": "7d1ebca0-64e5-4973-a5c1-03f99eac4314"
   },
   {
+    "id": "matt-cab",
     "name": "Matt Cab",
     "mbid": "d0eeb9d3-6971-4088-8fa6-5cd9e990820a"
   },
   {
+    "id": "fvbii",
     "name": "FVBII",
     "mbid": null,
     "note": "No MusicBrainz artist record matched this name when Music Lab was set up (the closest result, FVBIIAN, is a different artist). Add the MBID here once a record exists."
   },
   {
+    "id": "kenya-fujita",
     "name": "Kenya Fujita",
     "mbid": "dc609bc3-2de9-4e19-82d3-f847085aa158"
   },
   {
+    "id": "xg",
     "name": "XG",
     "mbid": "8dfe067c-ae90-472e-80f2-fcee9be4e158",
-    "note": "Japanese girl group based in South Korea (Xgalx / Avex), added as a K-pop-adjacent artist."
+    "note": "Japanese girl group based in South Korea (Xgalx / Avex), added as a K-pop-adjacent artist.",
+    "kind": "group"
   },
   {
+    "id": "teddy-park",
     "name": "Teddy Park",
     "mbid": "fd65c60b-2aaa-4537-85c8-18b07c9a12e7",
     "note": "THE BLACK LABEL; BIGBANG, 2NE1, BLACKPINK, MEOVV."
   },
   {
+    "id": "yoo-young-jin",
     "name": "Yoo Young-jin",
     "mbid": "84a1b776-8b7b-4516-b8c6-cd00abdbb0c5",
     "note": "SM Entertainment; H.O.T., TVXQ!, EXO, NCT, aespa."
   },
   {
+    "id": "kenzie",
     "name": "Kenzie",
     "mbid": "2997113e-cc84-4a0c-8111-d0648b42b4dc",
     "note": "SM Entertainment; Girls' Generation, EXO, Red Velvet, aespa."
   },
   {
+    "id": "pdogg",
     "name": "Pdogg",
     "mbid": "54d8e9a4-277b-4d3b-8ca1-a79863c1e379",
     "note": "BIGHIT MUSIC; BTS, TOMORROW X TOGETHER."
   },
   {
+    "id": "bang-si-hyuk",
     "name": "Bang Si-hyuk",
     "mbid": "63138eec-6e47-47e3-bb61-142e150385f6",
     "note": "HYBE founder; BTS, god, 2AM."
   },
   {
+    "id": "slow-rabbit",
     "name": "Slow Rabbit",
     "mbid": "ae45012c-b3c2-4cbc-9a46-d704fc162bb8",
     "note": "BIGHIT MUSIC; BTS, TOMORROW X TOGETHER."
   },
   {
+    "id": "j-y-park",
     "name": "J.Y. Park",
     "mbid": "039f523f-689a-49be-83c4-bd6fdda61c1f",
     "note": "JYP Entertainment founder; Wonder Girls, TWICE, ITZY."
   },
   {
+    "id": "black-eyed-pilseung",
     "name": "Black Eyed Pilseung",
     "mbid": "9a84344f-c450-47c9-8428-46fe2ee9db10",
-    "note": "Production duo; TWICE, Sistar, Apink."
+    "note": "Production duo; TWICE, Sistar, Apink.",
+    "kind": "team"
   },
   {
+    "id": "sim-eun-ji",
     "name": "Sim Eun-ji",
     "mbid": "87316512-2e84-40a4-a269-bafdcb6f07a5",
     "note": "TWICE, GFRIEND, IVE."
   },
   {
+    "id": "earattack",
     "name": "earattack",
     "mbid": "3d45e711-45c7-4e08-8cf3-defab4635950",
     "note": "TWICE, SEVENTEEN, Stray Kids."
   },
   {
+    "id": "ryan-s-jhun",
     "name": "Ryan S. Jhun",
     "mbid": "78a8d998-b910-4176-9135-3d465a35eb3f",
     "note": "IVE, Red Velvet, NCT, BLACKPINK."
   },
   {
+    "id": "ldn-noise",
     "name": "LDN Noise",
     "mbid": "9bd7b6a6-d0b6-47f5-a62b-04dade95f5d1",
-    "note": "UK production duo; SHINee, Red Velvet, NCT."
+    "note": "UK production duo; SHINee, Red Velvet, NCT.",
+    "kind": "team"
   },
   {
+    "id": "p-250",
     "name": "250",
     "mbid": "d48b3d32-f26f-41a9-a103-418fb2d16589",
     "note": "NewJeans."
   },
   {
+    "id": "p-13",
     "name": "13",
     "mbid": "ccec43ec-d665-4eb2-a53c-602eec3afc43",
-    "note": "Score & Megatone; LE SSERAFIM, GFRIEND, ILLIT."
+    "note": "Score & Megatone; LE SSERAFIM, GFRIEND, ILLIT.",
+    "kind": "team"
   },
   {
+    "id": "hitchhiker",
     "name": "Hitchhiker",
     "mbid": "484a1a15-cf67-428b-8b1f-735788e8ef8a",
     "note": "SM Entertainment; Red Velvet, NCT, aespa."
   },
   {
+    "id": "bumzu",
     "name": "BUMZU",
     "mbid": "53bfb64c-c6fb-461f-be0e-99de0b0d7c63",
     "note": "SEVENTEEN, NU'EST."
   },
   {
+    "id": "sumin",
     "name": "SUMIN",
     "mbid": "16f456c9-e23b-4675-ab6a-fd295712c256",
     "note": "Park Su-min; K-R&B singer-songwriter and producer."
   },
   {
+    "id": "slom",
     "name": "Slom",
     "mbid": "520cf779-15d1-4e98-9595-bd35682d0c25",
     "note": "Kim Min-woo; K-R&B producer. MusicBrainz also has a smaller duplicate record (b4f89a16-d2a2-4655-a45b-285430c7718b) with a few of his credits."
   },
   {
+    "id": "supreme-boi",
     "name": "Supreme Boi",
     "mbid": "81d3fc69-aade-4de5-8353-71defe4d4fdc",
     "note": "South Korean producer and rapper."
   },
   {
+    "id": "woozi",
     "name": "WOOZI",
     "mbid": "019112cf-7bc7-4c71-9c62-e887a4d22baa",
     "note": "SEVENTEEN's in-house producer."
   },
   {
+    "id": "groovyroom",
     "name": "GroovyRoom",
     "mbid": "d8ffd773-4f48-40a8-9a68-7d049e3e98f7",
-    "note": "South Korean producer duo."
+    "note": "South Korean producer duo.",
+    "kind": "team"
   },
   {
+    "id": "code-kunst",
     "name": "Code Kunst",
     "mbid": "bb1b90a4-1374-4e6b-94c8-eda8d951f4cd",
     "note": "South Korean record producer."
   },
   {
+    "id": "gray",
     "name": "GRAY",
     "mbid": "3d8084a9-656e-497b-a368-04b59fd75ce0",
     "note": "South Korean singer, rapper and producer (AOMG)."
   },
   {
+    "id": "primary",
     "name": "Primary",
     "mbid": "0251b8d2-557d-4a4f-b67b-c154785fdf41",
     "note": "South Korean musician and producer (not the Australian band)."
   },
   {
+    "id": "brave-brothers",
     "name": "Brave Brothers",
     "mbid": "9998b115-314a-445a-9e99-60a47b9f4fbf",
     "note": "Brave Entertainment. MusicBrainz also lists him as 846bd846-c7d9-460f-ba17-b7778dccc127."
   },
   {
+    "id": "shinsadong-tiger",
     "name": "Shinsadong Tiger",
     "mbid": "8c02df18-e08a-4276-b8a8-822a40e2a30c",
     "note": "4Minute, T-ara, EXID, (G)I-DLE."
   },
   {
+    "id": "sweetune",
     "name": "Sweetune",
     "mbid": "cf893a78-181a-403e-a1d4-5d85a6f837f2",
     "note": "Infinite, Nine Muses, KARA."
   },
   {
+    "id": "full8loom",
     "name": "Full8loom",
     "mbid": "f18ed25c-21b8-4075-a860-248cba9a8c48",
-    "note": "Korean production and songwriting team."
+    "note": "Korean production and songwriting team.",
+    "kind": "team"
   },
   {
+    "id": "ollipop",
     "name": "Ollipop",
     "mbid": "21ec3c30-2c3e-4076-8fdd-9ff293926d45",
     "note": "Swedish producer (Red Velvet, TWICE)."
   },
   {
+    "id": "cazzi-opeia",
     "name": "Cazzi Opeia",
     "mbid": "e303885f-e622-4e75-93e8-680ae6f467c1",
     "note": "Swedish songwriter (Red Velvet, SHINee, aespa)."
   },
   {
+    "id": "andreas-oberg",
     "name": "Andreas Öberg",
     "mbid": "381eed10-4b1a-4100-9872-2dbad6985bc3",
     "note": "Swedish guitarist and songwriter (SM Entertainment)."
   },
   {
+    "id": "cha-cha-malone",
     "name": "Cha Cha Malone",
     "mbid": "b2911f51-289b-48b9-b226-8b9b73f98b6d",
     "note": "US producer (TAEYANG, Red Velvet, TXT)."
   },
   {
+    "id": "deez",
     "name": "DEEZ",
     "mbid": "1819fbfd-188e-40eb-ae09-865a4b20ae7b",
     "note": "Korean producer and rapper (SM Entertainment)."
   },
   {
+    "id": "leez",
     "name": "LEEZ",
     "mbid": "ba11d52c-e7f9-42db-a7d3-3c372b153c8f",
     "note": "Korean music producer."
   },
   {
+    "id": "ollounder",
     "name": "Ollounder",
     "mbid": "33141051-d476-4855-bf64-a4ff65ab6bc2",
     "note": "Korean producer and composer."
   },
   {
+    "id": "collapsedone",
     "name": "collapsedone",
     "mbid": "f7ec7f63-91cb-4dc8-9d2e-01ed242fd088",
     "note": "South Korean music producer."
   },
   {
+    "id": "dress",
     "name": "dress",
     "mbid": "4b03e240-daa8-4214-828b-368f7a591ee9",
     "note": "Korean producer."
   },
   {
+    "id": "boycold",
     "name": "BOYCOLD",
     "mbid": "55414630-9d08-40da-b881-81eb97154bda",
     "note": "Korean producer."
   },
   {
+    "id": "p-24",
     "name": "24",
     "mbid": "ab637852-92f3-4411-ac4f-94ef81540f51",
     "note": "South Korean composer and producer."
   },
   {
+    "id": "choice37",
     "name": "Choice37",
     "mbid": "43437382-8ee9-4b53-90e4-e9fe8e673c87",
     "note": "South Korea-based record producer (YG)."
   },
   {
+    "id": "future-bounce",
     "name": "Future Bounce",
     "mbid": "36ce89f1-0224-4693-a2cb-f021e13ca6d0",
-    "note": "Korean producer team."
+    "note": "Korean producer team.",
+    "kind": "team"
   },
   {
+    "id": "kush",
     "name": "KUSH",
     "mbid": "a7f26ee2-d970-400e-b6b9-e960ce783cae",
     "note": "South Korean rapper, singer and producer (THE BLACK LABEL)."
   },
   {
+    "id": "dem-jointz",
     "name": "Dem Jointz",
     "mbid": null,
     "note": "No MusicBrainz artist ID found yet (searched MusicBrainz and Wikidata, Nov 2026). Add the MBID here once one is confirmed."
   },
   {
+    "id": "frants",
     "name": "FRANTS",
     "mbid": null,
     "note": "No MusicBrainz artist ID found yet (searched MusicBrainz and Wikidata, Nov 2026). Add the MBID here once one is confirmed."
   },
   {
+    "id": "el-capitxn",
     "name": "EL CAPITXN",
     "mbid": null,
     "note": "No MusicBrainz artist ID found yet (searched MusicBrainz and Wikidata, Nov 2026). Add the MBID here once one is confirmed."
   },
   {
+    "id": "adora",
     "name": "ADORA",
     "mbid": null,
     "note": "No MusicBrainz artist ID found yet (searched MusicBrainz and Wikidata, Nov 2026). Add the MBID here once one is confirmed."
   },
   {
+    "id": "monotree",
     "name": "MonoTree",
     "mbid": null,
     "note": "No MusicBrainz artist ID found yet (searched MusicBrainz and Wikidata, Nov 2026). Add the MBID here once one is confirmed."
   },
   {
+    "id": "e-one",
     "name": "e.one",
     "mbid": null,
     "note": "No MusicBrainz artist ID found yet (searched MusicBrainz and Wikidata, Nov 2026). Add the MBID here once one is confirmed."
   },
   {
+    "id": "moonshine",
     "name": "Moonshine",
     "mbid": null,
     "note": "No MusicBrainz artist ID found yet (searched MusicBrainz and Wikidata, Nov 2026). Add the MBID here once one is confirmed."
   },
   {
+    "id": "adrian-mckinnon",
     "name": "Adrian McKinnon",
     "mbid": null,
     "note": "No MusicBrainz artist ID found yet (searched MusicBrainz and Wikidata, Nov 2026). Add the MBID here once one is confirmed."
   },
   {
+    "id": "tak",
     "name": "TAK",
     "mbid": null,
     "note": "No MusicBrainz artist ID found yet (searched MusicBrainz and Wikidata, Nov 2026). Add the MBID here once one is confirmed."
   },
   {
+    "id": "p-1take",
     "name": "1Take",
     "mbid": null,
     "note": "No MusicBrainz artist ID found yet (searched MusicBrainz and Wikidata, Nov 2026). Add the MBID here once one is confirmed."
   },
   {
+    "id": "versachoi",
     "name": "VERSACHOI",
     "mbid": null,
     "note": "No MusicBrainz artist ID found yet (searched MusicBrainz and Wikidata, Nov 2026). Add the MBID here once one is confirmed."
   },
   {
+    "id": "kz",
     "name": "KZ",
     "mbid": null,
     "note": "No MusicBrainz artist ID found yet (searched MusicBrainz and Wikidata, Nov 2026). Add the MBID here once one is confirmed."
   },
   {
+    "id": "galactika",
     "name": "GALACTIKA",
     "mbid": null,
     "note": "No MusicBrainz artist ID found yet (searched MusicBrainz and Wikidata, Nov 2026). Add the MBID here once one is confirmed."
   },
   {
+    "id": "rado",
     "name": "Rado",
     "mbid": null,
     "note": "No MusicBrainz artist ID found yet (searched MusicBrainz and Wikidata, Nov 2026). Add the MBID here once one is confirmed."
   },
   {
+    "id": "choi-kyu-sung",
     "name": "Choi Kyu-sung",
     "mbid": null,
     "note": "No MusicBrainz artist ID found yet (searched MusicBrainz and Wikidata, Nov 2026). Add the MBID here once one is confirmed."
   },
   {
+    "id": "dj-r2",
     "name": "DJ R2",
     "mbid": null,
     "note": "No MusicBrainz artist ID found yet (searched MusicBrainz and Wikidata, Nov 2026). Add the MBID here once one is confirmed."
   },
   {
+    "id": "cosmic-boy",
     "name": "Cosmic Boy",
     "mbid": null,
     "note": "No MusicBrainz artist ID found yet (searched MusicBrainz and Wikidata, Nov 2026). Add the MBID here once one is confirmed."
   },
   {
+    "id": "goosebumps",
     "name": "GooseBumps",
     "mbid": null,
     "note": "No MusicBrainz artist ID found yet (searched MusicBrainz and Wikidata, Nov 2026). Add the MBID here once one is confirmed."
   },
   {
+    "id": "woogie",
     "name": "WOOGIE",
     "mbid": null,
     "note": "No MusicBrainz artist ID found yet (searched MusicBrainz and Wikidata, Nov 2026). Add the MBID here once one is confirmed."
   },
   {
+    "id": "r-tee",
     "name": "R.Tee",
     "mbid": null,
     "note": "No MusicBrainz artist ID found yet (searched MusicBrainz and Wikidata, Nov 2026). Add the MBID here once one is confirmed."
