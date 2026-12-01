@@ -32,7 +32,12 @@ class DiscogsTests(unittest.TestCase):
         self.assertEqual(src.discogs_category("Executive-Producer"), "production")
         self.assertEqual(src.discogs_category("Written-By"), "songwriting")
         self.assertEqual(src.discogs_category("Music By"), "composition")
-        self.assertEqual(src.discogs_category("Mixed By [Assistant]"), "engineering")
+        self.assertEqual(src.discogs_category("Mixed By [Assistant]"), "mixing")
+        self.assertEqual(src.discogs_category("Mastered By"), "mastering")
+        self.assertEqual(src.discogs_category("Lyrics By"), "lyrics")
+        self.assertEqual(src.discogs_category("Written-By"), "songwriting")
+        self.assertEqual(src.discogs_category("Remix"), "remix")
+        self.assertEqual(src.discogs_category("Recorded By"), "engineering")
         self.assertEqual(src.discogs_category("Arranged By [Vocals]"), "arrangement")
         self.assertIsNone(src.discogs_category("A&R [Coordinator]"))
         self.assertIsNone(src.discogs_category("Coordinator [Production]"))
@@ -54,7 +59,7 @@ class DiscogsTests(unittest.TestCase):
         self.assertIn(("vocalProduction", "Producer [Vocals]", "Tayla Parx", "Taylor Parks"), credits)
         self.assertIn(("songwriting", "Written-By", "Tayla Parx", "Taylor Parks"), credits)
         self.assertIn(("production", "Producer", "Daylight", ""), credits)  # "(15)" disambiguation removed
-        self.assertIn(("engineering", "Mastered By", "Tom Coyne", ""), credits)  # release-wide credit
+        self.assertIn(("mastering", "Mastered By", "Tom Coyne", ""), credits)  # release-wide credit
         self.assertIn(("vocalProduction", "Producer [Vocals]", "Harvey Mason Jr.", ""), credits)  # "1 to 2"
         self.assertFalse(any(c["name"] == "Joey Arbagey" for c in boss["credits"]))  # A&R dropped
         third = src.match_track(tracks, "Sledgehammer", ["Fifth Harmony"])
@@ -76,7 +81,10 @@ class GeniusTests(unittest.TestCase):
                                         {"label": "Label", "artists": [{"id": 4, "name": "Epic Records"}]}]}
         credits = [(c["category"], c["label"], c["name"]) for c in src.genius_song_credits(song)]
         self.assertEqual(credits, [("songwriting", "Writer", "Tayla Parx"), ("production", "Producer", "Ricky Reed"),
-                                   ("vocalProduction", "Vocal Producer", "Tayla Parx"), ("engineering", "Mixing Engineer", "Jaycen Joshua")])
+                                   ("vocalProduction", "Vocal Producer", "Tayla Parx"), ("mixing", "Mixing Engineer", "Jaycen Joshua")])
+        # Remixers aren't filed as engineers; lyricists are kept apart from songwriters.
+        self.assertEqual([src.genius_category(label) for label in ["Remixer", "Lyricist", "Mastering Engineer", "Recording Engineer", "Label"]],
+                         ["remix", "lyrics", "mastering", "engineering", None])
         hits = [{"type": "song", "result": {"id": 9, "title": "Boss", "primary_artist": {"name": "Somebody Else"}}},
                 {"type": "song", "result": {"id": 10, "title": "BO$$", "primary_artist": {"name": "Fifth Harmony"}}}]
         self.assertEqual(src.genius_pick(hits, "BO$$", ["Fifth Harmony"])["id"], 10)

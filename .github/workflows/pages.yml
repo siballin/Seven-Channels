@@ -207,6 +207,9 @@ jobs:
       - name: Refresh league player directories (NFL, MLB, NHL, Premier League, La Liga, MLS rosters; weekly)
         continue-on-error: true
         run: python scripts/build_league_players.py
+      - name: Find photos for soccer players ESPN has none for (Wikimedia Commons via Wikidata; weekly)
+        continue-on-error: true
+        run: python scripts/build_soccer_photos.py
       - name: Cache league player directories
         uses: actions/cache/save@v4
         with:

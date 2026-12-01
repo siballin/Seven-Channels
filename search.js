@@ -78,8 +78,11 @@ function searchRemoteRecords() {
     if (politics.status === "fulfilled" && politics.value) for (const item of politics.value.items || []) headline(item, "Politics");
     if (musicLab.status === "fulfilled" && musicLab.value) {
       for (const person of musicLab.value.people || []) {
-        if (!person.name || !/^[0-9a-f-]{36}$/.test(person.mbid || "")) continue;
-        records.push({ group: "Music Lab", title: person.name, detail: ["Producer and songwriter", person.area].filter(Boolean).join(" · "), href: `#music/network/${person.mbid}`, external: false,
+        // Every tracked producer has a profile; the stable id is preferred, older snapshots only have a MusicBrainz ID.
+        const id = /^[a-z0-9][a-z0-9-]{0,79}$/.test(person.id || "") ? person.id : /^[0-9a-f-]{36}$/.test(person.mbid || "") ? person.mbid : "";
+        if (!person.name || !id) continue;
+        const kind = person.kind === "team" ? "Production team" : person.kind === "group" ? "Group" : "Producer and songwriter";
+        records.push({ group: "Music Lab", title: person.name, detail: [kind, person.area].filter(Boolean).join(" · "), href: `#music/person/${id}`, external: false,
           text: searchFold([person.name, person.sortName, ...(person.aliases || [])].join(" ")) });
       }
     }

@@ -25,10 +25,12 @@ from urllib.parse import quote
 from urllib.request import Request, urlopen
 
 import music_lab_enrich as enrich
+import music_lab_identity as identity
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "data" / "music-lab.json"
 PEOPLE = Path(__file__).resolve().parent / "music_lab_people.json"
+CURATED = Path(__file__).resolve().parent / "music_lab_curated.json"
 MB = "https://musicbrainz.org/ws/2"
 USER_AGENT = "SevenChannelsMusicLab/1.0 ( https://github.com/siballin/Seven-Channels )"
 SPACING = 1.1
@@ -97,9 +99,13 @@ def artist_credit(credits):
 
 
 def person_ref(relation):
+    """A credit on a recording or work. "name" is the name as credited; "artistName" keeps the artist's own name when they differ."""
     artist = relation.get("artist") or {}
-    return {"type": relation.get("type", ""), "attributes": sorted(relation.get("attributes") or []),
-            "id": artist.get("id", ""), "name": relation.get("target-credit") or artist.get("name", "")}
+    ref = {"type": relation.get("type", ""), "attributes": sorted(relation.get("attributes") or []),
+           "id": artist.get("id", ""), "name": relation.get("target-credit") or artist.get("name", "")}
+    if relation.get("target-credit") and artist.get("name") and relation["target-credit"] != artist["name"]:
+        ref["artistName"] = artist["name"]
+    return ref
 
 
 def pick_canonical(recordings):
@@ -274,34 +280,71 @@ def load_previous():
         return {}
 
 
+def unlinked_person(config, ident, old):
+    """A profile for someone without a MusicBrainz ID: configured identity, Discogs/Genius links, and earlier data."""
+    discogs = [f"https://www.discogs.com/artist/{number}" for number in ident["external"].get("discogs", [])]
+    person = {"key": ident["id"], "id": ident["id"], "mbid": None, "name": config["name"], "status": "unlinked", "note": config.get("note", ""),
+              "aliases": list(ident["configAliases"]), "credits": [], "releaseGroups": [], "discogsUrls": discogs or old.get("discogsUrls", []),
+              "links": {key: value for key, value in {"homepage": ident["external"].get("website")}.items() if value}}
+    for keep in ("photo", "bio"):
+        if old.get(keep):
+            person[keep] = old[keep]
+    return person
+
+
+def with_identity(person, config, ident):
+    """Adds the configured identity (stable id, kind, external IDs, aliases) to a person record."""
+    person.update({"key": ident["id"], "id": ident["id"], "kind": ident["kind"], "kindSource": ident["kindSource"], "external": ident["external"],
+                   "members": ident["members"], "legacyKeys": ident["legacyKeys"]})
+    if ident["external"].get("website"):
+        person.setdefault("links", {}).setdefault("homepage", ident["external"]["website"])
+    for alias in ident["configAliases"]:
+        if alias != person.get("name") and alias not in person.setdefault("aliases", []):
+            person["aliases"].append(alias)
+    if ident["external"].get("discogs"):
+        urls = person.setdefault("discogsUrls", [])
+        for number in ident["external"]["discogs"]:
+            url = f"https://www.discogs.com/artist/{number}"
+            if url not in urls:
+                urls.append(url)
+    return person
+
+
 def build(client, people_config, previous, now):
     stamp = now.isoformat(timespec="seconds")
     recordings = dict(previous.get("recordings") or {})
     works = dict(previous.get("works") or {})
-    old_people = {person.get("key"): person for person in previous.get("people") or []}
+    # Earlier snapshots keyed people by MusicBrainz ID (or a name slug); newer ones by the stable id. Find either.
+    old_people = {}
+    for person in previous.get("people") or []:
+        for old_key in [person.get("id"), person.get("key"), person.get("mbid"), *(person.get("legacyKeys") or [])]:
+            if old_key:
+                old_people.setdefault(old_key, person)
     people, complete = [], True
     queue_recordings, queue_works = [], []
+    identity.add_ids(people_config)
 
     for config in people_config:
-        key = config.get("mbid") or re.sub(r"[^a-z0-9]+", "-", config["name"].lower()).strip("-")
-        old = old_people.get(key, {})
+        key = config["id"]
+        old = old_people.get(key) or old_people.get(identity.legacy_key(config)) or {}
+        ident = identity.identity(config, (old or {}).get("type", ""))
         if not config.get("mbid"):
-            people.append({"key": key, "mbid": None, "name": config["name"], "status": "missing", "note": config.get("note", ""), "credits": [], "releaseGroups": []})
+            people.append(with_identity(unlinked_person(config, ident, old), config, ident))
             continue
         try:
             artist = client.get(f"{MB}/artist/{config['mbid']}?inc=aliases+url-rels+recording-rels+work-rels&fmt=json")
             groups = client.get(f"{MB}/release-group?artist={config['mbid']}&limit=100&fmt=json") or {}
         except Budget:
             complete = False
-            people.append({**old, "status": "stale"} if old else {"key": key, "mbid": config["mbid"], "name": config["name"], "status": "stale", "credits": [], "releaseGroups": []})
+            people.append(with_identity({**old, "status": "stale"} if old else {"key": key, "mbid": config["mbid"], "name": config["name"], "status": "stale", "credits": [], "releaseGroups": []}, config, ident))
             continue
         except Exception as error:
             print(f"MusicBrainz artist lookup failed for {config['name']}: {error}", file=sys.stderr)
             complete = False
-            people.append({**old, "status": "stale"} if old else {"key": key, "mbid": config["mbid"], "name": config["name"], "status": "error", "credits": [], "releaseGroups": []})
+            people.append(with_identity({**old, "status": "stale"} if old else {"key": key, "mbid": config["mbid"], "name": config["name"], "status": "error", "credits": [], "releaseGroups": []}, config, ident))
             continue
         if not artist:
-            people.append({"key": key, "mbid": config["mbid"], "name": config["name"], "status": "missing", "note": "MusicBrainz no longer has this artist ID.", "credits": [], "releaseGroups": []})
+            people.append(with_identity({**unlinked_person(config, ident, old), "note": "MusicBrainz no longer has this artist ID."}, config, ident))
             continue
         relations = artist.get("relations") or []
         links = person_links(relations)
@@ -319,7 +362,7 @@ def build(client, people_config, previous, now):
         }
         apply_display_name(person, config["name"])
         person.update(wiki_profile(client, links.get("wikidata"), old) if links.get("wikidata") else {})
-        people.append(person)
+        people.append(with_identity(person, config, identity.identity(config, person["type"])))
         for credit in person["credits"]:
             (queue_recordings if credit["kind"] == "recording" else queue_works).append(credit["id"])
 
@@ -357,7 +400,10 @@ def build(client, people_config, previous, now):
             complete = False
             continue
         if data:
-            recordings[recording_id] = parse_recording(data, stamp)
+            parsed = parse_recording(data, stamp)
+            # When this catalog first stored the song (not its release date): for "recently added credits".
+            parsed["firstSeen"] = (recordings.get(recording_id) or {}).get("firstSeen") or (recordings.get(recording_id) or {}).get("fetchedAt") or stamp
+            recordings[recording_id] = parsed
 
     # Keep only what the current people still reference.
     wanted_works = {credit["id"] for person in people for credit in person.get("credits", []) if credit["kind"] == "work"}
@@ -368,10 +414,27 @@ def build(client, people_config, previous, now):
     return people, recordings, works, complete
 
 
+def load_curated():
+    """The hand-curated layer (start-here picks, interviews, milestones, sourced credits, disputes). Invalid entries are skipped."""
+    try:
+        data = json.loads(CURATED.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as error:
+        print(f"Curated Music Lab data skipped: {error}", file=sys.stderr)
+        return {"producers": {}, "disputes": []}
+    import music_lab_curated
+    cleaned, problems = music_lab_curated.clean(data)
+    for problem in problems:
+        print(f"Curated Music Lab data: {problem}", file=sys.stderr)
+    return cleaned
+
+
 def main():
     now = datetime.now(timezone.utc)
     previous = load_previous()
     people_config = json.loads(PEOPLE.read_text(encoding="utf-8"))
+    problems = identity.validate(people_config)
+    if problems:
+        print("music_lab_people.json has problems: " + "; ".join(problems), file=sys.stderr)
     client = Client()
     started = time.monotonic()
     people, recordings, works, complete = build(client, people_config, previous, now)
@@ -379,11 +442,13 @@ def main():
     # Keep earlier Discogs links for people whose MusicBrainz lookup didn't run this time.
     for person in people:
         if "discogsUrls" not in person:
-            old = next((item for item in previous.get("people") or [] if item.get("key") == person.get("key")), {})
+            old = next((item for item in previous.get("people") or [] if item.get("key") in [person.get("key"), person.get("mbid"), *person.get("legacyKeys", [])]), {})
             person["discogsUrls"] = old.get("discogsUrls", [])
     discogs_tracks, discogs_cache, discogs_status = enrich.discogs_phase(client, people, recordings, previous, now, deadline)
     genius_songs, genius_cache, genius_status = enrich.genius_phase(people, recordings, discogs_tracks, previous, now, deadline)
     output = {
+        "identityVersion": 2,
+        "curated": load_curated(),
         "generatedAt": now.isoformat(timespec="seconds"),
         "complete": complete,
         "sources": [

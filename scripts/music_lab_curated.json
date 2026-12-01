@@ -1,0 +1,14 @@
+{
+  "_howto": {
+    "about": "Hand-curated additions to Music Lab, keyed by the producer ids in music_lab_people.json. Everything factual needs a source with an https URL; entries without one are skipped by the build. Leave a section out rather than guessing.",
+    "credits": "{\"title\", \"artist\", \"role\" (exact wording, e.g. 'Vocal director'), \"category\" (songwriting|lyrics|composition|production|vocalProduction|arrangement|engineering|mixing|mastering|programming|performance|remix|other), optional \"release\", \"version\" (e.g. 'Remix', 'Japanese version'), \"date\" (YYYY[-MM[-DD]]), \"creditedAs\", \"recording\" (MusicBrainz recording ID), \"source\": {\"url\", \"type\" (liner notes|label|publisher|streaming credits|interview|article|database|video|social|other), \"publisher\", \"retrievedAt\", \"quote\" (original wording)}}",
+    "startHere": "About five tracks: {\"title\", \"artist\", \"why\" (one or two sentences on why it's representative), optional \"url\" (listening link), \"recording\" (MusicBrainz recording ID)}",
+    "interviews": "{\"title\", \"url\", \"kind\" (interview|studio session|breakdown|article|video|podcast|other), optional \"publisher\" (outlet or channel), \"date\", \"timestamp\" (e.g. '12:30'), \"description\"}",
+    "milestones": "{\"date\", \"text\", \"source\": {...}} — sourced career events (signings, team formation, awards). Release dates come from the credits automatically.",
+    "teams": "{\"name\", optional \"id\" (if the team is tracked), \"role\", \"source\": {...}} — documented production-team affiliations",
+    "bio": "{\"text\", \"source\": {...}} — only when there is no Wikipedia biography, written from the cited source",
+    "disputes": "Top-level list of genuinely conflicting claims: {\"song\", \"artist\", \"person\", \"claims\": [{\"role\", \"source\"}, {\"role\", \"source\"}], \"note\"}. Different valid roles are not disputes."
+  },
+  "producers": {},
+  "disputes": []
+}

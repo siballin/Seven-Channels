@@ -275,6 +275,24 @@ async function loadLeagueGames(section, { automatic = false } = {}) {
 
 const sportsLeadersCache = new Map();
 
+// Soccer photos ESPN doesn't have: Wikimedia Commons, matched through Wikidata (scripts/build_soccer_photos.py).
+let soccerPhotoData = null;
+let soccerPhotoPromise = null;
+function soccerPhotos() {
+  if (!soccerPhotoPromise) {
+    soccerPhotoPromise = fetch(new URL("data/players/soccer-photos.json", location.href)).then((response) => (response.ok ? response.json() : null))
+      .catch(() => null).then((data) => { soccerPhotoData = data?.players || {}; return soccerPhotoData; });
+  }
+  return soccerPhotoPromise;
+}
+function soccerPhotoFor(leagueId, athleteId) {
+  const photo = soccerPhotoData?.[leagueId]?.[String(athleteId)];
+  return photo && /^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(photo.src || "") ? photo : null;
+}
+function soccerPhotoCredit(photo) {
+  return photo ? `Photo: ${[photo.author, photo.license].filter(Boolean).join(", ") || "Wikimedia Commons"} (Wikimedia Commons)` : "";
+}
+
 // ESPN's headshot address for a player id, when the feed leaves the photo out (missing ones fall back to initials).
 function sportsLeadersHeadshot(league, athlete) {
   if (athlete?.headshot?.href) return athlete.headshot.href;
@@ -301,6 +319,10 @@ function sportsLeadersNormalize(league, data) {
     return (data.stats || []).map((stat) => ({
       label: stat.displayName || stat.name, abbr: stat.abbreviation || "",
       leaders: (stat.leaders || []).slice(0, 5).map((leader) => ({
+        ...(() => {
+          const photo = leader.athlete?.headshot?.href ? null : soccerPhotoFor(league.id, leader.athlete?.id);
+          return photo ? { photo: photo.src, credit: soccerPhotoCredit(photo) } : {};
+        })(),
         value: Number.isFinite(leader.value) ? String(Math.round(leader.value)) : leader.displayValue || "",
         detail: (/Matches:\s*(\d+)/.exec(leader.displayValue || "") || [])[1] ? `${/Matches:\s*(\d+)/.exec(leader.displayValue)[1]} matches` : "",
         name: leader.athlete?.displayName || "", headshot: sportsLeadersHeadshot(league, leader.athlete),
@@ -324,7 +346,8 @@ function sportsLeadersFetch(league) {
     const url = league.soccer
       ? `https://site.api.espn.com/apis/site/v2/sports/${league.path}/statistics`
       : `https://site.web.api.espn.com/apis/site/v3/sports/${league.path}/leaders?limit=5`;
-    sportsLeadersCache.set(league.id, fetch(url, { headers: { Accept: "application/json" } }).then((response) => {
+    const photos = league.soccer ? soccerPhotos() : Promise.resolve();
+    sportsLeadersCache.set(league.id, photos.then(() => fetch(url, { headers: { Accept: "application/json" } })).then((response) => {
       if (!response.ok) throw new Error(`Leaders request failed (${response.status}).`);
       return response.json();
     }).then((data) => {
@@ -340,10 +363,11 @@ function sportsLeadersFetch(league) {
   return sportsLeadersCache.get(league.id);
 }
 
-function sportsLeadersImage(src, className, fallback) {
+function sportsLeadersImage(src, className, fallback, credit = "") {
   if (!src) return element("span", `${className} sports-leaders-blank`, fallback);
   const image = document.createElement("img");
   image.className = className;
+  if (credit) image.title = credit;
   image.src = src;
   image.alt = "";
   image.loading = "lazy";
@@ -382,7 +406,7 @@ function createLeagueLeadersPage(leagueId) {
       category.leaders.forEach((leader, index) => {
         const row = element("li", index === 0 ? "is-first" : "");
         row.append(element("span", "sports-leaders-rank", String(index + 1)),
-          sportsLeadersImage(leader.headshot, "sports-leaders-photo", leader.name.split(/\s+/).map((part) => part[0]).slice(0, 2).join("")));
+          sportsLeadersImage(leader.photo || leader.headshot, "sports-leaders-photo", leader.name.split(/\s+/).map((part) => part[0]).slice(0, 2).join(""), leader.credit));
         const who = element("div", "sports-leaders-who");
         who.append(element("strong", "", leader.name));
         const meta = element("small");

@@ -72,13 +72,21 @@ def discogs_category(part):
         return "other"
     if re.search(r"(^|-)produc|co-produc|producer", base) and "coordinator" not in base:
         return "production"
-    if re.search(r"written-by|lyrics by|words by|songwriter|written by", base):
+    if re.search(r"lyrics by|words by|lyricist", base) and not re.search(r"written", base):
+        return "lyrics"
+    if re.search(r"written-by|songwriter|written by", base):
         return "songwriting"
     if re.search(r"music by|composed by|composer", base):
         return "composition"
     if re.search(r"arranged|arranger|orchestrat", base):
         return "arrangement"
-    if re.search(r"mixed|mastered|recorded|engineer|edited|editor|remastered|mastering|mixing|recording", base):
+    if re.search(r"remix", base):
+        return "remix"
+    if re.search(r"mastered|mastering", base):
+        return "mastering"
+    if re.search(r"mixed|mixing|mix engineer|^mix", base):
+        return "mixing"
+    if re.search(r"recorded|engineer|edited|editor|recording", base):
         return "engineering"
     if re.search(r"programm", base):
         return "programming"
@@ -172,16 +180,19 @@ def discogs_link(url):
 
 
 GENIUS_CATEGORIES = [
+    (re.compile(r"label|publish|copyright|phonographic|distribut|a&r|manag|video|photo|artwork|design|market|licens|release date|recorded at|mixed at|mastered at|studio", re.I), None),
     (re.compile(r"vocal produc", re.I), "vocalProduction"),
     (re.compile(r"co-produc|produc", re.I), "production"),
-    (re.compile(r"lyric|writ|songwrit", re.I), "songwriting"),
+    (re.compile(r"lyric", re.I), "lyrics"),
+    (re.compile(r"writ|songwrit", re.I), "songwriting"),
     (re.compile(r"compos", re.I), "composition"),
     (re.compile(r"arrang|orchestrat", re.I), "arrangement"),
-    (re.compile(r"mix|master|engineer|record", re.I), "engineering"),
-    (re.compile(r"program", re.I), "programming"),
     (re.compile(r"remix", re.I), "remix"),
+    (re.compile(r"master", re.I), "mastering"),
+    (re.compile(r"mix", re.I), "mixing"),
+    (re.compile(r"engineer|record", re.I), "engineering"),
+    (re.compile(r"program", re.I), "programming"),
     (re.compile(r"vocal|guitar|bass|drum|keyboard|piano|synth|horn|sax|string|percussion|choir|instrument|featur", re.I), "performance"),
-    (re.compile(r"label|publish|copyright|phonographic|distribut|a&r|manag|video|photo|art|design|market|licens|release date|recorded at|mixed at|mastered at|studio", re.I), None),
 ]
 
 

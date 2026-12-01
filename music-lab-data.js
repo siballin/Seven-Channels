@@ -11,10 +11,13 @@ const musicLabCacheLimit = 150;
 
 const musicLabRoles = [
   ["songwriting", "Songwriting"],
+  ["lyrics", "Lyrics"],
   ["composition", "Composition"],
   ["production", "Production"],
   ["vocalProduction", "Vocal production"],
   ["arrangement", "Arrangement"],
+  ["mixing", "Mixing"],
+  ["mastering", "Mastering"],
   ["engineering", "Engineering"],
   ["programming", "Programming"],
   ["performance", "Performance"],
@@ -26,18 +29,31 @@ const musicLabRoleLabels = Object.fromEntries(musicLabRoles);
 function musicLabCategory(kind, type) {
   const value = String(type || "").toLowerCase();
   if (kind === "work") {
-    if (value === "writer" || value === "lyricist") return "songwriting";
+    if (value === "writer") return "songwriting";
+    if (value === "lyricist" || value === "translator") return "lyrics";
     if (value === "composer") return "composition";
     if (/arranger|orchestrator/.test(value)) return "arrangement";
     return "other";
   }
   if (value === "producer" || value === "production") return "production";
   if (/arranger|orchestrator/.test(value)) return "arrangement";
-  if (["engineer", "audio", "sound", "mix", "recording", "mastering", "balance", "editor", "field recordist"].includes(value)) return "engineering";
+  if (value === "mix") return "mixing";
+  if (value === "mastering") return "mastering";
+  if (["engineer", "audio", "sound", "recording", "balance", "editor", "field recordist"].includes(value)) return "engineering";
   if (value === "programming") return "programming";
   if (["vocal", "instrument", "performer", "performing orchestra", "conductor", "chorus master", "concertmaster"].includes(value)) return "performance";
   if (value === "remixer") return "remix";
   return "other";
+}
+
+// Older snapshots filed lyrics with songwriting and mixing/mastering with engineering; the role text tells them apart.
+function musicLabRefineCategory(category, label) {
+  const text = String(label || "").toLowerCase();
+  if (category === "songwriting" && /lyric|words by/.test(text) && !/writ/.test(text)) return "lyrics";
+  if (category === "engineering" && /master/.test(text)) return "mastering";
+  if (category === "engineering" && /\bmix|mixed|mixing/.test(text) && !/remix/.test(text)) return "mixing";
+  if (category === "engineering" && /remix/.test(text)) return "remix";
+  return musicLabRoleLabels[category] ? category : "other";
 }
 
 function musicLabCapitalize(text) {
@@ -251,6 +267,7 @@ function musicLabLoadSnapshot() {
       .then((data) => {
         musicLabSnapshot = musicLabIndexSnapshot(data);
         musicLabSnapshotError = "";
+        musicLabApplyIdentity(musicLabSnapshot);
         return musicLabSnapshot;
       })
       .catch((error) => {
@@ -263,7 +280,7 @@ function musicLabLoadSnapshot() {
   return musicLabSnapshotPromise;
 }
 
-const musicLabSourceLabels = { musicbrainz: "MusicBrainz", discogs: "Discogs", genius: "Genius" };
+const musicLabSourceLabels = { musicbrainz: "MusicBrainz", discogs: "Discogs", genius: "Genius", curated: "Curated" };
 
 function musicLabPersonNames(person) {
   return new Set([person.name, person.mbName, ...(person.aliases || [])].filter(Boolean).map(musicLabNormalizeName));
@@ -276,12 +293,15 @@ function musicLabRecordingEntries(recording, snapshot = musicLabSnapshot) {
   const entries = [];
   const local = new Map();
   for (const artist of recording.artists || []) if (artist.id) local.set(musicLabNormalizeName(artist.name), artist.id);
+  const mbOriginal = (credit) => [credit.type, ...(credit.attributes || [])].filter(Boolean).join(" · ");
   for (const credit of recording.writers || []) {
-    entries.push({ category: musicLabCategory("work", credit.type), label: musicLabRoleLabel("work", credit.type, credit.attributes), name: credit.name, id: credit.id, source: "musicbrainz" });
+    entries.push({ category: musicLabCategory("work", credit.type), label: musicLabRoleLabel("work", credit.type, credit.attributes), name: credit.artistName || credit.name, as: credit.artistName ? credit.name : "", id: credit.id, source: "musicbrainz",
+      evidence: { url: credit.work ? `https://musicbrainz.org/work/${credit.work}` : recording.id ? `https://musicbrainz.org/recording/${recording.id}` : "", retrievedAt: recording.fetchedAt || "", original: mbOriginal(credit), sourceType: "database (work)" } });
     if (credit.id) local.set(musicLabNormalizeName(credit.name), credit.id);
   }
   for (const credit of recording.credits || []) {
-    entries.push({ category: musicLabCategory("recording", credit.type), label: musicLabRoleLabel("recording", credit.type, credit.attributes), name: credit.name, id: credit.id, source: "musicbrainz" });
+    entries.push({ category: musicLabCategory("recording", credit.type), label: musicLabRoleLabel("recording", credit.type, credit.attributes), name: credit.artistName || credit.name, as: credit.artistName ? credit.name : "", id: credit.id, source: "musicbrainz",
+      evidence: { url: recording.id ? `https://musicbrainz.org/recording/${recording.id}` : "", retrievedAt: recording.fetchedAt || "", original: mbOriginal(credit), sourceType: "database (recording)" } });
     if (credit.id) local.set(musicLabNormalizeName(credit.name), credit.id);
   }
   const resolve = (name, discogsId) => (discogsId && snapshot?.discogsPeople?.get(discogsId)) || local.get(musicLabNormalizeName(name)) || snapshot?.trackedNames?.get(musicLabNormalizeName(name)) || "";
@@ -294,12 +314,14 @@ function musicLabRecordingEntries(recording, snapshot = musicLabSnapshot) {
       const key = `${credit.category}|${credit.label}|${credit.name}`;
       if (seen.has(key)) continue;
       seen.add(key);
-      entries.push({ category: credit.category, label: credit.label, name: credit.name, as: credit.as || "", id: resolve(credit.name, credit.id) || resolve(credit.as || ""), source: "discogs", discogsId: credit.id || 0 });
+      entries.push({ category: musicLabRefineCategory(credit.category, credit.label), label: credit.label, name: credit.name, as: credit.as || "", id: resolve(credit.name, credit.id) || resolve(credit.as || ""), source: "discogs", discogsId: credit.id || 0,
+        evidence: { url: track.url || "", retrievedAt: track.fetchedAt || "", original: credit.label, release: track.releaseTitle || "", sourceType: "liner notes (Discogs)" } });
     }
   }
   const song = snapshot?.geniusSongs?.[recording.geniusId || stored.genius || tracks.find((item) => item.genius)?.genius];
   for (const credit of song?.credits || []) {
-    entries.push({ category: credit.category, label: credit.label, name: credit.name, id: resolve(credit.name), source: "genius" });
+    entries.push({ category: musicLabRefineCategory(credit.category, credit.label), label: credit.label, name: credit.name, id: resolve(credit.name), source: "genius",
+      evidence: { url: song.url || "", retrievedAt: song.fetchedAt || "", original: credit.label, sourceType: "community-edited (Genius)" } });
   }
   return entries;
 }
@@ -395,14 +417,51 @@ function musicLabMergeSongRows(rows) {
   return [...merged.values()];
 }
 
+// Stable ids: newer snapshots carry them; older ones keyed people by MusicBrainz ID, which then serves as the id.
+function musicLabPersonId(person) {
+  return person.id || person.key || person.mbid || `p-${musicLabNormalizeName(person.name).replace(/ /g, "-")}`;
+}
+
+// Old key -> stable id, for routes and saved data: MusicBrainz IDs and legacy keys of tracked producers.
+function musicLabIdentityFromSnapshot(snapshot) {
+  const map = new Map();
+  for (const person of snapshot?.people || []) {
+    for (const old of [person.mbid, ...(person.legacyKeys || [])]) if (old && old !== person.id) map.set(old, person.id);
+  }
+  return map;
+}
+
+// Resolves a route or saved-data id to a tracked producer: stable id first, then MusicBrainz ID or a legacy key.
+function musicLabResolvePerson(id, snapshot = musicLabSnapshot) {
+  if (!snapshot || !id) return null;
+  return snapshot.byKey?.get(id) || snapshot.byId?.get(id) || snapshot.byKey?.get(snapshot.legacy?.get(id)) || null;
+}
+
+// Once the snapshot is known, migrate saved data to stable ids; save and sync only if anything changed.
+function musicLabApplyIdentity(snapshot) {
+  const map = musicLabIdentityFromSnapshot(snapshot);
+  if (!map.size) return false;
+  musicLabIdentityMap = map;
+  const before = JSON.stringify(musicLabGetState());
+  musicLabState = musicLabNormalizeState(musicLabState);
+  if (JSON.stringify(musicLabState) === before) return false;
+  musicLabPersist();
+  musicLabOnChange?.();
+  return true;
+}
+
 function musicLabIndexSnapshot(data) {
   const recordings = data?.recordings && typeof data.recordings === "object" ? data.recordings : {};
   const works = data?.works && typeof data.works === "object" ? data.works : {};
   const people = (Array.isArray(data?.people) ? data.people : []).filter((person) => person && person.name);
   const byId = new Map();
+  const byKey = new Map();
   const trackedNames = new Map();
   const discogsPeople = new Map();
   for (const person of people) {
+    person.id = musicLabPersonId(person);
+    person.kind = person.kind || (person.type === "Group" ? "group" : "person");
+    byKey.set(person.id, person);
     if (!person.mbid) continue;
     byId.set(person.mbid, person);
     for (const name of musicLabPersonNames(person)) trackedNames.set(name, person.mbid);
@@ -416,7 +475,16 @@ function musicLabIndexSnapshot(data) {
     tracksByRecording.get(track.recording).push(track);
   }
   const context = { recordings, discogsTracks, tracksByRecording, geniusSongs: data?.geniusSongs || {}, trackedNames, discogsPeople };
-  for (const person of people) person.songs = musicLabPersonSongs(person, recordings, works, context);
+  const curated = data?.curated && typeof data.curated === "object" ? data.curated : { producers: {}, disputes: [] };
+  const catalog = musicLabBuildCatalog({ ...context, people, curated });
+  for (const person of people) {
+    // Every documented song for this person across sources, plus credits whose song details aren't collected yet.
+    const rows = musicLabCatalogRows(catalog, person.id);
+    const known = new Set(rows.map((row) => row.recordingId).filter(Boolean));
+    for (const row of musicLabPersonSongs(person, recordings, works)) if (!row.recording && !known.has(row.recordingId)) rows.push(row);
+    person.songs = rows;
+    person.curated = curated.producers?.[person.id] || {};
+  }
   // Every credited name across the snapshot, for search and related songs.
   const contributors = new Map();
   const songsByContributor = new Map();
@@ -435,7 +503,7 @@ function musicLabIndexSnapshot(data) {
     stale: !data?.complete || !Number.isFinite(generated) || Date.now() - generated > 3 * 86400000,
     sources: Array.isArray(data?.sources) ? data.sources : [],
     sourceStatus: data?.sourceStatus || {},
-    people, byId, recordings, works, contributors, songsByContributor, ...context
+    people, byId, byKey, legacy: musicLabIdentityFromSnapshot({ people }), recordings, works, contributors, songsByContributor, catalog, curated, ...context
   };
 }
 
@@ -525,8 +593,15 @@ function musicLabValidUrl(value) {
   }
 }
 
+// Library keys: "person:<id>" (a tracked producer's stable id, or a MusicBrainz ID for anyone else),
+// "song:<MusicBrainz recording ID or catalog key>" and "album:<MusicBrainz release-group ID>".
+const musicLabKeyPattern = /^(song|album|person):([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|[a-z0-9][a-z0-9._-]{0,99})$/;
 function musicLabValidKey(value) {
-  return typeof value === "string" && /^(song|album|person):[0-9a-f-]{36}$/.test(value) ? value : "";
+  return typeof value === "string" && musicLabKeyPattern.test(value) && !(value.startsWith("album:") && !musicLabIsMbid(value.slice(6))) ? value : "";
+}
+
+function musicLabValidPersonId(value) {
+  return typeof value === "string" && (musicLabIsMbid(value) || /^[a-z0-9][a-z0-9-]{0,79}$/.test(value)) ? value : "";
 }
 
 function musicLabNormalizeRef(value) {
@@ -561,8 +636,72 @@ function musicLabNormalizeCorrection(value) {
   const source = musicLabValidUrl(value.source || "");
   if (!target || !role || !name || !source) return null;
   return { id: value.id.slice(0, 80), target, targetTitle: musicLabText(value.targetTitle, 200), role, name,
-    person: musicLabIsMbid(value.person) ? value.person : "", source, note: musicLabText(value.note, 500),
+    person: musicLabValidPersonId(value.person), source, note: musicLabText(value.note, 500),
     createdAt: musicLabValidDateTime(value.createdAt), updatedAt: musicLabValidDateTime(value.updatedAt) };
+}
+
+// Timestamped listening observations tied to a song (and usually a producer). Personal, never mixed with credits.
+const musicLabObservationTags = ["drums", "bass", "harmony", "melody", "vocal production", "arrangement", "mixing", "sound design", "structure", "sample", "other"];
+function musicLabNormalizeObservation(value) {
+  if (!value || typeof value.id !== "string" || !value.id) return null;
+  const text = musicLabText(value.text, 2000);
+  const song = musicLabValidKey(value.song);
+  if (!text || !song || !song.startsWith("song:")) return null;
+  const person = musicLabValidKey(value.person);
+  const at = typeof value.at === "string" && /^\d{1,2}(:\d{2}){1,2}$/.test(value.at) ? value.at : "";
+  const tags = [...new Set((Array.isArray(value.tags) ? value.tags : []).filter((tag) => musicLabObservationTags.includes(tag)))];
+  return { id: value.id.slice(0, 80), song, songTitle: musicLabText(value.songTitle, 200), songSubtitle: musicLabText(value.songSubtitle, 200),
+    person: person && person.startsWith("person:") ? person : "", at, tags, text,
+    createdAt: musicLabValidDateTime(value.createdAt), updatedAt: musicLabValidDateTime(value.updatedAt) };
+}
+
+// ---------- Identity migration: older saved data used MusicBrainz IDs for tracked producers ----------
+
+// Set when the snapshot loads: every old key (MusicBrainz ID, legacy slug) -> the producer's stable id.
+let musicLabIdentityMap = null;
+
+function musicLabMapKey(key, map) {
+  if (!map || !key?.startsWith("person:")) return key;
+  const id = map.get(key.slice(7));
+  return id ? `person:${id}` : key;
+}
+
+/**
+ * Renames tracked producers' old keys (person:<MusicBrainz ID>) to their stable ids in library items, history,
+ * lists, corrections and observations. Two records that become the same are merged: the newest edit wins, and two
+ * different notes are both kept. Running it again changes nothing.
+ */
+function musicLabMigrateState(state, map = musicLabIdentityMap) {
+  if (!map || !map.size) return state;
+  const items = new Map();
+  for (const item of state.items) {
+    const key = musicLabMapKey(item.key, map);
+    const record = { ...item, key };
+    const previous = items.get(key);
+    if (!previous) {
+      items.set(key, record);
+      continue;
+    }
+    const [newer, older] = musicLabNewer(record, previous) ? [record, previous] : [previous, record];
+    const merged = { ...newer };
+    if (older.note && newer.note && older.note !== newer.note && !newer.note.includes(older.note)) merged.note = `${newer.note}\n\n${older.note}`.slice(0, 4000);
+    else if (!newer.note && older.note && !newer.updatedAt) merged.note = older.note;
+    merged.discoveredAt = newer.discoveredAt || older.discoveredAt;
+    items.set(key, merged);
+  }
+  const history = new Map();
+  for (const entry of state.history) {
+    const key = musicLabMapKey(entry.key, map);
+    const previous = history.get(key);
+    if (!previous || entry.viewedAt > previous.viewedAt) history.set(key, { ...entry, key });
+  }
+  const lists = state.lists.map((list) => {
+    const seen = new Set();
+    return { ...list, items: list.items.map((entry) => ({ ...entry, key: musicLabMapKey(entry.key, map) })).filter((entry) => !seen.has(entry.key) && seen.add(entry.key)) };
+  });
+  const corrections = state.corrections.map((correction) => ({ ...correction, person: (correction.person && map.get(correction.person)) || correction.person }));
+  const observations = state.observations.map((observation) => ({ ...observation, person: musicLabMapKey(observation.person, map) }));
+  return { ...state, items: [...items.values()], history: [...history.values()], lists, corrections, observations };
 }
 
 function musicLabNormalizeState(value) {
@@ -570,6 +709,7 @@ function musicLabNormalizeState(value) {
   const ids = (list) => [...new Set((Array.isArray(list) ? list : []).filter((id) => typeof id === "string" && id))].sort();
   const deletedListIds = ids(source.deletedListIds);
   const deletedCorrectionIds = ids(source.deletedCorrectionIds);
+  const deletedObservationIds = ids(source.deletedObservationIds);
   const unique = (records, normalize, key, deleted = new Set()) => {
     const map = new Map();
     for (const record of (Array.isArray(records) ? records : []).map(normalize)) {
@@ -582,13 +722,23 @@ function musicLabNormalizeState(value) {
     const viewedAt = musicLabValidDateTime(item?.viewedAt);
     return ref && viewedAt ? { ...ref, viewedAt } : null;
   }, "key").sort((a, b) => b.viewedAt.localeCompare(a.viewedAt) || a.key.localeCompare(b.key)).slice(0, musicLabHistoryLimit);
-  return {
+  const normalized = {
     items: unique(source.items, musicLabNormalizeItem, "key"),
     lists: unique(source.lists, musicLabNormalizeList, "id", new Set(deletedListIds)),
     corrections: unique(source.corrections, musicLabNormalizeCorrection, "id", new Set(deletedCorrectionIds)),
+    observations: unique(source.observations, musicLabNormalizeObservation, "id", new Set(deletedObservationIds)).slice(0, 3000),
     history,
     deletedListIds,
-    deletedCorrectionIds
+    deletedCorrectionIds,
+    deletedObservationIds
+  };
+  if (!musicLabIdentityMap?.size) return normalized;
+  // Migrate, then sort again so the result is the same however many times this runs.
+  const migrated = musicLabMigrateState(normalized);
+  return {
+    ...migrated,
+    items: migrated.items.sort((a, b) => a.key.localeCompare(b.key)),
+    history: migrated.history.sort((a, b) => b.viewedAt.localeCompare(a.viewedAt) || a.key.localeCompare(b.key)).slice(0, musicLabHistoryLimit)
   };
 }
 
@@ -623,9 +773,11 @@ function musicLabMergeState(local, remote) {
     items: pick([...b.items, ...a.items], "key"),
     lists: pick([...b.lists, ...a.lists], "id"),
     corrections: pick([...b.corrections, ...a.corrections], "id"),
+    observations: pick([...b.observations, ...a.observations], "id"),
     history: [...history.values()],
     deletedListIds: [...a.deletedListIds, ...b.deletedListIds],
-    deletedCorrectionIds: [...a.deletedCorrectionIds, ...b.deletedCorrectionIds]
+    deletedCorrectionIds: [...a.deletedCorrectionIds, ...b.deletedCorrectionIds],
+    deletedObservationIds: [...a.deletedObservationIds, ...b.deletedObservationIds]
   });
 }
 
@@ -727,4 +879,332 @@ function musicLabKpopHref(artist, title, fallbackQuery) {
     musicLabLoadSnapshot();
   }
   return `#music/search/${encodeURIComponent(fallbackQuery || `${artist} ${title}`.trim())}`;
+}
+
+// ---------- Research catalog: every documented credit, one row per song, with evidence and versions ----------
+//
+// Songs are keyed by normalized title + lead artist, so the same song from MusicBrainz, a Discogs pressing and Genius
+// is counted once (each source's credits are kept, with their evidence). Remixes, live and other versions keep their
+// own rows and share a "version group" with the original. Remasters and explicit/clean edits count as the same song.
+// Counts are of documented catalog entries only: a missing credit means it isn't documented here.
+
+const musicLabVersionWords = /(remix|re-?mix|mix\b|live|acoustic|instrumental|inst\.?|edit\b|radio edit|extended|sped up|slowed|demo|version|ver\.|remaster(?:ed)?|explicit|clean|english|japanese|korean|chinese|spanish|tv size|off vocal|a ?cappella|unplugged|orchestral|piano)/i;
+
+function musicLabVersionInfo(title) {
+  let base = String(title || "").replace(/\s*[([](feat|ft|with|prod)\.?[^)\]]*[)\]]/gi, "").trim();
+  const markers = [];
+  // Strip trailing "(… Remix)", "[Live]" and " - Acoustic Version" parts, one at a time.
+  for (let guard = 0; guard < 4; guard++) {
+    const match = base.match(/\s*(?:[([]([^)\]]+)[)\]]|\s[-–—]\s([^-–—]+))\s*$/);
+    const part = match && (match[1] || match[2]);
+    if (!part || !musicLabVersionWords.test(part)) break;
+    markers.unshift(part.trim());
+    base = base.slice(0, match.index).trim();
+  }
+  const text = markers.join(" ").toLowerCase();
+  const type = !text ? "original"
+    : /remix|re-?mix|\bmix\b/.test(text) && !/^(radio|album|single) ?mix$/.test(text) ? "remix"
+      : /live|unplugged/.test(text) ? "live"
+        : /acoustic|piano|orchestral/.test(text) ? "acoustic"
+          : /instrumental|inst|off vocal|a ?cappella|tv size/.test(text) ? "instrumental"
+            : /english|japanese|korean|chinese|spanish/.test(text) ? "language"
+              : /remaster|explicit|clean|radio|album version|single version|edit/.test(text) ? "same"
+                : "alternate";
+  return { base: base || String(title || ""), type, markers };
+}
+
+const musicLabVersionLabels = { original: "Original", remix: "Remix", live: "Live", acoustic: "Acoustic / alternate arrangement", instrumental: "Instrumental", language: "Other-language version", alternate: "Alternate version", same: "Original" };
+
+function musicLabCatalogKeySlug(value) {
+  return String(value || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 90) || "x";
+}
+
+/**
+ * Builds the catalog from an indexed snapshot. people: tracked producers (with id, mbid, aliases, discogsIds).
+ * Returns { songs: Map, byPerson: Map personKey -> Set(songKey), names: Map personKey -> display name,
+ *           artists: Map artistKey -> {name, songs:Set}, groups: Map versionGroup -> Set(songKey) }.
+ */
+function musicLabBuildCatalog(snapshot) {
+  const people = snapshot.people || [];
+  const byMbid = new Map();
+  const byDiscogs = new Map();
+  const byName = new Map();
+  const ambiguous = new Set();
+  for (const person of people) {
+    if (person.mbid) byMbid.set(person.mbid, person.id);
+    for (const id of person.discogsIds || []) byDiscogs.set(id, person.id);
+    for (const name of musicLabPersonNames(person)) {
+      if (byName.has(name) && byName.get(name) !== person.id) ambiguous.add(name);
+      else byName.set(name, person.id);
+    }
+  }
+  for (const name of ambiguous) byName.delete(name);
+  const names = new Map(people.map((person) => [person.id, person.name]));
+  const personKey = (entry) => {
+    const tracked = (entry.id && byMbid.get(entry.id)) || (entry.discogsId && byDiscogs.get(entry.discogsId))
+      || byName.get(musicLabNormalizeName(entry.name)) || (entry.as && byName.get(musicLabNormalizeName(entry.as)));
+    const key = tracked || entry.id || `name:${musicLabNormalizeName(entry.name)}`;
+    if (!names.has(key)) names.set(key, entry.name);
+    return key;
+  };
+  const songs = new Map();
+  const ensure = (recording, { libKey, firstSeen = "" }) => {
+    const lead = recording.artists?.[0]?.name || "";
+    const version = musicLabVersionInfo(recording.title);
+    const keyTitle = version.type === "same" ? version.base : recording.title;
+    const key = `${musicLabNormalizeName(keyTitle)}|${musicLabNormalizeName(lead)}`;
+    const date = recording.release?.date || recording.date || "";
+    let song = songs.get(key);
+    if (!song) {
+      song = { key, libKey, title: version.type === "same" ? version.base : recording.title, base: version.base, versionType: version.type === "same" ? "original" : version.type,
+        group: `${musicLabNormalizeName(version.base)}|${musicLabNormalizeName(lead)}`, artists: recording.artists || [], recording, date,
+        sources: new Set(), variants: [], entries: [], entryKeys: new Set(), disputes: [], firstSeen };
+      songs.set(key, song);
+    } else if ((!song.recording?.id && recording.id) || (Boolean(song.recording?.id) === Boolean(recording.id) && date && (!song.date || date < song.date))) {
+      // Prefer a MusicBrainz recording, then the earliest-dated version, to stand for the song.
+      Object.assign(song, { recording, libKey: recording.id ? `song:${recording.id}` : song.libKey, date: date || song.date });
+    }
+    if (firstSeen && (!song.firstSeen || firstSeen < song.firstSeen)) song.firstSeen = firstSeen;
+    return song;
+  };
+  const addEntry = (song, entry, variant) => {
+    const key = personKey(entry);
+    const id = `${key}|${entry.category}|${entry.label}|${entry.source}`;
+    if (song.entryKeys.has(id)) return;
+    song.entryKeys.add(id);
+    song.sources.add(entry.source);
+    song.entries.push({ ...entry, personKey: key, variant });
+  };
+  for (const recording of Object.values(snapshot.recordings || {})) {
+    const song = ensure(recording, { libKey: `song:${recording.id}`, firstSeen: recording.firstSeen || recording.fetchedAt || "" });
+    song.variants.push({ kind: "recording", id: recording.id, title: recording.title, release: recording.release?.group?.title || recording.release?.title || "" });
+    for (const entry of musicLabRecordingEntries(recording, snapshot)) addEntry(song, entry, recording.id);
+  }
+  for (const [trackKey, track] of Object.entries(snapshot.discogsTracks || {})) {
+    if (track.recording && snapshot.recordings?.[track.recording]) continue;
+    const pseudo = { id: "", title: track.title, length: null, date: track.year ? String(track.year) : "",
+      artists: (track.artists || []).map((name, index, list) => ({ id: "", name, join: index < list.length - 1 ? ", " : "" })),
+      release: { id: "", title: track.releaseTitle, date: track.year ? String(track.year) : "", group: { id: "", title: track.releaseTitle, type: "" } },
+      discogsTrack: track, geniusId: track.genius || "", externalUrl: track.url, fetchedAt: track.fetchedAt };
+    const song = ensure(pseudo, { libKey: `song:dg-${musicLabCatalogKeySlug(trackKey)}`, firstSeen: track.fetchedAt || "" });
+    song.variants.push({ kind: "discogs", id: trackKey, title: track.title, release: track.releaseTitle || "", url: track.url || "" });
+    for (const entry of musicLabRecordingEntries(pseudo, snapshot)) addEntry(song, entry, `discogs:${trackKey}`);
+  }
+  // Curated, sourced additions.
+  for (const [producerId, curated] of Object.entries(snapshot.curated?.producers || {})) {
+    const producer = people.find((person) => person.id === producerId);
+    if (!producer) continue;
+    for (const credit of curated.credits || []) {
+      const recording = (credit.recording && snapshot.recordings?.[credit.recording]) || { id: "", title: credit.title, date: credit.date || "",
+        artists: [{ id: "", name: credit.artist, join: "" }], release: credit.release ? { id: "", title: credit.release, date: credit.date || "", group: { id: "", title: credit.release, type: "" } } : null,
+        externalUrl: credit.source.url };
+      const song = ensure(recording, { libKey: recording.id ? `song:${recording.id}` : `song:cur-${musicLabCatalogKeySlug(`${credit.artist}-${credit.title}`)}` });
+      addEntry(song, { category: credit.category, label: credit.role, name: producer.name, as: credit.creditedAs || "", id: producer.mbid || "", source: "curated",
+        evidence: { url: credit.source.url, retrievedAt: credit.source.retrievedAt || "", original: credit.source.quote || credit.role, sourceType: credit.source.type, publisher: credit.source.publisher || "", version: credit.version || "" } }, "curated");
+    }
+  }
+  for (const dispute of snapshot.curated?.disputes || []) {
+    const song = songs.get(`${musicLabNormalizeName(dispute.song)}|${musicLabNormalizeName(dispute.artist)}`);
+    if (song) song.disputes.push(dispute);
+  }
+  const byPerson = new Map();
+  const artists = new Map();
+  const groups = new Map();
+  for (const song of songs.values()) {
+    for (const entry of song.entries) {
+      if (!byPerson.has(entry.personKey)) byPerson.set(entry.personKey, new Set());
+      byPerson.get(entry.personKey).add(song.key);
+    }
+    for (const artist of song.artists) {
+      const key = artist.id ? `mb:${artist.id}` : `name:${musicLabNormalizeName(artist.name)}`;
+      const record = artists.get(key) || { key, name: artist.name, songs: new Set() };
+      record.songs.add(song.key);
+      artists.set(key, record);
+    }
+    if (!groups.has(song.group)) groups.set(song.group, new Set());
+    groups.get(song.group).add(song.key);
+  }
+  // Artists credited under both an ID and a plain name are the same artist when the name matches exactly.
+  for (const [key, record] of [...artists]) {
+    if (!key.startsWith("name:")) continue;
+    const withId = [...artists.values()].find((other) => other.key.startsWith("mb:") && musicLabNormalizeName(other.name) === key.slice(5));
+    if (withId) {
+      record.songs.forEach((songKey) => withId.songs.add(songKey));
+      artists.delete(key);
+    }
+  }
+  return { songs, byPerson, names, artists, groups };
+}
+
+function musicLabSongDate(song) {
+  return song.date || song.recording?.release?.date || song.recording?.date || "";
+}
+
+function musicLabSongArtistKeys(song, catalog) {
+  const keys = new Set();
+  for (const artist of song.artists || []) {
+    if (artist.id) keys.add(`mb:${artist.id}`);
+    const byName = `name:${musicLabNormalizeName(artist.name)}`;
+    keys.add(catalog?.artists?.has(byName) ? byName : [...(catalog?.artists?.values() || [])].find((record) => record.key.startsWith("mb:") && musicLabNormalizeName(record.name) === musicLabNormalizeName(artist.name))?.key || byName);
+  }
+  return keys;
+}
+
+// The songs behind a person's credits, as profile rows: roles (with evidence) from every source.
+function musicLabCatalogRows(catalog, personKey) {
+  const rows = [];
+  for (const songKey of catalog.byPerson.get(personKey) || []) {
+    const song = catalog.songs.get(songKey);
+    const roles = [];
+    for (const entry of song.entries) {
+      if (entry.personKey !== personKey) continue;
+      if (!roles.some((role) => role.category === entry.category && role.label === entry.label && role.source === entry.source)) {
+        roles.push({ category: entry.category, label: entry.label, source: entry.source, evidence: entry.evidence || null, as: entry.as || "" });
+      }
+    }
+    rows.push({ key: song.recording?.id || song.key, songKey: song.key, libKey: song.libKey, recordingId: song.recording?.id || null, recording: song.recording,
+      title: song.title, roles, workIds: [], versions: song.variants.length, versionType: song.versionType, group: song.group,
+      discogsOnly: !song.recording?.id && song.sources.has("discogs") && !song.sources.has("curated"), curatedOnly: !song.recording?.id && song.sources.has("curated"), song });
+  }
+  return rows;
+}
+
+function musicLabInYears(song, from, to) {
+  const year = Number(musicLabYear(musicLabSongDate(song)));
+  if (!from && !to) return true;
+  if (!year) return false;
+  return (!from || year >= Number(from)) && (!to || year <= Number(to));
+}
+
+function musicLabMatchArtist(catalog, query) {
+  const text = musicLabNormalizeName(query);
+  if (!text) return null;
+  const records = [...catalog.artists.values()];
+  return records.find((record) => record.key === query) || records.find((record) => musicLabNormalizeName(record.name) === text) || null;
+}
+
+/** Artist -> producer research: everyone credited on the artist's songs (excluding the performing artists themselves). */
+function musicLabArtistContributors(catalog, artistKey, { role = "all", from = "", to = "" } = {}) {
+  const artist = catalog.artists.get(artistKey);
+  if (!artist) return [];
+  const people = new Map();
+  for (const songKey of artist.songs) {
+    const song = catalog.songs.get(songKey);
+    if (!musicLabInYears(song, from, to)) continue;
+    const performers = new Set(song.artists.map((item) => musicLabNormalizeName(item.name)));
+    for (const entry of song.entries) {
+      if (role !== "all" && entry.category !== role) continue;
+      if (performers.has(musicLabNormalizeName(entry.name))) continue;
+      const record = people.get(entry.personKey) || { personKey: entry.personKey, name: catalog.names.get(entry.personKey) || entry.name, songs: new Set(), roles: new Set(), sources: new Set() };
+      record.songs.add(songKey);
+      record.roles.add(entry.category);
+      record.sources.add(entry.source);
+      people.set(entry.personKey, record);
+    }
+  }
+  return [...people.values()].sort((a, b) => b.songs.size - a.songs.size || a.name.localeCompare(b.name));
+}
+
+function musicLabRolesOn(song, personKey, role = "all") {
+  return song.entries.filter((entry) => entry.personKey === personKey && (role === "all" || entry.category === role));
+}
+
+/** Two producers: songs both are credited on (with each one's roles) and performing artists they've both worked for. */
+function musicLabCompareProducers(catalog, a, b, { artist = "", role = "all" } = {}) {
+  const left = catalog.byPerson.get(a) || new Set();
+  const right = catalog.byPerson.get(b) || new Set();
+  const shared = [];
+  for (const songKey of left) {
+    if (!right.has(songKey)) continue;
+    const song = catalog.songs.get(songKey);
+    if (artist && !musicLabSongArtistKeys(song, catalog).has(artist)) continue;
+    const aRoles = musicLabRolesOn(song, a, role);
+    const bRoles = musicLabRolesOn(song, b, role);
+    if (aRoles.length && bRoles.length) shared.push({ song, aRoles, bRoles });
+  }
+  const artistCounts = (songKeys, person) => {
+    const counts = new Map();
+    for (const songKey of songKeys) {
+      const song = catalog.songs.get(songKey);
+      if (role !== "all" && !musicLabRolesOn(song, person, role).length) continue;
+      for (const key of musicLabSongArtistKeys(song, catalog)) counts.set(key, (counts.get(key) || 0) + 1);
+    }
+    return counts;
+  };
+  const aArtists = artistCounts(left, a);
+  const bArtists = artistCounts(right, b);
+  const sharedArtists = [...aArtists.keys()].filter((key) => bArtists.has(key) && catalog.artists.has(key))
+    .map((key) => ({ key, name: catalog.artists.get(key).name, a: aArtists.get(key), b: bArtists.get(key) }))
+    .sort((x, y) => (y.a + y.b) - (x.a + x.b) || x.name.localeCompare(y.name));
+  shared.sort((x, y) => musicLabSongDate(y.song).localeCompare(musicLabSongDate(x.song)));
+  return { shared, sharedArtists, aTotal: left.size, bTotal: right.size };
+}
+
+/** Two artists: contributors credited on songs by both, with the supporting songs for each artist. */
+function musicLabSharedContributors(catalog, artistA, artistB, { role = "all" } = {}) {
+  const a = musicLabArtistContributors(catalog, artistA, { role });
+  const b = new Map(musicLabArtistContributors(catalog, artistB, { role }).map((record) => [record.personKey, record]));
+  return a.filter((record) => b.has(record.personKey)).map((record) => ({
+    personKey: record.personKey, name: record.name, songsA: [...record.songs], songsB: [...b.get(record.personKey).songs],
+    roles: new Set([...record.roles, ...b.get(record.personKey).roles])
+  })).sort((x, y) => (y.songsA.length + y.songsB.length) - (x.songsA.length + x.songsB.length) || x.name.localeCompare(y.name));
+}
+
+// Relationship types between two people on one song, from the roles each is credited with there.
+function musicLabRelationTypes(aRoles, bRoles) {
+  const has = (roles, categories) => roles.some((role) => categories.includes(role.category));
+  const types = new Set();
+  if (has(aRoles, ["production", "vocalProduction"]) && has(bRoles, ["production", "vocalProduction"])) types.add("co-production");
+  if (has(aRoles, ["songwriting", "lyrics", "composition"]) && has(bRoles, ["songwriting", "lyrics", "composition"])) types.add("co-writing");
+  if (has(aRoles, ["arrangement"]) || has(bRoles, ["arrangement"])) types.add("arrangement");
+  if (has(aRoles, ["engineering", "mixing", "mastering"]) || has(bRoles, ["engineering", "mixing", "mastering"])) types.add("engineering");
+  if (has(aRoles, ["performance"]) || has(bRoles, ["performance"])) types.add("performance");
+  if (!types.size) types.add("other shared credit");
+  return types;
+}
+
+const musicLabRelationLabels = { "co-production": "Co-production", "co-writing": "Co-writing", arrangement: "Arrangement", engineering: "Engineering / mixing / mastering", performance: "Performance", "other shared credit": "Other shared credit" };
+
+/** One producer's documented collaborators: everyone credited on the same songs, with relationship types. */
+function musicLabPairs(catalog, personKey, { relation = "all", role = "all" } = {}) {
+  const pairs = new Map();
+  for (const songKey of catalog.byPerson.get(personKey) || []) {
+    const song = catalog.songs.get(songKey);
+    const mine = musicLabRolesOn(song, personKey, role);
+    if (!mine.length) continue;
+    const others = new Map();
+    for (const entry of song.entries) {
+      if (entry.personKey === personKey) continue;
+      if (!others.has(entry.personKey)) others.set(entry.personKey, []);
+      others.get(entry.personKey).push(entry);
+    }
+    for (const [other, theirs] of others) {
+      const types = musicLabRelationTypes(mine, theirs);
+      if (relation !== "all" && !types.has(relation)) continue;
+      const pair = pairs.get(other) || { personKey: other, name: catalog.names.get(other) || theirs[0].name, songs: [], types: new Set(), sources: new Set() };
+      pair.songs.push({ song, mine, theirs, types });
+      types.forEach((type) => pair.types.add(type));
+      theirs.forEach((entry) => pair.sources.add(entry.source));
+      pairs.set(other, pair);
+    }
+  }
+  return [...pairs.values()].sort((a, b) => b.songs.length - a.songs.length || a.name.localeCompare(b.name));
+}
+
+/** Documented songs by a producer that aren't marked explored (rated, noted or marked explored) in the library. */
+function musicLabUnexplored(catalog, personKey, exploredKeys) {
+  return [...(catalog.byPerson.get(personKey) || [])].map((songKey) => catalog.songs.get(songKey))
+    .filter((song) => !exploredKeys.has(song.libKey) && !(song.recording?.id && exploredKeys.has(`song:${song.recording.id}`)))
+    .sort((a, b) => musicLabSongDate(b).localeCompare(musicLabSongDate(a)));
+}
+
+function musicLabExploredKeys(state = musicLabGetState()) {
+  return new Set(state.items.filter((item) => item.key.startsWith("song:") && (item.discoveredAt || item.rating !== null || item.note)).map((item) => item.key));
+}
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { musicLabRoles, musicLabCategory, musicLabRefineCategory, musicLabNormalizeName, musicLabNormalizeState, musicLabMergeState,
+    musicLabMigrateState, musicLabValidKey, musicLabIndexSnapshot, musicLabBuildCatalog, musicLabVersionInfo, musicLabArtistContributors,
+    musicLabCompareProducers, musicLabSharedContributors, musicLabPairs, musicLabRelationTypes, musicLabUnexplored, musicLabCatalogRows,
+    musicLabResolvePerson, musicLabSetIdentity: (map) => { musicLabIdentityMap = map; }, musicLabIdentityFromSnapshot };
 }
