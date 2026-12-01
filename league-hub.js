@@ -154,10 +154,12 @@ function leaguePlayerCard(league, athlete) {
   const link = element("a", "player-portrait");
   link.href = `#sports/${league.id}/players/${encodeURIComponent(athlete.id)}`;
   link.setAttribute("aria-label", `${athlete.displayName} profile`);
-  const headshot = athlete.headshot?.href;
+  const photo = !athlete.headshot?.href && league.soccer ? soccerPhotoFor(league.id, athlete.id) : null;
+  const headshot = athlete.headshot?.href || photo?.src;
   if (headshot) {
     const image = element("img", "");
     image.src = headshot;
+    if (photo) image.title = soccerPhotoCredit(photo);
     image.alt = "";
     image.loading = "lazy";
     image.addEventListener("error", () => image.replaceWith(element("span", "player-portrait-fallback", athlete.position?.abbreviation || "")), { once: true });
@@ -318,6 +320,7 @@ async function leagueTeamPage(container, league, teamId) {
 }
 
 async function leagueTeamTab(league, team, name) {
+  if (league.soccer) await soccerPhotos();
   const base = leagueBase(league);
   const id = String(team.id);
   if (name === "overview" || name === "schedule") {
@@ -464,7 +467,7 @@ async function leaguePlayerIndex(league) {
 
 async function leaguePlayerDirectory(container, league) {
   container.replaceChildren(element("p", "nba-data-state", `Loading ${league.label} players… (the first visit reads every team’s roster)`));
-  const index = await leaguePlayerIndex(league);
+  const [index] = await Promise.all([leaguePlayerIndex(league), league.soccer ? soccerPhotos() : null]);
   const page = element("section", "nba-db league-db");
   const back = element("a", "nba-data-back", `← ${league.label} scores`);
   back.href = "#sports";
@@ -518,7 +521,7 @@ async function leaguePlayerDirectory(container, league) {
 
 async function leaguePlayerProfile(container, league, athleteId) {
   const web = `https://site.web.api.espn.com/apis/common/v3/sports/${league.path}/athletes/${encodeURIComponent(athleteId)}`;
-  const [bio, stats] = await Promise.all([leagueHubFetch(web), leagueHubFetch(`${web}/stats`).catch(() => null)]);
+  const [bio, stats] = await Promise.all([leagueHubFetch(web), leagueHubFetch(`${web}/stats`).catch(() => null), league.soccer ? soccerPhotos() : null]);
   const athlete = bio.athlete || bio;
   if (!athlete?.displayName) throw new TypeError("Player not found.");
   const page = element("section", "nba-db nba-db-player league-player");
@@ -526,12 +529,25 @@ async function leaguePlayerProfile(container, league, athleteId) {
   back.href = `#sports/${league.id}/players`;
   page.append(back);
   const hero = element("div", "nba-db-hero");
-  const headshot = athlete.headshot?.href;
+  const photo = !athlete.headshot?.href && league.soccer ? soccerPhotoFor(league.id, athlete.id) : null;
+  const headshot = athlete.headshot?.href || photo?.src;
   if (headshot) {
     const image = element("img", "nba-db-photo-large");
     image.src = headshot;
     image.alt = "";
-    hero.append(image);
+    if (photo) {
+      image.title = soccerPhotoCredit(photo);
+      const figure = element("figure", "league-photo-credit");
+      const credit = element("a", "", soccerPhotoCredit(photo));
+      credit.href = photo.page;
+      credit.target = "_blank";
+      credit.rel = "noopener noreferrer";
+      figure.append(image, element("figcaption", "", ""));
+      figure.lastChild.append(credit);
+      hero.append(figure);
+    } else {
+      hero.append(image);
+    }
   } else {
     hero.append(element("span", "nba-db-photo-large nba-db-initials", athlete.displayName.split(/\s+/).map((part) => part[0]).slice(0, 2).join("")));
   }
