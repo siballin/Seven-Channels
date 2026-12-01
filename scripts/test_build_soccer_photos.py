@@ -13,10 +13,16 @@ FP = "http://commons.wikimedia.org/wiki/Special:FilePath/"
 
 
 def fetcher(url, params):
+    if "wikidata.org/w/api.php" in url:
+        if params.get("list") == "search":
+            assert "haswbstatement:P3681=1|P3681=2" in params["srsearch"], params
+            return {"query": {"search": [{"title": "Q1"}, {"title": "Q99"}]}}
+        assert params["ids"] == "Q1|Q99"
+        claim = lambda value: {"mainsnak": {"datavalue": {"value": value}}}
+        return {"entities": {"Q1": {"claims": {"P3681": [claim("1")], "P18": [claim("Erling Haaland 2023.jpg")]}},
+                             "Q99": {"claims": {"P3681": [claim("999999")], "P18": [claim("Someone else.jpg")]}}}}
     if "wikidata" in url:
         query = params["query"]
-        if "VALUES ?espn" in query:
-            return {"results": {"bindings": [{"espn": {"value": "1"}, "image": {"value": FP + "Erling_Haaland_2023.jpg"}}]}}
         def row(item, image, birth, club, names):
             return {"player": {"value": f"http://www.wikidata.org/entity/{item}"}, "image": {"value": FP + image},
                     "birth": {"value": f"{birth}-01-01T00:00:00Z"}, "clubLabel": {"value": club}, "names": {"value": names}}

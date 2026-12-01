@@ -19,8 +19,8 @@ import time
 import unicodedata
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build_nba_headshots import commons_info  # noqa: E402
-from build_nba_players import fetch_json  # noqa: E402
+from build_nba_headshots import claim_values, commons_info, wm_fetch  # noqa: E402
+from build_nba_players import WIKIDATA_API, fetch_json  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 PLAYERS = ROOT / "data" / "players"
@@ -66,16 +66,28 @@ def file_name(image_url):
 
 
 def by_espn_id(ids, fetcher=None, log=print):
-    """{espn id: Commons file} for Wikidata items with this ESPN FC id and an image."""
+    """{espn id: Commons file} for Wikidata items with this ESPN FC id and an image.
+
+    Uses the regular Wikidata API (search on the statement, then the items' claims) rather than the query service,
+    which is often rate-limited: about two requests per 50 players."""
     out = {}
     ids = sorted(ids)
-    for start in range(0, len(ids), 300):
-        values = " ".join(f'"{espn}"' for espn in ids[start:start + 300])
-        data = sparql(f"SELECT ?espn ?image WHERE {{ VALUES ?espn {{ {values} }} ?item wdt:{ESPN_FC_PROPERTY} ?espn ; wdt:P18 ?image . }}", fetcher, log)
-        for row in (data.get("results") or {}).get("bindings") or []:
-            espn, name = row["espn"]["value"], file_name(row["image"]["value"])
-            if name and espn not in out:
-                out[espn] = name
+    for start in range(0, len(ids), 40):
+        batch = ids[start:start + 40]
+        query = "haswbstatement:" + "|".join(f"{ESPN_FC_PROPERTY}={espn}" for espn in batch)
+        found = wm_fetch(WIKIDATA_API, {"action": "query", "list": "search", "srsearch": query, "srnamespace": "0", "srlimit": "50", "format": "json"}, fetcher, log)
+        items = [hit["title"] for hit in (found.get("query") or {}).get("search") or [] if re.fullmatch(r"Q\d+", hit.get("title", ""))]
+        if not items:
+            continue
+        entities = wm_fetch(WIKIDATA_API, {"action": "wbgetentities", "ids": "|".join(items[:50]), "props": "claims", "format": "json"}, fetcher, log)
+        wanted = set(batch)
+        for entity in (entities.get("entities") or {}).values():
+            espn_ids = [value for value in claim_values(entity, ESPN_FC_PROPERTY) if value in wanted]
+            images = claim_values(entity, "P18")
+            for espn in espn_ids:
+                if images and espn not in out:
+                    out[espn] = images[0].replace("_", " ")
+    log(f"  ESPN FC ids on Wikidata: {len(out)} of {len(ids)} players have a linked photo")
     return out
 
 
@@ -131,7 +143,11 @@ def build(fetcher=None, log=print, today=None):
         how = {espn: "ESPN id" for espn in files}
         rest = [player for player in missing if player["id"] not in files]
         if rest:
-            squads = current_squads(league, fetcher, log)
+            try:
+                squads = current_squads(league, fetcher, log)
+            except Exception as error:  # the query service is optional: exact ESPN id matches still count
+                log(f"  {league}: name matching skipped ({error})")
+                squads = []
             for player in rest:
                 found = match_by_name(player, (data.get("teams", {}).get(str(player.get("t")), {}) or {}).get("name", ""), squads, today)
                 if found:
