@@ -228,7 +228,9 @@
     .idols-view { display: grid; gap: 16px; min-width: 0; }
     .idol-muted { color: var(--muted); font-size: .88rem; margin: 4px 0; }
     .idol-back { justify-self: start; font-size: .9rem; }
-    .idol-directory, .idol-page { display: grid; gap: 16px; min-width: 0; }
+    /* One column the width of the page: wide rows (the birthday strip) scroll inside themselves instead of widening the page. */
+    .idol-directory, .idol-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; min-width: 0; }
+    .idol-directory > *, .idol-page > * { min-width: 0; }
     .idol-directory-head { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; align-items: flex-end; }
     .idol-directory-head h2 { margin: 0; }
     .idol-controls { display: grid; grid-template-columns: minmax(200px, 2fr) repeat(5, minmax(120px, 1fr)); gap: 10px; align-items: end; }
