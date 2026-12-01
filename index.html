@@ -273,9 +273,18 @@
     .idol-list { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
     .idol-list small { color: var(--muted); }
     .idol-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
-    .idol-discography { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 4px 16px; }
-    .idol-discography li { display: grid; padding: 4px 0; border-bottom: 1px solid color-mix(in srgb, var(--line) 50%, transparent); }
+    .idol-discography { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 16px 14px; }
+    .idol-discography li { display: grid; align-content: start; gap: 3px; min-width: 0; }
     .idol-discography small { color: var(--muted); font-size: .78rem; }
+    .idol-release { display: grid; gap: 6px; color: var(--ink); text-decoration: none; }
+    .idol-release strong { font-size: .86rem; line-height: 1.25; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .idol-release:hover strong, .idol-release:focus-visible strong { text-decoration: underline; }
+    .idol-release-cover { position: relative; display: block; aspect-ratio: 1; overflow: hidden; border-radius: 10px; background: linear-gradient(140deg, color-mix(in srgb, var(--signal) 26%, var(--surface)), var(--surface)); box-shadow: 0 6px 18px rgb(0 0 0 / .18); }
+    .idol-release-cover::before { content: attr(data-fallback); position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 1.8rem; }
+    .idol-release-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .2s ease; }
+    .idol-release:hover .idol-release-cover img { transform: scale(1.03); }
+    @media (max-width: 560px) { .idol-discography { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 12px 10px; } }
+    @media (prefers-reduced-motion: reduce) { .idol-release-cover img { transition: none; } }
     .idol-lineup { display: grid; gap: 4px; }
     .idol-lineup-row { display: grid; grid-template-columns: minmax(80px, 140px) 1fr minmax(80px, auto); gap: 10px; align-items: center; font-size: .88rem; }
     .idol-lineup-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

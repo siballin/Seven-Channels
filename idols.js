@@ -293,9 +293,20 @@ function idolsDiscographySection(musicbrainzUrl) {
       list.replaceChildren();
       for (const item of groups.filter((entry) => type === "all" || entry["primary-type"] === type).slice(0, 40)) {
         const li = element("li");
-        const link = element("a", "", item.title);
+        const link = element("a", "idol-release");
         link.href = `#music/group/${item.id}`;
-        link.title = "Open credits in Music Lab";
+        link.title = `${item.title}: open credits in Music Lab`;
+        // Cover art from the Cover Art Archive (the release group's front cover); a placeholder when there's none.
+        const cover = element("span", "idol-release-cover");
+        cover.dataset.fallback = "♪";
+        const image = document.createElement("img");
+        image.src = `https://coverartarchive.org/release-group/${encodeURIComponent(item.id)}/front-250`;
+        image.alt = "";
+        image.loading = "lazy";
+        image.decoding = "async";
+        image.addEventListener("error", () => image.remove(), { once: true });
+        cover.append(image);
+        link.append(cover, element("strong", "", item.title));
         li.append(link, element("small", "", [item["primary-type"], (item["first-release-date"] || "").slice(0, 4)].filter(Boolean).join(" · ")));
         list.append(li);
       }
@@ -317,7 +328,7 @@ function idolsDiscographySection(musicbrainzUrl) {
     source.href = `https://musicbrainz.org/artist/${mbid}/releases`;
     source.target = "_blank";
     source.rel = "noopener noreferrer";
-    credit.append("From ", source, ". Open a release for its songwriting and production credits.");
+    credit.append("From ", source, "; covers from the Cover Art Archive. Open a release for its songwriting and production credits.");
     body.append(filters, list, credit);
   }).catch(() => body.replaceChildren(element("p", "idol-muted", "MusicBrainz is unavailable right now.")));
   return section;
