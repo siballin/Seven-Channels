@@ -1064,6 +1064,38 @@ function createPropResearch(hash = location.hash) {
   return root;
 }
 
+// ESPN player headshot (falls back to initials) and team logo.
+function prHeadshot(playerId, name) {
+  const wrap = prNode("span", "pr-headshot");
+  wrap.dataset.initials = String(name || "").split(/\s+/).map((part) => part[0] || "").slice(0, 2).join("").toUpperCase();
+  const image = document.createElement("img");
+  image.src = `https://a.espncdn.com/combiner/i?img=/i/headshots/nba/players/full/${encodeURIComponent(playerId)}.png&w=96&h=70`;
+  image.alt = "";
+  image.loading = "lazy";
+  image.decoding = "async";
+  image.addEventListener("error", () => image.remove(), { once: true });
+  wrap.append(image);
+  return wrap;
+}
+
+function prTeamLogo(abbr) {
+  const image = document.createElement("img");
+  image.className = "pr-team-logo";
+  image.src = `https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500/${encodeURIComponent(String(abbr || "").toLowerCase())}.png&w=40&h=40`;
+  image.alt = "";
+  image.loading = "lazy";
+  image.decoding = "async";
+  image.addEventListener("error", () => image.remove(), { once: true });
+  return image;
+}
+
+function prTeamCell(abbr, prefix = "") {
+  const cell = prNode("td", "pr-team-cell");
+  if (prefix) cell.append(prNode("span", "pr-venue-text", prefix));
+  cell.append(prTeamLogo(abbr), prNode("span", "", abbr));
+  return cell;
+}
+
 // ---------- today's slate screener ----------
 
 let prSlateSettings = { market: "points", lineSource: "auto", team: "", game: "", player: "", minL5: 0, minL10: 0, minL20: 0, minMinutes: 20, minAvg: 0,
@@ -1232,8 +1264,8 @@ function renderSlate(root, slate, defense, live) {
       const href = propResearchHref({ playerId: row.entry.id, market: settings.market, line: row.line, side: settings.side, odds: row.price ?? "", book: row.book });
       const link = prNode("a", "", row.entry.name);
       link.href = href;
-      const nameCell = prNode("td");
-      nameCell.append(link);
+      const nameCell = prNode("td", "pr-player-cell");
+      nameCell.append(prHeadshot(row.entry.id, row.entry.name), link);
       const rate = (result) => {
         const cell = prNode("td", result.hitRate === null ? "" : result.hitRate >= 0.5 ? "positive" : "negative", result.hitRate === null ? "—" : `${result.hits}/${result.decided}`);
         cell.title = prPercent(result.hitRate);
@@ -1241,7 +1273,7 @@ function renderSlate(root, slate, defense, live) {
       };
       const lineCell = prNode("td", "", String(row.line));
       lineCell.append(prNode("small", "pr-note", row.source === "live" ? " live" : " avg"));
-      tr.append(nameCell, prNode("td", "", row.entry.slot.abbr), prNode("td", "", row.game), lineCell,
+      tr.append(nameCell, prTeamCell(row.entry.slot.abbr), prTeamCell(row.entry.slot.opp.abbr, row.entry.slot.home ? "vs" : "@"), lineCell,
         prNode("td", "", row.price === null ? "—" : `${propFormatOdds(row.price)}${row.book ? ` ${row.book}` : ""}`),
         rate(row.windows.l5), rate(row.windows.l10), rate(row.windows.l20), prNode("td", "", prFixed(row.windows.l10.average)),
         prNode("td", "", prFixed(row.l10Minutes)), prNode("td", row.matchupTier === "soft" ? "positive" : row.matchupTier === "tough" ? "negative" : "", row.rank === null ? "—" : prFixed(row.rank, 0)));

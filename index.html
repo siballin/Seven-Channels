@@ -3456,6 +3456,14 @@
     .pr-slate-row { cursor: pointer; }
     .pr-slate-row:hover { background: color-mix(in srgb, var(--signal) 8%, transparent); }
     .pr-slate-table a { color: var(--ink); font-weight: 700; }
+    .pr-player-cell { display: flex; align-items: center; gap: 10px; min-width: 190px; }
+    .pr-headshot { position: relative; flex: none; width: 34px; height: 34px; overflow: hidden; border-radius: 50%; background: color-mix(in srgb, var(--ink) 8%, transparent); }
+    .pr-headshot::before { content: attr(data-initials); position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: .66rem; font-weight: 800; }
+    .pr-headshot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 10%; }
+    .pr-team-cell { white-space: nowrap; }
+    .pr-team-cell > * { vertical-align: middle; }
+    .pr-team-logo { width: 22px; height: 22px; margin-right: 6px; object-fit: contain; }
+    .pr-venue-text { margin-right: 6px; color: var(--muted); }
     .pr-watch-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
     .pr-watch-item { display: grid; gap: 6px; padding: 12px; border: 1px solid var(--glass-edge); border-radius: var(--glass-radius-small); background: var(--surface); }
     .pr-watch-item p { margin: 0; }
