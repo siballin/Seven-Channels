@@ -1,0 +1,38 @@
+  retry in 3s after HTTP Error 429: Too Many Requests
+  retry in 3s after HTTP Error 429: Too Many Requests
+  retry in 3s after HTTP Error 429: Too Many Requests
+  retry in 3s after HTTP Error 429: Aggressively rate-limiting to 1 req / min - this rule was created during active wdqs outage (797a132)
+  retry in 3s after HTTP Error 429: Aggressively rate-limiting to 1 req / min - this rule was created during active wdqs outage (797a132)
+  retry in 3s after HTTP Error 429: Too Many Requests
+  retry in 3s after HTTP Error 429: Too Many Requests
+  retry in 3s after HTTP Error 429: Too Many Requests
+  retry in 3s after HTTP Error 429: Too Many Requests
+  retry in 3s after HTTP Error 429: Too Many Requests
+  retry in 3s after HTTP Error 429: Too Many Requests
+  retry in 3s after HTTP Error 429: Too Many Requests
+  retry in 3s after HTTP Error 429: Too Many Requests
+  retry in 3s after HTTP Error 429: Too Many Requests
+  retry in 3s after HTTP Error 429: Too Many Requests
+  retry in 3s after HTTP Error 429: Too Many Requests
+  www.wikidata.org is rate-limiting; waiting 20s
+  www.wikidata.org is rate-limiting; waiting 20s
+  www.wikidata.org is rate-limiting; waiting 40s
+  ESPN FC ids on Wikidata: 148 of 570 players have a linked photo
+  Wikidata query service is busy; waiting 70s
+  Wikidata query service is busy; waiting 70s
+epl: 287 photos for 570 players without an ESPN headshot (148 by ESPN id)
+  www.wikidata.org is rate-limiting; waiting 20s
+  www.wikidata.org is rate-limiting; waiting 40s
+  www.wikidata.org is rate-limiting; waiting 20s
+  www.wikidata.org is rate-limiting; waiting 20s
+  www.wikidata.org is rate-limiting; waiting 40s
+  ESPN FC ids on Wikidata: 105 of 630 players have a linked photo
+  commons.wikimedia.org is rate-limiting; waiting 20s
+laliga: 209 photos for 630 players without an ESPN headshot (105 by ESPN id)
+  www.wikidata.org is rate-limiting; waiting 20s
+  www.wikidata.org is rate-limiting; waiting 40s
+  www.wikidata.org is rate-limiting; waiting 20s
+  www.wikidata.org is rate-limiting; waiting 20s
+  www.wikidata.org is rate-limiting; waiting 40s
+  ESPN FC ids on Wikidata: 39 of 608 players have a linked photo
+mls: 275 photos for 608 players without an ESPN headshot (39 by ESPN id)
