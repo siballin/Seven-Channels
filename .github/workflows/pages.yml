@@ -74,20 +74,26 @@ jobs:
       - name: Refresh K-pop news and videos
         continue-on-error: true
         run: python scripts/update_kpop_sidebar.py
+      # The cache goes to its own folder and is used only when newer than the committed directory,
+      # so it can't replace data committed since or your overrides.json.
       - name: Restore last idol directory
         uses: actions/cache/restore@v4
         with:
-          path: data/idols
-          key: idols-${{ github.run_id }}
-          restore-keys: idols-
+          path: .cache/idols
+          key: idols-v2-${{ github.run_id }}
+          restore-keys: idols-v2-
+      - name: Use the cached idol directory if it is newer
+        run: python scripts/restore_cached_data.py .cache/idols data/idols --index index.json --keep overrides.json
       - name: Refresh idol directory from Wikidata, Wikipedia and Commons (weekly, or when overrides change)
         continue-on-error: true
         run: python scripts/build_idols.py
+      - name: Copy idol directory for the cache
+        run: rm -rf .cache/idols && mkdir -p .cache && cp -r data/idols .cache/idols
       - name: Cache idol directory
         uses: actions/cache/save@v4
         with:
-          path: data/idols
-          key: idols-${{ github.run_id }}
+          path: .cache/idols
+          key: idols-v2-${{ github.run_id }}
       - name: Refresh motorsports (F1, NASCAR, IMSA, WEC)
         continue-on-error: true
         run: python scripts/update_motorsports.py
