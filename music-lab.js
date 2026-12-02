@@ -184,12 +184,13 @@ function musicLabSourceNote(snapshot) {
   if (status.genius?.status === "off") note.append(" Genius credits aren’t being refreshed yet because no Genius token is configured.");
   if (status.discogs && !status.discogs.authenticated) note.append(" Discogs is read without a token, so it refreshes more slowly.");
   if (snapshot?.generatedAt) note.append(` Snapshot updated ${new Date(snapshot.generatedAt).toLocaleDateString()}.`);
+  if (snapshot?.incomplete) note.append(" Some song details are still being collected and fill in over the next daily refreshes.");
   return note;
 }
 
 function musicLabStaleBanner(snapshot) {
   if (!snapshot?.stale) return null;
-  const banner = element("p", "music-banner", "Some credit details are still being collected or haven’t refreshed in a few days, so recent changes on MusicBrainz may be missing.");
+  const banner = element("p", "music-banner", "Credits haven’t refreshed in a few days, so recent changes on MusicBrainz may be missing.");
   banner.setAttribute("role", "status");
   return banner;
 }
@@ -412,9 +413,9 @@ function createMusicLab() {
 
 // ---------- Dashboard ----------
 
-function musicLabRecentAlbums(snapshot, limit = 14) {
+function musicLabRecentAlbums(snapshot, limit = 14, people = snapshot.people) {
   const albums = new Map();
-  for (const person of snapshot.people) {
+  for (const person of people) {
     for (const song of person.songs) {
       const release = song.recording?.release;
       const groupId = release?.group?.id;
@@ -435,7 +436,7 @@ function musicLabCollaborations(snapshot, limit = 6) {
   const pairs = [];
   const seen = new Set();
   for (const person of snapshot.people) {
-    for (const pair of musicLabPairs(snapshot.catalog, person.id)) {
+    for (const pair of musicLabPairs(snapshot.catalog, person.id).filter((item) => !musicLabIsArtistPair(item))) {
       const key = [person.id, pair.personKey].sort().join("|");
       if (seen.has(key)) continue;
       seen.add(key);
@@ -460,38 +461,89 @@ function musicLabRoleCounts(songs) {
   return counts;
 }
 
+// Dashboard: featured producer and research tools first, then only the sections that have something in them.
 function createMusicLabHome(snapshot) {
   const wrap = element("div", "music-home");
   const banner = musicLabStaleBanner(snapshot);
   if (banner) wrap.append(banner);
-  wrap.append(createMusicLabResearchHome(snapshot));
+  const state = musicLabGetState();
+  const followedItems = state.items.filter((item) => item.following);
+  const followedPeople = followedItems.map((item) => musicLabResolvePerson(item.key.slice(7), snapshot)).filter(Boolean);
+
+  // 1. Featured producer + research tools, side by side.
+  const top = element("section", "music-panel music-home-top");
+  top.setAttribute("aria-labelledby", "music-featured-name");
   const featured = musicLabFeatured(snapshot);
+  const feature = element("div", "music-home-feature");
   if (featured) {
-    const hero = element("section", "music-hero");
-    hero.setAttribute("aria-labelledby", "music-featured-name");
-    hero.append(musicLabImage(featured.photo?.url, featured.photo ? `Photo of ${featured.name}` : "", "music-hero-photo", musicLabInitials(featured.name)));
+    feature.append(musicLabImage(featured.photo?.url, featured.photo ? `Photo of ${featured.name}` : "", "music-hero-photo", musicLabInitials(featured.name)));
     const copy = element("div", "music-hero-copy");
-    copy.append(element("span", "music-kicker", "Featured producer & songwriter"));
+    copy.append(element("span", "music-kicker", "Featured today"));
     const name = element("h3", "", featured.name);
     name.id = "music-featured-name";
     copy.append(name);
     const chips = element("div", "music-chips");
-    for (const [category, count] of musicLabRoleCounts(featured.songs)) {
+    for (const [category, count] of [...musicLabRoleCounts(featured.songs)].sort((a, b) => b[1] - a[1]).slice(0, 4)) {
       chips.append(element("span", `music-role music-role-${category}`, `${musicLabRoleLabels[category]} · ${count}`));
     }
     copy.append(chips);
-    if (featured.bio?.text) copy.append(element("p", "music-hero-bio", featured.bio.text.length > 260 ? `${featured.bio.text.slice(0, 257)}…` : featured.bio.text));
+    if (featured.bio?.text) copy.append(element("p", "music-hero-bio", featured.bio.text.length > 200 ? `${featured.bio.text.slice(0, 197)}…` : featured.bio.text));
     const actions = element("div", "music-actions");
-    actions.append(musicLabLink("View profile", `#music/person/${featured.id}`, "music-button"),
-      musicLabLink("Explore collaborations", `#music/network/${featured.id}`, "music-button secondary-link"));
+    actions.append(musicLabLink("View profile", `#music/person/${featured.id}`, "music-button"), musicLabLink("Collaborations", `#music/network/${featured.id}`, "music-text-link"));
     copy.append(actions);
-    hero.append(copy);
-    wrap.append(hero);
+    feature.append(copy);
+  }
+  const tools = element("nav", "music-home-tools");
+  tools.setAttribute("aria-label", "Research tools");
+  tools.append(element("span", "music-kicker", "Research"), element("p", "music-hint", `${snapshot.people.length} producers & songwriters · ${snapshot.catalog.songs.size.toLocaleString()} documented songs`));
+  const toolList = element("ul", "music-tool-links");
+  for (const [tool, label, text] of musicLabResearchTools) {
+    const item = element("li");
+    const link = musicLabLink("", `#music/research/${tool}`);
+    link.append(element("strong", "", label), element("small", "", text));
+    item.append(link);
+    toolList.append(item);
+  }
+  tools.append(toolList, musicLabLink("Browse all producers", "#music/people", "music-text-link"));
+  top.append(feature, tools);
+  wrap.append(top);
+
+  // 2. Your producers (only when there are some).
+  const researched = state.history.filter((item) => item.key.startsWith("person:") && !item.following).slice(0, 8);
+  const personal = [];
+  if (followedItems.length) personal.push(musicLabCardPanel("Following", "music-following-title", followedItems, true));
+  if (researched.length) personal.push(musicLabCardPanel("Recently researched", "music-researched-title", researched, true));
+  if (personal.length) {
+    const row = element("div", "music-home-grid");
+    if (personal.length === 1) personal[0].classList.add("music-span-2");
+    row.append(...personal);
+    wrap.append(row);
+  } else {
+    wrap.append(element("p", "music-hint music-home-tip", "Tip: follow producers from their profiles to see their new releases and unexplored tracks here."));
   }
 
-  const grid = element("div", "music-home-grid");
-  const recent = musicLabPanel("Recently released", "music-recent-title", "music-span-2");
-  const albums = musicLabRecentAlbums(snapshot);
+  // 3. Recently released: one grid, from followed producers or everyone.
+  const followedAlbums = followedPeople.length ? musicLabRecentAlbums(snapshot, 12, followedPeople) : [];
+  const scope = followedAlbums.length ? (musicLabUi.status.homeScope || "following") : "everyone";
+  const albums = scope === "following" ? followedAlbums : musicLabRecentAlbums(snapshot, 12);
+  const recent = musicLabPanel("Recently released", "music-recent-title");
+  if (followedAlbums.length) {
+    const toggle = element("div", "music-subtabs music-scope");
+    toggle.setAttribute("role", "group");
+    toggle.setAttribute("aria-label", "Show releases from");
+    for (const [value, label] of [["following", "Following"], ["everyone", "Everyone"]]) {
+      const button = element("button", value === scope ? "music-toggle is-on" : "secondary", label);
+      button.type = "button";
+      button.id = `music-scope-${value}`;
+      button.setAttribute("aria-pressed", String(value === scope));
+      button.addEventListener("click", () => {
+        musicLabUi.status.homeScope = value;
+        musicLabRefresh(button.id);
+      });
+      toggle.append(button);
+    }
+    recent.querySelector("h3").after(toggle);
+  }
   if (albums.length) {
     const row = element("div", "music-card-row");
     for (const album of albums) {
@@ -501,20 +553,23 @@ function createMusicLabHome(snapshot) {
     }
     recent.append(row);
   } else {
-    recent.append(musicLabEmpty("No releases with documented credits yet. They appear as the daily MusicBrainz refresh collects song details."));
+    recent.append(musicLabEmpty("No releases with documented credits yet."));
   }
-  grid.append(recent);
+  wrap.append(recent);
 
-  const collaborations = musicLabPanel("Featured collaborations", "music-collab-title");
-  collaborations.append(element("p", "music-hint", "Pairs with the most shared documented credits (credited on the same songs; not proof they worked in the same room)."));
-  const pairs = musicLabCollaborations(snapshot);
+  // 4. Recently added credits + studio collaborations.
+  const grid = element("div", "music-home-grid");
+  grid.append(createMusicLabRecentlyAdded(snapshot, 5));
+  const collaborations = musicLabPanel("Studio collaborations", "music-collab-title");
+  collaborations.append(element("p", "music-hint", "Pairs with the most shared documented credits (not proof they were in the same room)."));
+  const pairs = musicLabCollaborations(snapshot, 5);
   if (pairs.length) {
     const list = element("ul", "music-collab-list");
     for (const pair of pairs) {
       const item = element("li");
       const link = musicLabLink("", `#music/pair/${encodeURIComponent(pair.person.id)}/${encodeURIComponent(pair.id)}`, "music-collab");
       link.append(element("strong", "", `${pair.person.name} × ${pair.name}`),
-        element("small", "", `${pair.songs.length} shared song${pair.songs.length === 1 ? "" : "s"} · ${[...pair.types].map((type) => musicLabRelationLabels[type]).join(", ")} · ${pair.songs.slice(0, 2).map((song) => song.title).join(", ")}`));
+        element("small", "", `${pair.songs.length} shared song${pair.songs.length === 1 ? "" : "s"} · ${[...pair.types].slice(0, 2).map((type) => musicLabRelationLabels[type]).join(", ")}`));
       item.append(link);
       list.append(item);
     }
@@ -523,35 +578,59 @@ function createMusicLabHome(snapshot) {
     collaborations.append(musicLabEmpty("Collaborations appear once song credits have been collected."));
   }
   grid.append(collaborations);
+  wrap.append(grid);
 
-  const state = musicLabGetState();
-  const explored = musicLabPanel("Recently opened songs & albums", "music-explored-title");
-  const opened = state.history.filter((item) => !item.key.startsWith("person:"));
-  if (opened.length) {
-    const row = element("div", "music-card-row is-compact");
-    for (const item of opened.slice(0, 8)) row.append(musicLabCard({ href: musicLabHref(item), image: item.image, title: item.title, subtitle: item.subtitle }));
-    explored.append(row);
-  } else {
-    explored.append(musicLabEmpty("Songs and albums you open show up here."));
-  }
-  grid.append(explored);
-
-  const saved = musicLabPanel("Saved & explored", "music-saved-title", "music-span-2");
-  const savedItems = state.items.filter((item) => item.favorite || item.discoveredAt)
-    .sort((a, b) => (b.discoveredAt || b.updatedAt).localeCompare(a.discoveredAt || a.updatedAt)).slice(0, 12);
-  if (savedItems.length) {
-    const row = element("div", "music-card-row");
-    for (const item of savedItems) {
-      const meta = [item.favorite ? "★ Saved" : "", item.rating ? `${item.rating}/10` : "", item.discoveredAt ? `Explored ${new Date(item.discoveredAt).toLocaleDateString()}` : ""].filter(Boolean).join(" · ");
-      row.append(musicLabCard({ href: musicLabHref(item), image: item.image, title: item.title, subtitle: item.subtitle, meta, round: item.key.startsWith("person:") }));
+  // 5. Your library bits, only when they have something in them.
+  const extras = [];
+  const explored = musicLabExploredKeys(state);
+  const pending = followedPeople.map((person) => ({ person, songs: musicLabUnexplored(snapshot.catalog, person.id, explored) })).filter((item) => item.songs.length);
+  if (pending.length) {
+    const panel = musicLabPanel("Unexplored tracks", "music-home-unexplored-title");
+    const list = element("ul", "music-pair-list");
+    for (const { person, songs } of pending.slice(0, 6)) {
+      const item = element("li");
+      item.append(musicLabLink(person.name, `#music/person/${person.id}`, "music-credit-title"), element("small", "", ` ${songs.length} unexplored · `),
+        musicLabLink("Open queue", musicLabQueryHref("#music/research/unexplored", { p: person.id }), "music-text-link"));
+      list.append(item);
     }
-    saved.append(row);
-  } else {
-    saved.append(musicLabEmpty("Save albums and songs or mark them as explored, and they’ll collect here."));
+    panel.append(list);
+    extras.push(panel);
   }
-  grid.append(saved);
-  wrap.append(grid, musicLabSourceNote(snapshot));
+  if (state.lists.length) {
+    const panel = musicLabPanel("Your lists", "music-home-lists-title");
+    const list = element("ul", "music-pair-list");
+    for (const item of [...state.lists].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)).slice(0, 6)) {
+      const entry = element("li");
+      entry.append(musicLabLink(item.name, "#music/library", "music-credit-title"), element("small", "", ` ${item.items.length} item${item.items.length === 1 ? "" : "s"}`));
+      list.append(entry);
+    }
+    panel.append(list);
+    extras.push(panel);
+  }
+  const opened = state.history.filter((item) => !item.key.startsWith("person:")).slice(0, 8);
+  if (opened.length) extras.push(musicLabCardPanel("Recently opened", "music-explored-title", opened, false));
+  const savedItems = state.items.filter((item) => !item.key.startsWith("person:") && (item.favorite || item.discoveredAt))
+    .sort((a, b) => (b.discoveredAt || b.updatedAt).localeCompare(a.discoveredAt || a.updatedAt)).slice(0, 8);
+  if (savedItems.length) extras.push(musicLabCardPanel("Saved & explored", "music-saved-title", savedItems, false));
+  if (extras.length) {
+    const more = element("div", "music-home-grid");
+    if (extras.length % 2) extras.at(-1).classList.add("music-span-2");
+    more.append(...extras);
+    wrap.append(more);
+  }
+  wrap.append(musicLabSourceNote(snapshot));
   return wrap;
+}
+
+function musicLabCardPanel(title, id, items, round) {
+  const panel = musicLabPanel(title, id);
+  const row = element("div", "music-card-row is-compact");
+  for (const item of items) {
+    const meta = round ? "" : [item.favorite ? "★ Saved" : "", item.rating ? `${item.rating}/10` : "", item.discoveredAt ? "Explored" : ""].filter(Boolean).join(" · ");
+    row.append(musicLabCard({ href: musicLabHref(item), image: item.image, title: item.title, subtitle: item.subtitle, meta, round }));
+  }
+  panel.append(row);
+  return panel;
 }
 
 function musicLabHref(item) {
@@ -721,13 +800,26 @@ function createMusicLabProfile(route, snapshot) {
     if (corrections.length) wrap.append(createMusicLabCorrectionList(corrections, "Your additions naming this person", false));
     if (person.live) wrap.append(createMusicLabCollaborators(person));
     if (person.releaseGroups?.length) {
-      const releases = musicLabPanel("Releases as an artist", "music-own-releases-title");
-      const row = element("div", "music-card-row");
-      for (const group of [...person.releaseGroups].sort((a, b) => (b.date || "").localeCompare(a.date || "")).slice(0, 24)) {
+      // Their own releases: the six newest, with the rest behind "See all".
+      const all = [...person.releaseGroups].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+      const showAll = musicLabUi.status[`releases:${personId}`] === "all";
+      const releases = musicLabPanel(`Releases as an artist (${all.length})`, "music-own-releases-title");
+      const row = element("div", "music-card-row is-compact");
+      for (const group of (showAll ? all.slice(0, 60) : all.slice(0, 6))) {
         row.append(musicLabCard({ href: `#music/group/${group.id}`, image: `https://coverartarchive.org/release-group/${group.id}/front-250`,
           title: group.title, subtitle: [group.type, ...(group.secondary || [])].filter(Boolean).join(" · "), meta: musicLabFormatDate(group.date) }));
       }
       releases.append(row);
+      if (all.length > 6) {
+        const toggle = element("button", "secondary", showAll ? "Show fewer" : `See all ${all.length}`);
+        toggle.type = "button";
+        toggle.id = "music-releases-toggle";
+        toggle.addEventListener("click", () => {
+          musicLabUi.status[`releases:${personId}`] = showAll ? "" : "all";
+          musicLabRefresh(toggle.id);
+        });
+        releases.append(toggle);
+      }
       wrap.append(releases);
     }
   } else if (tab === "start") {

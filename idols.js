@@ -733,8 +733,32 @@ function idolsDirectoryPage(container, index) {
       item.append(link);
       list.append(item);
     }
-    strip.append(list);
+    // Arrow buttons page through the strip (no visible scrollbar); swiping still works on touch screens.
+    const rail = element("div", "idol-rail");
+    const arrow = (direction, label) => {
+      const button = element("button", `idol-rail-arrow is-${direction}`, direction === "prev" ? "‹" : "›");
+      button.type = "button";
+      button.setAttribute("aria-label", label);
+      button.addEventListener("click", () => {
+        const amount = Math.max(160, list.clientWidth * 0.8) * (direction === "prev" ? -1 : 1);
+        list.scrollBy({ left: amount, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      });
+      return button;
+    };
+    const prev = arrow("prev", "Earlier birthdays");
+    const next = arrow("next", "Later birthdays");
+    const update = () => {
+      const max = list.scrollWidth - list.clientWidth;
+      prev.disabled = list.scrollLeft <= 2;
+      next.disabled = list.scrollLeft >= max - 2;
+      rail.classList.toggle("is-static", max <= 2);
+    };
+    list.addEventListener("scroll", update, { passive: true });
+    new ResizeObserver(update).observe(list);
+    rail.append(prev, list, next);
+    strip.append(rail);
     page.append(strip);
+    requestAnimationFrame(update);
   }
 
   const controls = element("form", "idol-controls");
