@@ -155,13 +155,16 @@ function createChannelNews(channelId) {
     const shown = items.filter((item) => ui.source === "all" || item[key] === ui.source);
     list.replaceChildren();
     for (const item of shown.slice(0, ui.limit)) list.append(channelNewsCard(item, isGuide));
-    if (!shown.length) list.append(element("li", "channel-news-empty", items.length ? "No recent headlines from this outlet." : "No headlines yet."));
+    if (!shown.length && items.length) list.append(element("li", "channel-news-empty", "No recent headlines from this outlet."));
+    // No headlines at all: shrink to a single line instead of an empty panel.
+    panel.classList.toggle("is-empty", !items.length);
     more.hidden = shown.length <= ui.limit;
     const fetched = Date.parse(channelNewsData?.fetchedAt || "");
     const missing = (block?.sources || []).filter((source) => source.status === "stale" || source.status === "unavailable")
       .map((source) => `${source.name} ${source.status === "stale" ? "not refreshed" : "unavailable"}`);
-    status.textContent = [Number.isFinite(fetched) ? `Updated ${new Date(fetched).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}` : "",
-      ...missing, "Headlines open on each outlet’s site; some need a subscription."].filter(Boolean).join(" · ");
+    status.textContent = !items.length ? "No headlines yet."
+      : [Number.isFinite(fetched) ? `Updated ${new Date(fetched).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}` : "",
+        ...missing, "Headlines open on each outlet’s site; some need a subscription."].filter(Boolean).join(" · ");
   };
   more.addEventListener("click", () => {
     ui.limit += channelNewsStep;
@@ -172,6 +175,7 @@ function createChannelNews(channelId) {
   }).catch((error) => {
     console.error("Could not load channel news.", error);
     status.textContent = "Headlines couldn’t be loaded right now.";
+    panel.classList.add("is-empty");
   });
   return panel;
 }

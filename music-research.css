@@ -76,3 +76,30 @@
   .music-table :is(th, td) { padding: 6px 8px; }
   .music-research-hero .music-actions { gap: 6px 12px; }
 }
+
+/* Dashboard */
+.music-home-top { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(240px, 1fr); gap: 20px; align-items: start; }
+.music-home-feature { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 18px; align-items: center; min-width: 0; }
+.music-home-feature .music-hero-photo { width: 140px; aspect-ratio: 1; border-radius: 50%; font-size: 2rem; }
+.music-home-feature h3 { margin: 2px 0 6px; font: 700 clamp(1.3rem, 2.6vw, 1.8rem)/1.1 var(--font-heading); }
+.music-home-tools { display: grid; gap: 6px; padding-left: 20px; border-left: 1px solid var(--glass-edge); min-width: 0; }
+.music-home-tools .music-hint { margin: 0; }
+.music-tool-links { display: grid; gap: 2px; margin: 4px 0; padding: 0; list-style: none; }
+.music-tool-links a { display: grid; gap: 1px; padding: 6px 8px; margin: 0 -8px; border-radius: 8px; color: var(--ink); text-decoration: none; }
+.music-tool-links a:hover, .music-tool-links a:focus-visible { background: color-mix(in srgb, var(--signal) 12%, transparent); }
+.music-tool-links strong { font-size: .88rem; }
+.music-tool-links small { color: var(--muted); font-size: .74rem; }
+.music-home-tip { margin: 0; }
+.music-scope { margin: -4px 0 4px; }
+.music-scope button { min-height: 30px; padding: 3px 12px; font-size: .78rem; }
+.music-more-names { display: inline; }
+.music-more-names summary { display: inline; cursor: pointer; color: var(--glass-accent-ink, var(--signal)); font-weight: 700; }
+.music-more-names[open] summary { margin-right: 4px; }
+@media (max-width: 760px) {
+  .music-home-top { grid-template-columns: minmax(0, 1fr); }
+  .music-home-tools { padding: 14px 0 0; border-left: 0; border-top: 1px solid var(--glass-edge); }
+  .music-home-feature { grid-template-columns: 88px minmax(0, 1fr); gap: 14px; }
+  .music-home-feature .music-hero-photo { width: 88px; font-size: 1.4rem; }
+}
+.music-home-grid { align-items: start; }
+.music-panel > button.secondary { justify-self: start; }

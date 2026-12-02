@@ -500,7 +500,9 @@ function musicLabIndexSnapshot(data) {
   const generated = Date.parse(data?.generatedAt || "");
   return {
     generatedAt: data?.generatedAt || "",
-    stale: !data?.complete || !Number.isFinite(generated) || Date.now() - generated > 3 * 86400000,
+    // "stale" is only about age; credits still being collected ("incomplete") is normal and noted in the footer.
+    stale: !Number.isFinite(generated) || Date.now() - generated > 3 * 86400000,
+    incomplete: !data?.complete,
     sources: Array.isArray(data?.sources) ? data.sources : [],
     sourceStatus: data?.sourceStatus || {},
     people, byId, byKey, legacy: musicLabIdentityFromSnapshot({ people }), recordings, works, contributors, songsByContributor, catalog, curated, ...context

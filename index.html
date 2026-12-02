@@ -3500,6 +3500,9 @@
     .news-stack > * { min-width: 0; }
     .channel-news { display: grid; gap: 10px; padding: 16px 18px; border: 1px solid var(--glass-edge, var(--line)); border-radius: var(--glass-radius, 16px); background: var(--glass-base, var(--panel)); box-shadow: var(--glass-shadow, none); min-width: 0; }
     .channel-news h3 { margin: 0; font: 600 1rem/1.35 var(--font-heading); }
+    .channel-news.is-empty { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 10px 18px; }
+    .channel-news.is-empty h3 { font-size: .9rem; }
+    .channel-news.is-empty :is(.channel-news-filters, .channel-news-list, .channel-news-more) { display: none; }
     .channel-news-filters { display: flex; flex-wrap: wrap; gap: 6px; }
     .channel-news-filters[hidden] { display: none; }
     .channel-news-filters button { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 10px; font-size: .75rem; }
