@@ -148,8 +148,13 @@ function movieMetaPut(record) {
 
 // ---------- your movies (entries) and TMDB ids ----------
 
+// TV shows share the channel but are kept out of movie ids, statistics and the old-entry matcher.
+function movieIsTvEntry(entry) {
+  return entry?.meta?.source === "tmdb-tv";
+}
+
 function movieEntryTmdbId(entry, links = movieLibActive("links")) {
-  if (!entry || entry.channel !== "movies") return null;
+  if (!entry || entry.channel !== "movies" || movieIsTvEntry(entry)) return null;
   if (entry.meta?.source === "tmdb" && /^\d+$/.test(String(entry.meta.id || ""))) return String(entry.meta.id);
   const link = links.find((item) => item.entryId === entry.id && item.tmdbId);
   return link ? String(link.tmdbId) : null;
@@ -230,10 +235,10 @@ function movieStats({ entries: entryList = [], diary = [], links = [], meta = ()
     if (entry.status === "done" && !diaryIds.has(id)) viewings.push({ tmdbId: id, date: "", rating: Number(entry.rating) || null, rewatch: false, undated: true });
   }
   // Seen movies that aren't linked to TMDB still count in totals and ratings.
-  const unlinkedSeen = entryList.filter((entry) => entry.channel === "movies" && entry.status === "done" && !movieEntryTmdbId(entry, links));
+  const unlinkedSeen = entryList.filter((entry) => entry.channel === "movies" && !movieIsTvEntry(entry) && entry.status === "done" && !movieEntryTmdbId(entry, links));
   const ratingOf = (id) => Number(tracked.get(id)?.rating) || null;
   const ratings = [];
-  for (const entry of entryList) if (entry.channel === "movies" && Number.isInteger(entry.rating) && entry.rating >= 1 && entry.rating <= 10) ratings.push(entry.rating);
+  for (const entry of entryList) if (entry.channel === "movies" && !movieIsTvEntry(entry) && Number.isInteger(entry.rating) && entry.rating >= 1 && entry.rating <= 10) ratings.push(entry.rating);
   const distribution = Array.from({ length: 10 }, (_, index) => ratings.filter((value) => value === index + 1).length);
   const tally = () => new Map();
   const add = (map, key, amount = 1) => { if (key) map.set(key, (map.get(key) || 0) + amount); };
@@ -401,7 +406,7 @@ function movieListCsv(list) {
 }
 
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { movieLibEmpty, movieLibMerge, movieLibNormalize, movieLibValidState, movieMetaFromDetails, movieEntryTmdbId, movieTrackedMap,
+  module.exports = { movieIsTvEntry, movieLibEmpty, movieLibMerge, movieLibNormalize, movieLibValidState, movieMetaFromDetails, movieEntryTmdbId, movieTrackedMap,
     movieWatchedIds, movieFoldTitle, movieMatch, movieStats, movieCompletion, movieRecommend, movieFavoriteGenres, movieIsHiddenGem,
     movieListShareCode, movieListFromShareCode, movieDiaryCsv, movieListCsv };
 }

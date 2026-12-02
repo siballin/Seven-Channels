@@ -484,7 +484,7 @@ function createMovieMatcher() {
     const resolved = new Set(links.map((link) => link.entryId));
     const movies = entries.filter((entry) => entry.channel === "movies");
     const waiting = new Set(pending.map((item) => item.entry.id));
-    const unlinked = movies.filter((entry) => entry.meta?.source !== "tmdb" && !resolved.has(entry.id) && !waiting.has(entry.id));
+    const unlinked = movies.filter((entry) => entry.meta?.source !== "tmdb" && !movieIsTvEntry(entry) && !resolved.has(entry.id) && !waiting.has(entry.id));
     const linked = links.filter((link) => link.tmdbId && movies.some((entry) => entry.id === link.entryId));
     panel.append(mdbNode("p", "mdb-note", "Older entries were saved from Wikipedia. Connecting them to TMDB adds them to your filmography completion, statistics and recommendations. Your titles, ratings, statuses and notes are never changed; only clear matches (same IMDb id, or one film with the same title and year) connect automatically."));
     if (!unlinked.length && !pending.length) {

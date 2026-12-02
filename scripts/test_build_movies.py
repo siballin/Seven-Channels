@@ -61,6 +61,10 @@ def opener(request, timeout=30):
         data = PEOPLE[int(path.split("/")[1])]
     elif path == "person/popular":
         data = {"results": [{"id": 101, "known_for_department": "Acting"}], "total_pages": 1}
+    elif path == "genre/tv/list":
+        data = {"genres": [{"id": 18, "name": "Drama"}, {"id": 10765, "name": "Sci-Fi & Fantasy"}]}
+    elif path.startswith(("tv/", "trending/tv", "discover/tv")):
+        data = {"results": [{"id": 70, "name": "Show", "first_air_date": "2019-04-01", "vote_average": 8.4, "vote_count": 900, "poster_path": "/s.jpg"}], "total_pages": 1}
     elif path == "genre/movie/list":
         data = {"genres": [{"id": 18, "name": "Drama"}]}
     elif path == "watch/providers/movie":
@@ -101,6 +105,9 @@ def main():
     assert len(home["international"]) == len(bm.INTERNATIONAL) and home["underrated"][0]["decade"] == 1950
     catalog = bm.build_catalog(client)
     assert catalog["genres"] == [{"id": 18, "name": "Drama"}] and catalog["providers"][0]["name"] == "Netflix"
+    tv = bm.build_tv(client)
+    assert len(tv["sections"]) == 4 + len(bm.TV_REGIONS) and tv["genres"][1]["name"] == "Sci-Fi & Fantasy"
+    assert tv["sections"][0]["shows"] == [{"id": 70, "t": "Show", "y": 2019, "d": "2019-04-01", "p": "/s.jpg", "b": "", "va": 8.4, "vc": 900, "l": ""}]
     print("build_movies tests passed")
 
 

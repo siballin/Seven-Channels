@@ -4248,7 +4248,7 @@
       { id: "motorsports", number: "03", name: "Motorsports", description: "F1, MotoGP, NASCAR, IMSA and WEC: race weekends in your time zone, results, championship standings and live running order.", labels: ["Race weekend", "Up next", "Last winner"], hints: ["Race or series", "Notes"], links: [] },
       { id: "betting", number: "04", name: "Betting", description: "Record paper picks and review performance as results are settled.", labels: ["Open bets", "To review", "Settled"], hints: ["Pick or event", "Optional notes"], links: ["Action Network", "OddsShark"] },
       { id: "kpop", number: "05", name: "K-Pop", description: "Keep up with your current rotation, upcoming comebacks, and favorite releases.", labels: ["On repeat", "Coming soon", "Played out"], hints: ["Group, album, or song", "Comeback date, notes"], links: ["Soompi", "allkpop"] },
-      { id: "movies", number: "06", name: "Movies", description: "One place for what you’re watching, what you want to see, and your reviews.", labels: ["Watching", "Watchlist", "Seen"], hints: ["Movie title", "Where to watch, thoughts"], links: ["Letterboxd", "JustWatch"] },
+      { id: "movies", number: "06", name: "Movies & TV", description: "One place for the movies and shows you’re watching, want to see, and have reviewed.", labels: ["Watching", "Watchlist", "Seen"], hints: ["Movie or show title", "Where to watch, thoughts"], links: ["Letterboxd", "JustWatch"] },
       { id: "anime", number: "07", name: "Anime", description: "Keep your series queue in tune, from the next episode to the final credits.", labels: ["Watching", "Plan to watch", "Finished"], hints: ["Series title", "Season, episode, notes"], links: ["MyAnimeList", "AniList"] },
       { id: "games", number: "08", name: "Video Games", description: "Track what you’re playing now, what’s in the backlog, and what you’ve finished.", labels: ["Playing", "Backlog", "Finished"], hints: ["Game title", "Platform, notes"], links: ["Backloggd", "OpenCritic"] },
       { id: "politics", number: "09", name: "Politics", description: "Official U.S. federal votes, legislation, and congressional schedules.", labels: ["Following", "Watchlist", "Archived"], hints: ["Title", "Notes"], links: [] },
@@ -12243,11 +12243,11 @@
     // Entries can arrive from cloud sync, so stored metadata is re-validated before every use.
     function cleanMediaMeta(meta, channelId) {
       if (!meta || typeof meta !== "object") return null;
-      // Movies: Wikidata (older entries) or TMDB (added from the movie database pages).
-      const source = channelId === "anime" ? "anilist" : meta.source === "tmdb" ? "tmdb" : "wikidata";
+      // Movies & TV: Wikidata (older entries), TMDB movies ("tmdb") or TMDB shows ("tmdb-tv"), added from the database pages.
+      const source = channelId === "anime" ? "anilist" : ["tmdb", "tmdb-tv"].includes(meta.source) ? meta.source : "wikidata";
       if (meta.source !== source) return null;
       const id = cleanMediaText(meta.id, 20);
-      if (source === "tmdb" && !/^\d{1,9}$/.test(id)) return null;
+      if (source.startsWith("tmdb") && !/^\d{1,9}$/.test(id)) return null;
       const title = cleanMediaText(meta.title, 140);
       if (!id || !title) return null;
       const cleaned = { source, id, title };
@@ -12263,7 +12263,7 @@
         const genres = [...new Set(meta.genres.map((genre) => cleanMediaText(genre, 30)).filter(Boolean))].slice(0, 3);
         if (genres.length) cleaned.genres = genres;
       }
-      if (source === "anilist") {
+      if (source === "anilist" || source === "tmdb-tv") {
         const episodes = boundedInteger(meta.episodes, 1, 5000);
         if (episodes) cleaned.episodes = episodes;
         const format = cleanMediaText(meta.format, 20);
@@ -12636,6 +12636,10 @@
         const page = element("a", "media-db-link", "Movie page");
         page.href = `#movies/movie/${tmdbId}`;
         container.append(page);
+      } else if (meta?.source === "tmdb-tv") {
+        const page = element("a", "media-db-link", "Show page");
+        page.href = `#movies/show/${meta.id}`;
+        container.append(page);
       }
       if (meta?.url || meta?.imdb) {
         const links = element("div", "media-links");
@@ -12646,7 +12650,7 @@
           link.rel = "noopener noreferrer";
           links.append(link);
         };
-        if (meta.url) addLink(meta.source === "anilist" ? "AniList ↗" : meta.source === "tmdb" ? "TMDB ↗" : "Wikipedia ↗", meta.url);
+        if (meta.url) addLink(meta.source === "anilist" ? "AniList ↗" : meta.source?.startsWith("tmdb") ? "TMDB ↗" : "Wikipedia ↗", meta.url);
         if (meta.imdb) addLink("IMDb ↗", `https://www.imdb.com/title/${meta.imdb}/`);
         container.append(links);
       }
@@ -13131,7 +13135,7 @@
       idols: ["idols.js"],
       nbaPlayers: ["nba-players.js"],
       props: ["prop-research.js"],
-      moviesDb: ["movies-db.js", "movies-discover.js", "movies-personal.js"]
+      moviesDb: ["movies-db.js", "movies-discover.js", "movies-personal.js", "movies-tv.js"]
     };
     const lazyReady = new Set();
     const lazyPending = new Map();
