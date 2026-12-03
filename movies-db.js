@@ -416,15 +416,16 @@ function mdbFoldName(value) {
 /** Search -> { movies: [movie], actors: [person], directors: [person], source } grouped by entity type. */
 async function mdbSearch(query, { limit = 6 } = {}) {
   const text = query.trim();
-  if (text.length < 2) return { movies: [], actors: [], directors: [], source: "" };
+  if (text.length < 2) return { movies: [], shows: [], actors: [], directors: [], source: "" };
   if (await mdbLive()) {
     const [multi, people] = await Promise.all([tmdb("search/multi", { query: text, include_adult: "false" }), tmdb("search/person", { query: text, include_adult: "false" })]);
     const movies = (multi?.results || []).filter((item) => item.media_type === "movie").slice(0, limit);
+    const shows = (multi?.results || []).filter((item) => item.media_type === "tv").slice(0, limit);
     const persons = new Map();
     for (const person of [...(multi?.results || []).filter((item) => item.media_type === "person"), ...(people?.results || [])]) if (!persons.has(person.id)) persons.set(person.id, person);
     const all = [...persons.values()];
     const shape = (person) => ({ id: person.id, name: person.name, profile_path: person.profile_path, known: (person.known_for || []).map((item) => item.title || item.name).filter(Boolean).slice(0, 2), department: person.known_for_department });
-    return { movies, actors: all.filter((person) => person.known_for_department === "Acting").slice(0, limit).map(shape),
+    return { movies, shows, actors: all.filter((person) => person.known_for_department === "Acting").slice(0, limit).map(shape),
       directors: all.filter((person) => ["Directing", "Writing", "Production"].includes(person.known_for_department)).slice(0, limit).map(shape), source: "live" };
   }
   const index = await mdbSnapshotIndex();
@@ -433,7 +434,7 @@ async function mdbSearch(query, { limit = 6 } = {}) {
   const movies = index.movies.filter((movie) => movie.fold.includes(fold)).sort((a, b) => Number(b.fold.startsWith(fold)) - Number(a.fold.startsWith(fold)) || b.vc - a.vc).slice(0, limit);
   const people = (list) => list.filter((person) => mdbFoldName(person.n).includes(nameFold)).slice(0, limit)
     .map((person) => ({ id: person.id, name: person.n, profile_path: person.p, known: (person.k || []).map(([, title]) => title).slice(0, 2) }));
-  return { movies, actors: people(index.actors), directors: people(index.directors), source: "snapshot" };
+  return { movies, shows: [], actors: people(index.actors), directors: people(index.directors), source: "snapshot" };
 }
 
 function createMovieSearch({ autofocus = false } = {}) {
@@ -441,10 +442,10 @@ function createMovieSearch({ autofocus = false } = {}) {
   wrap.setAttribute("role", "search");
   const input = document.createElement("input");
   input.type = "search";
-  input.placeholder = "Search movies, actors and directors";
+  input.placeholder = "Search movies, shows and people";
   input.autocomplete = "off";
   input.maxLength = 80;
-  input.setAttribute("aria-label", "Search movies, actors and directors");
+  input.setAttribute("aria-label", "Search movies, TV shows, actors and directors");
   input.setAttribute("role", "combobox");
   input.setAttribute("aria-expanded", "false");
   input.setAttribute("aria-controls", "mdb-search-results");
@@ -488,6 +489,7 @@ function createMovieSearch({ autofocus = false } = {}) {
         results.append(box);
       };
       group("Movies", found.movies, (raw) => { const movie = mdbMovie(raw); return option(`#movies/movie/${movie.id}`, mdbPoster(movie.poster, movie.title, "mdb-thumb"), movie.title, [movie.year, movie.vote && movie.votes > 10 ? `★ ${movie.vote.toFixed(1)}` : ""].filter(Boolean).join(" · ")); });
+      group("TV shows", found.shows || [], (raw) => { const show = mdbShow(raw); return option(`#movies/show/${show.id}`, mdbPoster(show.poster, show.title, "mdb-thumb"), show.title, ["TV", show.year, show.vote && show.votes > 10 ? `★ ${show.vote.toFixed(1)}` : ""].filter(Boolean).join(" · ")); });
       group("Actors", found.actors, (person) => option(`#movies/person/${person.id}`, mdbPortrait(person.profile_path, person.name, "mdb-thumb is-round"), person.name, person.known.length ? `Known for ${person.known.join(", ")}` : "Actor"));
       group("Directors & filmmakers", found.directors, (person) => option(`#movies/person/${person.id}`, mdbPortrait(person.profile_path, person.name, "mdb-thumb is-round"), person.name, person.known.length ? `Known for ${person.known.join(", ")}` : person.department || "Director"));
       if (!results.children.length) results.append(mdbNode("p", "mdb-note mdb-search-status", `No matches for “${query}”.`));
@@ -541,10 +543,11 @@ function createMovieSearchPage(query) {
     panel.replaceChildren(mdbNode("h3", "", `Results for “${query}”`));
     const section = (label, node) => { panel.append(mdbNode("h4", "mdb-subhead", label), node); };
     if (found.movies.length) section(`Movies (${found.movies.length})`, mdbGrid(found.movies));
+    if (found.shows?.length) { const grid = mdbNode("div", "mdb-grid"); for (const show of found.shows) grid.append(mdbShowCard(show)); section(`TV shows (${found.shows.length})`, grid); }
     const people = (list) => { const grid = mdbNode("div", "mdb-people-grid"); for (const person of list) grid.append(mdbPersonCard(person, person.known.join(", "))); return grid; };
     if (found.actors.length) section(`Actors (${found.actors.length})`, people(found.actors));
     if (found.directors.length) section(`Directors & filmmakers (${found.directors.length})`, people(found.directors));
-    if (!found.movies.length && !found.actors.length && !found.directors.length) panel.append(mdbEmpty("No movies or people match. Check the spelling, or try fewer words."));
+    if (!found.movies.length && !found.shows?.length && !found.actors.length && !found.directors.length) panel.append(mdbEmpty("No movies, shows or people match. Check the spelling, or try fewer words."));
     if (found.source === "snapshot") panel.append(mdbNode("p", "mdb-note", "These results come from the offline catalog of widely seen films. Connect TMDB to search everything."));
   }).catch((error) => panel.replaceChildren(mdbError(error, () => root.replaceWith(createMovieSearchPage(query)))));
   return root;
@@ -962,7 +965,7 @@ function createPersonPage(personId) {
   root.append(mdbSkeletonGrid(8));
   const load = async () => {
     try {
-      const person = await tmdb(`person/${personId}`, { append_to_response: "movie_credits,external_ids" });
+      const person = await tmdb(`person/${personId}`, { append_to_response: "movie_credits,tv_credits,external_ids" });
       if (!person) { root.replaceChildren(mdbEmpty("TMDB has no person with this id.")); return; }
       renderPersonPage(root, person);
     } catch (error) {
@@ -992,7 +995,7 @@ function createPersonPage(personId) {
 }
 
 function renderPersonPage(root, person) {
-  document.title = `${person.name} · Movies · Seven Channels`;
+  document.title = `${person.name} · Movies & TV · Seven Channels`;
   const credits = mdbPersonCredits(person);
   const primary = person.known_for_department === "Directing" && credits.directing.length ? "directing"
     : person.known_for_department === "Writing" && credits.writing.length ? "writing" : credits.acting.length ? "acting"
@@ -1033,7 +1036,10 @@ function renderPersonPage(root, person) {
   root.replaceChildren(header);
 
   const body = mdbNode("div", "mdb-stack");
-  root.append(body, mdbAttribution());
+  root.append(body);
+  const tv = typeof mdbPersonTvPanel === "function" ? mdbPersonTvPanel(person) : null;
+  if (tv) root.append(tv);
+  root.append(mdbAttribution());
 
   const draw = () => {
     body.replaceChildren();
@@ -1404,11 +1410,12 @@ function createMoviesAbout() {
 
 // ---------- router ----------
 
-const moviesTabs = [["discover", "Discover"], ["films", "Movies"], ["people", "People"], ["diary", "Diary"], ["watchlist", "Watchlist"], ["lists", "Lists"], ["stats", "Statistics"]];
+const moviesTabs = [["discover", "Discover"], ["films", "Movies"], ["tv", "TV Shows"], ["people", "People"], ["diary", "Diary"], ["watchlist", "Watchlist"], ["lists", "Lists"], ["stats", "Statistics"]];
 
 function moviesTabFor(route) {
   const part = route.split(/[/?]/)[1] || "discover";
   if (["movie", "search"].includes(part)) return "films";
+  if (["show", "tv"].includes(part)) return "tv";
   if (["person", "people"].includes(part)) return "people";
   if (["list", "shared"].includes(part)) return "lists";
   return moviesTabs.some(([key]) => key === part) ? part : part === "about" ? "" : "discover";
@@ -1416,7 +1423,7 @@ function moviesTabFor(route) {
 
 function createMoviesNav(active) {
   const nav = mdbNode("nav", "le-tabs mdb-nav");
-  nav.setAttribute("aria-label", "Movies sections");
+  nav.setAttribute("aria-label", "Movies & TV sections");
   for (const [key, label] of moviesTabs) {
     const link = mdbLink(label, key === "discover" ? "#movies" : key === "people" ? "#movies/people/actors" : `#movies/${key}`);
     if (key === active) link.setAttribute("aria-current", "page");
@@ -1432,7 +1439,12 @@ function createMoviesView(route) {
   const [path, query = ""] = route.split("?");
   const parts = path.split("/");
   const params = new URLSearchParams(query);
-  document.title = "Movies · Seven Channels";
+  document.title = "Movies & TV · Seven Channels";
+  if (parts[1] === "show" && /^\d+$/.test(parts[2] || "")) {
+    if (parts[3] === "season" && /^\d+$/.test(parts[4] || "")) return createSeasonPage(parts[2], parts[4]);
+    return createShowPage(parts[2]);
+  }
+  if (parts[1] === "tv") return createTvBrowse(params);
   if (parts[1] === "movie" && /^\d+$/.test(parts[2] || "")) return createMoviePage(parts[2]);
   if (parts[1] === "person" && /^\d+$/.test(parts[2] || "")) return createPersonPage(parts[2]);
   if (parts[1] === "people") return createPeopleDirectory(parts[2] === "directors" ? "directors" : "actors");

@@ -228,7 +228,7 @@ function createYearInReview(year, entries) {
     grid.append(wrappedCard("games", "Play time", Math.round(stats.playTime.minutes / 60), "hours played",
       stats.playTime.top.map((item, index) => `${index + 1}. ${item.title} (${item.hours}h)`), "#games"));
   }
-  for (const [channel, label, noun] of [["movies", "Movies", "watched"], ["anime", "Anime", "finished"], ["games", "Video Games", "finished"], ["kpop", "K-Pop", "played out"]]) {
+  for (const [channel, label, noun] of [["movies", "Movies & TV", "watched"], ["anime", "Anime", "finished"], ["games", "Video Games", "finished"], ["kpop", "K-Pop", "played out"]]) {
     const block = stats.media[channel];
     if (!block.count) continue;
     grid.append(wrappedCard(channel, label, block.count, noun, [

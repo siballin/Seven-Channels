@@ -10,6 +10,7 @@ Outputs (compact JSON, loaded on demand by movies-db.js):
   home.json               discovery rows: trending, popular, top rated, upcoming, now playing, hidden gems,
                           international cinema, underrated by decade
   catalog.json            genres, US streaming providers, languages, countries
+  tv.json                 TV browse rows (trending, popular, top rated, on the air, Korean/British/Japanese/Spanish) + TV genres
   movies.json             a pool of ~2,500 widely seen films (for search and filtering without the live API)
   people/actors.json      actor directory (popular now + top-billed cast of the pool)
   people/directors.json   director directory (directors of the pool)
@@ -201,6 +202,32 @@ def build_home(client, today):
             "international": international, "underrated": decades}
 
 
+def compact_show(show):
+    return {"id": show["id"], "t": show.get("name") or show.get("original_name") or "", "y": year_of(show.get("first_air_date")),
+            "d": show.get("first_air_date") or "", "p": show.get("poster_path") or "", "b": show.get("backdrop_path") or "",
+            "va": round(show.get("vote_average") or 0, 1), "vc": show.get("vote_count") or 0, "l": show.get("original_language") or ""}
+
+
+TV_EXCLUDED_GENRES = "10763,10764,10767"  # News, Reality, Talk
+TV_REGIONS = [("ko", "Korean dramas", {"with_original_language": "ko"}), ("gb", "British TV", {"with_origin_country": "GB"}),
+              ("ja", "Japanese TV", {"with_original_language": "ja", "without_genres": f"16,{TV_EXCLUDED_GENRES}"}),
+              ("es", "Spanish-language TV", {"with_original_language": "es"})]
+
+
+def build_tv(client):
+    """TV browse rows (the Movies & TV channel's TV Shows tab) and the TV genre list."""
+    quality = {"vote_count.gte": "200", "sort_by": "vote_average.desc", "without_genres": TV_EXCLUDED_GENRES}
+    sections = [("trending", "Trending shows", pages(client, "trending/tv/week", {}, 2)),
+                ("popular", "Popular shows", pages(client, "tv/popular", {}, 2)),
+                ("top_rated", "Top rated shows", rank(pages(client, "discover/tv", quality, 2))),
+                ("on_air", "On the air this week", pages(client, "tv/on_the_air", {}, 1))]
+    for key, label, params in TV_REGIONS:
+        sections.append((key, label, rank(pages(client, "discover/tv", {**quality, **params}, 2))))
+    genres = (client.get("genre/tv/list") or {}).get("genres", [])
+    return {"genres": [{"id": genre["id"], "name": genre["name"]} for genre in genres],
+            "sections": [{"key": key, "label": label, "shows": [compact_show(show) for show in rows if show.get("id")][:40]} for key, label, rows in sections]}
+
+
 def build_pool(client, count_pages=125):
     """Widely seen films across eras: most voted overall, plus the most voted per decade."""
     pool = {}
@@ -298,17 +325,19 @@ def main():
     today = date.today()
     catalog = build_catalog(client)
     home = build_home(client, today)
+    tv = build_tv(client)
     pool = build_pool(client)
     actors, directors = build_people(client, pool)
     stamp = now.isoformat(timespec="seconds")
     write(OUT / "catalog.json", {"generatedAt": stamp, **catalog})
     write(OUT / "home.json", {"generatedAt": stamp, **home})
+    write(OUT / "tv.json", {"generatedAt": stamp, **tv})
     write(OUT / "movies.json", {"generatedAt": stamp, "movies": [compact_movie(movie) for movie in sorted(pool.values(), key=lambda movie: -(movie.get("vote_count") or 0))]})
     write(OUT / "people" / "actors.json", {"generatedAt": stamp, "people": actors})
     write(OUT / "people" / "directors.json", {"generatedAt": stamp, "people": directors})
     write(OUT / "config.json", config)
     write(CACHE_FILE, cache)
-    print(f"Movies snapshot: {len(pool)} films, {len(actors)} actors, {len(directors)} directors; {client.requests} TMDB requests.")
+    print(f"Movies snapshot: {len(pool)} films, {len(actors)} actors, {len(directors)} directors, {sum(len(row["shows"]) for row in tv["sections"])} shows; {client.requests} TMDB requests.")
     return 0
 
 
