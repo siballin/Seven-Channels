@@ -6386,35 +6386,32 @@
       const controller = new AbortController();
       sportsHubController = controller;
       const { signal } = controller;
-      const hub = element("div", "sports-hub");
-      const left = element("aside", "sports-hub-side sports-hub-side-left");
-      left.setAttribute("aria-label", "Teams, standings and injuries");
-      const right = element("aside", "sports-hub-side sports-hub-side-right");
-      right.setAttribute("aria-label", "Sports news and game insights");
-      const main = element("div", "sports-hub-main");
-      const featured = element("button", "sports-featured");
-      featured.type = "button";
-      featured.hidden = true;
-      const teams = element("section", "sports-widget");
+      // Command-center layout (sports-home.js, sports.css): ticker, league tabs, featured game + My Teams, the
+      // scoreboard and game center, then news, standings, leaders, upcoming games and injuries in a bento grid.
+      const hub = element("div", "sports-hub sports-home");
+      const ticker = createSportsTicker({ onOpen: (sport, event) => openLeagueGame(sport, event) });
+      const navCell = element("div", "sh-cell sh-nav");
+      const heroCell = element("div", "sh-cell sh-hero-cell");
+      heroCell.setAttribute("aria-label", "Featured game");
+      heroCell.setAttribute("role", "region");
+      const myTeamsCell = element("div", "sh-cell sh-myteams-cell");
+      const gamesCell = element("section", "sh-cell sh-games");
+      gamesCell.setAttribute("aria-label", "Scores and game center");
       const standings = element("section", "sports-widget");
       const injuries = element("section", "sports-widget");
       const news = element("section", "sports-widget");
       const leaders = element("section", "sports-widget");
       const upcoming = element("section", "sports-widget");
-      const teamBody = element("div");
       const standingBody = element("div");
       const injuryBody = element("div");
       const newsBody = element("div");
       const leadersBody = element("div");
       const upcomingBody = element("div");
-      teams.append(element("h3", "", "My teams"), teamBody);
       standings.append(element("h3", "", "League standings"), standingBody);
       injuries.append(element("h3", "", "Injury report"), injuryBody);
       news.append(element("h3", "", "Sports news"), newsBody);
       leaders.append(element("h3", "", "Game leaders"), leadersBody);
       upcoming.append(element("h3", "", "Upcoming games"), upcomingBody);
-      left.append(teams, standings, injuries);
-      right.append(news, leaders, upcoming, createRedditWidget("sports"));
       const playerDbLink = element("a", "idol-entry nba-db-entry");
       playerDbLink.href = "#sports/players";
       playerDbLink.append(element("strong", "", "NBA player database"), element("span", "", "Every player’s season-by-season stats, all-time leaders and side-by-side comparisons"));
@@ -6427,10 +6424,22 @@
           playerDbLink.querySelector("strong").textContent = db.label;
         }
       };
-      main.append(playerDbLink, featured, scoreboard, planner);
-      const sideColumn = element("div", "sports-hub-side-column");
-      sideColumn.append(left, right);
-      hub.append(sideColumn, main, resources);
+      const tabs = scoreboard.querySelector(".sports-score-tabs");
+      if (tabs) navCell.append(tabs);
+      gamesCell.append(scoreboard);
+      const newsCell = element("div", "sh-cell sh-news-cell");
+      newsCell.append(news);
+      const tableCell = element("div", "sh-cell sh-stack sh-table-cell");
+      tableCell.append(standings, leaders);
+      const upcomingCell = element("div", "sh-cell sh-stack");
+      upcomingCell.append(upcoming, playerDbLink);
+      const injuryCell = element("div", "sh-cell sh-stack");
+      injuryCell.append(injuries);
+      const moreCell = element("div", "sh-cell sh-stack");
+      moreCell.append(createF1Card(), createRedditWidget("sports"));
+      const plannerCell = element("div", "sh-cell sh-wide");
+      plannerCell.append(planner);
+      hub.append(ticker, navCell, heroCell, myTeamsCell, gamesCell, newsCell, tableCell, upcomingCell, injuryCell, moreCell, plannerCell, resources);
       let activeSport = "nba";
       const schedules = new Map();
       const selections = new Map();
@@ -6456,69 +6465,30 @@
           .sort((a, b) => a.homeAway === "away" ? -1 : b.homeAway === "away" ? 1 : 0);
       }
 
-      function selectGame(event) {
-        const panel = scoreboard.querySelector(`.${activeSport}-scoreboard`);
-        if (!panel) return;
+      function selectGame(event, sport = activeSport) {
+        const panel = scoreboard.querySelector(`.${sport}-scoreboard`);
+        if (!panel) return false;
         const card = [...panel.querySelectorAll("[data-game-id]")].find((item) => item.dataset.gameId === String(event.id));
-        (card?.querySelector(".game-select") || card)?.click();
-        panel.querySelector(".game-detail-area, .league-detail-area")?.scrollIntoView({ behavior: "auto", block: "start" });
+        if (!card) return false;
+        (card.querySelector(".game-select") || card).click();
+        (panel.querySelector(".game-detail-area, .league-detail-area") || card).scrollIntoView({ behavior: "auto", block: "start" });
+        return true;
+      }
+
+      // Opens a game from the ticker: switches league if needed, then waits (up to 6 s) for its card to appear.
+      function openLeagueGame(sport, event) {
+        if (sport !== activeSport) document.getElementById(`${sport}-scores-tab`)?.click();
+        const started = Date.now();
+        const attempt = () => {
+          if (signal.aborted || selectGame(event, sport)) return;
+          if (Date.now() - started < 6000) setTimeout(attempt, 200);
+        };
+        attempt();
       }
 
       function renderTeams() {
-        teamBody.replaceChildren();
-        const label = typeof sportsLeague === "function" ? sportsLeague(activeSport).label : activeSport.toUpperCase();
-        const mine = followedNbaTeams.filter((team) => followedTeamSport(team) === activeSport);
-        if (!mine.length) teamBody.append(element("p", "", `Follow ${label} teams with the ☆ buttons on game cards.`));
-        else {
-          const list = element("ul");
-          for (const team of mine) {
-            const item = element("li", "sports-widget-row");
-            const event = (schedules.get(activeSport)?.events || []).find((game) => gameTeams(game).some((entry) => String(entry.team?.id) === team.id));
-            const competitor = gameTeams(event || {}).find((entry) => String(entry.team?.id) === team.id);
-            const logo = teamLogo(competitor?.team || (team.logo ? { logo: team.logo } : null));
-            if (logo) item.append(logo);
-            const info = element("span");
-            info.append(activeSport === "nba" ? nbaTeamLink(team, team.name) : element("strong", "", team.name));
-            const record = competitor?.records?.find((entry) => entry.type === "total" || entry.name === "overall")?.summary;
-            if (record) info.append(element("small", "", `Record: ${record}`));
-            if (event) {
-              const state = event.competitions?.[0]?.status?.type;
-              const opponent = gameTeams(event).find((entry) => String(entry.team?.id) !== team.id);
-              const score = state?.state !== "pre" && competitor?.score != null && opponent?.score != null ? ` ${competitor.score}–${opponent.score}` : "";
-              info.append(element("small", "", `${competitor?.homeAway === "home" ? "vs" : "at"} ${opponent?.team?.shortDisplayName || opponent?.team?.displayName || "TBD"}${score} · ${state?.shortDetail || "Scheduled"}`));
-            } else info.append(element("small", "", "No game on the selected day."));
-            const remove = element("button", "secondary", "Remove");
-            remove.type = "button";
-            remove.setAttribute("aria-label", `Unfollow ${team.name}`);
-            remove.addEventListener("click", () => {
-              toggleFollowedTeam(activeSport, team);
-              if (activeSport === "nba") {
-                const nba = scoreboard.querySelector(".nba-scoreboard");
-                if (nba) {
-                  renderFollowedTeamChips(nba.querySelector(".followed-teams"));
-                  updateNbaFollowControls(nba);
-                }
-              }
-            });
-            item.append(info, remove);
-            list.append(item);
-          }
-          teamBody.append(list);
-        }
-        // Teams followed in other leagues: one tap switches to that league.
-        const others = followedNbaTeams.filter((team) => followedTeamSport(team) !== activeSport);
-        if (others.length) {
-          const row = element("p", "sports-widget-others");
-          row.append(element("small", "", "Also following "));
-          for (const team of others) {
-            const sport = followedTeamSport(team);
-            const chip = element("button", "secondary followed-team-chip", `${team.abbreviation || team.name} · ${typeof sportsLeague === "function" ? sportsLeague(sport).label : sport.toUpperCase()}`);
-            chip.type = "button";
-            chip.addEventListener("click", () => document.getElementById(`${sport}-scores-tab`)?.click());
-            row.append(chip);
-          }
-          teamBody.append(row);
-        }
+        myTeamsCell.replaceChildren(createMyTeamsPanel({ boards: ticker.boards,
+          onOpenLeague: (sport) => document.getElementById(`${sport}-scores-tab`)?.click() }));
       }
 
       function renderSchedule() {
@@ -6529,29 +6499,15 @@
         const sorted = [...events].sort((a, b) =>
           Number(follows(b)) - Number(follows(a)) || stateRank(a) - stateRank(b) ||
           ((stateRank(a) === 2 ? -1 : 1) * ((Date.parse(a.date) || 0) - (Date.parse(b.date) || 0))));
-        const game = sorted[0];
-        featured.hidden = !game;
-        featured.onclick = game ? () => selectGame(game) : null;
+        // Featured game hero (sports-home.js picks: live followed games first, then close live games, next up, latest final).
+        const game = shPickFeatured(events, (id) => isFollowingTeamId(activeSport, id)) || sorted[0];
         if (game) {
-          const comp = game.competitions[0];
-          const start = new Date(game.date);
-          const status = comp.status?.type?.state === "pre" && !Number.isNaN(start.getTime())
-            ? start.toLocaleString(undefined, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })
-            : comp.status?.type?.shortDetail || "Game status unavailable";
-          const matchup = element("span", "sports-featured-matchup");
-          const competitors = gameTeams(game);
-          competitors.forEach((team, index) => {
-            const item = element("span", "sports-featured-team");
-            const logo = teamLogo(team.team);
-            if (logo) item.append(logo);
-            item.append(element("strong", "", team.team?.displayName || "Team"));
-            const record = team.records?.find((entry) => entry.type === "total")?.summary;
-            if (record) item.append(element("small", "", record));
-            if (comp.status?.type?.state !== "pre" && team.score != null) item.append(element("span", "sports-featured-score", String(team.score)));
-            matchup.append(item);
-            if (index === 0) matchup.append(element("span", "sports-featured-status", "AT"));
-          });
-          featured.replaceChildren(element("span", "sports-featured-label", "Featured matchup"), element("span", "sports-featured-status", `${activeSport.toUpperCase()} · ${status}`), matchup);
+          heroCell.replaceChildren(createSportsHero(game, { sport: activeSport, summary: selectedId === String(game.id) ? selectedSummary : null, onOpen: () => selectGame(game) }));
+        } else {
+          const empty = element("div", "sh-hero is-empty");
+          empty.append(element("span", "sh-hero-league", sportsLeague(activeSport).label), element("strong", "", schedule ? "No games on this day" : "Loading games…"),
+            element("small", "", schedule ? "Pick another day in the scoreboard below, or another league." : ""));
+          heroCell.replaceChildren(empty);
         }
         upcomingBody.replaceChildren();
         const upcomingGames = events.filter((event) => event.competitions?.[0]?.status?.type?.state === "pre" && Date.parse(event.date) >= Date.now())
@@ -6882,8 +6838,10 @@
         await Promise.all([standingsTask, newsTask]);
       }
 
+      ticker.onBoards = () => renderTeams();
       document.addEventListener("sports-league", (event) => {
         activeSport = event.detail;
+        ticker.setActive(activeSport);
         updatePlayerDbLink();
         selectedId = selections.get(activeSport) || null;
         selectedSummary = summaries.get(activeSport) || null;
@@ -6893,6 +6851,7 @@
       }, { signal });
       document.addEventListener("sports-schedule", (event) => {
         schedules.set(event.detail.sport, event.detail);
+        ticker.update(event.detail.sport, event.detail.events);
         if (event.detail.sport === activeSport) renderSchedule();
       }, { signal });
       document.addEventListener("sports-selection", (event) => {
@@ -13173,6 +13132,7 @@
       idols: ["idols.js"],
       nbaPlayers: ["nba-players.js"],
       betting: ["prop-research.js", "bet-charts.js", "betting-dashboard.js", "bet-props.js", "bet-matchups.js", "bet-portfolio.js", "bet-odds.js"],
+      sports: ["bet-charts.js", "sports-home.js"],
       moviesDb: ["movies-db.js", "movies-discover.js", "movies-personal.js", "movies-tv.js"]
     };
     const lazyReady = new Set();
