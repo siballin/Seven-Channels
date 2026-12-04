@@ -4849,7 +4849,9 @@
       const panels = [
         { id: "stats", label: "Stats", render: () => renderTeamStats(boxscore, competitors, sport) },
         { id: "boxscore", label: "Box Score", render: () => nfl ? renderNflPlayerStats(boxscore) : renderBoxScore(boxscore, competitors) },
-        { id: "play-by-play", label: "Play-by-Play", render: () => renderPlayByPlay(plays) },
+        // Shot chart, win probability, runs (NBA) and the drive chart (NFL) from sports-gamecenter.js.
+        ...(typeof sgcGameCenterPanels === "function" ? sgcGameCenterPanels(event, summary, sport) : []),
+        { id: "play-by-play", label: "Play-by-Play", render: () => renderPlayByPlay(plays, sport) },
         { id: "game-flow", label: "Game Flow", render: () => renderGameFlow(scoringPlays, competitors, nfl ? 900 : 720, overtimeSeconds) },
         { id: "highlights", label: "Highlights", render: () => renderGameHighlights(event, sport) }
       ];
@@ -4857,6 +4859,9 @@
       tabs.setAttribute("role", "tablist");
       tabs.setAttribute("aria-label", "Game details");
       const content = element("div", "game-tab-content");
+      for (const [team, variable] of [[competitors.find((item) => item.homeAway === "away"), "--team-a"], [competitors.find((item) => item.homeAway === "home"), "--team-b"]]) {
+        if (/^[0-9a-f]{6}$/i.test(team?.team?.color || "")) content.style.setProperty(variable, `#${team.team.color}`);
+      }
 
       function selectPanel(panelId) {
         const panel = panels.find((item) => item.id === panelId) || panels[0];
@@ -5091,12 +5096,27 @@
       const body = document.createElement("tbody");
       for (const stat of rows) {
         const matching = statsByTeam[1].find((item) => statKey(item) === statKey(stat));
+        const awayValue = statsByTeam[0].find((item) => statKey(item) === statKey(stat))?.displayValue || "—";
+        const homeValue = matching?.displayValue || "—";
         const row = document.createElement("tr");
-        row.append(
-          element("td", "", statsByTeam[0].find((item) => statKey(item) === statKey(stat))?.displayValue || "—"),
-          element("th", "", statLabel(stat)),
-          element("td", "", matching?.displayValue || "—")
-        );
+        const labelCell = element("th", "", statLabel(stat));
+        // Comparison bar: the first number of each value ("45-90" compares 45; times like 32:04 compare minutes).
+        const number = (value) => {
+          const text = String(value);
+          const time = /^(\d+):(\d{2})$/.exec(text);
+          if (time) return Number(time[1]) * 60 + Number(time[2]);
+          const match = /-?\d+(\.\d+)?/.exec(text);
+          return match ? Math.abs(Number(match[0])) : null;
+        };
+        const a = number(awayValue);
+        const b = number(homeValue);
+        if (a !== null && b !== null && a + b > 0) {
+          const bar = element("span", "team-stat-bar");
+          bar.style.setProperty("--away", `${(a / (a + b)) * 100}%`);
+          bar.setAttribute("aria-hidden", "true");
+          labelCell.append(bar);
+        }
+        row.append(element("td", a !== null && b !== null && a > b ? "is-lead" : "", awayValue), labelCell, element("td", a !== null && b !== null && b > a ? "is-lead" : "", homeValue));
         body.append(row);
       }
       table.append(head, body);
@@ -5698,8 +5718,11 @@
       return panel;
     }
 
-    function renderPlayByPlay(plays) {
+    function renderPlayByPlay(plays, sport = "nba") {
       const panel = tabPanel("play-by-play", "PLAY-BY-PLAY");
+      // Key plays get an icon badge (sports-gamecenter.js); lead changes are highlighted.
+      const playKind = typeof sgcPlayKind === "function" ? (play) => sgcPlayKind(play, sport) : () => null;
+      const leadChanges = new Set(typeof sgcGameFlowStats === "function" ? sgcGameFlowStats(plays).changes.map((point) => point.index) : []);
       if (!plays.length) {
         panel.append(element("p", "flow-note", "Play-by-play will be available when the game begins."));
         return panel;
@@ -5720,6 +5743,11 @@
         periodSelect.append(option);
       }
       controls.append(label, periodSelect);
+      const keyLabel = element("label", "plays-key-toggle");
+      const keyOnly = document.createElement("input");
+      keyOnly.type = "checkbox";
+      keyLabel.append(keyOnly, " Key plays only");
+      if (typeof sgcPlayKind === "function") controls.append(keyLabel);
       const scroll = element("div", "plays-scroll");
       scroll.tabIndex = 0;
       const table = element("table", "plays-table");
@@ -5731,12 +5759,25 @@
       function updatePlays() {
         const selected = periodSelect.value;
         tbody.replaceChildren();
-        const filtered = selected === "all" ? plays : plays.filter((play) => String(play.period?.number) === selected);
-        for (const play of filtered) {
+        const keyKinds = new Set(["score", "three", "turnover", "defense", "miss"]);
+        const filtered = plays.map((play, index) => ({ play, index, kind: playKind(play) }))
+          .filter(({ play }) => selected === "all" || String(play.period?.number) === selected)
+          .filter(({ index, kind }) => !keyOnly.checked || leadChanges.has(index) || (kind && keyKinds.has(kind.kind)));
+        for (const { play, index, kind } of filtered) {
           const row = document.createElement("tr");
+          if (kind) row.classList.add(`play-${kind.kind}`);
+          if (leadChanges.has(index)) row.classList.add("play-lead-change");
           const period = play.period?.displayValue || (play.period?.number ? `Period ${play.period.number}` : "");
           row.append(element("td", "", `${period}${play.clock?.displayValue ? ` · ${play.clock.displayValue}` : ""}`));
-          row.append(element("td", "", play.text || play.shortDescription || play.type?.text || "Play"));
+          const text = element("td", "", "");
+          if (kind) {
+            const badge = element("span", `play-badge is-${kind.kind}`, kind.badge);
+            badge.title = kind.label;
+            text.append(badge, " ");
+          }
+          text.append(play.text || play.shortDescription || play.type?.text || "Play");
+          if (leadChanges.has(index)) text.append(element("span", "play-lead-note", " Lead change"));
+          row.append(text);
           const away = play.awayScore;
           const home = play.homeScore;
           row.append(element("td", "", away == null || home == null ? "—" : `${away}–${home}`));
@@ -5744,6 +5785,7 @@
         }
       }
       periodSelect.addEventListener("change", updatePlays);
+      keyOnly.addEventListener("change", updatePlays);
       updatePlays();
       table.append(thead, tbody);
       scroll.append(table);
@@ -5986,6 +6028,10 @@
       const away = competitors.find((team) => team.homeAway === "away");
       const home = competitors.find((team) => team.homeAway === "home");
       const hero = element("section", "game-hero");
+      for (const [team, variable] of [[away, "--team-a"], [home, "--team-b"]]) {
+        if (/^[0-9a-f]{6}$/i.test(team?.team?.color || "")) hero.style.setProperty(variable, `#${team.team.color}`);
+      }
+      hero.classList.toggle("is-live", competition?.status?.type?.state === "in");
       const state = competition?.status?.type?.shortDetail || competition?.status?.type?.description || "Game";
       const date = new Date(event.date);
       const dateLabel = Number.isNaN(date.getTime())
@@ -6395,6 +6441,7 @@
       heroCell.setAttribute("aria-label", "Featured game");
       heroCell.setAttribute("role", "region");
       const myTeamsCell = element("div", "sh-cell sh-myteams-cell");
+      const standoutsCell = element("div", "sh-cell sh-standouts-cell");
       const gamesCell = element("section", "sh-cell sh-games");
       gamesCell.setAttribute("aria-label", "Scores and game center");
       const standings = element("section", "sports-widget");
@@ -6439,7 +6486,7 @@
       moreCell.append(createF1Card(), createRedditWidget("sports"));
       const plannerCell = element("div", "sh-cell sh-wide");
       plannerCell.append(planner);
-      hub.append(ticker, navCell, heroCell, myTeamsCell, gamesCell, newsCell, tableCell, upcomingCell, injuryCell, moreCell, plannerCell, resources);
+      hub.append(ticker, navCell, heroCell, myTeamsCell, standoutsCell, gamesCell, newsCell, tableCell, upcomingCell, injuryCell, moreCell, plannerCell, resources);
       let activeSport = "nba";
       const schedules = new Map();
       const selections = new Map();
@@ -6538,6 +6585,23 @@
         }
         renderTeams();
         renderLeaders();
+        renderStandouts(events);
+      }
+
+      // Standout performances (sports-gamecenter.js): redrawn when the league, day or a game's state changes,
+      // and at most once a minute while games are live (box scores are cached for that long).
+      let standoutsKey = "";
+      let standoutsAt = 0;
+      function renderStandouts(events) {
+        if (typeof createStandoutsPanel !== "function") return;
+        const states = events.map((event) => `${event.id}:${event.competitions?.[0]?.status?.type?.state}`).join(",");
+        const key = `${activeSport}|${schedules.get(activeSport)?.date || ""}|${states}`;
+        const live = events.some((event) => event.competitions?.[0]?.status?.type?.state === "in");
+        if (key === standoutsKey && (!live || Date.now() - standoutsAt < 60 * 1000)) return;
+        standoutsKey = key;
+        standoutsAt = Date.now();
+        standoutsCell.replaceChildren(createStandoutsPanel({ sport: activeSport, events,
+          onOpen: (eventId) => { const game = events.find((event) => String(event.id) === String(eventId)); if (game) selectGame(game); } }));
       }
 
       function renderLeaders() {
@@ -13132,22 +13196,29 @@
       idols: ["idols.js"],
       nbaPlayers: ["nba-players.js"],
       betting: ["prop-research.js", "bet-charts.js", "betting-dashboard.js", "bet-props.js", "bet-matchups.js", "bet-portfolio.js", "bet-odds.js"],
-      sports: ["bet-charts.js", "sports-home.js"],
+      sports: ["bet-charts.js", "sports-home.js", "sports-gamecenter.js"],
       moviesDb: ["movies-db.js", "movies-discover.js", "movies-personal.js", "movies-tv.js"]
     };
     const lazyReady = new Set();
     const lazyPending = new Map();
+    const lazySources = new Map();
     function loadLazy(key) {
       if (lazyReady.has(key)) return Promise.resolve();
       if (!lazyPending.has(key)) {
-        lazyPending.set(key, Promise.all(lazyScripts[key].map((src) => new Promise((resolve, reject) => {
-          const script = document.createElement("script");
-          script.src = src;
-          script.async = false; // run in the listed order
-          script.addEventListener("load", resolve, { once: true });
-          script.addEventListener("error", () => { script.remove(); reject(new Error(`Couldn’t load ${src}.`)); }, { once: true });
-          document.head.append(script);
-        }))).then(() => { lazyReady.add(key); }).finally(() => lazyPending.delete(key)));
+        // Groups can share a file (bet-charts.js is in Betting and Sports); each file is added once.
+        lazyPending.set(key, Promise.all(lazyScripts[key].map((src) => {
+          if (!lazySources.has(src)) {
+            lazySources.set(src, new Promise((resolve, reject) => {
+              const script = document.createElement("script");
+              script.src = src;
+              script.async = false; // run in the listed order
+              script.addEventListener("load", resolve, { once: true });
+              script.addEventListener("error", () => { script.remove(); lazySources.delete(src); reject(new Error(`Couldn’t load ${src}.`)); }, { once: true });
+              document.head.append(script);
+            }));
+          }
+          return lazySources.get(src);
+        })).then(() => { lazyReady.add(key); }).finally(() => lazyPending.delete(key)));
       }
       return lazyPending.get(key);
     }

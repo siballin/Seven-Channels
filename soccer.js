@@ -702,7 +702,9 @@ function soccerMatchCentre(event, league) {
     .then((summary) => {
       const left = element("div", "soccer-centre-main");
       const right = element("div", "soccer-centre-side");
-      for (const part of [soccerTimeline(summary, homeId), soccerStatBars(summary, homeId)]) if (part) left.append(part);
+      // Possession donut and a timeline track (sports-gamecenter.js), then the event list and stat bars.
+      const extras = typeof sgcSoccerExtras === "function" ? sgcSoccerExtras(summary, homeId) : null;
+      for (const part of [extras, soccerTimeline(summary, homeId), soccerStatBars(summary, homeId)]) if (part) left.append(part);
       const headerTeams = summary.header?.competitions?.[0]?.competitors || competition.competitors || [];
       const scoreOf = (id) => Number(headerTeams.find((team) => String(team.id ?? team.team?.id) === id)?.score);
       const rated = status.state !== "pre" && (summary.rosters || []).some((roster) => (roster.roster || []).some((player) => (player.stats || []).length));

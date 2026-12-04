@@ -82,6 +82,9 @@ function sportsLeagueDetail(event, league) {
   const competition = event.competitions?.[0] || {};
   const status = sportsLeagueStatus(competition);
   const teams = [...(competition.competitors || [])].sort((a) => (a.homeAway === "away" ? -1 : 1));
+  teams.forEach((team, index) => {
+    if (/^[0-9a-f]{6}$/i.test(team.team?.color || "")) box.style.setProperty(index ? "--team-b" : "--team-a", `#${team.team.color}`);
+  });
   box.append(element("h4", "", event.name || event.shortName || "Game"));
   if (typeof leagueTeamLink === "function" && teams.length) {
     const links = element("p", "league-detail-teams");
@@ -119,6 +122,11 @@ function sportsLeagueDetail(event, league) {
       list.append(element("li", "", `${group.displayName || group.name}: ${leader.athlete.displayName} (${team.team?.abbreviation || ""}) ${leader.displayValue || leader.value}`));
     }
     box.append(list);
+  }
+  // Charts from the game summary (sports-gamecenter.js): MLB pitch/spray charts, NHL shot map, win probability, drives.
+  if (typeof sgcLeagueExtras === "function") {
+    const extras = sgcLeagueExtras(event, league);
+    if (extras) box.append(extras);
   }
   const href = sportsLeagueGameLink(event);
   if (href) {
