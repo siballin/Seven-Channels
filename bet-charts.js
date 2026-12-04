@@ -188,7 +188,8 @@ function betLineChart(series, labels, { label = "Trend", format = (value) => Str
   let max = Math.max(...all, reference?.value ?? -Infinity);
   if (min === max) { min -= 1; max += 1; }
   const span = max - min;
-  min = Math.max(0, min - span * 0.1);
+  // Keep a zero floor only for series that never go negative (counts, minutes); profit curves need room below 0.
+  min = min >= 0 ? Math.max(0, min - span * 0.1) : min - span * 0.1;
   max += span * 0.1;
   const x = (index) => pad.left + index * (width - pad.left - pad.right) / (labels.length - 1);
   const y = (value) => pad.top + (max - value) * (height - pad.top - pad.bottom) / (max - min);
@@ -282,4 +283,151 @@ function betCompareBars(rows, { leftLabel, rightLabel } = {}) {
     table.append(line);
   }
   return table;
+}
+
+/**
+ * Bars above and below zero (profit / loss per period). points: [{ value, label, tip: [lines] }] oldest → newest.
+ */
+function betSignedBars(points, { label = "Profit and loss", format = (value) => String(value) } = {}) {
+  const wrap = element("div", "bt-chart bt-signed");
+  if (!points.length) {
+    wrap.append(element("p", "bt-note", "Nothing settled in this range yet."));
+    return wrap;
+  }
+  const tip = betTooltip(wrap);
+  let bars = [];
+  let active = -1;
+  const focus = (index) => {
+    bars.forEach((bar, position) => bar.classList.toggle("is-active", position === index));
+    active = index;
+    if (index < 0) return tip.hide();
+    tip.show(points[index].tip || [points[index].label, format(points[index].value)], (index + 0.5) / points.length);
+  };
+  betResponsive(wrap, (width) => {
+    const height = 180;
+    const pad = { top: 12, right: 8, bottom: 22, left: 46 };
+    const values = points.map((point) => point.value);
+    let max = Math.max(0, ...values);
+    let min = Math.min(0, ...values);
+    if (max === min) { max += 1; min -= 1; }
+    const span = max - min;
+    max += span * 0.08;
+    min -= span * 0.08;
+    const y = (value) => pad.top + (max - value) * (height - pad.top - pad.bottom) / (max - min);
+    const slot = (width - pad.left - pad.right) / points.length;
+    const svg = betSvg("svg", { viewBox: `0 0 ${width} ${height}`, width, height, class: "bt-signed-svg", role: "img", tabindex: "0", "aria-label": label });
+    for (const value of [max - span * 0.08, 0, min + span * 0.08]) {
+      svg.append(betSvg("line", { x1: pad.left, x2: width - pad.right, y1: y(value), y2: y(value), class: value === 0 ? "bt-zero-line" : "bt-grid-line" }),
+        betSvg("text", { x: pad.left - 6, y: y(value) + 3, "text-anchor": "end", class: "bt-axis" }, format(value)));
+    }
+    const every = Math.max(1, Math.ceil(points.length / Math.max(3, Math.floor((width - pad.left) / 56))));
+    bars = points.map((point, index) => {
+      const barWidth = Math.max(2, Math.min(slot * 0.7, 40));
+      const x = pad.left + index * slot + (slot - barWidth) / 2;
+      const group = betSvg("g", { class: `bt-bar ${point.value > 0 ? "is-hit" : point.value < 0 ? "is-miss" : "is-push"}` });
+      const top = y(Math.max(point.value, 0));
+      group.append(betSvg("rect", { x, y: top, width: barWidth, height: Math.max(1.5, Math.abs(y(point.value) - y(0))), rx: 2 }));
+      if ((points.length - 1 - index) % every === 0) group.append(betSvg("text", { x: x + barWidth / 2, y: height - 6, "text-anchor": "middle", class: "bt-axis" }, point.label));
+      group.append(betSvg("rect", { x: pad.left + index * slot, y: pad.top, width: slot, height: height - pad.top - pad.bottom, class: "bt-hit-area" }));
+      group.addEventListener("pointerenter", () => focus(index));
+      svg.append(group);
+      return group;
+    });
+    svg.addEventListener("pointerleave", () => { if (document.activeElement !== svg) focus(-1); });
+    svg.addEventListener("keydown", (event) => {
+      if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+      event.preventDefault();
+      focus(Math.max(0, Math.min(points.length - 1, (active < 0 ? points.length : active) + (event.key === "ArrowRight" ? 1 : -1))));
+    });
+    svg.addEventListener("focus", () => focus(points.length - 1));
+    svg.addEventListener("blur", () => focus(-1));
+    active = -1;
+    return svg;
+  });
+  return wrap;
+}
+
+/**
+ * Calendar of daily results (GitHub-style): weeks as columns, Monday–Sunday rows, green for profit, red for loss.
+ * days: Map "YYYY-MM-DD" -> { net, bets }; end: last day shown; weeks: how many weeks back.
+ */
+function betCalendarHeatmap(days, { end, weeks = 53, format = (value) => String(value), label = "Daily profit and loss" } = {}) {
+  const wrap = element("div", "bt-chart bt-calendar");
+  const last = new Date(`${end}T12:00:00Z`);
+  const lastMonday = new Date(last);
+  lastMonday.setUTCDate(last.getUTCDate() - ((last.getUTCDay() + 6) % 7));
+  const first = new Date(lastMonday);
+  first.setUTCDate(first.getUTCDate() - (weeks - 1) * 7);
+  const peak = Math.max(0.01, ...[...days.values()].map((day) => Math.abs(day.net)));
+  const cell = 12;
+  const gap = 3;
+  const left = 26;
+  const top = 16;
+  const width = left + weeks * (cell + gap);
+  const height = top + 7 * (cell + gap);
+  const svg = betSvg("svg", { viewBox: `0 0 ${width} ${height}`, width, height, class: "bt-calendar-svg", role: "img", "aria-label": label });
+  ["Mon", "", "Wed", "", "Fri", "", ""].forEach((name, row) => {
+    if (name) svg.append(betSvg("text", { x: 0, y: top + row * (cell + gap) + cell - 2, class: "bt-axis" }, name));
+  });
+  let lastMonth = "";
+  const tip = betTooltip(wrap);
+  for (let week = 0; week < weeks; week++) {
+    for (let row = 0; row < 7; row++) {
+      const date = new Date(first);
+      date.setUTCDate(first.getUTCDate() + week * 7 + row);
+      if (date > last) continue;
+      const key = date.toISOString().slice(0, 10);
+      if (row === 0 && key.slice(0, 7) !== lastMonth) {
+        lastMonth = key.slice(0, 7);
+        svg.append(betSvg("text", { x: left + week * (cell + gap), y: 10, class: "bt-axis" }, date.toLocaleDateString(undefined, { month: "short", timeZone: "UTC" })));
+      }
+      const day = days.get(key);
+      const strength = day ? Math.min(1, 0.25 + 0.75 * Math.abs(day.net) / peak) : 0;
+      const rect = betSvg("rect", { x: left + week * (cell + gap), y: top + row * (cell + gap), width: cell, height: cell, rx: 2.5,
+        class: `bt-day ${!day ? "is-empty" : day.net > 0.004 ? "is-up" : day.net < -0.004 ? "is-down" : "is-flat"}` });
+      if (day) rect.style.setProperty("--strength", strength.toFixed(2));
+      const text = day ? [date.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }), `${format(day.net)} · ${day.bets} bet${day.bets === 1 ? "" : "s"} settled`] : null;
+      if (text) {
+        rect.append(betSvg("title", {}, text.join(" — ")));
+        rect.addEventListener("pointerenter", () => tip.show(text, (week + 0.5) / weeks));
+      }
+      svg.append(rect);
+    }
+  }
+  svg.addEventListener("pointerleave", () => tip.hide());
+  const scroller = element("div", "bt-calendar-scroll");
+  scroller.append(svg);
+  wrap.prepend(scroller);
+  requestAnimationFrame(() => { scroller.scrollLeft = scroller.scrollWidth; });
+  return wrap;
+}
+
+/** Donut of shares. segments: [{ label, value, className }]; the center shows `center`. */
+function betDonut(segments, { label = "Share", center = "", sub = "" } = {}) {
+  const wrap = element("div", "bt-donut");
+  const total = segments.reduce((sum, segment) => sum + Math.max(0, segment.value), 0);
+  const size = 120;
+  const radius = 46;
+  const circumference = 2 * Math.PI * radius;
+  const svg = betSvg("svg", { viewBox: `0 0 ${size} ${size}`, width: size, height: size, role: "img",
+    "aria-label": `${label}: ${segments.map((segment) => `${segment.label} ${total ? Math.round(segment.value / total * 100) : 0}%`).join(", ")}` });
+  svg.append(betSvg("circle", { cx: size / 2, cy: size / 2, r: radius, class: "bt-donut-track" }));
+  let offset = 0;
+  for (const segment of segments) {
+    if (!total || segment.value <= 0) continue;
+    const length = segment.value / total * circumference;
+    svg.append(betSvg("circle", { cx: size / 2, cy: size / 2, r: radius, class: `bt-donut-seg ${segment.className || ""}`,
+      "stroke-dasharray": `${Math.max(0, length - 1.5)} ${circumference}`, "stroke-dashoffset": -offset, transform: `rotate(-90 ${size / 2} ${size / 2})` }));
+    offset += length;
+  }
+  svg.append(betSvg("text", { x: size / 2, y: size / 2 + 2, "text-anchor": "middle", class: "bt-donut-center" }, center),
+    betSvg("text", { x: size / 2, y: size / 2 + 17, "text-anchor": "middle", class: "bt-axis" }, sub));
+  const legend = element("ul", "bt-donut-legend");
+  for (const segment of segments) {
+    const item = element("li", segment.className || "");
+    item.append(element("i", ""), element("span", "", segment.label), element("b", "", total ? `${Math.round(segment.value / total * 100)}%` : "—"));
+    legend.append(item);
+  }
+  wrap.append(svg, legend);
+  return wrap;
 }

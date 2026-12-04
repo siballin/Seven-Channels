@@ -16,7 +16,10 @@ const betLedgerSettled = ["won", "lost", "push", "void", "cashout"];
 const betLedgerStatuses = ["open", ...betLedgerSettled];
 
 function betLedgerStatus(entry) {
-  return betLedgerStatuses.includes(entry?.status) ? entry.status : "open";
+  if (!betLedgerStatuses.includes(entry?.status)) return "open";
+  // A cash out without a valid amount can't be valued yet, so it still counts as open.
+  if (entry.status === "cashout" && !(Number.isFinite(Number(entry.cashout)) && entry.cashout !== null && entry.cashout !== "" && Number(entry.cashout) >= 0)) return "open";
+  return entry.status;
 }
 
 function betLedgerValid(entry) {
@@ -143,7 +146,92 @@ function betLedgerSummary(entries, { sport = "all", type = "all" } = {}) {
   };
 }
 
+// ---------- rows, periods and breakdowns (Performance page) ----------
+
+function betLedgerMarket(entry) {
+  const type = ["prop", "parlay"].includes(entry.betType) ? entry.betType : "straight";
+  if (typeof entry.market === "string" && entry.market.trim()) return entry.market.trim().slice(0, 40);
+  if (type === "parlay") return "Parlays";
+  if (type === "prop") {
+    const id = typeof propMarketFrom === "function" ? propMarketFrom(entry.prop?.stat) : entry.prop?.stat;
+    const label = id && typeof propMarket === "function" ? propMarket(id)?.label : id;
+    return label ? `Props · ${label}` : "Props · other";
+  }
+  return "Game lines";
+}
+
+/** One row per valid bet with everything the Performance page groups by. Settled day = settledOn, else the bet date. */
+function betLedgerRows(entries, { sport = "all", type = "all" } = {}) {
+  return (entries || []).filter((entry) => entry && entry.channel === "betting" && betLedgerValid(entry)).map((entry) => {
+    const status = betLedgerStatus(entry);
+    const date = betLedgerDate(entry);
+    return { entry, status, date, settled: status === "open" ? "" : (/^\d{4}-\d{2}-\d{2}$/.test(entry.settledOn || "") ? entry.settledOn : date),
+      sport: betLedgerSport(entry), type: ["prop", "parlay"].includes(entry.betType) ? entry.betType : "straight", market: betLedgerMarket(entry),
+      book: typeof entry.book === "string" && entry.book.trim() ? entry.book.trim().slice(0, 40) : "Not recorded",
+      stake: Number(entry.stake), profit: betLedgerProfit(entry), risked: betLedgerRisked(entry), exposure: betLedgerExposure(entry) };
+  }).filter((row) => (sport === "all" || row.sport === sport) && (type === "all" || row.type === type));
+}
+
+/** Totals for a set of rows (same rules as betLedgerSummary). */
+function betLedgerGroup(rows) {
+  const record = { won: 0, lost: 0, push: 0, void: 0, cashout: 0, open: 0 };
+  let net = 0;
+  let risked = 0;
+  let wagered = 0;
+  let exposure = 0;
+  for (const row of rows) {
+    record[row.status]++;
+    net += row.profit;
+    risked += row.risked;
+    wagered += row.stake;
+    exposure += row.exposure;
+  }
+  const decided = record.won + record.lost;
+  return { bets: rows.length, record, net, risked, wagered, exposure, roi: risked ? net / risked * 100 : null, winRate: decided ? record.won / decided * 100 : null,
+    averageStake: rows.length ? wagered / rows.length : null };
+}
+
+/** Monday of the ISO week for a YYYY-MM-DD day. */
+function betLedgerWeekStart(day) {
+  const date = new Date(`${day}T12:00:00Z`);
+  const offset = (date.getUTCDay() + 6) % 7;
+  date.setUTCDate(date.getUTCDate() - offset);
+  return date.toISOString().slice(0, 10);
+}
+
+function betLedgerPeriodKey(day, period) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day || "")) return "";
+  if (period === "week") return betLedgerWeekStart(day);
+  if (period === "month") return day.slice(0, 7);
+  if (period === "year") return day.slice(0, 4);
+  return day;
+}
+
+/** Settled rows grouped by day | week | month | year (by settled day), oldest first, with running net. */
+function betLedgerPeriods(rows, period = "month") {
+  const groups = new Map();
+  for (const row of rows) {
+    if (row.status === "open" && !row.profit) continue;
+    const key = betLedgerPeriodKey(row.settled || row.date, period);
+    if (!key) continue;
+    groups.set(key, [...(groups.get(key) || []), row]);
+  }
+  let running = 0;
+  return [...groups.keys()].sort().map((key) => {
+    const group = betLedgerGroup(groups.get(key));
+    running += group.net;
+    return { key, ...group, cumulative: running };
+  });
+}
+
+/** Rows grouped by a field (sport, market, book, type), biggest groups first. */
+function betLedgerBreakdown(rows, field) {
+  const groups = new Map();
+  for (const row of rows) groups.set(row[field], [...(groups.get(row[field]) || []), row]);
+  return [...groups.entries()].map(([name, list]) => ({ name, ...betLedgerGroup(list) })).sort((a, b) => b.bets - a.bets || a.name.localeCompare(b.name));
+}
+
 if (typeof module !== "undefined" && module.exports) {
   module.exports = { betLedgerStatus, betLedgerValid, betLedgerProfit, betLedgerExposure, betLedgerRisked, betLedgerDrawdown, betLedgerSummary,
-    betLedgerSettled, betLedgerStatuses };
+    betLedgerSettled, betLedgerStatuses, betLedgerRows, betLedgerGroup, betLedgerPeriods, betLedgerBreakdown, betLedgerWeekStart, betLedgerMarket };
 }

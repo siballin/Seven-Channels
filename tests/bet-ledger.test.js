@@ -67,4 +67,32 @@ const empty = L.betLedgerSummary([]);
 assert.strictEqual(empty.roi, null);
 assert.strictEqual(empty.winRate, null);
 assert.strictEqual(empty.averageStake, null);
+// A cash out without an amount is still open.
+assert.strictEqual(L.betLedgerStatus({ status: 'cashout' }), 'open');
+assert.strictEqual(L.betLedgerStatus({ status: 'cashout', cashout: 0 }), 'cashout');
+assert.strictEqual(L.betLedgerExposure(bet('1', { status: 'cashout', stake: 2 })), 2);
+
+// Rows, groups, periods and breakdowns.
+const rows = L.betLedgerRows([
+  bet('1', { placedOn: '2026-01-05', settledOn: '2026-01-06', odds: 100, stake: 1, book: 'Fanatics', betType: 'prop', prop: { stat: 'pts' } }), // +1
+  bet('2', { placedOn: '2026-01-07', status: 'lost', stake: 2, betType: 'parlay' }),                                               // -2
+  bet('3', { placedOn: '2026-02-01', status: 'void' }),
+  bet('4', { placedOn: '2026-02-03', status: 'open', market: 'Totals' }),
+  bet('5', { placedOn: '2027-01-01', status: 'cashout', stake: 1, cashout: 1.5 }),                                                 // +0.5
+]);
+assert.deepStrictEqual(rows.map((row) => row.settled), ['2026-01-06', '2026-01-07', '2026-02-01', '', '2027-01-01']);
+assert.deepStrictEqual(rows.map((row) => row.market), ['Props · pts', 'Parlays', 'Game lines', 'Totals', 'Game lines']);
+assert.deepStrictEqual(rows.map((row) => row.book), ['Fanatics', 'Not recorded', 'Not recorded', 'Not recorded', 'Not recorded']);
+const months = L.betLedgerPeriods(rows, 'month');
+assert.deepStrictEqual(months.map((item) => [item.key, round(item.net), round(item.cumulative)]), [['2026-01', -1, -1], ['2026-02', 0, -1], ['2027-01', 0.5, -0.5]]);
+assert.deepStrictEqual(L.betLedgerPeriods(rows, 'year').map((item) => item.key), ['2026', '2027']);
+assert.deepStrictEqual(L.betLedgerPeriods(rows, 'week').map((item) => item.key), ['2026-01-05', '2026-01-26', '2026-12-28']);
+assert.strictEqual(L.betLedgerWeekStart('2026-01-11'), '2026-01-05'); // Sunday -> Monday before
+const books = L.betLedgerBreakdown(rows, 'book');
+assert.deepStrictEqual(books.map((item) => [item.name, item.bets]), [['Not recorded', 4], ['Fanatics', 1]]);
+const types = L.betLedgerBreakdown(rows, 'type');
+assert.strictEqual(types.find((item) => item.name === 'parlay').roi, -100);
+const group = L.betLedgerGroup(rows);
+assert.strictEqual(round(group.net), -0.5);
+assert.strictEqual(group.exposure, 1.1);
 console.log('bet-ledger tests passed');

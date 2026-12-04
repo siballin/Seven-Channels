@@ -654,7 +654,7 @@ function createBettingTerminal(ctx) {
         : current.section === "matchups" ? createBettingMatchups(current.params)
           : current.section === "odds" ? createBettingOdds()
             : current.section === "bets" ? createBettingTracker(current.params, ctx)
-              : current.section === "performance" ? ctx.performance()
+              : current.section === "performance" ? createBettingPortfolio(ctx)
                 : createBettingOverview(ctx));
   };
   draw();

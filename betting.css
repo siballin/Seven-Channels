@@ -65,7 +65,7 @@
 .bt-panel { display: grid; gap: 10px; align-content: start; min-width: 0; padding: 14px 16px; border: 1px solid var(--bt-edge); border-radius: var(--bt-radius);
   background: linear-gradient(180deg, var(--bt-raise), var(--surface) 70%); }
 .bt-panel > * { min-width: 0; }
-.bt-panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.bt-panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 10px; }
 .bt-panel-head h3 { margin: 0; font-size: .82rem; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; }
 .bt-more { color: var(--glass-accent-ink, var(--signal)); font-size: .78rem; font-weight: 800; text-decoration: none; white-space: nowrap; }
 .bt-more:hover { text-decoration: underline; }
@@ -216,8 +216,7 @@ a.bt-game:hover { border-color: color-mix(in srgb, var(--signal) 45%, var(--bt-e
 
 /* ---------- charts (bet-charts.js) ---------- */
 .bt-chart { position: relative; min-width: 0; }
-.bt-bars-svg, .bt-lines-svg { display: block; width: 100%; height: 170px; overflow: visible; border-radius: 8px; }
-.bt-lines-svg { height: 150px; }
+.bt-bars-svg, .bt-lines-svg { display: block; width: 100%; height: auto; overflow: visible; border-radius: 8px; }
 .bt-bars-svg:focus-visible, .bt-lines-svg:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
 .bt-grid-line { stroke: var(--bt-edge); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .bt-axis { fill: var(--muted); font: 600 10px var(--bt-body); }
@@ -232,6 +231,8 @@ a.bt-game:hover { border-color: color-mix(in srgb, var(--signal) 45%, var(--bt-e
 .bt-threshold { stroke: var(--ink); stroke-width: 1.4; stroke-dasharray: 5 4; vector-effect: non-scaling-stroke; }
 .bt-threshold-label { fill: var(--ink); font: 800 10px var(--bt-body); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; }
 .bt-series { fill: none; stroke: var(--signal); stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.bt-series.is-gain { stroke: var(--bt-up); }
+.bt-series.is-loss { stroke: var(--bt-down); }
 .bt-series.is-secondary { stroke: var(--muted); stroke-dasharray: 4 3; }
 .bt-crosshair { stroke: var(--muted); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .bt-tip { position: absolute; top: 0; z-index: 5; display: grid; gap: 1px; min-width: 120px; max-width: 220px; padding: 7px 9px; border: 1px solid var(--bt-edge); border-radius: 8px;
@@ -431,4 +432,84 @@ a.btm-cell-inner:hover, a.btm-cell-inner:focus-visible { outline: 2px solid var(
   .btm-mid { grid-column: 1 / -1; grid-row: 2; }
   .btm-injuries { grid-template-columns: minmax(0, 1fr); }
   .btp-open { margin-left: 0; }
+}
+
+/* ---------- performance (bet-portfolio.js) ---------- */
+.bt-grid > [data-span="6"] { grid-column: span 6; }
+.bt-grid > [data-span="12"] { grid-column: span 12; }
+.btf-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.btf-stat { display: grid; gap: 2px; min-width: 0; padding: 10px 14px; border: 1px solid var(--bt-edge); border-radius: var(--bt-radius-sm); background: var(--surface); }
+.btf-stat span { color: var(--muted); font-size: .68rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.btf-stat strong { font: 700 1.05rem var(--bt-heading); font-variant-numeric: tabular-nums; }
+.btf-stat small { overflow: hidden; color: var(--muted); font-size: .72rem; text-overflow: ellipsis; white-space: nowrap; }
+.btf-stat.is-up strong { color: var(--bt-up); }
+.btf-stat.is-down strong { color: var(--bt-down); }
+.btf-states { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.btf-state { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border: 1px solid var(--bt-edge); border-radius: 999px; background: var(--surface); font-size: .78rem; font-weight: 700; }
+.btf-state i, .bt-donut-legend i { width: 9px; height: 9px; border-radius: 50%; background: var(--state, var(--muted)); }
+.btf-state b { font-variant-numeric: tabular-nums; }
+.is-won { --state: var(--bt-up); }
+.is-lost { --state: var(--bt-down); }
+.is-open { --state: var(--home-blue, #3a4fd6); }
+.is-push { --state: var(--muted); }
+.is-void { --state: color-mix(in srgb, var(--muted) 55%, transparent); }
+.is-cashout { --state: var(--home-orange, #b4600d); }
+.btf-net { position: relative; min-width: 110px; }
+.btf-net .btf-bar { position: absolute; inset: 7px auto 7px 0; width: calc(var(--size) * .55); border-radius: 3px; background: color-mix(in srgb, var(--muted) 18%, transparent); }
+.btf-net.is-up .btf-bar { background: color-mix(in srgb, var(--bt-up) 20%, transparent); }
+.btf-net.is-down .btf-bar { background: color-mix(in srgb, var(--bt-down) 18%, transparent); }
+.btf-net b { position: relative; }
+.btf-table .is-up, .btf-period-table .is-up { color: var(--bt-up); font-weight: 800; }
+.btf-table .is-down, .btf-period-table .is-down { color: var(--bt-down); font-weight: 800; }
+.bt-signed-svg { display: block; width: 100%; height: auto; }
+.bt-signed-svg:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+.bt-zero-line { stroke: var(--ink); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.bt-calendar-scroll { max-width: 100%; overflow-x: auto; padding-bottom: 4px; }
+.bt-calendar-svg { display: block; }
+.bt-day { fill: var(--bt-sunk); }
+.bt-day.is-up { fill: color-mix(in srgb, var(--bt-up) calc(var(--strength) * 100%), var(--surface)); }
+.bt-day.is-down { fill: color-mix(in srgb, var(--bt-down) calc(var(--strength) * 100%), var(--surface)); }
+.bt-day.is-flat { fill: color-mix(in srgb, var(--muted) 45%, var(--surface)); }
+.btf-calendar-key { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; color: var(--muted); font-size: .72rem; font-weight: 700; }
+.btf-calendar-key i { width: 11px; height: 11px; border-radius: 2.5px; }
+.btf-calendar-key i.is-down { background: color-mix(in srgb, var(--bt-down) 70%, var(--surface)); }
+.btf-calendar-key i.is-flat { background: color-mix(in srgb, var(--muted) 45%, var(--surface)); }
+.btf-calendar-key i.is-up { background: color-mix(in srgb, var(--bt-up) 70%, var(--surface)); }
+.btf-calendar-key small { flex-basis: 100%; }
+.bt-donut { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.bt-donut-track { fill: none; stroke: var(--bt-sunk); stroke-width: 14; }
+.bt-donut-seg { fill: none; stroke: var(--muted); stroke-width: 14; }
+.bt-donut-seg.is-straight { stroke: var(--signal); }
+.bt-donut-seg.is-prop { stroke: var(--home-blue, #3a4fd6); }
+.bt-donut-seg.is-parlay { stroke: var(--home-pink, #b23a73); }
+.bt-donut-center { fill: var(--ink); font: 700 14px var(--bt-heading); }
+.bt-donut-legend { display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; font-size: .8rem; }
+.bt-donut-legend li { display: flex; align-items: center; gap: 7px; }
+.bt-donut-legend li.is-straight { --state: var(--signal); }
+.bt-donut-legend li.is-prop { --state: var(--home-blue, #3a4fd6); }
+.bt-donut-legend li.is-parlay { --state: var(--home-pink, #b23a73); }
+.bt-donut-legend b { margin-left: auto; padding-left: 12px; font-variant-numeric: tabular-nums; }
+
+/* ---------- bet tracker result states ---------- */
+.betting-terminal [data-bet-status] { position: relative; border-left: 4px solid var(--state, var(--bt-edge)) !important; }
+.betting-terminal [data-bet-status="won"] { --state: var(--bt-up); }
+.betting-terminal [data-bet-status="lost"] { --state: var(--bt-down); }
+.betting-terminal [data-bet-status="open"] { --state: var(--home-blue, #3a4fd6); }
+.betting-terminal [data-bet-status="push"] { --state: var(--muted); }
+.betting-terminal [data-bet-status="void"] { --state: color-mix(in srgb, var(--muted) 50%, transparent); }
+.betting-terminal [data-bet-status="void"] h4 { text-decoration: line-through; text-decoration-color: var(--muted); }
+.betting-terminal [data-bet-status="cashout"] { --state: var(--home-orange, #b4600d); }
+.bet-item-outcome { font-weight: 800; font-variant-numeric: tabular-nums; }
+.bet-item-outcome.positive { color: var(--bt-up); }
+.bet-item-outcome.negative { color: var(--bt-down); }
+.bet-item-meta { color: var(--muted); }
+.bet-partial { grid-column: 1 / -1; padding: 8px 10px; border: 1px dashed var(--bt-edge); border-radius: var(--bt-radius-sm); }
+.bet-partial summary { cursor: pointer; font-size: .82rem; font-weight: 800; }
+.bet-partial[open] { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; }
+.bet-partial[open] summary, .bet-partial .field-hint { grid-column: 1 / -1; }
+.betting-terminal .bet-lists { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+
+@media (max-width: 1100px) {
+  .bt-grid > [data-span="6"] { grid-column: span 12; }
+  .btf-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

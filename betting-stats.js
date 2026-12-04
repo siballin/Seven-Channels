@@ -32,7 +32,10 @@ function bettingDateOf(entry) {
   return Number.isFinite(saved) ? new Date(saved).toISOString().slice(0, 10) : "";
 }
 
+// Profit in units. bet-ledger.js (loaded with the app) handles void, cash out and partial cash out; the fallback
+// below covers won / lost / push when it isn't present (e.g. this file's unit tests).
 function bettingProfit(entry) {
+  if (typeof betLedgerProfit === "function") return betLedgerProfit(entry);
   const stake = Number(entry.stake);
   const odds = Number(entry.odds);
   if (entry.status === "won") return odds > 0 ? stake * odds / 100 : stake * 100 / Math.abs(odds);
@@ -43,17 +46,19 @@ function bettingProfit(entry) {
 function bettingGroup(bets) {
   const wins = bets.filter((bet) => bet.status === "won").length;
   const losses = bets.filter((bet) => bet.status === "lost").length;
-  const pushes = bets.filter((bet) => bet.status === "push").length;
-  const decided = bets.filter((bet) => bet.status !== "push");
-  const staked = decided.reduce((sum, bet) => sum + Number(bet.stake), 0);
+  // Pushes and voids return the stake; both are shown in the "P" of a W-L-P record.
+  const pushes = bets.filter((bet) => bet.status === "push" || bet.status === "void").length;
+  const decided = bets.filter((bet) => bet.status !== "push" && bet.status !== "void");
+  const staked = typeof betLedgerRisked === "function" ? bets.reduce((sum, bet) => sum + betLedgerRisked(bet), 0) : decided.reduce((sum, bet) => sum + Number(bet.stake), 0);
   const net = bets.reduce((sum, bet) => sum + bettingProfit(bet), 0);
   return { bets: bets.length, wins, losses, pushes, net, staked, winRate: wins + losses ? wins / (wins + losses) * 100 : null, roi: staked ? net / staked * 100 : null };
 }
 
-// Settled bets (won, lost or push) with valid odds and stake, in the order they were placed.
+// Settled bets (won, lost, push, void or cashed out) with valid odds and stake, in the order they were placed.
 function bettingStats(entries, { type = "all", sport = "all", startingBankroll = 0, unitSize = 1 } = {}) {
+  const settledStatus = (entry) => (typeof betLedgerStatus === "function" ? betLedgerStatus(entry) : entry.status);
   const settled = entries
-    .filter((entry) => entry.channel === "betting" && ["won", "lost", "push"].includes(entry.status))
+    .filter((entry) => entry.channel === "betting" && ["won", "lost", "push", "void", "cashout"].includes(settledStatus(entry)))
     .filter((entry) => Number.isInteger(Number(entry.odds)) && Number(entry.odds) !== 0 && Number(entry.stake) > 0)
     .map((entry) => ({ ...entry, sportName: bettingSportOf(entry), date: bettingDateOf(entry), type: ["prop", "parlay"].includes(entry.betType) ? entry.betType : "straight" }))
     .filter((entry) => (type === "all" || entry.type === type) && (sport === "all" || entry.sportName === sport))
@@ -74,7 +79,7 @@ function bettingStats(entries, { type = "all", sport = "all", startingBankroll =
   let longestWin = 0;
   let longestLoss = 0;
   for (const bet of settled) {
-    if (bet.status === "push") continue;
+    if (bet.status !== "won" && bet.status !== "lost") continue;
     current = current.kind === bet.status ? { kind: bet.status, length: current.length + 1 } : { kind: bet.status, length: 1 };
     if (bet.status === "won") longestWin = Math.max(longestWin, current.length);
     else longestLoss = Math.max(longestLoss, current.length);
