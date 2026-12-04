@@ -85,4 +85,14 @@ const back = p.propParseHrefQuery(href);
 assert.deepStrictEqual([back.player, back.market, back.line, back.side, back.odds, back.book], ["Nikola Jokić", "pra", 50.5, "under", -115, "Fanatics"]);
 assert.strictEqual(p.propParseHrefQuery("#betting/props?odds=50&line=x").odds, null);
 
+// Recently researched players: newest edit wins, newest first, capped, invalid ids dropped.
+{
+  const local = { items: [], quotes: [], recent: [{ id: "1", name: "A", updatedAt: "2026-01-02T00:00:00Z" }, { id: "2", name: "B", updatedAt: "2026-01-01T00:00:00Z" }] };
+  const remote = { items: [], quotes: [], recent: [{ id: "2", name: "B", updatedAt: "2026-01-03T00:00:00Z" }] };
+  assert.deepStrictEqual(p.propMergeState(local, remote).recent.map((item) => item.id), ["2", "1"]);
+  assert.deepStrictEqual(p.propNormalizeState({ items: [], quotes: [] }).recent, []);
+  assert.deepStrictEqual(p.propNormalizeState({ items: [], quotes: [], recent: [{ id: "x", updatedAt: "2026-01-01" }] }).recent, []);
+  const many = { items: [], quotes: [], recent: Array.from({ length: 20 }, (_, i) => ({ id: String(i), name: "N", updatedAt: `2026-01-${String(i + 1).padStart(2, "0")}T00:00:00Z` })) };
+  assert.strictEqual(p.propMergeState(many, { items: [], quotes: [] }).recent.length, p.propRecentLimit);
+}
 console.log("prop-data tests passed");

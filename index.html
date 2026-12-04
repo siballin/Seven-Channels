@@ -8634,7 +8634,7 @@
       if (/^kpop\/(idols|idol\/Q\d+|group\/Q\d+)$/.test(route)) return "kpop";
       if (/^sports\/players(\/(\d+|records|compare(\/[\d,]*)?))?$/.test(route)) return "sports";
       if (/^sports\/(nfl|mlb|nhl|cfb|cbb|epl|laliga|mls)\/(teams\/\d+|players(\/\d+)?)$/.test(route)) return "sports";
-      if (/^betting\/(props|slate|watchlist|import|bets|performance)(\?.*)?$/.test(route)) return "betting";
+      if (/^betting\/(overview|props|matchups|odds|slate|watchlist|import|bets|performance)(\?.*)?$/.test(route)) return "betting";
       if (/^movies\/.+/.test(route)) return "movies";
       if (/^creator\/.+/.test(route)) return "creator";
       if (/^live\/.+/.test(route)) return "live";
@@ -13134,7 +13134,7 @@
       wrapped: ["year-in-review.js"],
       idols: ["idols.js"],
       nbaPlayers: ["nba-players.js"],
-      props: ["prop-research.js"],
+      betting: ["prop-research.js", "bet-ledger.js", "bet-charts.js", "betting-dashboard.js"],
       moviesDb: ["movies-db.js", "movies-discover.js", "movies-personal.js", "movies-tv.js"]
     };
     const lazyReady = new Set();
@@ -13176,22 +13176,7 @@
     }
 
     let lastMoviesRoute = "";
-    const bettingTabs = [["props", "Prop Research"], ["slate", "Today’s Slate"], ["watchlist", "Watchlist"], ["import", "Bet Import"], ["bets", "My Bets"], ["performance", "Performance"]];
-    function bettingTab() {
-      const match = /^betting\/([a-z]+)/.exec(location.hash.slice(1));
-      return match && bettingTabs.some(([id]) => id === match[1]) ? match[1] : "props";
-    }
-    function createBettingTabs(active) {
-      const nav = element("nav", "le-tabs betting-tabs");
-      nav.setAttribute("aria-label", "Betting sections");
-      for (const [id, label] of bettingTabs) {
-        const link = element("a", "", label);
-        link.href = `#betting/${id}`;
-        if (id === active) link.setAttribute("aria-current", "page");
-        nav.append(link);
-      }
-      return nav;
-    }
+    let lastBettingSection = "";
 
     function renderChannel(channel, page = null) {
       const heading = element("div", "channel-heading");
@@ -13826,18 +13811,16 @@
           view.replaceChildren(heading, description, ...top, createMoviesView(route), ...(tab === "discover" ? [createChannelNews("movies")] : []));
         }
       } else if (isBetting) {
-        // Betting sub-tabs: research views first; the importer, saved bets and performance analytics keep their own tabs.
-        const tab = bettingTab();
-        const tabs = createBettingTabs(tab);
-        if (["props", "slate", "watchlist"].includes(tab)) {
-          if (needsLazy("props", heading, description, tabs)) return;
-          const research = tab === "props" ? createPropResearch(location.hash) : tab === "slate" ? createPropSlate() : createPropWatchlist(entries);
-          view.replaceChildren(heading, description, tabs, research);
-          return;
-        }
-        const content = tab === "import" ? [betImporter] : tab === "performance" ? [renderBetDashboard()] : [planner];
-        const withReddit = redditDefaults[channel.id] ? [withRedditSidebar(channel.id, content)] : content;
-        view.replaceChildren(heading, description, tabs, withChannelNews(channel.id, [resources, ...withReddit]));
+        // The research terminal (betting-dashboard.js): Overview, Prop Research, Matchups, Odds & Lines, Bet Tracker, Performance.
+        // The tracker's form, list and importer built above are handed in unchanged.
+        if (needsLazy("betting", heading, description)) return;
+        const terminal = createBettingTerminal({ entries, tracker: [planner], importer: betImporter, performance: () => renderBetDashboard(), unitSize: betUnitSize.value });
+        const section = bettingRoute().section;
+        if (section !== lastBettingSection) window.scrollTo({ top: 0 });
+        lastBettingSection = section;
+        const extras = element("div", "bt-extras");
+        if (section === "overview") extras.append(createChannelNews("betting"), resources);
+        view.replaceChildren(heading, description, terminal, ...(section === "overview" ? [extras] : []));
       } else {
         const content = [...(mediaLookupChannels.has(channel.id) ? [createMediaHub(channel.id, entries)] : []), ...(scoreboard ? [scoreboard] : []), planner];
         const withReddit = redditDefaults[channel.id] ? [withRedditSidebar(channel.id, content)] : content;

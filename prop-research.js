@@ -1,5 +1,5 @@
-// NBA prop research views for the Betting channel: the analyzer (#betting/props), today's slate screener (#betting/slate)
-// and the watchlist / research journal (#betting/watchlist). Loaded on first visit. Calculations live in prop-data.js.
+// NBA prop research views for the Betting channel: the analyzer (#betting/props), today's slate screener (#betting/props?view=screener)
+// and the watchlist / research journal (#betting/props?view=watchlist). Loaded on first visit. Calculations live in prop-data.js.
 //
 // Data: ESPN player game logs, athlete, team schedule and injury report (fetched in the browser), plus files built daily
 // by scripts/build_nba_props.py from ESPN box scores (data/nba-props/defense.json, teams/<id>.json, slate.json) and, when
@@ -371,6 +371,7 @@ function createPropResearch(hash = location.hash) {
       const listed = index?.byId.get(String(playerId));
       state.player = { id: String(playerId), name: data.name || listed?.name || "Player", pos: data.position || listed?.pos || "" };
       search.value = state.player.name;
+      propNoteRecent({ id: state.player.id, name: state.player.name, pos: state.player.pos, team: data.team?.abbr || listed?.team || "", market: state.market });
       state.data = data;
       state.extras = {};
       syncHash();
@@ -1015,7 +1016,7 @@ function createPropResearch(hash = location.hash) {
       state.saveNotes = "";
     });
     const link = prNode("a", "le-text-link", "Open watchlist");
-    link.href = "#betting/watchlist";
+    link.href = "#betting/props?view=watchlist";
     const actions = prNode("div", "le-actions");
     actions.append(save, link);
     panel.append(prField("Notes", notes), actions, message);

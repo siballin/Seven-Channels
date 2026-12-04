@@ -275,7 +275,7 @@ let propState = null;
 let propOnChange = null;
 
 function propEmptyState() {
-  return { items: [], quotes: [] };
+  return { items: [], quotes: [], recent: [] };
 }
 
 function propValidItem(item) {
@@ -291,6 +291,8 @@ function propNormalizeState(value) {
   if (!propValidState(value)) return state;
   state.items = value.items.filter(propValidItem).slice(0, 2000);
   state.quotes = value.quotes.filter(propValidItem).slice(0, 5000);
+  // Recently researched players (older saved states have none).
+  state.recent = (Array.isArray(value.recent) ? value.recent : []).filter((item) => propValidItem(item) && /^\d+$/.test(item.id)).slice(0, propRecentLimit);
   return state;
 }
 
@@ -305,7 +307,8 @@ function propMergeState(local, remote) {
     }
     return [...map.values()].sort((x, y) => String(y.createdAt || y.updatedAt).localeCompare(String(x.createdAt || x.updatedAt)));
   };
-  return { items: merge(local?.items, remote?.items), quotes: merge(local?.quotes, remote?.quotes) };
+  const recent = merge(local?.recent, remote?.recent).sort((x, y) => String(y.updatedAt).localeCompare(String(x.updatedAt))).slice(0, propRecentLimit);
+  return { items: merge(local?.items, remote?.items), quotes: merge(local?.quotes, remote?.quotes), recent };
 }
 
 function propGetState() {
@@ -348,6 +351,21 @@ function propRemoveItem(id) {
   const now = new Date().toISOString();
   state.items = state.items.map((item) => (item.id === id ? { id, deleted: true, createdAt: item.createdAt, updatedAt: now } : item));
   propSaveState();
+}
+
+// Players opened in the analyzer, newest first (shown on the Betting overview). id is the ESPN athlete id.
+const propRecentLimit = 12;
+function propNoteRecent({ id, name, pos = "", team = "", market = "" }) {
+  if (!/^\d+$/.test(String(id || "")) || !name) return;
+  const state = propGetState();
+  const item = { id: String(id), name: String(name).slice(0, 80), pos: String(pos).slice(0, 8), team: String(team).slice(0, 8), market: String(market).slice(0, 30),
+    updatedAt: new Date().toISOString() };
+  state.recent = [item, ...(state.recent || []).filter((entry) => entry.id !== item.id)].slice(0, propRecentLimit);
+  propSaveState();
+}
+
+function propRecentPlayers() {
+  return propGetState().recent || [];
 }
 
 function propActiveItems() {
@@ -402,5 +420,5 @@ function propParseHrefQuery(hash) {
 if (typeof module !== "undefined" && module.exports) {
   module.exports = { propMarkets, propMarket, propMarketFrom, propValue, propMedian, propEvaluate, propWindows, propValidOdds, propImplied,
     propDecimal, propNoVig, propExpectedValue, propFormatOdds, propBestPrice, propMovement, propProjection, propNormalCdf,
-    propParseGamelog, propDaysBetween, propMergeState, propNormalizeState, propValidState, propResearchHref, propParseHrefQuery };
+    propParseGamelog, propDaysBetween, propMergeState, propRecentLimit, propNormalizeState, propValidState, propResearchHref, propParseHrefQuery };
 }
