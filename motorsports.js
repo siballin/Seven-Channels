@@ -425,7 +425,10 @@ function motorsportsRoundDetail(id, data, group, round) {
   const page = element("section", "ms-round-detail");
   const back = element("a", "ms-back", `← ${data.name} calendar`);
   back.href = `#motorsports/${id}`;
-  page.append(back, element("h3", "", round.name), element("p", "ms-muted", [round.circuit || round.track, round.location, motorsportsDate(round.start)].filter(Boolean).join(" · ")));
+  // F1: a race-weekend hero with the podium and track map (motorsports-f1.js) instead of the plain heading.
+  const f1Hero = id === "f1" && typeof msF1Hero === "function";
+  if (f1Hero) page.append(back, msF1Hero(round, group, motorsportsTrackMap(id, round.circuit || round.track)));
+  else page.append(back, element("h3", "", round.name), element("p", "ms-muted", [round.circuit || round.track, round.location, motorsportsDate(round.start)].filter(Boolean).join(" · ")));
   const top = element("div", "ms-round-top");
   if (round.sessions?.length) {
     const sessions = element("ul", "ms-sessions");
@@ -436,12 +439,18 @@ function motorsportsRoundDetail(id, data, group, round) {
     }
     top.append(sessions);
   }
-  const map = motorsportsTrackMap(id, round.circuit || round.track);
+  const map = f1Hero ? null : motorsportsTrackMap(id, round.circuit || round.track);
   if (map) top.append(map);
   if (top.childElementCount) page.append(top);
   const hasQuali = id === "f1" ? round.qualifying?.length : round.qualifying?.some((part) => part.rows?.length);
   if ((id === "f1" || id === "motogp") && (round.results?.length || hasQuali)) {
     const who = id === "motogp" ? "Rider" : "Driver";
+    // F1: starting grid and grid-to-finish chart before the tables.
+    if (id === "f1" && typeof msF1GridView === "function" && round.results?.length) {
+      const visuals = element("div", "f1-visuals");
+      for (const part of [msF1GridView(round.results), msF1PositionChart(round.results)]) if (part) visuals.append(part);
+      if (visuals.childElementCount) page.append(visuals);
+    }
     for (const [title, rows] of [["Race", round.results || []], ["Sprint", round.sprint || []]]) {
       if (!rows.length) continue;
       const columns = [["Pos", (row) => row.pos ?? "—"], ["No", (row) => row.number], [who, (row) => motorsportsPerson(row, "driver", id)], ["Team", (row) => motorsportsTeam(row.team, "", id)]];
@@ -523,7 +532,11 @@ async function motorsportsSeriesPage(container, id, roundNumber) {
     rounds.forEach((item) => list.append(motorsportsRoundRow(id, item, next)));
     calendar.append(list);
     const standings = element("section", "ms-section");
-    standings.append(element("h3", "", "Standings"), motorsportsStandings(group, id));
+    standings.append(element("h3", "", "Standings"));
+    // F1: team-colored championship bars above the tables (motorsports-f1.js).
+    const bars = id === "f1" && typeof msF1StandingsBars === "function" ? msF1StandingsBars(group) : null;
+    if (bars) standings.append(bars);
+    standings.append(motorsportsStandings(group, id));
     layout.append(calendar, standings);
     page.append(layout);
   }

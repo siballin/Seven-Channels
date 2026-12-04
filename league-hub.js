@@ -272,6 +272,7 @@ async function leagueTeamPage(container, league, teamId) {
   back.addEventListener("click", () => { try { localStorage.setItem("seven-channels.sports-league.v1", league.id); } catch { /* optional */ } });
   const hero = element("div", "nba-team-hub-hero");
   if (team.color) hero.style.setProperty("--team-color", `#${team.color}`);
+  if (/^[0-9a-f]{6}$/i.test(team.alternateColor || "")) hero.style.setProperty("--team-alt", `#${team.alternateColor}`);
   hero.append(leagueLogo(team, "league-team-logo"));
   const copy = element("div");
   copy.append(element("h2", "", team.displayName || team.name));
@@ -283,6 +284,8 @@ async function leagueTeamPage(container, league, teamId) {
     : [stats.has("avgPointsFor") ? `${Number(stats.get("avgPointsFor")).toFixed(1)} scored a game` : "", stats.has("avgPointsAgainst") ? `${Number(stats.get("avgPointsAgainst")).toFixed(1)} allowed` : "",
       stats.has("streak") ? `Streak ${stats.get("streak") > 0 ? "W" : "L"}${Math.abs(stats.get("streak"))}` : ""];
   if (factLine.some(Boolean)) copy.append(element("p", "", factLine.filter(Boolean).join(" · ")));
+  // Form strip and next game (sports-standings.js, Sports channel).
+  if (typeof stTeamHeroExtras === "function") copy.append(stTeamHeroExtras(league.id, team.id));
   hero.append(copy);
   const tabs = [["overview", "Overview"], ["roster", league.soccer ? "Squad" : "Roster"], ["schedule", league.soccer ? "Fixtures" : "Schedule"], ...(league.soccer ? [] : [["stats", "Stats"]]), ["news", "News"]];
   const tablist = element("div", "nba-team-hub-tabs");
@@ -529,6 +532,10 @@ async function leaguePlayerProfile(container, league, athleteId) {
   back.href = `#sports/${league.id}/players`;
   page.append(back);
   const hero = element("div", "nba-db-hero");
+  if (/^[0-9a-f]{6}$/i.test(athlete.team?.color || "")) {
+    hero.style.setProperty("--team-a", `#${athlete.team.color}`);
+    hero.classList.add("has-team-color");
+  }
   const photo = !athlete.headshot?.href && league.soccer ? soccerPhotoFor(league.id, athlete.id) : null;
   const headshot = athlete.headshot?.href || photo?.src;
   if (headshot) {
@@ -570,6 +577,8 @@ async function leaguePlayerProfile(container, league, athleteId) {
   if (injury?.status) text.append(element("p", "nba-depth-injury is-out", `${injury.status}${injury.details?.type ? ` · ${injury.details.type}` : ""}`));
   hero.append(text);
   page.append(hero);
+  // Last 10 games with a sparkline of the main stat (sports-standings.js; hidden when ESPN has no game log).
+  if (typeof stGamelogSection === "function") page.append(stGamelogSection(league, athleteId));
   // This season at a glance (ESPN's summary; for soccer players it's the only season data ESPN publishes).
   const summary = athlete.statsSummary;
   if (summary?.statistics?.length) {
