@@ -1,0 +1,43 @@
+# Temporary: fetches real ESPN news and injury reports as test fixtures for Sports news and My Teams, then is removed.
+name: ESPN fixtures
+on:
+  push:
+    branches: [claude/dazzling-hamilton-4jcfnt]
+    paths: [.github/workflows/espn-fixtures.yml]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch news and injuries
+        shell: python
+        run: |
+          import json, urllib.request, os
+          def get(url):
+              req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  return json.load(r)
+          out = "tests/fixtures/espn-games"
+          os.makedirs(out, exist_ok=True)
+          jobs = {
+              "nba-news": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/news?limit=25",
+              "nfl-news": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/news?limit=25",
+              "nba-team-news": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/news?team=13&limit=12",
+              "nba-injuries": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
+              "nfl-injuries": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
+          }
+          for name, url in jobs.items():
+              try:
+                  json.dump(get(url), open(f"{out}/{name}.json", "w"), separators=(",", ":"))
+                  print(name, os.path.getsize(f"{out}/{name}.json"))
+              except Exception as e:
+                  print("fail", name, e)
+      - name: Commit fixtures
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add tests/fixtures/espn-games
+          git commit -m "Add real ESPN news and injury reports as test fixtures" || exit 0
+          git push
