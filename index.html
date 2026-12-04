@@ -5744,8 +5744,13 @@
       return panel;
     }
 
+    // Plays already shown per game (keyed by its first play), so a live refresh can highlight the new ones.
+    const playsSeen = new Map();
     function renderPlayByPlay(plays, sport = "nba") {
       const panel = tabPanel("play-by-play", "PLAY-BY-PLAY");
+      const gameKey = String(plays[0]?.id || "");
+      const seenBefore = playsSeen.get(gameKey);
+      if (gameKey) playsSeen.set(gameKey, plays.length);
       // Key plays get an icon badge (sports-gamecenter.js); lead changes are highlighted.
       const playKind = typeof sgcPlayKind === "function" ? (play) => sgcPlayKind(play, sport) : () => null;
       const leadChanges = new Set(typeof sgcGameFlowStats === "function" ? sgcGameFlowStats(plays).changes.map((point) => point.index) : []);
@@ -5793,6 +5798,7 @@
           const row = document.createElement("tr");
           if (kind) row.classList.add(`play-${kind.kind}`);
           if (leadChanges.has(index)) row.classList.add("play-lead-change");
+          if (seenBefore !== undefined && index >= seenBefore) row.classList.add("play-new");
           const period = play.period?.displayValue || (play.period?.number ? `Period ${play.period.number}` : "");
           row.append(element("td", "", `${period}${play.clock?.displayValue ? ` · ${play.clock.displayValue}` : ""}`));
           const text = element("td", "", "");
@@ -6520,7 +6526,7 @@
       injuryCell.append(injuries);
       renderMyInjuries();
       const moreCell = element("div", "sh-cell sh-stack");
-      moreCell.append(createF1Card(), createRedditWidget("sports"));
+      moreCell.append(createF1Card(), ...(typeof createUfcCard === "function" ? [createUfcCard()] : []), createRedditWidget("sports"));
       const plannerCell = element("div", "sh-cell sh-wide");
       plannerCell.append(planner);
       hub.append(ticker, navCell, heroCell, myTeamsCell, standoutsCell, gamesCell, newsCell, tableCell, upcomingCell, injuryCell, moreCell, plannerCell, resources);
@@ -8722,7 +8728,7 @@
 
     function currentRoute() {
       const route = location.hash.slice(1);
-      if (route === "sports-standings" || /^sports-leaders(\/[a-z]+)?$/.test(route) || /^sports\/standings(\/[a-z]+)?$/.test(route) || route === "sports/my-teams" ||
+      if (route === "sports-standings" || /^sports-leaders(\/[a-z]+)?$/.test(route) || /^sports\/standings(\/[a-z]+)?$/.test(route) || route === "sports/my-teams" || route === "sports/ufc" ||
         /^sports\/nba\/(teams|games)\//.test(route)) return "sports";
       if (/^bowling\/(scorer|stats|balls|releases|leagues)$/.test(route)) return "bowling";
       if (/^games\/(releases|discover|top|esports|game\/\d+)$/.test(route)) return "games";
@@ -8747,6 +8753,7 @@
       if (/^sports-leaders(\/[a-z]+)?$/.test(route)) return "sports-leaders";
       if (/^sports\/standings(\/[a-z]+)?$/.test(route)) return "sports-standings-page";
       if (route === "sports/my-teams") return "sports-my-teams";
+      if (route === "sports/ufc") return "sports-ufc";
       return route === "sports-standings" ? route : "sports-scores";
     }
 
@@ -13257,12 +13264,12 @@
       music: ["music-lab.js", "music-lab-research.js"],
       creator: ["creator-studio.js", "creator-clips.js"],
       live: ["live-events.js"],
-      motorsports: ["motorsports.js"],
+      motorsports: ["motorsports.js", "motorsports-f1.js"],
       wrapped: ["year-in-review.js"],
       idols: ["idols.js"],
       nbaPlayers: ["nba-players.js"],
       betting: ["prop-research.js", "bet-charts.js", "betting-dashboard.js", "bet-props.js", "bet-matchups.js", "bet-portfolio.js", "bet-odds.js"],
-      sports: ["bet-charts.js", "sports-home.js", "sports-gamecenter.js", "sports-standings.js", "sports-news.js"],
+      sports: ["bet-charts.js", "sports-home.js", "sports-gamecenter.js", "sports-standings.js", "sports-news.js", "sports-ufc.js"],
       moviesDb: ["movies-db.js", "movies-discover.js", "movies-personal.js", "movies-tv.js"]
     };
     const lazyReady = new Set();
@@ -13396,6 +13403,11 @@
 
       if (channel.id === "sports" && page === "sports-league-page") {
         view.replaceChildren(heading, description, createLeagueHubPage(location.hash.slice("#sports/".length)));
+        return;
+      }
+
+      if (channel.id === "sports" && page === "sports-ufc") {
+        view.replaceChildren(heading, description, withRedditSidebar(channel.id, [createUfcPage()]));
         return;
       }
 
