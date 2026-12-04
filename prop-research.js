@@ -1,5 +1,5 @@
-// NBA prop research views for the Betting channel: the analyzer (#betting/props), today's slate screener (#betting/slate)
-// and the watchlist / research journal (#betting/watchlist). Loaded on first visit. Calculations live in prop-data.js.
+// NBA prop research views for the Betting channel: the analyzer (#betting/props) and the watchlist / research journal
+// (#betting/props?view=watchlist). The screener and prop cards live in bet-props.js. Calculations live in prop-data.js.
 //
 // Data: ESPN player game logs, athlete, team schedule and injury report (fetched in the browser), plus files built daily
 // by scripts/build_nba_props.py from ESPN box scores (data/nba-props/defense.json, teams/<id>.json, slate.json) and, when
@@ -289,7 +289,7 @@ function createPropResearch(hash = location.hash) {
   form.append(grid, playerChoices);
 
   const body = prNode("div", "pr-body");
-  body.append(prEmpty("Search for a player to start. Players on today’s slate are also listed under Today’s Slate."));
+  body.append(prEmpty("Search for a player to start. Players on today’s slate are also listed in the Screener."));
   root.append(form, body);
 
   const readLine = () => {
@@ -371,6 +371,7 @@ function createPropResearch(hash = location.hash) {
       const listed = index?.byId.get(String(playerId));
       state.player = { id: String(playerId), name: data.name || listed?.name || "Player", pos: data.position || listed?.pos || "" };
       search.value = state.player.name;
+      propNoteRecent({ id: state.player.id, name: state.player.name, pos: state.player.pos, team: data.team?.abbr || listed?.team || "", market: state.market });
       state.data = data;
       state.extras = {};
       syncHash();
@@ -1015,7 +1016,7 @@ function createPropResearch(hash = location.hash) {
       state.saveNotes = "";
     });
     const link = prNode("a", "le-text-link", "Open watchlist");
-    link.href = "#betting/watchlist";
+    link.href = "#betting/props?view=watchlist";
     const actions = prNode("div", "le-actions");
     actions.append(save, link);
     panel.append(prField("Notes", notes), actions, message);
@@ -1032,7 +1033,7 @@ function createPropResearch(hash = location.hash) {
       try {
         const slate = await prSlate();
         if (slate?.players?.length && !state.player) {
-          const hint = prNode("p", "le-hint", `${slate.players.length} rotation players are on today’s slate — browse them in Today’s Slate.`);
+          const hint = prNode("p", "le-hint", `${slate.players.length} rotation players are on today’s slate — browse them in the Screener.`);
           body.append(hint);
         }
       } catch { /* the slate is optional */ }
@@ -1094,202 +1095,6 @@ function prTeamCell(abbr, prefix = "") {
   if (prefix) cell.append(prNode("span", "pr-venue-text", prefix));
   cell.append(prTeamLogo(abbr), prNode("span", "", abbr));
   return cell;
-}
-
-// ---------- today's slate screener ----------
-
-let prSlateSettings = { market: "points", lineSource: "auto", team: "", game: "", player: "", minL5: 0, minL10: 0, minL20: 0, minMinutes: 20, minAvg: 0,
-  matchup: "", oddsMin: "", oddsMax: "", side: "over", sort: "l10", direction: -1 };
-
-function createPropSlate() {
-  const root = prNode("div", "pr-slate");
-  root.append(prLoading("Loading today’s slate…"));
-  Promise.all([prSlate(), prDefense().catch(() => null), prLiveOdds()]).then(([slate, defense, live]) => {
-    if (!slate) {
-      root.replaceChildren(prEmpty("Today’s slate hasn’t been built yet. It’s refreshed by the daily data job."));
-      return;
-    }
-    renderSlate(root, slate, defense, live);
-  }).catch((error) => root.replaceChildren(prError(`Couldn’t load the slate: ${error.message}`, () => root.replaceWith(createPropSlate()))));
-  return root;
-}
-
-function renderSlate(root, slate, defense, live) {
-  const settings = prSlateSettings;
-  const columns = slate.columns;
-  const col = (name) => columns.indexOf(name);
-  const teamsById = new Map();
-  for (const game of slate.games) {
-    teamsById.set(String(game.home.id), { ...game.home, opp: game.away, home: true, game });
-    teamsById.set(String(game.away.id), { ...game.away, opp: game.home, home: false, game });
-  }
-  const players = slate.players.map((player) => {
-    const games = player.lines.map((line) => ({
-      day: line[col("date")], opp: line[col("opp")], home: Boolean(line[col("home")]), starter: Boolean(line[col("starter")]),
-      min: line[col("min")], pts: line[col("pts")], reb: line[col("reb")], ast: line[col("ast")], fg3m: line[col("fg3m")], fg3a: line[col("fg3a")],
-      fga: line[col("fga")], stl: line[col("stl")], blk: line[col("blk")], tov: line[col("tov")],
-    })).filter((game) => game.min > 0).reverse();
-    return { ...player, games, slot: teamsById.get(String(player.team)) };
-  }).filter((player) => player.slot);
-
-  const panel = prPanel("Today’s slate");
-  const generated = Date.parse(slate.generatedAt);
-  panel.append(prNode("p", "le-hint", `${slate.games.length} games on ${slate.date} · ${players.length} rotation players (12+ minutes over their last 10). Hit rates show how often a line would have cleared in past games — they’re a research filter, not betting picks or probabilities.`));
-  const controls = prNode("div", "pr-form-grid pr-slate-controls");
-  const market = prSelect(propMarkets.map((item) => [item.id, item.label]), settings.market);
-  const side = prSelect([["over", "Over"], ["under", "Under"]], settings.side);
-  const lineSource = prSelect([["auto", "Live line, else season average"], ["live", "Live lines only"], ["average", "Season average (reference)"]], settings.lineSource);
-  const team = prSelect([["", "All teams"], ...[...teamsById.values()].sort((a, b) => a.abbr.localeCompare(b.abbr)).map((item) => [String(item.id), item.abbr])], settings.team);
-  const game = prSelect([["", "All games"], ...slate.games.map((item) => [item.id, `${item.away.abbr} @ ${item.home.abbr}`])], settings.game);
-  const player = prInput("search", { placeholder: "Player name", maxlength: 60 });
-  player.value = settings.player;
-  const number = (value, attributes) => {
-    const input = prInput("number", attributes);
-    input.value = value;
-    return input;
-  };
-  const minL5 = number(settings.minL5, { min: 0, max: 100, step: 10 });
-  const minL10 = number(settings.minL10, { min: 0, max: 100, step: 10 });
-  const minL20 = number(settings.minL20, { min: 0, max: 100, step: 10 });
-  const minMinutes = number(settings.minMinutes, { min: 0, max: 48, step: 1 });
-  const minAvg = number(settings.minAvg, { min: 0, max: 100, step: 0.5 });
-  const matchup = prSelect([["", "Any matchup"], ["soft", "Soft (bottom third)"], ["neutral", "Middle third"], ["tough", "Tough (top third)"]], settings.matchup);
-  const oddsMin = number(settings.oddsMin, { step: 1, placeholder: "-200" });
-  const oddsMax = number(settings.oddsMax, { step: 1, placeholder: "+150" });
-  controls.append(prField("Market", market), prField("Side", side), prField("Line", lineSource), prField("Team", team), prField("Game", game), prField("Player", player),
-    prField("Min L5 hit %", minL5), prField("Min L10 hit %", minL10), prField("Min L20 hit %", minL20), prField("Min L10 minutes", minMinutes),
-    prField("Min L10 average", minAvg), prField("Opponent matchup", matchup), prField("Odds from", oddsMin), prField("Odds to", oddsMax, "Applies to rows with live odds"));
-  const status = prNode("p", "le-hint");
-  status.setAttribute("aria-live", "polite");
-  const tableWrap = prNode("div", "betting-table pr-table pr-slate-table");
-  panel.append(controls, status, tableWrap,
-    prSource(`Stats: ESPN box scores, built ${prWhen(slate.generatedAt)}${Number.isFinite(generated) ? ` (${prAgo(slate.generatedAt)})` : ""}. ${live ? `Lines: The Odds API, ${prWhen(live.generatedAt)}.` : "No live lines are configured, so “season average” reference lines are used — these are not sportsbook lines."}`));
-  root.replaceChildren(panel);
-
-  const read = () => {
-    Object.assign(settings, {
-      market: market.value, side: side.value, lineSource: lineSource.value, team: team.value, game: game.value, player: player.value.trim(),
-      minL5: Number(minL5.value) || 0, minL10: Number(minL10.value) || 0, minL20: Number(minL20.value) || 0, minMinutes: Number(minMinutes.value) || 0,
-      minAvg: Number(minAvg.value) || 0, matchup: matchup.value, oddsMin: oddsMin.value, oddsMax: oddsMax.value,
-    });
-  };
-
-  const draw = () => {
-    read();
-    const definition = propMarket(settings.market);
-    const count = defense ? Object.keys(defense.teams).length : 30;
-    const rows = [];
-    for (const entry of players) {
-      if (settings.team && String(entry.team) !== settings.team) continue;
-      if (settings.game && entry.slot.game.id !== settings.game) continue;
-      if (settings.player && !prFold(entry.name).includes(prFold(settings.player))) continue;
-      const liveRows = live ? prLiveQuotes(live, entry.name, settings.market).filter((row) => row.side === settings.side) : [];
-      let line = null;
-      let source = "";
-      let price = null;
-      let book = "";
-      if (liveRows.length && settings.lineSource !== "average") {
-        // Most common live line; best price at that line.
-        const counts = new Map();
-        for (const row of liveRows) counts.set(row.line, (counts.get(row.line) || 0) + 1);
-        line = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0] - b[0])[0][0];
-        const best = propBestPrice(liveRows, line, settings.side);
-        price = best?.price ?? null;
-        book = best?.bookTitle || best?.book || "";
-        source = "live";
-      } else if (settings.lineSource !== "live") {
-        const values = entry.games.map((game) => propValue(game, definition)).filter((value) => value !== null);
-        if (values.length) {
-          line = Math.floor(values.reduce((sum, value) => sum + value, 0) / values.length) + 0.5;
-          source = "avg";
-        }
-      }
-      if (line === null) continue;
-      const windows = propWindows(entry.games, definition, line, settings.side, null);
-      const l10Minutes = entry.games.slice(0, 10).reduce((sum, game) => sum + game.min, 0) / Math.max(1, Math.min(10, entry.games.length));
-      const opponentId = String(entry.slot.opp.id);
-      const ranks = defense?.teams?.[opponentId]?.season?.ranks || {};
-      const rankValues = definition.parts.map((part) => ranks[part]).filter(Boolean);
-      const rank = rankValues.length === definition.parts.length ? rankValues.reduce((sum, value) => sum + value, 0) / rankValues.length : null;
-      const third = Math.round(count / 3);
-      const matchupTier = rank === null ? "" : rank <= third ? "tough" : rank > count - third ? "soft" : "neutral";
-      const pct = (value) => (value === null ? -1 : value * 100);
-      if (pct(windows.l5.hitRate) < settings.minL5 || pct(windows.l10.hitRate) < settings.minL10 || pct(windows.l20.hitRate) < settings.minL20) continue;
-      if (l10Minutes < settings.minMinutes) continue;
-      if ((windows.l10.average ?? 0) < settings.minAvg) continue;
-      if (settings.matchup && matchupTier !== settings.matchup) continue;
-      if ((settings.oddsMin !== "" || settings.oddsMax !== "") && price !== null) {
-        if (settings.oddsMin !== "" && price < Number(settings.oddsMin)) continue;
-        if (settings.oddsMax !== "" && price > Number(settings.oddsMax)) continue;
-      } else if ((settings.oddsMin !== "" || settings.oddsMax !== "") && price === null) {
-        continue;
-      }
-      rows.push({ entry, line, source, price, book, windows, l10Minutes, rank, matchupTier,
-        game: `${entry.slot.home ? "vs" : "@"} ${entry.slot.opp.abbr}` });
-    }
-    const sorters = {
-      player: (row) => row.entry.name, team: (row) => row.entry.slot.abbr, game: (row) => row.game, line: (row) => row.line, odds: (row) => row.price ?? -Infinity,
-      l5: (row) => row.windows.l5.hitRate ?? -1, l10: (row) => row.windows.l10.hitRate ?? -1, l20: (row) => row.windows.l20.hitRate ?? -1,
-      avg: (row) => row.windows.l10.average ?? -1, min: (row) => row.l10Minutes, rank: (row) => row.rank ?? -1,
-    };
-    const key = sorters[settings.sort] ? settings.sort : "l10";
-    rows.sort((a, b) => {
-      const x = sorters[key](a);
-      const y = sorters[key](b);
-      return (typeof x === "string" ? x.localeCompare(y) : x - y) * settings.direction || a.entry.name.localeCompare(b.entry.name);
-    });
-    status.textContent = `${rows.length} ${rows.length === 1 ? "prop" : "props"} match. Click a row to open it in the analyzer.`;
-    const table = prNode("table");
-    const head = prNode("thead");
-    const headRow = prNode("tr");
-    const headers = [["player", "Player"], ["team", "Team"], ["game", "Game"], ["line", "Line"], ["odds", "Odds"], ["l5", "L5"], ["l10", "L10"], ["l20", "L20"],
-      ["avg", "L10 avg"], ["min", "L10 min"], ["rank", "Opp rank"]];
-    for (const [id, label] of headers) {
-      const th = prNode("th");
-      th.setAttribute("aria-sort", settings.sort === id ? (settings.direction > 0 ? "ascending" : "descending") : "none");
-      const button = prNode("button", "pr-sort", `${label}${settings.sort === id ? (settings.direction > 0 ? " ▲" : " ▼") : ""}`);
-      button.type = "button";
-      button.addEventListener("click", () => {
-        if (settings.sort === id) settings.direction *= -1;
-        else { settings.sort = id; settings.direction = ["player", "team", "game"].includes(id) ? 1 : -1; }
-        draw();
-      });
-      th.append(button);
-      headRow.append(th);
-    }
-    head.append(headRow);
-    const tbody = prNode("tbody");
-    for (const row of rows.slice(0, 300)) {
-      const tr = prNode("tr", "pr-slate-row");
-      const href = propResearchHref({ playerId: row.entry.id, market: settings.market, line: row.line, side: settings.side, odds: row.price ?? "", book: row.book });
-      const link = prNode("a", "", row.entry.name);
-      link.href = href;
-      const nameCell = prNode("td", "pr-player-cell");
-      nameCell.append(prHeadshot(row.entry.id, row.entry.name), link);
-      const rate = (result) => {
-        const cell = prNode("td", result.hitRate === null ? "" : result.hitRate >= 0.5 ? "positive" : "negative", result.hitRate === null ? "—" : `${result.hits}/${result.decided}`);
-        cell.title = prPercent(result.hitRate);
-        return cell;
-      };
-      const lineCell = prNode("td", "", String(row.line));
-      lineCell.append(prNode("small", "pr-note", row.source === "live" ? " live" : " avg"));
-      tr.append(nameCell, prTeamCell(row.entry.slot.abbr), prTeamCell(row.entry.slot.opp.abbr, row.entry.slot.home ? "vs" : "@"), lineCell,
-        prNode("td", "", row.price === null ? "—" : `${propFormatOdds(row.price)}${row.book ? ` ${row.book}` : ""}`),
-        rate(row.windows.l5), rate(row.windows.l10), rate(row.windows.l20), prNode("td", "", prFixed(row.windows.l10.average)),
-        prNode("td", "", prFixed(row.l10Minutes)), prNode("td", row.matchupTier === "soft" ? "positive" : row.matchupTier === "tough" ? "negative" : "", row.rank === null ? "—" : prFixed(row.rank, 0)));
-      tr.addEventListener("click", (event) => { if (!event.target.closest("a")) location.hash = href; });
-      tbody.append(tr);
-    }
-    table.append(head, tbody);
-    if (!rows.length) tableWrap.replaceChildren(prEmpty(settings.lineSource === "live" && !live ? "No live lines are available. Switch the line source to season average, or set up live odds." : "No props match these filters."));
-    else tableWrap.replaceChildren(table);
-    if (rows.length > 300) tableWrap.append(prNode("p", "le-hint", `Showing the first 300 of ${rows.length}. Narrow the filters to see the rest.`));
-  };
-  for (const control of [market, side, lineSource, team, game, matchup]) control.addEventListener("change", draw);
-  for (const control of [player, minL5, minL10, minL20, minMinutes, minAvg, oddsMin, oddsMax]) control.addEventListener("input", draw);
-  draw();
-  const note = prNode("p", "le-hint", "Opp rank: the opponent’s season rank for allowing this stat (1 = fewest allowed; combos average the parts). Green = bottom third, red = top third.");
-  panel.append(note);
 }
 
 // ---------- watchlist and research journal ----------

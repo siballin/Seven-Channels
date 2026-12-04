@@ -90,6 +90,11 @@ def main():
     poss = ((90 - 12 + 14 + 0.44 * 14) + (85 - 10 + 12 + 0.44 * 22)) / 2
     assert abs(den["drtg"] - round(100 * (105 + 110) / (2 * poss), 1)) < 0.2, den
     assert defense["teams"]["2"]["season"]["ranks"]["pts"] in (1, 2, 3)
+    # Position groups cover threes, steals and blocks too; home/away windows split the games (DEN: home g1, away g2).
+    assert den["G_fg3m"] == 2.0 and den["G_stl"] == 1.0 and den["C_stl"] == 0.5 and den["C_blk"] == 0.5, den
+    assert defense["teams"]["7"]["home"]["games"] == 1 and defense["teams"]["7"]["home"]["pts"] == 105.0
+    assert defense["teams"]["7"]["away"]["pts"] == 110.0 and "ranks" in defense["teams"]["7"]["away"]
+    assert defense["teams"]["28"]["home"] == {"games": 0}  # Toronto only played away
 
     logs = bp.build_team_logs(cache["games"])
     assert logs["7"]["games"][0]["starters"] == ["3112335", "3936299"] and logs["7"]["games"][0]["out"][0][0] == "5"

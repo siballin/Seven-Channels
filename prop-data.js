@@ -275,7 +275,7 @@ let propState = null;
 let propOnChange = null;
 
 function propEmptyState() {
-  return { items: [], quotes: [] };
+  return { items: [], quotes: [], recent: [], settings: {} };
 }
 
 function propValidItem(item) {
@@ -291,6 +291,13 @@ function propNormalizeState(value) {
   if (!propValidState(value)) return state;
   state.items = value.items.filter(propValidItem).slice(0, 2000);
   state.quotes = value.quotes.filter(propValidItem).slice(0, 5000);
+  // Recently researched players (older saved states have none).
+  const settings = value.settings && typeof value.settings === "object" ? value.settings : {};
+  if (typeof settings.updatedAt === "string") {
+    state.settings = { updatedAt: settings.updatedAt };
+    if (typeof settings.preferredBook === "string" && settings.preferredBook.trim()) state.settings.preferredBook = settings.preferredBook.trim().slice(0, 40);
+  }
+  state.recent = (Array.isArray(value.recent) ? value.recent : []).filter((item) => propValidItem(item) && /^\d+$/.test(item.id)).slice(0, propRecentLimit);
   return state;
 }
 
@@ -305,7 +312,11 @@ function propMergeState(local, remote) {
     }
     return [...map.values()].sort((x, y) => String(y.createdAt || y.updatedAt).localeCompare(String(x.createdAt || x.updatedAt)));
   };
-  return { items: merge(local?.items, remote?.items), quotes: merge(local?.quotes, remote?.quotes) };
+  const recent = merge(local?.recent, remote?.recent).sort((x, y) => String(y.updatedAt).localeCompare(String(x.updatedAt))).slice(0, propRecentLimit);
+  // Settings: the newer copy wins as a whole.
+  const newer = [local?.settings, remote?.settings].filter((item) => item && typeof item.updatedAt === "string")
+    .sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)))[0];
+  return { items: merge(local?.items, remote?.items), quotes: merge(local?.quotes, remote?.quotes), recent, settings: newer ? { ...newer } : {} };
 }
 
 function propGetState() {
@@ -348,6 +359,33 @@ function propRemoveItem(id) {
   const now = new Date().toISOString();
   state.items = state.items.map((item) => (item.id === id ? { id, deleted: true, createdAt: item.createdAt, updatedAt: now } : item));
   propSaveState();
+}
+
+// Players opened in the analyzer, newest first (shown on the Betting overview). id is the ESPN athlete id.
+const propRecentLimit = 12;
+function propNoteRecent({ id, name, pos = "", team = "", market = "" }) {
+  if (!/^\d+$/.test(String(id || "")) || !name) return;
+  const state = propGetState();
+  const item = { id: String(id), name: String(name).slice(0, 80), pos: String(pos).slice(0, 8), team: String(team).slice(0, 8), market: String(market).slice(0, 30),
+    updatedAt: new Date().toISOString() };
+  state.recent = [item, ...(state.recent || []).filter((entry) => entry.id !== item.id)].slice(0, propRecentLimit);
+  propSaveState();
+}
+
+// Preferred sportsbook for odds comparisons (Fanatics unless changed). Synced with the account.
+const propDefaultBook = "Fanatics";
+function propPreferredBook() {
+  return propGetState().settings?.preferredBook || propDefaultBook;
+}
+
+function propSetPreferredBook(name) {
+  const state = propGetState();
+  state.settings = { ...(state.settings || {}), preferredBook: String(name || propDefaultBook).trim().slice(0, 40) || propDefaultBook, updatedAt: new Date().toISOString() };
+  propSaveState();
+}
+
+function propRecentPlayers() {
+  return propGetState().recent || [];
 }
 
 function propActiveItems() {
@@ -402,5 +440,5 @@ function propParseHrefQuery(hash) {
 if (typeof module !== "undefined" && module.exports) {
   module.exports = { propMarkets, propMarket, propMarketFrom, propValue, propMedian, propEvaluate, propWindows, propValidOdds, propImplied,
     propDecimal, propNoVig, propExpectedValue, propFormatOdds, propBestPrice, propMovement, propProjection, propNormalCdf,
-    propParseGamelog, propDaysBetween, propMergeState, propNormalizeState, propValidState, propResearchHref, propParseHrefQuery };
+    propParseGamelog, propDaysBetween, propMergeState, propRecentLimit, propNormalizeState, propValidState, propResearchHref, propParseHrefQuery };
 }

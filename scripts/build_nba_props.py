@@ -35,6 +35,8 @@ EASTERN = ZoneInfo("America/New_York")
 # Per-player game line, in this order (compact rows keep the files small).
 LINE = ["min", "pts", "reb", "ast", "fg3m", "fg3a", "fga", "stl", "blk", "tov"]
 ALLOWED = ["pts", "reb", "ast", "fg3m", "fg3a", "stl", "blk", "tov"]
+# Stats allowed to each position group (G, F, C), indexed into a box-score player row [id, name, group, starter, *LINE].
+GROUP_STATS = {"pts": 5, "reb": 6, "ast": 7, "fg3m": 8, "stl": 11, "blk": 12}
 
 
 def fetch_json(url, fetcher=None, tries=3):
@@ -209,28 +211,33 @@ def rank(values, team_id):
     return next((index + 1 for index, (key, _) in enumerate(ordered) if key == team_id), None)
 
 
+WINDOWS = ("season", "last10", "home", "away")
+
+
 def build_defense(games, generated):
     per_team = {}
     for game in sorted(games.values(), key=lambda item: item["date"]):
         for team_id, team in game["teams"].items():
             opponent = game["teams"][team["opp"]]
             poss = (possessions(team) + possessions(opponent)) / 2
-            row = {"date": game["date"], "opp": opponent["abbr"], **{key: opponent[key] for key in ALLOWED}, "poss": poss, "minutes": game_minutes(team)}
+            row = {"date": game["date"], "opp": opponent["abbr"], "home": bool(team["home"]), **{key: opponent[key] for key in ALLOWED}, "poss": poss,
+                   "minutes": game_minutes(team)}
             for group in ("G", "F", "C"):
                 rows = [player for player in opponent["players"] if player[2] == group]
-                row[f"{group}_pts"] = sum(player[5] for player in rows)
-                row[f"{group}_reb"] = sum(player[6] for player in rows)
-                row[f"{group}_ast"] = sum(player[7] for player in rows)
+                for stat, index in GROUP_STATS.items():
+                    row[f"{group}_{stat}"] = sum(player[index] for player in rows)
             per_team.setdefault(team_id, {"abbr": team["abbr"], "rows": []})["rows"].append(row)
 
     def summarize(rows):
         count = len(rows)
+        if not count:
+            return {"games": 0}
         out = {key: round(sum(row[key] for row in rows) / count, 1) for key in ALLOWED}
         poss = sum(row["poss"] for row in rows)
         out["pace"] = round(sum(row["poss"] * 48 / row["minutes"] for row in rows) / count, 1)
         out["drtg"] = round(100 * sum(row["pts"] for row in rows) / poss, 1) if poss else None
         for group in ("G", "F", "C"):
-            for stat in ("pts", "reb", "ast"):
+            for stat in GROUP_STATS:
                 out[f"{group}_{stat}"] = round(sum(row[f"{group}_{stat}"] for row in rows) / count, 1)
         out["games"] = count
         return out
@@ -238,16 +245,22 @@ def build_defense(games, generated):
     teams = {}
     for team_id, data in per_team.items():
         rows = data["rows"]
-        teams[team_id] = {"abbr": data["abbr"], "season": summarize(rows), "last10": summarize(rows[-10:])}
-    keys = ALLOWED + ["pace", "drtg"] + [f"{group}_{stat}" for group in ("G", "F", "C") for stat in ("pts", "reb", "ast")]
-    for window in ("season", "last10"):
+        teams[team_id] = {"abbr": data["abbr"], "season": summarize(rows), "last10": summarize(rows[-10:]),
+                          "home": summarize([row for row in rows if row["home"]]), "away": summarize([row for row in rows if not row["home"]])}
+    keys = ALLOWED + ["pace", "drtg"] + [f"{group}_{stat}" for group in ("G", "F", "C") for stat in GROUP_STATS]
+    for window in WINDOWS:
         for key in keys:
             values = [(team_id, team[window][key]) for team_id, team in teams.items() if team[window].get(key) is not None]
             for team_id, team in teams.items():
                 team[window].setdefault("ranks", {})[key] = rank(values, team_id)
     league = {key: round(sum(team["season"][key] for team in teams.values() if team["season"].get(key) is not None) / max(1, len(teams)), 1) for key in keys}
+    for team in teams.values():  # windows with no games (e.g. no home games yet) carry no ranks
+        for window in WINDOWS:
+            if not team[window].get("games"):
+                team[window].pop("ranks", None)
     return {"generatedAt": generated, "source": "ESPN box scores", "teams": teams, "league": league,
-            "note": "Per game allowed to opponents; ranks 1–30 where 1 allows the fewest (or plays slowest, for pace). Position groups use ESPN's listed position."}
+            "note": "Per game allowed to opponents; ranks 1–30 where 1 allows the fewest (or plays slowest, for pace). Position groups use ESPN's listed position. "
+                    "Windows: season, last10, home (the team's home games) and away."}
 
 
 def build_team_logs(games):

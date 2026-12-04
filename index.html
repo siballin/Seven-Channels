@@ -4228,6 +4228,7 @@
   <script src="motorsports-data.js"></script>
   <script src="channel-news.js"></script>
   <script src="betting-stats.js"></script>
+  <script src="bet-ledger.js"></script>
   <script src="prop-data.js"></script>
   <script src="movies-data.js"></script>
   <script src="sports-leagues.js"></script>
@@ -4317,6 +4318,7 @@
     let syncTimer = null;
     let syncApplyingRemote = false;
     let editingBetId = null;
+    let pendingBetResult = null; // a result chosen elsewhere (e.g. "cashout") that the bet form should open with
     const view = document.getElementById("view");
     const dial = document.getElementById("dial");
     const notice = document.getElementById("notice");
@@ -6106,7 +6108,7 @@
           result.setAttribute("aria-label", `Result for ${bet.title}`);
           result.dataset.betId = bet.id;
           result.dataset.action = "game-bet-result";
-          for (const [value, label] of [["open", "Open"], ["won", "Won"], ["lost", "Lost"], ["push", "Push"]]) {
+          for (const [value, label] of betStatusOptions) {
             const option = element("option", "", label);
             option.value = value;
             option.selected = betResult(bet) === value;
@@ -6158,7 +6160,14 @@
         if (!select) return;
         const bet = entries.find((entry) => entry.id === select.dataset.betId && entry.channel === "betting");
         if (!bet) return;
-        bet.status = select.value;
+        if (select.value === "cashout") {
+          // A cash out needs the amount returned: finish it in the bet form.
+          editingBetId = bet.id;
+          pendingBetResult = "cashout";
+          location.hash = "#betting/bets";
+          return;
+        }
+        setBetResult(bet, select.value);
         saveEntries();
       });
       return tracker;
@@ -7998,7 +8007,7 @@
           channels.some((channel) => channel.id === item.channel) &&
           typeof item.title === "string" &&
           (item.channel === "betting"
-            ? ["now", "next", "done", "open", "won", "lost", "push"].includes(item.status)
+            ? ["now", "next", "done", "open", "won", "lost", "push", "void", "cashout"].includes(item.status)
             : ["now", "next", "done"].includes(item.status))
         );
       } catch (error) {
@@ -8634,7 +8643,7 @@
       if (/^kpop\/(idols|idol\/Q\d+|group\/Q\d+)$/.test(route)) return "kpop";
       if (/^sports\/players(\/(\d+|records|compare(\/[\d,]*)?))?$/.test(route)) return "sports";
       if (/^sports\/(nfl|mlb|nhl|cfb|cbb|epl|laliga|mls)\/(teams\/\d+|players(\/\d+)?)$/.test(route)) return "sports";
-      if (/^betting\/(props|slate|watchlist|import|bets|performance)(\?.*)?$/.test(route)) return "betting";
+      if (/^betting\/(overview|props|matchups|odds|slate|watchlist|import|bets|performance)(\?.*)?$/.test(route)) return "betting";
       if (/^movies\/.+/.test(route)) return "movies";
       if (/^creator\/.+/.test(route)) return "creator";
       if (/^live\/.+/.test(route)) return "live";
@@ -8711,15 +8720,26 @@
         if (entry.channel !== channel) return false;
         if (channel !== "betting") return entry.status === status;
         const result = betResult(entry);
-        if (["open", "won", "lost", "push"].includes(status)) return result === status;
+        if (status === "push") return result === "push" || result === "void"; // one column for stake-returned results
+        if (["open", "won", "lost", "cashout"].includes(status)) return result === status;
         if (status === "now") return result === "open";
-        if (status === "done") return ["won", "lost", "push"].includes(result);
+        if (status === "done") return ["won", "lost", "push", "void", "cashout"].includes(result);
         return false;
       });
     }
 
+    // Bet results. "push" and "void" return the stake; "cashout" needs the amount that came back (entry.cashout, units).
+    const betStatusOptions = [["open", "Open"], ["won", "Won"], ["lost", "Lost"], ["push", "Push"], ["void", "Void"], ["cashout", "Cashed out"]];
     function betResult(entry) {
-      return ["open", "won", "lost", "push"].includes(entry.status) ? entry.status : "open";
+      return betStatusOptions.some(([status]) => status === entry.status) ? entry.status : "open";
+    }
+    // Changes a bet's result and keeps its settled date: set when it's first settled, cleared when it's reopened.
+    function setBetResult(entry, status) {
+      const was = betResult(entry);
+      entry.status = status;
+      if (status === "open") delete entry.settledOn;
+      else if (was === "open" || !/^\d{4}-\d{2}-\d{2}$/.test(entry.settledOn || "")) entry.settledOn = localDateValue(new Date());
+      if (status !== "cashout") delete entry.cashout;
     }
 
     function betType(entry) {
@@ -8739,6 +8759,8 @@
       ["odds", "American odds"],
       ["stake", "Stake"],
       ["status", "Result"],
+      ["cashout", "Cash-out return"],
+      ["book", "Sportsbook"],
       ["note", "Notes"],
       ["player", "Prop player"],
       ["stat", "Prop stat"],
@@ -8807,6 +8829,8 @@
         odds: ["americanodds", "odds", "price"],
         stake: ["stake", "stakeunits", "units", "wager", "amount"],
         status: ["result", "status", "outcome"],
+        cashout: ["cashout", "cashoutamount", "cashedout", "cashoutreturn"],
+        book: ["sportsbook", "book", "bookmaker", "site"],
         note: ["notes", "note", "details"],
         player: ["player", "propplayer"],
         stat: ["stat", "propstat", "category", "statcategory"],
@@ -8832,7 +8856,9 @@
       if (!status || ["open", "pending", "unsettled"].includes(status)) return "open";
       if (["won", "win", "winner"].includes(status)) return "won";
       if (["lost", "loss"].includes(status)) return "lost";
-      if (["push", "pushed", "void"].includes(status)) return "push";
+      if (["push", "pushed", "tie", "draw"].includes(status)) return "push";
+      if (["void", "voided", "cancelled", "canceled", "refunded", "no action"].includes(status)) return "void";
+      if (["cashout", "cash out", "cashed out", "cashed-out", "cash-out"].includes(status)) return "cashout";
       return status;
     }
 
@@ -8893,6 +8919,11 @@
         status,
         rowNumber
       };
+      const cashoutText = String(raw.cashout || "").trim().replace(/[$,\s]/g, "");
+      if (cashoutText) entry.cashout = Number(cashoutText);
+      const bookText = String(raw.book || "").trim().slice(0, 40);
+      if (bookText) entry.book = bookText;
+      if (status !== "open") entry.settledOn = localDateValue(new Date());
       if (type === "prop") {
         entry.prop = {
           player: String(raw.player || "").trim(),
@@ -8924,7 +8955,8 @@
       }
       if (!Number.isFinite(entry.stake) || entry.stake <= 0 || entry.stake > 1000000000 ||
         Number(entry.stake.toFixed(2)) !== entry.stake) errors.push("Stake must be positive and use at most two decimal places.");
-      if (!["open", "won", "lost", "push"].includes(entry.status)) errors.push("Result must be open, won, lost, or push.");
+      if (!betStatusOptions.some(([status]) => status === entry.status)) errors.push("Result must be open, won, lost, push, void, or cashed out.");
+      if (entry.status === "cashout" && !(Number.isFinite(entry.cashout) && entry.cashout >= 0)) errors.push("Enter the cash-out amount (units returned).");
       const allowedStats = ["points", "rebounds", "assists", "rebounds-assists", "points-rebounds", "points-assists", "pra", "steals-blocks", "three-pointers", "three-pointers-attempted", "two-pointers-attempted", "two-pointers-made", "field-goals-attempted", "steals", "blocks", "turnovers"];
       const validateProp = (prop) => {
         if (!prop.player) errors.push("Each player prop needs a player.");
@@ -8986,7 +9018,10 @@
       const linePattern = /^(?:(over|under)\s*)?(\d+(?:\.\d+)?)\s*\+?(?:\s+[+-]\s?\d{2,5})?$/i;
       const oddsIn = (value) => value.match(/(?:^|[^\d.])([+-]\s?\d{2,5})\b/)?.[1]?.replace(/\s/g, "") || "";
       const stakeIn = (value) => value.match(/\b(?:wager|stake|risk|bet amount)\b[\s\S]{0,100}?\$?\s*(\d+(?:\.\d{1,2})?)/i)?.[1] || "";
-      const statusIn = (value) => normalizeBetImportStatus(value.match(/\b(won|win|lost|loss|push|open|pending)\b/i)?.[1]);
+      const statusIn = (value) => /\bcash(?:ed)?[ -]?out\b/i.test(value) ? "cashout" : /\b(?:void|voided|no action)\b/i.test(value) ? "void"
+        : normalizeBetImportStatus(value.match(/\b(won|win|lost|loss|push|open|pending)\b/i)?.[1]);
+      // "Cashed out $12.40" -> 12.40 (same units as the stake read from the slip).
+      const cashoutIn = (value) => value.match(/\bcash(?:ed)?[ -]?out\b[\s\S]{0,30}?\$?\s*(\d+(?:\.\d{1,2})?)/i)?.[1] || "";
       const matchups = lines.map((line) => line.match(/\bNBA\s*[•·«]\s*(.+?)(?:,\s*Today\b|,\s*Tomorrow\b|$)/i)?.[1]?.trim() || "");
       const makeEntry = (values, rowNumber) => normalizeBetImportRow(values, rowNumber);
       const parlayHeader = (line) => /\bparlay\b|\bsgp\+?\b|^\d+\s*[- ]?\s*(?:legs?|picks?|selections?)\b/i.test(line);
@@ -9087,7 +9122,7 @@
               betType: "parlay",
               odds,
               stake,
-              status: statusIn(headerText),
+              status: statusIn(headerText), cashout: cashoutIn(headerText),
               legs
             }, index + 1),
             expectedLegs: declaredLegs || null
@@ -9108,7 +9143,7 @@
               betType: "prop",
               odds: oddsIn(joined),
               stake: stakeIn(joined),
-              status: statusIn(joined),
+              status: statusIn(joined), cashout: cashoutIn(joined),
               player,
               stat,
               line: directProp[3],
@@ -9128,7 +9163,7 @@
             betType: "straight",
             odds: oddsIn(joined),
             stake: stakeIn(joined),
-            status: statusIn(joined)
+            status: statusIn(joined), cashout: cashoutIn(joined)
           }, 1),
           warning: "Couldn’t confidently identify a player prop or parlay. Check the parsed fields before importing."
         }],
@@ -9174,28 +9209,10 @@
       }
     }
 
+    // Net, win rate and ROI for settled bets (bet-ledger.js: voids and pushes return the stake; cash outs count toward ROI).
     function betPerformance(filter = "all") {
-      const settled = entries.filter((entry) =>
-        entry.channel === "betting" &&
-        (filter === "all" || betType(entry) === filter) &&
-        ["won", "lost", "push"].includes(betResult(entry)) &&
-        validBetRecord(entry)
-      );
-      const wins = settled.filter((entry) => betResult(entry) === "won");
-      const losses = settled.filter((entry) => betResult(entry) === "lost");
-      const decisionCount = wins.length + losses.length;
-      const decisionStake = [...wins, ...losses].reduce((total, entry) => total + Number(entry.stake), 0);
-      const net = wins.reduce((total, entry) => {
-        const odds = Number(entry.odds);
-        const profit = odds > 0 ? Number(entry.stake) * odds / 100 : Number(entry.stake) * 100 / Math.abs(odds);
-        return total + profit;
-      }, 0) - losses.reduce((total, entry) => total + Number(entry.stake), 0);
-      return {
-        net: Math.round(net * 100) / 100,
-        netUnrounded: net,
-        winRate: decisionCount ? wins.length / decisionCount * 100 : null,
-        roi: decisionStake ? net / decisionStake * 100 : null
-      };
+      const summary = betLedgerSummary(entries, { type: filter });
+      return { net: Math.round(summary.net * 100) / 100, netUnrounded: summary.net, winRate: summary.winRate, roi: summary.roi };
     }
 
     function formatBetUnits(amount) {
@@ -9596,8 +9613,10 @@
             makeField(index, "stake", "Stake (units)", "number", { value: Number.isFinite(entry.stake) ? entry.stake : "", min: ".01", step: ".01" }),
             makeField(index, "status", "Result", "select", {
               value: entry.status,
-              choices: [["open", "Open"], ["won", "Won"], ["lost", "Lost"], ["push", "Push"]]
+              choices: betStatusOptions
             }),
+            makeField(index, "cashout", "Cash-out return (units)", "number", { value: Number.isFinite(entry.cashout) ? entry.cashout : "", min: "0", step: ".01" }),
+            makeField(index, "book", "Sportsbook", "text", { value: entry.book || "" }),
             makeField(index, "note", "Notes", "text", { value: entry.note }),
             makeField(index, "player", "Prop player", "text", { value: entry.prop?.player || "" }),
             makeField(index, "stat", "Prop stat", "select", {
@@ -9848,6 +9867,7 @@
           .filter((row) => row.errors.length === 0 && !(row.duplicate && betImportSkipDuplicates))
           .map(({ entry }) => {
             const { rowNumber, importLegText, ...bet } = entry;
+            if (bet.status !== "cashout") delete bet.cashout;
             return {
             ...bet,
             id: globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(16).slice(2)}`,
@@ -9895,7 +9915,12 @@
       }
       else if (key === "odds") entry.odds = value.trim() ? Number(value) : NaN;
       else if (key === "stake") entry.stake = value.trim() ? Number(value) : NaN;
-      else if (key === "status") entry.status = value;
+      else if (key === "status") {
+        entry.status = value;
+        if (value === "open") delete entry.settledOn; else entry.settledOn ||= localDateValue(new Date());
+      }
+      else if (key === "cashout") { if (value.trim()) entry.cashout = Number(value); else delete entry.cashout; }
+      else if (key === "book") { if (value.trim()) entry.book = value.trim().slice(0, 40); else delete entry.book; }
       else if (key === "player" || key === "stat" || key === "line" || key === "side") {
         entry.prop ||= { player: "", stat: "points", line: NaN, side: "over" };
         if (key === "line") entry.prop.line = value.trim() ? Number(value) : NaN;
@@ -9928,7 +9953,7 @@
       }
       filterField.append(filterLabel, filter);
       heading.append(title, filterField);
-      const note = element("p", "bet-dashboard-note", "Manual tracking only; no bets are placed. Open bets do not count. Pushes return the stake, add zero to net profit, and are excluded from win rate and ROI.");
+      const note = element("p", "bet-dashboard-note", "Manual tracking only; no bets are placed. Open bets do not count. Pushes and voids return the stake, add zero to net profit, and are excluded from win rate and ROI. Cash outs count toward net and ROI (amount returned minus stake) but not win rate.");
       const unitForm = element("form", "bet-unit-settings");
       unitForm.noValidate = true;
       const unitField = element("div", "field");
@@ -10076,9 +10101,22 @@
       if (entry.note) content.append(element("p", "", entry.note));
       if (isMediaChannel) renderMediaDetails(entry, channel, mediaMeta, content);
       if (channel.id === "betting") {
+        card.dataset.betStatus = betResult(entry);
         const details = element("div", "bet-item-details");
         const typeLabel = { straight: "Straight bet", prop: "Player prop", parlay: "Parlay" }[betType(entry)];
         details.append(element("span", "", typeLabel));
+        if (validBetRecord(entry)) {
+          // Outcome in units: profit once settled (or a partial cash out's banked part), "to win" while open.
+          const status = betLedgerStatus(entry);
+          const profit = betLedgerProfit(entry);
+          const outcome = status === "open"
+            ? `To win ${(betLedgerProfit({ ...entry, status: "won" }) - profit).toFixed(2)}u${entry.cashoutPartial ? ` · ${profit >= 0 ? "+" : "−"}${Math.abs(profit).toFixed(2)}u banked` : ""}`
+            : `${profit > 0.004 ? "+" : profit < -0.004 ? "−" : ""}${Math.abs(profit).toFixed(2)}u${status === "cashout" ? ` (cashed out for ${Number(entry.cashout).toFixed(2)}u)` : status === "void" ? " (void, stake returned)" : status === "push" ? " (push, stake returned)" : ""}`;
+          details.append(element("span", `bet-item-outcome ${status === "open" ? "" : profit > 0.004 ? "positive" : profit < -0.004 ? "negative" : ""}`, outcome));
+        }
+        if (entry.book || entry.settledOn) {
+          details.append(element("span", "bet-item-meta", [entry.book, entry.settledOn ? `Settled ${entry.settledOn}` : ""].filter(Boolean).join(" · ")));
+        }
         if (validBetRecord(entry)) {
           const odds = Number(entry.odds);
           details.append(element("span", "", `${betType(entry) === "parlay" ? "Combined odds" : "Odds"}: ${odds > 0 ? "+" : ""}${odds}`));
@@ -10121,7 +10159,7 @@
       select.dataset.action = channel.id === "betting" ? "bet-result" : "status";
       select.dataset.id = entry.id;
       const options = channel.id === "betting"
-        ? [["open", "Open"], ["won", "Won"], ["lost", "Lost"], ["push", "Push"]]
+        ? betStatusOptions
         : ["now", "next", "done"].map((status, index) => [status, channel.labels[index]]);
       for (const [status, label] of options) {
         const option = element("option", "", label);
@@ -13134,7 +13172,7 @@
       wrapped: ["year-in-review.js"],
       idols: ["idols.js"],
       nbaPlayers: ["nba-players.js"],
-      props: ["prop-research.js"],
+      betting: ["prop-research.js", "bet-charts.js", "betting-dashboard.js", "bet-props.js", "bet-matchups.js", "bet-portfolio.js", "bet-odds.js"],
       moviesDb: ["movies-db.js", "movies-discover.js", "movies-personal.js", "movies-tv.js"]
     };
     const lazyReady = new Set();
@@ -13176,22 +13214,7 @@
     }
 
     let lastMoviesRoute = "";
-    const bettingTabs = [["props", "Prop Research"], ["slate", "Today’s Slate"], ["watchlist", "Watchlist"], ["import", "Bet Import"], ["bets", "My Bets"], ["performance", "Performance"]];
-    function bettingTab() {
-      const match = /^betting\/([a-z]+)/.exec(location.hash.slice(1));
-      return match && bettingTabs.some(([id]) => id === match[1]) ? match[1] : "props";
-    }
-    function createBettingTabs(active) {
-      const nav = element("nav", "le-tabs betting-tabs");
-      nav.setAttribute("aria-label", "Betting sections");
-      for (const [id, label] of bettingTabs) {
-        const link = element("a", "", label);
-        link.href = `#betting/${id}`;
-        if (id === active) link.setAttribute("aria-current", "page");
-        nav.append(link);
-      }
-      return nav;
-    }
+    let lastBettingSection = "";
 
     function renderChannel(channel, page = null) {
       const heading = element("div", "channel-heading");
@@ -13589,18 +13612,61 @@
       statusInput.id = "entry-status";
       statusInput.name = "status";
       const statusOptions = isBetting
-        ? [["open", "Open"], ["won", "Won"], ["lost", "Lost"], ["push", "Push"]]
+        ? betStatusOptions
         : ["now", "next", "done"].map((status, index) => [status, channel.labels[index]]);
+      const initialResult = editingBet ? (pendingBetResult && editingBet.id === editingBetId ? pendingBetResult : editingBet.status) : null;
       for (const [status, label] of statusOptions) {
         const option = element("option", "", label);
         option.value = status;
-        option.selected = editingBet ? betResult(editingBet) === status : status === (isBetting ? "open" : "now");
+        option.selected = editingBet ? initialResult === status : status === (isBetting ? "open" : "now");
         statusInput.append(option);
       }
       statusField.append(statusLabel, statusInput);
+      pendingBetResult = null;
+      // Sportsbook, settled date and cash-out amounts (betting only).
+      let settleFields = null;
+      if (isBetting) {
+        const makeInput = (id, label, attributes, value, hint) => {
+          const field = element("div", "field");
+          const labelNode = element("label", "", label);
+          labelNode.htmlFor = id;
+          const input = document.createElement("input");
+          input.id = id;
+          Object.assign(input, attributes);
+          if (value !== undefined && value !== null) input.value = String(value);
+          field.append(labelNode, input);
+          if (hint) field.append(element("small", "field-hint", hint));
+          return { field, input };
+        };
+        const book = makeInput("entry-book", "Sportsbook", { type: "text", maxLength: 40, placeholder: "e.g. Fanatics" }, editingBet?.book || "");
+        book.input.setAttribute("list", "entry-book-list");
+        const bookList = document.createElement("datalist");
+        bookList.id = "entry-book-list";
+        for (const name of ["Fanatics", "DraftKings", "FanDuel", "BetMGM", "Caesars", "ESPN BET", "BetRivers", "Hard Rock Bet", "bet365", "PrizePicks", "Underdog"]) bookList.append(new Option(name));
+        book.field.append(bookList);
+        const settled = makeInput("entry-settled-on", "Date settled", { type: "date" }, /^\d{4}-\d{2}-\d{2}$/.test(editingBet?.settledOn || "") ? editingBet.settledOn : "",
+          "Filled in when you settle a bet");
+        const cashout = makeInput("entry-cashout", "Cash-out return (units)", { type: "number", min: "0", max: "1000000000", step: "0.01", inputMode: "decimal" },
+          Number.isFinite(Number(editingBet?.cashout)) && editingBet?.cashout !== undefined ? editingBet.cashout : "", "What came back, stake included");
+        const partial = element("details", "bet-partial");
+        partial.open = Boolean(editingBet?.cashoutPartial);
+        partial.append(element("summary", "", "Partial cash out"));
+        const partialStake = makeInput("entry-partial-stake", "Stake cashed out (units)", { type: "number", min: "0.01", step: "0.01" }, editingBet?.cashoutPartial?.stake ?? "");
+        const partialAmount = makeInput("entry-partial-amount", "Returned for that part (units)", { type: "number", min: "0", step: "0.01" }, editingBet?.cashoutPartial?.amount ?? "");
+        partial.append(partialStake.field, partialAmount.field, element("p", "field-hint", "The rest of the stake keeps riding and is graded with the bet's result."));
+        const syncCashout = () => {
+          cashout.field.hidden = statusInput.value !== "cashout";
+          cashout.input.required = statusInput.value === "cashout";
+          partial.hidden = statusInput.value === "cashout";
+          if (statusInput.value !== "open" && !settled.input.value) settled.input.value = localDateValue(new Date());
+        };
+        statusInput.addEventListener("change", syncCashout);
+        syncCashout();
+        settleFields = { book, settled, cashout, partialStake, partialAmount, partial, nodes: [book.field, settled.field, cashout.field, partial] };
+      }
       const addButton = element("button", "", editingBet ? "Save bet" : isBetting ? "Add pick" : "Add to channel");
       addButton.type = "submit";
-      form.append(titleField, noteField, ...(isBetting ? [typeField, oddsField, stakeField, sportField, dateField, statusField, gameLinkField, addButton, typeDetails] : [statusField, addButton]));
+      form.append(titleField, noteField, ...(isBetting ? [typeField, oddsField, stakeField, sportField, dateField, statusField, ...settleFields.nodes, gameLinkField, addButton, typeDetails] : [statusField, addButton]));
       if (editingBet) {
         const cancelEdit = element("button", "secondary", "Cancel");
         cancelEdit.type = "button";
@@ -13617,7 +13683,7 @@
 
       const lists = element("div", `lists${isBetting ? " bet-lists" : ""}`);
       const listOptions = isBetting
-        ? [["open", "Open"], ["won", "Won"], ["lost", "Lost"], ["push", "Push"]]
+        ? [["open", "Open"], ["won", "Won"], ["lost", "Lost"], ["push", "Push & void"], ["cashout", "Cashed out"]]
         : ["now", "next", "done"].map((status, index) => [status, channel.labels[index]]);
       for (const [status, label] of listOptions) {
         const section = element("section", "list-column");
@@ -13655,6 +13721,22 @@
             stakeInput.reportValidity();
             return;
           }
+          const cashoutValue = settleFields.cashout.input.value;
+          if (statusInput.value === "cashout" && !(cashoutValue !== "" && Number(cashoutValue) >= 0)) {
+            settleFields.cashout.input.setCustomValidity("Enter how many units came back when you cashed out.");
+            settleFields.cashout.input.reportValidity();
+            settleFields.cashout.input.addEventListener("input", () => settleFields.cashout.input.setCustomValidity(""), { once: true });
+            return;
+          }
+          const partStake = settleFields.partialStake.input.value;
+          const partAmount = settleFields.partialAmount.input.value;
+          if (statusInput.value !== "cashout" && (partStake !== "" || partAmount !== "") &&
+            !(Number(partStake) > 0 && Number(partStake) < stake && partAmount !== "" && Number(partAmount) >= 0)) {
+            settleFields.partialStake.input.setCustomValidity("A partial cash out needs the units cashed (less than the stake) and the amount returned.");
+            settleFields.partialStake.input.reportValidity();
+            settleFields.partialStake.input.addEventListener("input", () => settleFields.partialStake.input.setCustomValidity(""), { once: true });
+            return;
+          }
         } else if (!form.reportValidity()) {
           return;
         }
@@ -13682,6 +13764,18 @@
           updatedEntry.betType = betTypeInput.value;
           if (sportInput.value) updatedEntry.sport = sportInput.value; else delete updatedEntry.sport;
           if (/^\d{4}-\d{2}-\d{2}$/.test(dateInput.value)) updatedEntry.placedOn = dateInput.value; else delete updatedEntry.placedOn;
+          const bookName = settleFields.book.input.value.trim().slice(0, 40);
+          if (bookName) updatedEntry.book = bookName; else delete updatedEntry.book;
+          if (updatedEntry.status === "open") delete updatedEntry.settledOn;
+          else updatedEntry.settledOn = /^\d{4}-\d{2}-\d{2}$/.test(settleFields.settled.input.value) ? settleFields.settled.input.value : localDateValue(new Date());
+          if (updatedEntry.status === "cashout") updatedEntry.cashout = Math.round(Number(settleFields.cashout.input.value) * 100) / 100;
+          else delete updatedEntry.cashout;
+          const partStakeValue = Number(settleFields.partialStake.input.value);
+          if (updatedEntry.status !== "cashout" && partStakeValue > 0 && settleFields.partialAmount.input.value !== "") {
+            updatedEntry.cashoutPartial = { stake: Math.round(partStakeValue * 100) / 100, amount: Math.round(Number(settleFields.partialAmount.input.value) * 100) / 100 };
+          } else {
+            delete updatedEntry.cashoutPartial;
+          }
           const selectedGame = linkedGameSelect.selectedOptions[0];
           if (linkedGameSelect.value && selectedGame) {
             updatedEntry.game = {
@@ -13734,6 +13828,16 @@
           const rating = boundedInteger(select.value, 1, 10);
           if (rating) entry.rating = rating;
           else delete entry.rating;
+        } else if (select.dataset.action === "bet-result") {
+          if (select.value === "cashout" && !(Number(entry.cashout) >= 0 && entry.cashout !== undefined && entry.cashout !== null)) {
+            // Cashing out needs the amount returned, so finish it in the form.
+            editingBetId = entry.id;
+            pendingBetResult = "cashout";
+            render();
+            document.getElementById("entry-cashout")?.focus();
+            return;
+          }
+          setBetResult(entry, select.value);
         } else {
           entry.status = select.value;
           const episodes = channel.id === "anime" ? cleanMediaMeta(entry.meta, "anime")?.episodes : null;
@@ -13826,18 +13930,16 @@
           view.replaceChildren(heading, description, ...top, createMoviesView(route), ...(tab === "discover" ? [createChannelNews("movies")] : []));
         }
       } else if (isBetting) {
-        // Betting sub-tabs: research views first; the importer, saved bets and performance analytics keep their own tabs.
-        const tab = bettingTab();
-        const tabs = createBettingTabs(tab);
-        if (["props", "slate", "watchlist"].includes(tab)) {
-          if (needsLazy("props", heading, description, tabs)) return;
-          const research = tab === "props" ? createPropResearch(location.hash) : tab === "slate" ? createPropSlate() : createPropWatchlist(entries);
-          view.replaceChildren(heading, description, tabs, research);
-          return;
-        }
-        const content = tab === "import" ? [betImporter] : tab === "performance" ? [renderBetDashboard()] : [planner];
-        const withReddit = redditDefaults[channel.id] ? [withRedditSidebar(channel.id, content)] : content;
-        view.replaceChildren(heading, description, tabs, withChannelNews(channel.id, [resources, ...withReddit]));
+        // The research terminal (betting-dashboard.js): Overview, Prop Research, Matchups, Odds & Lines, Bet Tracker, Performance.
+        // The tracker's form, list and importer built above are handed in unchanged.
+        if (needsLazy("betting", heading, description)) return;
+        const terminal = createBettingTerminal({ entries, tracker: [planner], importer: betImporter, performance: () => renderBetDashboard(), unitSize: betUnitSize.value });
+        const section = bettingRoute().section;
+        if (section !== lastBettingSection) window.scrollTo({ top: 0 });
+        lastBettingSection = section;
+        const extras = element("div", "bt-extras");
+        if (section === "overview") extras.append(createChannelNews("betting"), resources);
+        view.replaceChildren(heading, description, terminal, ...(section === "overview" ? [extras] : []));
       } else {
         const content = [...(mediaLookupChannels.has(channel.id) ? [createMediaHub(channel.id, entries)] : []), ...(scoreboard ? [scoreboard] : []), planner];
         const withReddit = redditDefaults[channel.id] ? [withRedditSidebar(channel.id, content)] : content;

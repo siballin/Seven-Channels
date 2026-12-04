@@ -31,4 +31,13 @@ eq(Math.round(all.roi * 10) / 10, Math.round(0.4 / (1 + 1.1 + 1 + 1.1) * 1000) /
 const nba = B.bettingStats(entries, { sport: 'NBA' });
 eq([nba.bets, nba.wins], [2, 2]);
 eq(B.bettingStats(entries, { type: 'parlay' }).bets, 1);
+// With bet-ledger.js loaded (as on the site): void and cash out count, a cash out without an amount stays open.
+const ctx2 = { console };
+vm.createContext(ctx2);
+vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'betting-stats.js'), 'utf8') + ';' + fs.readFileSync(path.join(__dirname, '..', 'bet-ledger.js'), 'utf8') + ';this.B={bettingStats};', ctx2);
+const withLedger = ctx2.B.bettingStats([...entries, bet('8', { status: 'void', placedOn: '2026-01-06' }), bet('9', { status: 'cashout', cashout: 2, stake: 1, placedOn: '2026-01-07' }),
+  bet('10', { status: 'cashout', placedOn: '2026-01-08' })]);
+eq([withLedger.bets, withLedger.pushes], [7, 2]);
+eq(Math.round(withLedger.net * 100) / 100, 1.4); // 0.4 + 0 + (2 - 1)
+eq(Math.round(withLedger.roi * 10) / 10, Math.round(1.4 / (1 + 1.1 + 1 + 1.1 + 1) * 1000) / 10);
 console.log('betting stats ok');
