@@ -17,6 +17,15 @@
   document.head.append(link);
 })();
 
+// The site's masthead is sticky; the Betting bar sticks just below it (its height changes with the layout).
+(function bettingMastheadOffset() {
+  const masthead = document.querySelector(".masthead");
+  if (!masthead) return;
+  const set = () => document.documentElement.style.setProperty("--bt-masthead", `${masthead.offsetHeight}px`);
+  set();
+  if (typeof ResizeObserver === "function") new ResizeObserver(set).observe(masthead);
+})();
+
 const bettingSections = [["overview", "Overview"], ["props", "Prop Research"], ["matchups", "Matchups"], ["odds", "Odds & Lines"], ["bets", "Bet Tracker"], ["performance", "Performance"]];
 const bettingRedirects = { slate: "props?view=screener", watchlist: "props?view=watchlist", import: "bets?import=1" };
 const bettingViewKey = "seven-channels.betting-view.v1";
@@ -205,9 +214,14 @@ function btGameHref(game) {
 }
 
 /** One game: logos, records, time or score, and the market line ESPN lists (spread, total, moneylines). */
-function btGameCard(game, { large = false } = {}) {
-  const href = btGameHref(game);
-  const card = element(href ? "a" : "article", `bt-game is-${game.state}${large ? " is-large" : ""}`);
+function btGameCard(game, { large = false, onSelect = null, selected = false } = {}) {
+  const href = onSelect ? "" : btGameHref(game);
+  const card = element(onSelect ? "button" : href ? "a" : "article", `bt-game is-${game.state}${large ? " is-large" : ""}${selected ? " is-selected" : ""}`);
+  if (onSelect) {
+    card.type = "button";
+    card.setAttribute("aria-pressed", String(selected));
+    card.addEventListener("click", () => onSelect(game));
+  }
   if (href) {
     card.href = href;
     if (/^https:/.test(href)) { card.target = "_blank"; card.rel = "noopener noreferrer"; }
@@ -458,14 +472,12 @@ function createBettingProps(params, ctx) {
     if (id === view) link.setAttribute("aria-current", "page");
     switcher.append(link);
   }
-  root.append(switcher, view === "screener" ? createPropSlate() : view === "watchlist" ? createPropWatchlist(ctx.entries) : createPropResearch(location.hash));
+  root.append(switcher, view === "screener" ? createPropScreener(params) : view === "watchlist" ? createPropWatchlist(ctx.entries) : createPropResearch(location.hash));
   return root;
 }
 
-function createBettingMatchups() {
-  const root = element("div", "bt-stack");
-  root.append(btBoardPanel({ large: true, span: "12", title: "Matchups" }));
-  return root;
+function createBettingMatchups(params) {
+  return createMatchupsView(params);
 }
 
 function createBettingOdds() {
@@ -639,7 +651,7 @@ function createBettingTerminal(ctx) {
     if (focused) [...root.querySelectorAll(".bt-bar [aria-label]")].find((node) => node.getAttribute("aria-label") === focused)?.focus();
     body.replaceChildren(
       current.section === "props" ? createBettingProps(current.params, ctx)
-        : current.section === "matchups" ? createBettingMatchups()
+        : current.section === "matchups" ? createBettingMatchups(current.params)
           : current.section === "odds" ? createBettingOdds()
             : current.section === "bets" ? createBettingTracker(current.params, ctx)
               : current.section === "performance" ? ctx.performance()
