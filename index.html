@@ -5295,6 +5295,10 @@
 
     function renderPlayerProfileHero(athlete, sport) {
       const hero = element("section", "player-profile-hero");
+      if (/^[0-9a-f]{6}$/i.test(athlete.team?.color || "")) {
+        hero.style.setProperty("--team-a", `#${athlete.team.color}`);
+        hero.classList.add("has-team-color");
+      }
       const imageUrl = typeof athlete.headshot === "string" ? athlete.headshot : athlete.headshot?.href;
       if (imageUrl) {
         const image = document.createElement("img");
@@ -5343,6 +5347,28 @@
       const seasons = [...seasonRows.values()].sort((a, b) => Number(b.season.year) - Number(a.season.year));
       const section = element("div", "player-profile");
       section.append(renderPlayerProfileHero(athlete, "nba"));
+      // Last 10 games: points with a sparkline, from ESPN's game log (Sports channel scripts; skipped elsewhere).
+      if (typeof sgcGamelog === "function" && typeof propParseGamelog === "function" && typeof betSparkline === "function" && athlete.id) {
+        const recent = element("section", "player-profile-section player-profile-recent");
+        sgcGamelog(athlete.id).then((data) => {
+          const games = propParseGamelog(data).filter((game) => Number.isFinite(game.pts)).slice(0, 10);
+          if (games.length < 3) return recent.remove();
+          const points = games.map((game) => game.pts).reverse();
+          const average = points.reduce((sum, value) => sum + value, 0) / points.length;
+          const line = element("div", "player-profile-recent-line");
+          line.append(element("strong", "", `${average.toFixed(1)} PPG`), element("span", "", `last ${points.length} games`),
+            betSparkline(points, { label: `Points, last ${points.length} games`, zero: false, width: 180, height: 34 }));
+          const list = element("ol", "player-profile-recent-games");
+          for (const game of games) {
+            const item = element("li", game.result === "W" ? "is-win" : game.result === "L" ? "is-loss" : "");
+            item.title = `${game.home ? "vs" : "@"} ${game.opp} · ${game.result} ${game.score}`;
+            item.append(element("b", "", String(game.pts)), element("small", "", game.opp));
+            list.append(item);
+          }
+          recent.append(element("h3", "", "LAST 10 GAMES"), line, list);
+        }).catch(() => recent.remove());
+        section.append(recent);
+      }
 
       const labels = averages.labels || [];
       const statValue = (row, label) => {
@@ -6477,7 +6503,9 @@
       const newsCell = element("div", "sh-cell sh-news-cell");
       newsCell.append(news);
       const tableCell = element("div", "sh-cell sh-stack sh-table-cell");
-      tableCell.append(standings, leaders);
+      const power = element("section", "sports-widget st-power-widget");
+      power.hidden = true;
+      tableCell.append(standings, power, leaders);
       const upcomingCell = element("div", "sh-cell sh-stack");
       upcomingCell.append(upcoming, playerDbLink);
       const injuryCell = element("div", "sh-cell sh-stack");
@@ -6790,6 +6818,8 @@
           const list = element("ul");
           const soccer = Boolean(sportsLeague(sport)?.soccer);
           const statOf = (entry, name) => entry.stats?.find((stat) => stat.name === name);
+          // Playoff zones, cut line and clinch marks (sports-standings.js), from the data already loaded.
+          const decor = typeof stWidgetDecor === "function" ? stWidgetDecor(sport, data) : null;
           function draw() {
             list.replaceChildren();
             const group = groups[Number(select.value)];
@@ -6802,12 +6832,21 @@
             else entries.sort((a, b) => (Number(statOf(b, "winPercent")?.value) || 0) - (Number(statOf(a, "winPercent")?.value) || 0) || seed(a) - seed(b));
             entries.forEach((entry, index) => {
               const row = element("li", "sports-widget-row");
+              const marks = soccer ? null : decor?.byTeam.get(String(entry.team?.id));
+              if (marks?.zone) row.classList.add("st-w-zone", `is-${marks.zone.zone}`);
+              if (marks?.cut && !group.parent) row.classList.add("st-w-cut");
+              if (marks?.zone) row.title = marks.zone.label;
               row.append(element("strong", "", String(index + 1)));
               const logo = teamLogo(entry.team);
               if (logo) row.append(logo);
               const followed = isFollowingTeamId(sport, entry.team?.id);
               const label = `${followed ? "★ " : ""}${entry.team?.abbreviation || entry.team?.displayName || "Team"}`;
               row.append(typeof leagueTeamLink === "function" ? leagueTeamLink(sport, entry.team, label) : sport === "nba" ? nbaTeamLink(entry.team, label) : element("span", "", label));
+              if (marks?.clinch) {
+                const badge = element("span", "st-clinch", marks.clinch);
+                badge.title = typeof stClinchLabel === "function" ? stClinchLabel(sport, marks.clinch) : "";
+                row.append(badge);
+              }
               const wins = statOf(entry, "wins")?.displayValue;
               const losses = statOf(entry, "losses")?.displayValue;
               if (soccer) {
@@ -6838,14 +6877,25 @@
             });
             standingBody.append(open);
           } else {
-            const link = element("a", "", `Full ${sportsLeague(sport).label} standings`);
-            link.href = sport === "nba" ? "#sports-standings" : `https://www.espn.com/${sportsLeague(sport).espn}/standings`;
-            if (sport !== "nba") { link.target = "_blank"; link.rel = "noopener noreferrer"; }
+            // NBA, NFL, MLB and NHL have the full standings page (zones, bracket, power index); college leagues go to ESPN.
+            const ownPage = ["nba", "nfl", "mlb", "nhl"].includes(sport) && typeof createStandingsPage === "function";
+            const link = element("a", "sh-more", ownPage ? `Full ${sportsLeague(sport).label} standings, bracket and power index →` : `Full ${sportsLeague(sport).label} standings`);
+            link.href = ownPage ? `#sports/standings/${sport}` : `https://www.espn.com/${sportsLeague(sport).espn}/standings`;
+            if (!ownPage) { link.target = "_blank"; link.rel = "noopener noreferrer"; }
             standingBody.append(link);
           }
           draw();
+          // Power index top five (computed from the same standings; see the standings page for the method).
+          if (typeof stPowerView === "function" && decor?.groups.length) {
+            const title = element("h3", "", "Power index");
+            const more = element("a", "sh-more", "How it works →");
+            more.href = ["nba", "nfl", "mlb", "nhl"].includes(sport) ? `#sports/standings/${sport}` : "#sports";
+            power.hidden = false;
+            power.replaceChildren(title, stPowerView(sport, decor.groups, { limit: 5, compact: true }), ...(["nba", "nfl", "mlb", "nhl"].includes(sport) ? [more] : []));
+          } else power.hidden = true;
         }).catch((error) => {
           if (signal.aborted || requestId !== widgetRequestId) return;
+          power.hidden = true;
           console.error("Could not load sports standings.", error);
           standingBody.replaceChildren(element("p", "", "Standings are unavailable."));
         });
@@ -8658,7 +8708,7 @@
 
     function currentRoute() {
       const route = location.hash.slice(1);
-      if (route === "sports-standings" || /^sports-leaders(\/[a-z]+)?$/.test(route) ||
+      if (route === "sports-standings" || /^sports-leaders(\/[a-z]+)?$/.test(route) || /^sports\/standings(\/[a-z]+)?$/.test(route) ||
         /^sports\/nba\/(teams|games)\//.test(route)) return "sports";
       if (/^bowling\/(scorer|stats|balls|releases|leagues)$/.test(route)) return "bowling";
       if (/^games\/(releases|discover|top|esports|game\/\d+)$/.test(route)) return "games";
@@ -8681,6 +8731,7 @@
       if (/^sports\/nba\/teams\//.test(route)) return "sports-team";
       if (/^sports\/(nfl|mlb|nhl|cfb|cbb|epl|laliga|mls)\/(teams|players)/.test(route)) return "sports-league-page";
       if (/^sports-leaders(\/[a-z]+)?$/.test(route)) return "sports-leaders";
+      if (/^sports\/standings(\/[a-z]+)?$/.test(route)) return "sports-standings-page";
       return route === "sports-standings" ? route : "sports-scores";
     }
 
@@ -13196,7 +13247,7 @@
       idols: ["idols.js"],
       nbaPlayers: ["nba-players.js"],
       betting: ["prop-research.js", "bet-charts.js", "betting-dashboard.js", "bet-props.js", "bet-matchups.js", "bet-portfolio.js", "bet-odds.js"],
-      sports: ["bet-charts.js", "sports-home.js", "sports-gamecenter.js"],
+      sports: ["bet-charts.js", "sports-home.js", "sports-gamecenter.js", "sports-standings.js"],
       moviesDb: ["movies-db.js", "movies-discover.js", "movies-personal.js", "movies-tv.js"]
     };
     const lazyReady = new Set();
@@ -13330,6 +13381,14 @@
 
       if (channel.id === "sports" && page === "sports-league-page") {
         view.replaceChildren(heading, description, createLeagueHubPage(location.hash.slice("#sports/".length)));
+        return;
+      }
+
+      if (channel.id === "sports" && page === "sports-standings-page") {
+        let saved = "nba";
+        try { saved = localStorage.getItem("seven-channels.sports-league.v1") || "nba"; } catch { /* optional */ }
+        const league = location.hash.split("/")[2] || (["nba", "nfl", "mlb", "nhl"].includes(saved) ? saved : "nba");
+        view.replaceChildren(heading, description, withRedditSidebar(channel.id, [createStandingsPage(league)]));
         return;
       }
 

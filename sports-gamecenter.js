@@ -444,7 +444,9 @@ function createStandoutsPanel({ sport, events, onOpen }) {
     }
     const number = element("div", "sgc-card-number");
     number.append(element("b", "", big), element("span", "", unit));
-    info.append(nameNode, element("small", "", team?.abbreviation || ""), number);
+    const teamNode = element("small", "");
+    teamNode.append(team?.id && typeof leagueTeamLink === "function" ? leagueTeamLink(sport, team, team.abbreviation || team.displayName || "") : team?.abbreviation || "");
+    info.append(nameNode, teamNode, number);
     body.append(info, sgcPortrait(name, headshot, sgcColor(team, "#3a4558")));
     item.append(top, body, element("p", "sgc-card-detail", detail));
     if (extra) item.append(extra);

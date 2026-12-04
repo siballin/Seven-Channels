@@ -650,12 +650,19 @@ function createNbaTeamPage(slug) {
       logo.addEventListener("error", () => logo.remove(), { once: true });
       hero.append(logo);
     }
+    if (/^[0-9a-f]{6}$/i.test(team.alternateColor || "")) hero.style.setProperty("--team-alt", `#${team.alternateColor}`);
     const copy = element("div");
     copy.append(element("h2", "", team.displayName || teamEntry.team?.displayName || "NBA Team"));
     const stats = standingsStats(teamEntry);
     const record = stats.get("overall") || team.recordSummary || "Record unavailable";
-    copy.append(element("p", "", `${conference.name} · ${team.standingSummary || "Division unavailable"} · ${record}`));
+    // Conference place from ESPN's playoff seed, e.g. "3rd in the Western Conference".
+    const seed = Number(stats.get("playoffSeed"));
+    const ordinal = (value) => `${value}${["th", "st", "nd", "rd"][(value % 100 - 20) % 10] || ["th", "st", "nd", "rd"][value % 100] || "th"}`;
+    copy.append(element("p", "nba-team-hub-record", record));
+    copy.append(element("p", "", [Number.isFinite(seed) && seed > 0 ? `${ordinal(seed)} in the ${conference.name}` : conference.name, team.standingSummary].filter(Boolean).join(" · ")));
     copy.append(element("p", "", `Win % ${stats.get("winPercent") || "—"} · Last 10 ${stats.get("Last Ten Games") || "—"} · Streak ${stats.get("streak") || "—"} · Home ${stats.get("Home") || "—"} · Away ${stats.get("Road") || "—"}`));
+    // Form strip and next game (sports-standings.js, Sports channel).
+    if (typeof stTeamHeroExtras === "function") copy.append(stTeamHeroExtras("nba", id));
     hero.append(copy);
     return hero;
   }
