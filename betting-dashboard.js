@@ -480,33 +480,6 @@ function createBettingMatchups(params) {
   return createMatchupsView(params);
 }
 
-function createBettingOdds() {
-  const root = element("div", "bt-grid");
-  const feed = btPanel("Odds feed", { span: "4" });
-  const body = element("div", "");
-  body.append(betSkeleton(3, "line"));
-  feed.append(body);
-  prLiveOdds().then((odds) => {
-    body.replaceChildren();
-    if (!odds?.props?.length) {
-      body.append(btEmpty("No player prop odds yet. The feed is built once a day by the site’s data job when an Odds API key is configured (the key stays in GitHub secrets)."));
-      return;
-    }
-    const books = [...new Set(odds.props.map((row) => row.bookTitle || row.book))];
-    const players = new Set(odds.props.map((row) => row.player));
-    const stats = element("dl", "bt-facts");
-    const add = (term, value) => stats.append(element("dt", "", term), element("dd", "", value));
-    add("Updated", `${prWhen(odds.generatedAt)}${prAgo(odds.generatedAt) ? ` (${prAgo(odds.generatedAt)})` : ""}`);
-    add("Quotes", odds.props.length.toLocaleString());
-    add("Players", players.size.toLocaleString());
-    add("Markets", [...new Set(odds.props.map((row) => btMarketLabel(row.market)))].join(", "));
-    add("Books", books.join(", "));
-    body.append(stats);
-  });
-  root.append(feed, btMoversPanel({ span: "8", limit: 50 }));
-  return root;
-}
-
 function createBettingTracker(params, ctx) {
   const root = element("div", "bt-stack");
   if (ctx.importer) {
@@ -652,7 +625,7 @@ function createBettingTerminal(ctx) {
     body.replaceChildren(
       current.section === "props" ? createBettingProps(current.params, ctx)
         : current.section === "matchups" ? createBettingMatchups(current.params)
-          : current.section === "odds" ? createBettingOdds()
+          : current.section === "odds" ? createOddsView(current.params)
             : current.section === "bets" ? createBettingTracker(current.params, ctx)
               : current.section === "performance" ? createBettingPortfolio(ctx)
                 : createBettingOverview(ctx));

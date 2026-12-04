@@ -11,12 +11,19 @@ month). The event list itself is free. The run stops early when the remaining qu
 
 Settings (optional repository variables):
   ODDS_MARKETS        comma-separated Odds API market keys   (default player_points,player_points_rebounds_assists)
-  ODDS_BOOKMAKERS     comma-separated bookmaker keys, max 10 (default: major US books; Fanatics needs a paid plan)
+  ODDS_BOOKMAKERS     comma-separated bookmaker keys, max 10 (default: major US books including Fanatics; a book the
+                      plan doesn't cover is simply missing from the response, and the site falls back to manual quotes)
   ODDS_MAX_EVENTS     games per run                          (default 8)
   ODDS_MIN_REMAINING  stop when fewer credits remain         (default 40)
 
 Line movement: the last quote per game/player/market/book/side is kept in data/odds/cache/last.json (restored from the
-Actions cache), so each published quote carries the previous line and price when either changed.
+Actions cache), so each published quote carries the previous line and price when either changed, and the first quote
+seen as `open` (the opening line as far as this feed knows; it starts when the game first appears in a run).
+
+History: every run appends its quotes to data/odds/history/events/<event id>.json ({"snapshots": [time, ...],
+"series": {"player|market|book|side": [[snapshot index, line, price], ...]}}; line and price null = no longer offered) with an index at
+data/odds/history/index.json. Only changes are stored (a quote equal to its last stored point adds nothing). Games
+that started more than HISTORY_DAYS days ago are dropped. Nothing is estimated between snapshots.
 """
 
 from datetime import datetime, timedelta, timezone
@@ -33,7 +40,10 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "odds"
 CACHE = OUT / "cache" / "last.json"
 DEFAULT_MARKETS = "player_points,player_points_rebounds_assists"
-DEFAULT_BOOKS = "draftkings,fanduel,betmgm,williamhill_us,espnbet,betrivers,ballybet,betonlineag,bovada,mybookieag"
+# Ten books = one Odds API "region" of credit. Fanatics is the site's preferred book.
+DEFAULT_BOOKS = "fanatics,draftkings,fanduel,betmgm,williamhill_us,espnbet,betrivers,ballybet,betonlineag,bovada"
+HISTORY = OUT / "history"
+HISTORY_DAYS = 30
 MARKET_IDS = {
     "player_points": "points", "player_rebounds": "rebounds", "player_assists": "assists", "player_threes": "three-pointers",
     "player_points_rebounds": "points-rebounds", "player_points_assists": "points-assists", "player_rebounds_assists": "rebounds-assists",
@@ -110,10 +120,66 @@ def attach_movement(rows, last, now_iso):
             row["previous"] = {"line": before["line"], "price": before["price"], "updatedAt": before["seen"]}
         elif before and before.get("previous"):
             row["previous"] = before["previous"]
-        memory[key] = {"line": row["line"], "price": row["price"], "seen": now_iso, "previous": row.get("previous")}
+        opening = (before or {}).get("open") or {"line": row["line"], "price": row["price"], "seen": now_iso}
+        row["open"] = opening
+        memory[key] = {"line": row["line"], "price": row["price"], "seen": now_iso, "previous": row.get("previous"), "open": opening}
     # Forget games that started more than two days ago.
     cutoff = (datetime.fromisoformat(now_iso) - timedelta(days=2)).isoformat()
     return {key: value for key, value in memory.items() if value.get("seen", "") >= cutoff}
+
+
+def history_key(row):
+    return "|".join([row["player"], row["market"], row["book"], row["side"]])
+
+
+def update_history(rows, events, now, folder=HISTORY, keep_days=HISTORY_DAYS):
+    """Append this run's quotes to each game's history file and rewrite the index. Returns the index."""
+    stamp = now.isoformat(timespec="seconds")
+    (folder / "events").mkdir(parents=True, exist_ok=True)
+    try:
+        index = json.loads((folder / "index.json").read_text())
+    except (OSError, ValueError):
+        index = {}
+    games = index.get("events", {})
+    by_event = {}
+    for row in rows:
+        by_event.setdefault(row["eventId"], []).append(row)
+    meta = {event["id"]: event for event in events}
+    for event_id, event_rows in by_event.items():
+        path = folder / "events" / f"{event_id}.json"
+        try:
+            data = json.loads(path.read_text())
+        except (OSError, ValueError):
+            data = {"snapshots": [], "series": {}}
+        snapshot = len(data["snapshots"])
+        seen = set()
+        for row in event_rows:
+            key = history_key(row)
+            seen.add(key)
+            points = data["series"].setdefault(key, [])
+            if points and points[-1][1] == row["line"] and points[-1][2] == row["price"]:
+                continue  # unchanged since the last stored point
+            points.append([snapshot, row["line"], row["price"]])
+        # A quote that was offered before but isn't now is marked as pulled ([snapshot, null, null]).
+        for key, points in data["series"].items():
+            if key not in seen and points and points[-1][1] is not None:
+                points.append([snapshot, None, None])
+        data["snapshots"].append(stamp)
+        path.write_text(json.dumps(data, separators=(",", ":")))
+        first = event_rows[0]
+        info = meta.get(event_id, {})
+        games[event_id] = {"home": info.get("home_team", first["home"]), "away": info.get("away_team", first["away"]),
+                           "commence": info.get("commence_time", first["commence"]), "snapshots": len(data["snapshots"]), "last": stamp,
+                           "first": data["snapshots"][0]}
+    # Drop games that started more than keep_days ago (and their files).
+    cutoff = (now - timedelta(days=keep_days)).isoformat()
+    for event_id in [key for key, game in games.items() if str(game.get("commence", "")).replace("Z", "+00:00") < cutoff]:
+        games.pop(event_id)
+        (folder / "events" / f"{event_id}.json").unlink(missing_ok=True)
+    index = {"generatedAt": stamp, "since": index.get("since") or stamp, "keepDays": keep_days, "events": games,
+             "note": "One snapshot per run of the odds job; only changed quotes are stored. Nothing is interpolated."}
+    (folder / "index.json").write_text(json.dumps(index, separators=(",", ":")))
+    return index
 
 
 def run(key, now=None, opener=urllib.request.urlopen, log=print):
@@ -171,6 +237,9 @@ def main():
     CACHE.parent.mkdir(parents=True, exist_ok=True)
     (OUT / "nba-player-props.json").write_text(json.dumps(output, separators=(",", ":")))
     CACHE.write_text(json.dumps(memory, separators=(",", ":")))
+    if rows:
+        history = update_history(rows, events, now)
+        print(f"History: {len(history['events'])} games kept since {history['since']}.")
     print(f"Wrote {len(rows)} quotes from {len(output['bookmakers'])} books; {usage.get('remaining')} credits remaining.")
     return 0
 

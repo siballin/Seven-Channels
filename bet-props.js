@@ -49,7 +49,8 @@ function btpLiveLine(rows, side, preferred = "fanatics") {
   const line = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0] - b[0])[0][0];
   const atLine = quotes.filter((row) => Number(row.line) === line);
   const best = atLine.reduce((top, row) => (!top || Number(row.price) > Number(top.price) ? row : top), null);
-  const mine = atLine.find((row) => String(row.book).toLowerCase() === preferred || String(row.bookTitle || "").toLowerCase() === preferred);
+  const mine = atLine.find((row) => String(row.book).toLowerCase() === preferred || String(row.bookTitle || "").toLowerCase() === preferred
+    || String(row.book).toLowerCase() === preferred.replace(/[^a-z0-9]/g, ""));
   return { line, price: Number(best.price), book: best.bookTitle || best.book, preferred: mine ? Number(mine.price) : null, books: atLine.length };
 }
 
@@ -86,7 +87,8 @@ function btpScreenRow(player, settings, { defense = null, liveRows = [], teams =
   if (settings.pos && player.pos !== settings.pos) return null;
   if (settings.venue && settings.venue !== "all" && (settings.venue === "home") !== player.slot.home) return null;
   if (settings.q && !String(player.name).toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").includes(settings.q.toLowerCase())) return null;
-  const live = settings.src === "avg" ? null : btpLiveLine(liveRows, settings.side);
+  const preferred = (typeof propPreferredBook === "function" ? propPreferredBook() : "Fanatics").toLowerCase();
+  const live = settings.src === "avg" ? null : btpLiveLine(liveRows, settings.side, preferred);
   let line = live?.line ?? null;
   let source = live ? "live" : "";
   if (line === null && settings.src !== "live") {
@@ -196,7 +198,7 @@ function btpPropCard(row, data, { expanded = false, onToggle = null } = {}) {
   const priceBox = element("div", "btp-price");
   if (row.price !== null) {
     priceBox.append(element("span", "", "Best price"), element("strong", "", propFormatOdds(row.price)), element("small", "", row.book));
-    if (row.preferred !== null) priceBox.append(element("small", "btp-preferred", `Fanatics ${propFormatOdds(row.preferred)}`));
+    if (row.preferred !== null) priceBox.append(element("small", "btp-preferred", `${propPreferredBook()} ${propFormatOdds(row.preferred)}`));
   } else {
     priceBox.append(element("span", "", "Odds"), element("strong", "", "—"), element("small", "", "No sportsbook quote"));
   }
