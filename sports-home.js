@@ -486,6 +486,9 @@ function createMyTeamsPanel({ boards = new Map(), onOpenLeague }) {
   }
   panel.append(list);
   if (teams.length > 10) panel.append(element("p", "sh-muted", `And ${teams.length - 10} more.`));
+  const dashboard = element("a", "sh-more", "Open My Teams: schedules, injuries, leaders and news →");
+  dashboard.href = "#sports/my-teams";
+  panel.append(dashboard);
   const leagues = [...new Set(teams.map((team) => followedTeamSport(team)))];
   if (leagues.length > 1 && onOpenLeague) {
     const jump = element("div", "sh-chips");

@@ -6481,7 +6481,7 @@
       const leadersBody = element("div");
       const upcomingBody = element("div");
       standings.append(element("h3", "", "League standings"), standingBody);
-      injuries.append(element("h3", "", "Injury report"), injuryBody);
+      injuries.append(element("h3", "", "Injury report · selected game"), injuryBody);
       news.append(element("h3", "", "Sports news"), newsBody);
       leaders.append(element("h3", "", "Game leaders"), leadersBody);
       upcoming.append(element("h3", "", "Upcoming games"), upcomingBody);
@@ -6509,7 +6509,16 @@
       const upcomingCell = element("div", "sh-cell sh-stack");
       upcomingCell.append(upcoming, playerDbLink);
       const injuryCell = element("div", "sh-cell sh-stack");
+      // Injury cards for the teams you follow (sports-news.js), above the selected game's report.
+      const renderMyInjuries = () => {
+        if (typeof createInjuryCards !== "function") return;
+        const cards = createInjuryCards();
+        const current = injuryCell.querySelector(".sn-injuries");
+        if (current) current.replaceWith(cards);
+        else injuryCell.prepend(cards);
+      };
       injuryCell.append(injuries);
+      renderMyInjuries();
       const moreCell = element("div", "sh-cell sh-stack");
       moreCell.append(createF1Card(), createRedditWidget("sports"));
       const plannerCell = element("div", "sh-cell sh-wide");
@@ -6899,9 +6908,14 @@
           console.error("Could not load sports standings.", error);
           standingBody.replaceChildren(element("p", "", "Standings are unavailable."));
         });
-        const newsTask = fetchWidget(`https://site.api.espn.com/apis/site/v2/sports/${path}/news?limit=6`).then((data) => {
+        const newsTask = fetchWidget(`https://site.api.espn.com/apis/site/v2/sports/${path}/news?limit=25`).then((data) => {
           if (requestId !== widgetRequestId || signal.aborted) return;
           if (!Array.isArray(data.articles)) throw new TypeError("Sports news response was incomplete.");
+          // Editorial bento (sports-news.js): lead story, photo cards, more stories, your teams first.
+          if (typeof createNewsBento === "function") {
+            newsBody.replaceChildren(createNewsBento({ sport, data }));
+            return;
+          }
           const list = element("ul");
           const seen = new Set();
           for (const article of data.articles) {
@@ -6985,7 +6999,7 @@
         summaries.set(activeSport, selectedSummary);
         renderInjuries();
       }, { signal });
-      document.addEventListener("sports-follows", () => { renderSchedule(); loadWidgets(); }, { signal });
+      document.addEventListener("sports-follows", () => { renderSchedule(); loadWidgets(); renderMyInjuries(); }, { signal });
       renderSchedule();
       renderInjuries();
       loadWidgets();
@@ -8708,7 +8722,7 @@
 
     function currentRoute() {
       const route = location.hash.slice(1);
-      if (route === "sports-standings" || /^sports-leaders(\/[a-z]+)?$/.test(route) || /^sports\/standings(\/[a-z]+)?$/.test(route) ||
+      if (route === "sports-standings" || /^sports-leaders(\/[a-z]+)?$/.test(route) || /^sports\/standings(\/[a-z]+)?$/.test(route) || route === "sports/my-teams" ||
         /^sports\/nba\/(teams|games)\//.test(route)) return "sports";
       if (/^bowling\/(scorer|stats|balls|releases|leagues)$/.test(route)) return "bowling";
       if (/^games\/(releases|discover|top|esports|game\/\d+)$/.test(route)) return "games";
@@ -8732,6 +8746,7 @@
       if (/^sports\/(nfl|mlb|nhl|cfb|cbb|epl|laliga|mls)\/(teams|players)/.test(route)) return "sports-league-page";
       if (/^sports-leaders(\/[a-z]+)?$/.test(route)) return "sports-leaders";
       if (/^sports\/standings(\/[a-z]+)?$/.test(route)) return "sports-standings-page";
+      if (route === "sports/my-teams") return "sports-my-teams";
       return route === "sports-standings" ? route : "sports-scores";
     }
 
@@ -13247,7 +13262,7 @@
       idols: ["idols.js"],
       nbaPlayers: ["nba-players.js"],
       betting: ["prop-research.js", "bet-charts.js", "betting-dashboard.js", "bet-props.js", "bet-matchups.js", "bet-portfolio.js", "bet-odds.js"],
-      sports: ["bet-charts.js", "sports-home.js", "sports-gamecenter.js", "sports-standings.js"],
+      sports: ["bet-charts.js", "sports-home.js", "sports-gamecenter.js", "sports-standings.js", "sports-news.js"],
       moviesDb: ["movies-db.js", "movies-discover.js", "movies-personal.js", "movies-tv.js"]
     };
     const lazyReady = new Set();
@@ -13381,6 +13396,11 @@
 
       if (channel.id === "sports" && page === "sports-league-page") {
         view.replaceChildren(heading, description, createLeagueHubPage(location.hash.slice("#sports/".length)));
+        return;
+      }
+
+      if (channel.id === "sports" && page === "sports-my-teams") {
+        view.replaceChildren(heading, description, withRedditSidebar(channel.id, [createMyTeamsPage()]));
         return;
       }
 

@@ -563,6 +563,102 @@ button.sgc-card-name:hover { text-decoration: underline; filter: none; }
 .player-profile-recent-games b { font-weight: 900; }
 .player-profile-recent-games small { color: var(--muted); font-size: .62rem; font-weight: 800; }
 
+/* ---------- news (sports-news.js) ---------- */
+.sn-bento { display: grid; gap: 12px; }
+.sn-tabs { justify-self: start; max-width: 100%; overflow-x: auto; }
+.sn-tabs button[aria-pressed="true"] { background: var(--tile-strong, var(--ink)); color: var(--tile-strong-ink, var(--surface)); }
+.sn-body { display: grid; gap: 16px; min-width: 0; }
+.sn-skeleton { height: 320px; }
+.sn-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 14px; }
+.sn-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-content: start; }
+.sn-story { position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; align-content: start; min-width: 0; }
+.sn-link { display: grid; gap: 8px; align-content: start; color: var(--ink); text-decoration: none; }
+.sn-link:hover .sn-headline { text-decoration: underline; }
+.sn-photo { position: relative; display: block; overflow: hidden; aspect-ratio: 16 / 9; border-radius: var(--sh-radius-sm); background: var(--sh-sunk); }
+.sn-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+.sn-copy { display: grid; gap: 4px; align-content: start; min-width: 0; }
+.sn-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--muted); font-size: .66rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.sn-kind { color: var(--signal); }
+.sn-kind.is-recap { color: var(--sh-up); }
+.sn-kind.is-preview { color: #1f6fb2; }
+.sn-kind.is-video { color: var(--sh-live); }
+.sn-mine { color: var(--home-orange, #b4600d); }
+.sn-headline { font: 700 .95rem/1.25 var(--sh-heading); letter-spacing: -.005em; }
+.sn-dek { color: var(--muted); font-size: .8rem; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.sn-meta { color: var(--muted); font-size: .7rem; font-weight: 700; }
+.sn-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.sn-tags i { padding: 2px 8px; border-radius: 999px; background: var(--sh-sunk); color: var(--muted); font-size: .66rem; font-style: normal; font-weight: 800; }
+/* Lead: photo with the headline over it. */
+.sn-story.is-lead:not(.is-text) .sn-link { position: relative; isolation: isolate; overflow: hidden; border-radius: var(--sh-radius); }
+.sn-story.is-lead:not(.is-text) .sn-photo { aspect-ratio: 4 / 3; border-radius: 0; }
+.sn-story.is-lead:not(.is-text) .sn-copy { position: absolute; inset: auto 0 0; padding: 60px 18px 16px; color: #fff; background: linear-gradient(transparent, rgb(0 0 0 / 82%)); }
+.sn-story.is-lead:not(.is-text) :is(.sn-dek, .sn-meta, .sn-kicker) { color: rgb(255 255 255 / 82%); }
+.sn-story.is-lead:not(.is-text) .sn-kind { color: #fff; }
+.sn-story.is-lead .sn-headline { font-size: clamp(1.2rem, 2.2vw, 1.7rem); line-height: 1.15; }
+.sn-story.is-lead:not(.is-text) .sn-tags i { background: rgb(255 255 255 / 20%); color: #fff; }
+/* Typographic cards when there's no photo. */
+.sn-story.is-text:not(.is-line) .sn-link { padding: 14px; border: 1px solid var(--sh-edge); border-left: 4px solid var(--signal); border-radius: var(--sh-radius-sm); background: linear-gradient(160deg, var(--sh-raise), var(--surface)); }
+.sn-story.is-text.is-lead .sn-headline { font-size: 1.4rem; }
+.sn-story.is-card .sn-headline { font-size: .84rem; }
+.sn-story.is-card .sn-dek { display: none; }
+.sn-story.is-mine .sn-photo { box-shadow: 0 0 0 2px var(--home-orange, #b4600d); }
+.sn-related { display: grid; gap: 4px; margin-top: 8px; padding: 8px 12px; border-left: 3px solid var(--sh-edge); font-size: .78rem; }
+.sn-related a { color: var(--ink); font-weight: 700; }
+.sn-related-label { color: var(--muted); font-size: .64rem; font-weight: 900; letter-spacing: .05em; text-transform: uppercase; }
+.sn-list ol { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 0 18px; margin: 6px 0 0; padding: 0; list-style: none; counter-reset: sn; }
+.sn-list li { padding: 9px 0; border-top: 1px solid var(--line); counter-increment: sn; }
+.sn-list li .sn-link { grid-template-columns: 26px minmax(0, 1fr); gap: 8px; }
+.sn-list li .sn-link::before { content: counter(sn); color: var(--muted); font: 800 1.05rem var(--sh-heading); }
+.sn-story.is-line .sn-headline { font-size: .82rem; }
+@media (prefers-reduced-motion: no-preference) { .sn-link:hover .sn-photo img { transform: scale(1.03); } }
+
+/* Injury cards. */
+.sn-injuries[hidden] { display: none; }
+.sn-injury-grid { display: grid; gap: 10px; }
+.sn-injury-team { --team: var(--signal); display: grid; gap: 6px; padding: 10px 12px; border: 1px solid var(--sh-edge); border-top: 3px solid var(--team); border-radius: var(--sh-radius-sm); background: var(--surface); }
+.sn-injury-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-weight: 800; font-size: .84rem; }
+.sn-injury-head a { color: var(--ink); text-decoration: none; }
+.sn-injury-head small { margin-left: auto; color: var(--muted); font-size: .68rem; }
+.sn-injury-logo { width: 22px; height: 22px; object-fit: contain; }
+.sn-injury-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.sn-injury { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 8px; }
+.sn-injury .sgc-portrait { width: 34px; height: 34px; }
+.sn-injury-text { display: grid; min-width: 0; }
+.sn-injury-name { justify-self: start; min-height: 0; padding: 0; border: 0; background: none; color: var(--ink); font: 800 .8rem var(--sh-body); text-align: left; cursor: pointer; }
+button.sn-injury-name:hover { text-decoration: underline; filter: none; }
+.sn-injury-text small { overflow: hidden; color: var(--muted); font-size: .68rem; text-overflow: ellipsis; white-space: nowrap; }
+.sn-status { padding: 2px 8px; border-radius: 999px; font-size: .64rem; font-weight: 900; white-space: nowrap; }
+.sn-status.is-out { background: color-mix(in srgb, var(--sh-down) 15%, transparent); color: var(--sh-down); }
+.sn-status.is-doubt { background: color-mix(in srgb, #d49b00 20%, transparent); color: #8a6400; }
+.sn-status.is-dtd { background: var(--sh-sunk); color: var(--muted); }
+:root[data-theme="dark"] .sn-status.is-doubt { color: #f3c544; }
+
+/* My Teams page. */
+.sn-page { display: grid; gap: 16px; min-width: 0; }
+.sn-chips a { padding: 4px 12px; border: 1px solid var(--sh-edge); border-radius: 999px; color: var(--ink); font-weight: 800; font-size: .76rem; text-decoration: none; }
+.sn-team { --team-a: #3a4558; --team-alt: #0b0f17; display: grid; gap: 12px; scroll-margin-top: calc(var(--sh-masthead, 0px) + 12px); }
+.sn-team-banner { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; gap: 16px; padding: 18px 22px; border-radius: var(--sh-radius); color: #fff;
+  background: radial-gradient(120% 160% at 0% 0%, color-mix(in srgb, var(--team-a) 92%, #000), transparent 62%), linear-gradient(115deg, color-mix(in srgb, var(--team-a) 70%, #0b0f17), color-mix(in srgb, var(--team-alt) 45%, #0b0f17)); }
+.sn-team-banner::after { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .07; background-image: repeating-linear-gradient(135deg, #fff 0 1px, transparent 1px 9px); }
+.sn-team-logo { width: 72px; height: 72px; object-fit: contain; filter: drop-shadow(0 6px 14px rgb(0 0 0 / 40%)); }
+.sn-team-title { display: grid; gap: 4px; justify-items: start; }
+.sn-team-title > a, .sn-team-title > strong { color: #fff; font: 800 clamp(1.2rem, 2.4vw, 1.7rem) var(--sh-heading); text-decoration: none; }
+.sn-team-standing { margin: 0; color: rgb(255 255 255 / 82%); font-size: .82rem; font-weight: 700; }
+.sn-team-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.sn-team-card { display: grid; gap: 8px; align-content: start; min-width: 0; padding: 14px 16px; border: 1px solid var(--sh-edge); border-radius: var(--sh-radius); background: linear-gradient(180deg, var(--sh-raise), var(--surface) 70%); }
+.sn-team-card.is-wide { grid-column: 1 / -1; }
+.sn-team-card-body { display: grid; gap: 8px; min-width: 0; }
+.sn-game { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px; font-size: .8rem; font-weight: 700; }
+.sn-game small { color: var(--muted); font-weight: 700; font-variant-numeric: tabular-nums; }
+.sn-game > b { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 4px; color: #fff; font-size: .64rem; }
+.sn-game.is-win > b { background: var(--sh-up); } .sn-game.is-loss > b { background: var(--sh-down); } .sn-game.is-draw > b { background: var(--muted); }
+.sn-leader { display: grid; grid-template-columns: 34px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 8px; align-items: center; }
+.sn-leader .sgc-portrait { grid-row: span 2; width: 34px; height: 34px; }
+.sn-leader span { font-weight: 800; font-size: .8rem; }
+.sn-leader small { color: var(--muted); font-size: .7rem; font-weight: 700; }
+.sn-team-news { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.sn-team-news .sn-story.is-line { grid-column: span 1; }
+
 /* Sparklines from bet-charts.js (betting.css isn't loaded on Sports). */
 :root:is([data-channel="sports"], [data-channel="motorsports"]) .bt-spark { --tone: var(--signal); display: block; flex: none; width: 140px; height: 30px; overflow: visible; }
 :root:is([data-channel="sports"], [data-channel="motorsports"]) .bt-spark.is-up { --tone: var(--sh-up); }
@@ -598,6 +694,7 @@ button.sgc-card-name:hover { text-decoration: underline; filter: none; }
   .sports-hub.sports-home > .sh-news-cell { grid-column: span 12; }
   .sports-hub.sports-home > .sh-table-cell { grid-column: span 6; grid-row: auto; }
   .sports-hub.sports-home > .sh-stack:not(.sh-table-cell) { grid-column: span 6; }
+  .sn-team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
   .sports-hub.sports-home { gap: 12px; }
@@ -621,6 +718,11 @@ button.sgc-card-name:hover { text-decoration: underline; filter: none; }
   .sgc-facts.is-row dt, .sgc-facts.is-row dd { grid-row: auto; }
   .plays-key-toggle { margin-left: 0; }
   .st-table .st-opt { display: none; }
+  .sn-grid, .sn-team-news { grid-template-columns: minmax(0, 1fr); }
+  .sn-cards { grid-template-columns: minmax(0, 1fr); }
+  .sn-team-grid { grid-template-columns: minmax(0, 1fr); }
+  .sn-team-banner { padding: 14px 16px; }
+  .sn-team-logo { width: 52px; height: 52px; }
   .st-table .st-team-col { min-width: 140px; }
   .st-zone-label { display: none; }
   .st-detail-body { grid-template-columns: minmax(0, 1fr); padding: 12px; width: calc(100vw - 34px); }
