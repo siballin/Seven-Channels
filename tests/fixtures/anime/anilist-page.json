@@ -1,0 +1,3346 @@
+{
+ "data": {
+  "Page": {
+   "pageInfo": {
+    "total": 5000,
+    "hasNextPage": true
+   },
+   "media": [
+    {
+     "id": 16498,
+     "idMal": 16498,
+     "type": "ANIME",
+     "format": "TV",
+     "status": "FINISHED",
+     "season": "SPRING",
+     "seasonYear": 2013,
+     "episodes": 25,
+     "duration": 24,
+     "chapters": null,
+     "volumes": null,
+     "countryOfOrigin": "JP",
+     "source": "MANGA",
+     "isAdult": false,
+     "title": {
+      "romaji": "Shingeki no Kyojin",
+      "english": "Attack on Titan",
+      "native": "進撃の巨人"
+     },
+     "synonyms": [
+      "SnK",
+      "AoT",
+      "Ataque a los Titanes",
+      "Ataque dos Titãs",
+      "L'Attacco dei Giganti",
+      "מתקפת הטיטאנים",
+      "进击的巨人",
+      "L’Attaque des Titans",
+      "الهجوم على العمالقة",
+      "ผ่าพิภพไททัน",
+      "حمله به تایتان",
+      "Ataque de Titãs",
+      "Atak Tytanów",
+      "Атака титанов",
+      "Đại Chiến Titan"
+     ],
+     "description": "Several hundred years ago, humans were nearly exterminated by titans. Titans are typically several stories tall, seem to have no intelligence, devour human beings and, worst of all, seem to do it for the pleasure rather than as a food source. A small percentage of humanity survived by walling themselves in a city protected by extremely high walls, even taller than the biggest of titans.<br><br>\r\nFlash forward to the present and the city has not seen a titan in over 100 years. Teenage boy Eren and his foster sister Mikasa witness something horrific as the city walls are destroyed by a colossal titan that appears out of thin air. As the smaller titans flood the city, the two kids watch in horror as their mother is eaten alive. Eren vows that he will murder every single titan and take revenge for all of mankind.<br><br>\r\n(Source: MangaHelpers)",
+     "startDate": {
+      "year": 2013,
+      "month": 4,
+      "day": 7
+     },
+     "endDate": {
+      "year": 2013,
+      "month": 9,
+      "day": 28
+     },
+     "coverImage": {
+      "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx16498-buvcRTBx4NSm.jpg",
+      "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx16498-buvcRTBx4NSm.jpg",
+      "color": "#f1a143"
+     },
+     "bannerImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/16498-8jpFCOcDmneX.jpg",
+     "genres": [
+      "Action",
+      "Drama",
+      "Fantasy",
+      "Mystery"
+     ],
+     "tags": [
+      {
+       "name": "Kaiju",
+       "rank": 93,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Fantasy"
+      },
+      {
+       "name": "Revenge",
+       "rank": 93,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Drama"
+      },
+      {
+       "name": "Tragedy",
+       "rank": 89,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": true,
+       "category": "Theme-Drama"
+      },
+      {
+       "name": "Military",
+       "rank": 88,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Other-Organisations"
+      },
+      {
+       "name": "Henshin",
+       "rank": 88,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Fantasy"
+      },
+      {
+       "name": "Male Protagonist",
+       "rank": 86,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Main Cast"
+      },
+      {
+       "name": "Primarily Teen Cast",
+       "rank": 85,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Main Cast"
+      },
+      {
+       "name": "Post-Apocalyptic",
+       "rank": 84,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Setting-Universe"
+      },
+      {
+       "name": "Super Power",
+       "rank": 81,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Fantasy"
+      },
+      {
+       "name": "Survival",
+       "rank": 80,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Other"
+      },
+      {
+       "name": "Gore",
+       "rank": 77,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Other"
+      },
+      {
+       "name": "Memory Manipulation",
+       "rank": 77,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Other"
+      },
+      {
+       "name": "Dystopian",
+       "rank": 77,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Setting-Time"
+      },
+      {
+       "name": "Steampunk",
+       "rank": 77,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Fantasy"
+      },
+      {
+       "name": "Ensemble Cast",
+       "rank": 74,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Main Cast"
+      },
+      {
+       "name": "Swordplay",
+       "rank": 74,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Action"
+      },
+      {
+       "name": "Cannibalism",
+       "rank": 69,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Other"
+      },
+      {
+       "name": "Espionage",
+       "rank": 68,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Action"
+      },
+      {
+       "name": "Orphan",
+       "rank": 67,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Traits"
+      },
+      {
+       "name": "Shounen",
+       "rank": 63,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Demographic"
+      },
+      {
+       "name": "Kuudere",
+       "rank": 62,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Traits"
+      },
+      {
+       "name": "Time Skip",
+       "rank": 60,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": true,
+       "category": "Setting-Time"
+      },
+      {
+       "name": "Amnesia",
+       "rank": 60,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Traits"
+      },
+      {
+       "name": "Coming of Age",
+       "rank": 60,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Drama"
+      },
+      {
+       "name": "Medieval",
+       "rank": 60,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Setting-Time"
+      },
+      {
+       "name": "Suicide",
+       "rank": 55,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Drama"
+      },
+      {
+       "name": "Rural",
+       "rank": 50,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Setting-Scene"
+      },
+      {
+       "name": "Primarily Male Cast",
+       "rank": 33,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Main Cast"
+      },
+      {
+       "name": "Adoption",
+       "rank": 31,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Other"
+      }
+     ],
+     "averageScore": 85,
+     "meanScore": 85,
+     "popularity": 1086086,
+     "favourites": 81349,
+     "trending": 17,
+     "hashtag": null,
+     "siteUrl": "https://anilist.co/anime/16498",
+     "trailer": {
+      "id": "LHtdKWJdif4\t",
+      "site": "youtube"
+     },
+     "rankings": [
+      {
+       "rank": 70,
+       "type": "RATED",
+       "allTime": true,
+       "season": null,
+       "year": null,
+       "context": "highest rated all time"
+      },
+      {
+       "rank": 1,
+       "type": "POPULAR",
+       "allTime": true,
+       "season": null,
+       "year": null,
+       "context": "most popular all time"
+      },
+      {
+       "rank": 2,
+       "type": "RATED",
+       "allTime": false,
+       "season": null,
+       "year": 2013,
+       "context": "highest rated"
+      },
+      {
+       "rank": 1,
+       "type": "POPULAR",
+       "allTime": false,
+       "season": null,
+       "year": 2013,
+       "context": "most popular"
+      },
+      {
+       "rank": 1,
+       "type": "RATED",
+       "allTime": false,
+       "season": "SPRING",
+       "year": 2013,
+       "context": "highest rated"
+      },
+      {
+       "rank": 1,
+       "type": "POPULAR",
+       "allTime": false,
+       "season": "SPRING",
+       "year": 2013,
+       "context": "most popular"
+      }
+     ],
+     "studios": {
+      "edges": [
+       {
+        "isMain": true,
+        "node": {
+         "id": 858,
+         "name": "WIT STUDIO",
+         "isAnimationStudio": true
+        }
+       },
+       {
+        "isMain": false,
+        "node": {
+         "id": 144,
+         "name": "Pony Canyon",
+         "isAnimationStudio": false
+        }
+       },
+       {
+        "isMain": false,
+        "node": {
+         "id": 159,
+         "name": "Kodansha",
+         "isAnimationStudio": false
+        }
+       },
+       {
+        "isMain": false,
+        "node": {
+         "id": 10,
+         "name": "Production I.G",
+         "isAnimationStudio": true
+        }
+       },
+       {
+        "isMain": false,
+        "node": {
+         "id": 53,
+         "name": "Dentsu",
+         "isAnimationStudio": false
+        }
+       },
+       {
+        "isMain": false,
+        "node": {
+         "id": 749,
+         "name": "Pony Canyon Enterprise",
+         "isAnimationStudio": false
+        }
+       },
+       {
+        "isMain": false,
+        "node": {
+         "id": 143,
+         "name": "Mainichi Broadcasting System",
+         "isAnimationStudio": false
+        }
+       }
+      ]
+     },
+     "nextAiringEpisode": null,
+     "externalLinks": [
+      {
+       "site": "Crunchyroll",
+       "url": "http://www.crunchyroll.com/attack-on-titan",
+       "type": "STREAMING",
+       "language": null
+      },
+      {
+       "site": "Official Site",
+       "url": "http://shingeki.tv/",
+       "type": "INFO",
+       "language": "Japanese"
+      },
+      {
+       "site": "Hulu",
+       "url": "http://www.hulu.com/attack-on-titan",
+       "type": "STREAMING",
+       "language": null
+      },
+      {
+       "site": "Adult Swim",
+       "url": "https://www.adultswim.com/videos/attack-on-titan",
+       "type": "STREAMING",
+       "language": null
+      },
+      {
+       "site": "iQ",
+       "url": "https://www.iq.com/album/xq12ps94l5",
+       "type": "STREAMING",
+       "language": null
+      },
+      {
+       "site": "Twitter",
+       "url": "https://twitter.com/anime_shingeki",
+       "type": "SOCIAL",
+       "language": "Japanese"
+      },
+      {
+       "site": "YouTube",
+       "url": "https://youtube.com/@attackontitan_officialchannel",
+       "type": "STREAMING",
+       "language": null
+      },
+      {
+       "site": "Facebook",
+       "url": "https://www.facebook.com/AttackOnTitan",
+       "type": "SOCIAL",
+       "language": "English"
+      },
+      {
+       "site": "TikTok",
+       "url": "https://www.tiktok.com/@shingeki_anime_official",
+       "type": "SOCIAL",
+       "language": "Japanese"
+      },
+      {
+       "site": "Instagram",
+       "url": "https://www.instagram.com/anime_shingeki_official?stkn=MWxxeWQ4M2Z4emlocA==",
+       "type": "SOCIAL",
+       "language": "Japanese"
+      },
+      {
+       "site": "YouTube",
+       "url": "https://www.youtube.com/playlist?list=PLMvWCsColKaM",
+       "type": "STREAMING",
+       "language": null
+      }
+     ],
+     "streamingEpisodes": [
+      {
+       "title": "Episode 1 - To You, 2,000 Years in the Future -The Fall of Zhiganshina (1)",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire1-tmb/b199406edeebc19a7f4e4412d6e1dfcc1365964779_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/GG1U2M0V9/to-you-2000-years-in-the-future-the-fall-of-zhiganshina-1",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 2 - That Day - The Fall of Zhiganshina (2)",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire3-tmb/b9fbee83c6c9a6353383a36b81d861211365965650_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/G0DUN34X7/that-day-the-fall-of-zhiganshina-2",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 3 - A Dim Light in the Darkness of Despair - Humanity Rises Again (1)",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire3-tmb/c7b6627f8880562f34268096f9c55c051366564160_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/G7PU450DJ/a-dim-light-in-the-darkness-of-despair-humanity-rises-again-1",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 4 - Night of the Graduation Ceremony - Humanity Rises Again (2)",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire2-tmb/941f10ee007bd7a2704d00dfb460c8fa1367145015_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/GX9UQD94W/night-of-the-graduation-ceremony-humanity-rises-again-2",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 5 - First Battle - Battle of Trost (1)",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire2-tmb/cc56e86eb68f3afde55d62e008fddb441367805554_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/G14U4324Q/first-battle-battle-of-trost-1",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 6 - The World the Girl Saw - Battle for Trost (2)",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire4-tmb/0b9d827f813bd0f5b934721b7cce37d31368457914_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/GJWU2M827/the-world-the-girl-saw-battle-for-trost-2",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 7 - The Small Blade - The Battle for Trost (3)",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire3-tmb/adea712fbf73a3096ace5c4bcfb94ab71368954327_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/GMKUXZWXE/the-small-blade-the-battle-for-trost-3",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 8 - Hearing the Heartbeat - The Battle for Trost (4)",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire2-tmb/35c4c2b8bb74d8ee888aeff5a90e911c1369526858_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/G31UXPQXJ/hearing-the-heartbeat-the-battle-for-trost-4",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 9 - Where the Left Arm Went  - The Battle for Trost (5)",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire1-tmb/dbe188f8378a1fbeb6bd75dca5f4833d1370123553_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/GPWUKQEK3/where-the-left-arm-went-the-battle-for-trost-5",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 10 - Response - The Battle for Trost (6)",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire3-tmb/d817405dd8bb881c6cbea6bfaff591c21370729401_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/G8WUNDEND/response-the-battle-for-trost-6",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 11 - Icon - The Battle for Trost (7)",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire2-tmb/d178c066f3340c55c1f77f777f9082fd1371318103_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/GQJUGD7G7/icon-the-battle-for-trost-7",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 12 - Wound - The Battle for Trost (8)",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire4-tmb/6401b828d7db85669e185d115fa102a41371935223_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/G50UZ2WZ7/wound-the-battle-for-trost-8",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 13 - Primal Desires - The Battle for Trost (9)",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire1-tmb/69349336c3ef4817e40d7f4b99bee4e51372540942_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/GG1U2M029/primal-desires-the-battle-for-trost-9",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 14 - Still Can't See - Night Before the Counteroffensive (1)",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire1-tmb/94536ae32c4df9f96d8d8194c674c45d1373752009_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/GEVUZPKZE/still-cant-see-night-before-the-counteroffensive-1",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 15 - Special Ops Squad - Night Before the Counteroffensive (2)",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire1-tmb/745d6f6f240ffc99cc08f4f4d52f6e0b1374356790_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/G9DUEX7E5/special-ops-squad-night-before-the-counteroffensive-2",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 16 - What Should Be Done - Night Before the Counteroffensive (3)",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire4-tmb/91e17edd483923b330428ac5de39796d1374964414_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/G4VUQ3ZQ5/what-should-be-done-night-before-the-counteroffensive-3",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 17 - Female Titan - 57th Expedition Beyond the Walls (1)",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire1-tmb/af666f0f1d7dac4aea8fd7b548419e001375570078_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/GN7UDZGNJ/female-titan-57th-expedition-beyond-the-walls-1",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 18 - Forest of Giant Trees - 57th Expedition Beyond the Walls (2)",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire2-tmb/96361bbd829a6ba6aa8d7e803b18ef3e1376169742_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/GMKUXZWEE/forest-of-giant-trees-57th-expedition-beyond-the-walls-2",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 19 - Bite - 57th Expedition Beyond the Walls (3)",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire4-tmb/fbb4f7f661b9fe2e169bde507c96df441376778966_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/G31UXPQVJ/bite-57th-expedition-beyond-the-walls-3",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 20 - Erwin Smith - 57th Expedition Beyond the Walls (4)",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire2-tmb/d6f7322acdd63ccc27387feea0fd8a661377384263_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/G2XU02JNZ/erwin-smith-57th-expedition-beyond-the-walls-4",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 21 - Crushing Blow - 57th Expedition Beyond the Walls (5)",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire4-tmb/554197194719955e2f746fc300540f321377988494_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/GZ7UV7JDP/crushing-blow-57th-expedition-beyond-the-walls-5",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 22 - The Defeated - 57th Expedition Beyond the Walls (6)",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire2-tmb/350c8f1fddd535e04cfb4b29b4e3ab751378592642_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/GQJUGD7M7/the-defeated-57th-expedition-beyond-the-walls-6",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 23 - Smile - Raid on Stohess District (1)",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire3-tmb/5c2122871212f063628d60a0280568bf1379190681_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/GWDU89G7W/smile-raid-on-stohess-district-1",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 24 - Mercy - Raid on Stohess District (2)",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire3-tmb/83697a20a24c8d623cba002043e8e5241379794821_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/G0DUN34M7/mercy-raid-on-stohess-district-2",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 25 - The Wall - Raid on Stohess District (3)",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire3-tmb/09379010a52b6c46c3e8fd0939974a071380395420_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/G7PU4503J/the-wall-raid-on-stohess-district-3",
+       "site": "Crunchyroll"
+      }
+     ],
+     "relations": {
+      "edges": [
+       {
+        "relationType": "ADAPTATION",
+        "node": {
+         "id": 53390,
+         "type": "MANGA",
+         "format": "MANGA",
+         "title": {
+          "romaji": "Shingeki no Kyojin",
+          "english": "Attack on Titan"
+         },
+         "startDate": {
+          "year": 2009,
+          "month": 9,
+          "day": 9
+         }
+        }
+       },
+       {
+        "relationType": "ALTERNATIVE",
+        "node": {
+         "id": 20691,
+         "type": "ANIME",
+         "format": "MOVIE",
+         "title": {
+          "romaji": "Shingeki no Kyojin Zenpen: Guren no Yumiya",
+          "english": "Attack on Titan Part I: Crimson Bow and Arrow"
+         },
+         "startDate": {
+          "year": 2014,
+          "month": 11,
+          "day": 22
+         }
+        }
+       },
+       {
+        "relationType": "ALTERNATIVE",
+        "node": {
+         "id": 20692,
+         "type": "ANIME",
+         "format": "MOVIE",
+         "title": {
+          "romaji": "Shingeki no Kyojin Kouhen: Jiyuu no Tsubasa",
+          "english": "Attack on Titan Part II: Wings of Freedom"
+         },
+         "startDate": {
+          "year": 2015,
+          "month": 6,
+          "day": 27
+         }
+        }
+       },
+       {
+        "relationType": "SEQUEL",
+        "node": {
+         "id": 20958,
+         "type": "ANIME",
+         "format": "TV",
+         "title": {
+          "romaji": "Shingeki no Kyojin Season 2",
+          "english": "Attack on Titan Season 2"
+         },
+         "startDate": {
+          "year": 2017,
+          "month": 4,
+          "day": 1
+         }
+        }
+       },
+       {
+        "relationType": "SPIN_OFF",
+        "node": {
+         "id": 21281,
+         "type": "ANIME",
+         "format": "TV",
+         "title": {
+          "romaji": "Shingeki! Kyojin Chuugakkou",
+          "english": "Attack on Titan: Junior High"
+         },
+         "startDate": {
+          "year": 2015,
+          "month": 10,
+          "day": 4
+         }
+        }
+       },
+       {
+        "relationType": "SIDE_STORY",
+        "node": {
+         "id": 18397,
+         "type": "ANIME",
+         "format": "OVA",
+         "title": {
+          "romaji": "Shingeki no Kyojin OVA",
+          "english": "Attack on Titan OVA"
+         },
+         "startDate": {
+          "year": 2013,
+          "month": 12,
+          "day": 9
+         }
+        }
+       },
+       {
+        "relationType": "SUMMARY",
+        "node": {
+         "id": 119113,
+         "type": "ANIME",
+         "format": "MOVIE",
+         "title": {
+          "romaji": "Shingeki no Kyojin: Chronicle",
+          "english": "Attack on Titan ~Chronicle~"
+         },
+         "startDate": {
+          "year": 2020,
+          "month": 7,
+          "day": 17
+         }
+        }
+       },
+       {
+        "relationType": "PREQUEL",
+        "node": {
+         "id": 20811,
+         "type": "ANIME",
+         "format": "OVA",
+         "title": {
+          "romaji": "Shingeki no Kyojin Gaiden: Kuinaki Sentaku",
+          "english": "Attack on Titan: No Regrets"
+         },
+         "startDate": {
+          "year": 2014,
+          "month": 12,
+          "day": 9
+         }
+        }
+       },
+       {
+        "relationType": "SIDE_STORY",
+        "node": {
+         "id": 99634,
+         "type": "ANIME",
+         "format": "OVA",
+         "title": {
+          "romaji": "Shingeki no Kyojin: LOST GIRLS",
+          "english": "Attack on Titan: Lost Girls"
+         },
+         "startDate": {
+          "year": 2017,
+          "month": 12,
+          "day": 8
+         }
+        }
+       },
+       {
+        "relationType": "OTHER",
+        "node": {
+         "id": 19391,
+         "type": "ANIME",
+         "format": "SPECIAL",
+         "title": {
+          "romaji": "Shingeki no Kyojin: Chimi Kyara Gekijou - Tondeke! Kunren Heidan",
+          "english": "Attack on Titan Picture Drama"
+         },
+         "startDate": {
+          "year": 2013,
+          "month": 7,
+          "day": 17
+         }
+        }
+       },
+       {
+        "relationType": "CHARACTER",
+        "node": {
+         "id": 143391,
+         "type": "ANIME",
+         "format": "ONA",
+         "title": {
+          "romaji": "Chiyuki no Fashion Check",
+          "english": null
+         },
+         "startDate": {
+          "year": 2020,
+          "month": 3,
+          "day": 8
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": 101922,
+     "idMal": 38000,
+     "type": "ANIME",
+     "format": "TV",
+     "status": "FINISHED",
+     "season": "SPRING",
+     "seasonYear": 2019,
+     "episodes": 26,
+     "duration": 24,
+     "chapters": null,
+     "volumes": null,
+     "countryOfOrigin": "JP",
+     "source": "MANGA",
+     "isAdult": false,
+     "title": {
+      "romaji": "Kimetsu no Yaiba",
+      "english": "Demon Slayer: Kimetsu no Yaiba",
+      "native": "鬼滅の刃"
+     },
+     "synonyms": [
+      "KnY",
+      "Kimetsu no Yaiba: Kyoudai no Kizuna",
+      "Demon Slayer: Kimetsu no Yaiba: Bonds of Siblings",
+      "鬼滅の刃-兄妹の絆-",
+      "鬼灭之刃",
+      "הלהב קוטל השדים",
+      "قاتل الشياطين",
+      "ดาบพิฆาตอสูร",
+      "Miecz zabójcy demonów – Kimetsu no Yaiba",
+      " Guardians de la nit: Kimetsu no Yaiba",
+      "İblis Keser",
+      "ΚΥΝΗΓΟΣ ΔΑΙΜΟΝΩΝ: KIMETSU NO YAIBA",
+      "Zabiják démonů",
+      "شیطان کش",
+      "귀멸의 칼날",
+      "Истребитель демонов",
+      "Клинок, рассекающий демонов"
+     ],
+     "description": "It is the Taisho Period in Japan. Tanjiro, a kindhearted boy who sells charcoal for a living, finds his family slaughtered by a demon. To make matters worse, his younger sister Nezuko, the sole survivor, has been transformed into a demon herself. Though devastated by this grim reality, Tanjiro resolves to become a “demon slayer” so that he can turn his sister back into a human, and kill the demon that massacred his family.<br>\n<br>\n(Source: Crunchyroll)",
+     "startDate": {
+      "year": 2019,
+      "month": 4,
+      "day": 6
+     },
+     "endDate": {
+      "year": 2019,
+      "month": 9,
+      "day": 28
+     },
+     "coverImage": {
+      "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101922-WBsBl0ClmgYL.jpg",
+      "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx101922-WBsBl0ClmgYL.jpg",
+      "color": "#f1c9ae"
+     },
+     "bannerImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/101922-33MtJGsUSxga.jpg",
+     "genres": [
+      "Action",
+      "Adventure",
+      "Drama",
+      "Fantasy",
+      "Supernatural"
+     ],
+     "tags": [
+      {
+       "name": "Demons",
+       "rank": 96,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Traits"
+      },
+      {
+       "name": "Shounen",
+       "rank": 92,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Demographic"
+      },
+      {
+       "name": "Vampire",
+       "rank": 92,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Traits"
+      },
+      {
+       "name": "Swordplay",
+       "rank": 88,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Action"
+      },
+      {
+       "name": "Male Protagonist",
+       "rank": 82,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Main Cast"
+      },
+      {
+       "name": "Tragedy",
+       "rank": 78,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": true,
+       "category": "Theme-Drama"
+      },
+      {
+       "name": "Primarily Teen Cast",
+       "rank": 76,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Main Cast"
+      },
+      {
+       "name": "Travel",
+       "rank": 76,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Other"
+      },
+      {
+       "name": "Monster Girl",
+       "rank": 74,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Traits"
+      },
+      {
+       "name": "Revenge",
+       "rank": 74,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Drama"
+      },
+      {
+       "name": "Orphan",
+       "rank": 70,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Traits"
+      },
+      {
+       "name": "Gore",
+       "rank": 67,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Other"
+      },
+      {
+       "name": "CGI",
+       "rank": 66,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Technical"
+      },
+      {
+       "name": "Mythology",
+       "rank": 65,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Fantasy"
+      },
+      {
+       "name": "Primarily Male Cast",
+       "rank": 64,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Main Cast"
+      },
+      {
+       "name": "Rural",
+       "rank": 60,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Setting-Scene"
+      },
+      {
+       "name": "Historical",
+       "rank": 58,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Setting-Time"
+      },
+      {
+       "name": "Rotoscoping",
+       "rank": 56,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Technical"
+      },
+      {
+       "name": "Super Power",
+       "rank": 56,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Fantasy"
+      },
+      {
+       "name": "Body Horror",
+       "rank": 55,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Other"
+      },
+      {
+       "name": "Curses",
+       "rank": 50,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Fantasy"
+      },
+      {
+       "name": "Chibi",
+       "rank": 49,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Other"
+      },
+      {
+       "name": "Time Skip",
+       "rank": 41,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": true,
+       "category": "Setting-Time"
+      },
+      {
+       "name": "Animals",
+       "rank": 20,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Other"
+      },
+      {
+       "name": "Food",
+       "rank": 15,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Arts"
+      }
+     ],
+     "averageScore": 82,
+     "meanScore": 82,
+     "popularity": 1020966,
+     "favourites": 55257,
+     "trending": 17,
+     "hashtag": "#鬼滅の刃",
+     "siteUrl": "https://anilist.co/anime/101922",
+     "trailer": {
+      "id": "6vMuWuWlW4I",
+      "site": "youtube"
+     },
+     "rankings": [
+      {
+       "rank": 191,
+       "type": "RATED",
+       "allTime": true,
+       "season": null,
+       "year": null,
+       "context": "highest rated all time"
+      },
+      {
+       "rank": 2,
+       "type": "POPULAR",
+       "allTime": true,
+       "season": null,
+       "year": null,
+       "context": "most popular all time"
+      },
+      {
+       "rank": 10,
+       "type": "RATED",
+       "allTime": false,
+       "season": null,
+       "year": 2019,
+       "context": "highest rated"
+      },
+      {
+       "rank": 1,
+       "type": "POPULAR",
+       "allTime": false,
+       "season": null,
+       "year": 2019,
+       "context": "most popular"
+      },
+      {
+       "rank": 3,
+       "type": "RATED",
+       "allTime": false,
+       "season": "SPRING",
+       "year": 2019,
+       "context": "highest rated"
+      },
+      {
+       "rank": 1,
+       "type": "POPULAR",
+       "allTime": false,
+       "season": "SPRING",
+       "year": 2019,
+       "context": "most popular"
+      }
+     ],
+     "studios": {
+      "edges": [
+       {
+        "isMain": true,
+        "node": {
+         "id": 43,
+         "name": "ufotable",
+         "isAnimationStudio": true
+        }
+       },
+       {
+        "isMain": false,
+        "node": {
+         "id": 17,
+         "name": "Aniplex",
+         "isAnimationStudio": false
+        }
+       },
+       {
+        "isMain": false,
+        "node": {
+         "id": 6570,
+         "name": "Shueisha",
+         "isAnimationStudio": false
+        }
+       },
+       {
+        "isMain": false,
+        "node": {
+         "id": 493,
+         "name": "Aniplex of America",
+         "isAnimationStudio": false
+        }
+       },
+       {
+        "isMain": false,
+        "node": {
+         "id": 43,
+         "name": "ufotable",
+         "isAnimationStudio": true
+        }
+       }
+      ]
+     },
+     "nextAiringEpisode": null,
+     "externalLinks": [
+      {
+       "site": "Twitter",
+       "url": "https://twitter.com/kimetsu_off",
+       "type": "SOCIAL",
+       "language": "Japanese"
+      },
+      {
+       "site": "Crunchyroll",
+       "url": "https://www.crunchyroll.com/demon-slayer-kimetsu-no-yaiba",
+       "type": "STREAMING",
+       "language": null
+      },
+      {
+       "site": "Hulu",
+       "url": "https://www.hulu.com/demon-slayer-kimetsu-no-yaiba",
+       "type": "STREAMING",
+       "language": null
+      },
+      {
+       "site": "Twitter",
+       "url": "https://twitter.com/DemonSlayerUSA",
+       "type": "SOCIAL",
+       "language": "English"
+      },
+      {
+       "site": "Netflix",
+       "url": "https://www.netflix.com/title/81091393",
+       "type": "STREAMING",
+       "language": null
+      },
+      {
+       "site": "Official Site",
+       "url": "https://kimetsu.com/anime/risshihen/",
+       "type": "INFO",
+       "language": "Japanese"
+      },
+      {
+       "site": "Twitter",
+       "url": "https://twitter.com/kimetsu_fr",
+       "type": "SOCIAL",
+       "language": "French"
+      },
+      {
+       "site": "Facebook",
+       "url": "https://www.facebook.com/DemonSlayer.anime",
+       "type": "SOCIAL",
+       "language": "English"
+      }
+     ],
+     "streamingEpisodes": [
+      {
+       "title": "Episode 1 - Cruelty",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire1-tmb/db617c3bb6a6097394baf707239ff1091554542829_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/G9DUEDM08/cruelty",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 2 - Trainer Sakonji Urokodaki",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire4-tmb/086240450f344f53dbc50765c0ba80cc1555138178_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/GX9UQKWE0/trainer-sakonji-urokodaki",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 3 - Sabito and Makomo",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire1-tmb/249734bc86fa3b6c96697b4c0fb623671555745937_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/G4VUQMV58/sabito-and-makomo",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 4 - Final Selection",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire2-tmb/4558b0fe17cec9f89c4e49142be8841a1556355701_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/GJWU2J0W0/final-selection",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 5 - My Own Steel",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire3-tmb/ef38749be1f8c847f6cf3c543f731d861556965651_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/GK9U38EVV/my-own-steel",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 6 - Swordsman Accompanying a Demon",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire4-tmb/130e542a4c0e9b2a641f415b307c061c1557582919_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/G50UZE0KN/swordsman-accompanying-a-demon",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 7 - Muzan Kibutsuji",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire1-tmb/e37f49ef0692223e459b05861a988bd71558163856_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/G0DUN92GM/muzan-kibutsuji",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 8 - The Smell of Enchanting Blood",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire1-tmb/fcedf99908b2ac57874878fb01dbeaf31558769599_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/G9DUED0ZK/the-smell-of-enchanting-blood",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 9 - Temari Demon and Arrow Demon",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire2-tmb/d28b6a5b34e7a0655ecd215c27762ec91559369980_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/GX9UQKE1N/temari-demon-and-arrow-demon",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 10 - Together Forever",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire3-tmb/64a13c0d70d63e7c138a618ed2312d861559984760_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/G14U4X7QX/together-forever",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 11 - Tsuzumi Mansion",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire3-tmb/f514e4165a990f016f5459d92c5b0ef81560592929_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/GJWU2JWNX/tsuzumi-mansion",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 12 - The Boar Bares Its Fangs, Zenitsu Sleeps",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire3-tmb/6070dc5bcb56020bbcb0c1981378ac261561190278_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/GK9U38EV5/the-boar-bares-its-fangs-zenitsu-sleeps",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 13 - Something More Important Than Life",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire3-tmb/e42ec5184d3d7d13897586c3744098fe1561800656_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/GPWUK09NG/something-more-important-than-life",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 14 - The House with the Wisteria Family Crest",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire3-tmb/6c70ee54a26bd84c1a1052abba7c819d1562413909_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/G8WUN2J3G/the-house-with-the-wisteria-family-crest",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 15 - Mount Natagumo",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire2-tmb/6ba9f2d38cdc6ff21e6a586dc36b28a81563019836_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/GZ7UVPGQE/mount-natagumo",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 16 - Letting Someone Else Go First",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire3-tmb/c15001b5a9ca894ef00d38bfaa1c54a21563622283_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/G50UZE0NN/letting-someone-else-go-first",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 17 - You Must Master a Single Thing",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire1-tmb/f40566dcc7a6841da2cdc35680dde5021564216522_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/GG1U2DJ52/you-must-master-a-single-thing",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 18 - A Forged Bond",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire3-tmb/d4902643472940221c95439b1e6724121564822696_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/GEVUZ8730/a-forged-bond",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 19 - Hinokami",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire3-tmb/d3813c988231fda747d02614e8caa4b61565438538_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/G7PU4W72N/hinokami",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 20 - Pretend Family",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire3-tmb/7bb29c047f587150e6ef46b7cc24cb141566045641_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/G4VUQM503/pretend-family",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 21 - Against Corps Rules",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire4-tmb/3dfb5c42ad0601cef2cae9c7294fa0791566633737_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/GJWU2JW7X/against-corps-rules",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 22 - Master of the Mansion",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire2-tmb/a68639577c99f83aec8a64b72c74860e1567236590_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/GK9U38E25/master-of-the-mansion",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 23 - Hashira Meeting",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire1-tmb/3e6560351787e6940f7f523c02d937591567839099_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/GVWU0PMXE/hashira-meeting",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 24 - Rehabilitation Training",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire4-tmb/935b6e5afc1f948277e938756820a8c81568458699_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/GPWUK09JG/rehabilitation-training",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 25 - Tsuguko, Kanao Tsuyuri",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire2-tmb/dbf9b3cce83780ea5e49fad38f45aedf1569067593_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/G8WUN2JVG/tsuguko-kanao-tsuyuri",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 26 - New Mission",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire2-tmb/e326d8be303eecf03d3e5812ffcfc7ce1569672152_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/GD9UV2MZM/new-mission",
+       "site": "Crunchyroll"
+      }
+     ],
+     "relations": {
+      "edges": [
+       {
+        "relationType": "ADAPTATION",
+        "node": {
+         "id": 87216,
+         "type": "MANGA",
+         "format": "MANGA",
+         "title": {
+          "romaji": "Kimetsu no Yaiba",
+          "english": "Demon Slayer: Kimetsu no Yaiba"
+         },
+         "startDate": {
+          "year": 2016,
+          "month": 2,
+          "day": 15
+         }
+        }
+       },
+       {
+        "relationType": "SEQUEL",
+        "node": {
+         "id": 112151,
+         "type": "ANIME",
+         "format": "MOVIE",
+         "title": {
+          "romaji": "Kimetsu no Yaiba: Mugen Ressha-hen",
+          "english": "Demon Slayer -Kimetsu no Yaiba- The Movie: Mugen Train"
+         },
+         "startDate": {
+          "year": 2020,
+          "month": 10,
+          "day": 16
+         }
+        }
+       },
+       {
+        "relationType": "CHARACTER",
+        "node": {
+         "id": 129627,
+         "type": "ANIME",
+         "format": "ONA",
+         "title": {
+          "romaji": "Chuukou Ikkan!! Kimetsu Gakuen Monogatari: Valentine-hen",
+          "english": "Junior High and High School!! Kimetsu Academy Story: Valentine Edition"
+         },
+         "startDate": {
+          "year": 2021,
+          "month": 2,
+          "day": 14
+         }
+        }
+       },
+       {
+        "relationType": "SEQUEL",
+        "node": {
+         "id": 129874,
+         "type": "ANIME",
+         "format": "TV",
+         "title": {
+          "romaji": "Kimetsu no Yaiba: Mugen Ressha-hen (TV)",
+          "english": "Demon Slayer: Kimetsu no Yaiba Mugen Train Arc"
+         },
+         "startDate": {
+          "year": 2021,
+          "month": 10,
+          "day": 10
+         }
+        }
+       },
+       {
+        "relationType": "CHARACTER",
+        "node": {
+         "id": 154541,
+         "type": "ANIME",
+         "format": "SPECIAL",
+         "title": {
+          "romaji": "Chuukou Ikkan!! Kimetsu Gakuen Monogatari: Kimetsu no Utage Tokubetsu-hen",
+          "english": "Junior High and High School!! Kimetsu Academy Story: Kimetsu no Utage Special Edition"
+         },
+         "startDate": {
+          "year": 2020,
+          "month": 8,
+          "day": 26
+         }
+        }
+       },
+       {
+        "relationType": "CHARACTER",
+        "node": {
+         "id": 187383,
+         "type": "ANIME",
+         "format": "ONA",
+         "title": {
+          "romaji": "Kimetsu no Yaiba × MLB Tokyo Series presented by Guggenheim",
+          "english": null
+         },
+         "startDate": {
+          "year": 2025,
+          "month": 3,
+          "day": 5
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": 113415,
+     "idMal": 40748,
+     "type": "ANIME",
+     "format": "TV",
+     "status": "FINISHED",
+     "season": "FALL",
+     "seasonYear": 2020,
+     "episodes": 24,
+     "duration": 24,
+     "chapters": null,
+     "volumes": null,
+     "countryOfOrigin": "JP",
+     "source": "MANGA",
+     "isAdult": false,
+     "title": {
+      "romaji": "Jujutsu Kaisen",
+      "english": "JUJUTSU KAISEN",
+      "native": "呪術廻戦"
+     },
+     "synonyms": [
+      "JJK",
+      "Sorcery Fight",
+      "咒术回战",
+      "주술회전",
+      "มหาเวทย์ผนึกมาร",
+      "جوجوتسو كايسن",
+      "Магическая битва",
+      "咒術迴戰",
+      "Chú Thuật Hồi Chiến"
+     ],
+     "description": "A boy fights... for \"the right death.\"<br>\n<br>\nHardship, regret, shame: the negative feelings that humans feel become Curses that lurk in our everyday lives. The Curses run rampant throughout the world, capable of leading people to terrible misfortune and even death. What's more, the Curses can only be exorcised by another Curse.<br>\n<br>\nItadori Yuji is a boy with tremendous physical strength, though he lives a completely ordinary high school life. One day, to save a friend who has been attacked by Curses, he eats the finger of the Double-Faced Specter, taking the Curse into his own soul. From then on, he shares one body with the Double-Faced Specter. Guided by the most powerful of sorcerers, Gojou Satoru, Itadori is admitted to the Tokyo Metropolitan Technical High School of Sorcery, an organization that fights the Curses... and thus begins the heroic tale of a boy who became a Curse to exorcise a Curse, a life from which he could never turn back.\n<br><br>\n(Source: Crunchyroll)<br>\n<br>\n<i>Note: The first episode received an early web premiere on September 19th, 2020. The regular TV broadcast started on October 3rd, 2020.</i>",
+     "startDate": {
+      "year": 2020,
+      "month": 10,
+      "day": 3
+     },
+     "endDate": {
+      "year": 2021,
+      "month": 3,
+      "day": 27
+     },
+     "coverImage": {
+      "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx113415-LHBAeoZDIsnF.jpg",
+      "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx113415-LHBAeoZDIsnF.jpg",
+      "color": "#e45d5d"
+     },
+     "bannerImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/113415-jQBSkxWAAk83.jpg",
+     "genres": [
+      "Action",
+      "Drama",
+      "Supernatural"
+     ],
+     "tags": [
+      {
+       "name": "Urban Fantasy",
+       "rank": 93,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Setting-Universe"
+      },
+      {
+       "name": "Shounen",
+       "rank": 92,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Demographic"
+      },
+      {
+       "name": "Curses",
+       "rank": 90,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Fantasy"
+      },
+      {
+       "name": "Super Power",
+       "rank": 88,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Fantasy"
+      },
+      {
+       "name": "Youkai",
+       "rank": 87,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Fantasy"
+      },
+      {
+       "name": "Male Protagonist",
+       "rank": 85,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Main Cast"
+      },
+      {
+       "name": "Exorcism",
+       "rank": 85,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Fantasy"
+      },
+      {
+       "name": "Primarily Teen Cast",
+       "rank": 84,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Main Cast"
+      },
+      {
+       "name": "Dissociative Identities",
+       "rank": 81,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Traits"
+      },
+      {
+       "name": "Demons",
+       "rank": 80,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Traits"
+      },
+      {
+       "name": "Orphan",
+       "rank": 80,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Traits"
+      },
+      {
+       "name": "Urban",
+       "rank": 79,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Setting-Scene"
+      },
+      {
+       "name": "Body Horror",
+       "rank": 75,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Other"
+      },
+      {
+       "name": "Magic",
+       "rank": 72,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Fantasy"
+      },
+      {
+       "name": "Primarily Male Cast",
+       "rank": 72,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Main Cast"
+      },
+      {
+       "name": "Martial Arts",
+       "rank": 71,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Action"
+      },
+      {
+       "name": "Ensemble Cast",
+       "rank": 68,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Main Cast"
+      },
+      {
+       "name": "Shapeshifting",
+       "rank": 67,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Fantasy"
+      },
+      {
+       "name": "Gore",
+       "rank": 64,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Other"
+      },
+      {
+       "name": "Tragedy",
+       "rank": 63,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": true,
+       "category": "Theme-Drama"
+      },
+      {
+       "name": "School",
+       "rank": 60,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Setting-Scene"
+      },
+      {
+       "name": "Anthropomorphism",
+       "rank": 60,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Traits"
+      },
+      {
+       "name": "Swordplay",
+       "rank": 59,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Action"
+      },
+      {
+       "name": "Boarding School",
+       "rank": 56,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Setting-Scene"
+      },
+      {
+       "name": "Rotoscoping",
+       "rank": 54,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Technical"
+      },
+      {
+       "name": "Twins",
+       "rank": 53,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Traits"
+      },
+      {
+       "name": "Slapstick",
+       "rank": 51,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Comedy"
+      },
+      {
+       "name": "Mythology",
+       "rank": 50,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Fantasy"
+      },
+      {
+       "name": "Surreal Comedy",
+       "rank": 50,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Comedy"
+      },
+      {
+       "name": "Archery",
+       "rank": 50,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Action"
+      },
+      {
+       "name": "Baseball",
+       "rank": 38,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Game-Sport"
+      },
+      {
+       "name": "Animals",
+       "rank": 20,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Other"
+      }
+     ],
+     "averageScore": 84,
+     "meanScore": 84,
+     "popularity": 1004082,
+     "favourites": 65168,
+     "trending": 16,
+     "hashtag": "#呪術廻戦",
+     "siteUrl": "https://anilist.co/anime/113415",
+     "trailer": {
+      "id": "RIyb52EMx8c",
+      "site": "youtube"
+     },
+     "rankings": [
+      {
+       "rank": 112,
+       "type": "RATED",
+       "allTime": true,
+       "season": null,
+       "year": null,
+       "context": "highest rated all time"
+      },
+      {
+       "rank": 3,
+       "type": "POPULAR",
+       "allTime": true,
+       "season": null,
+       "year": null,
+       "context": "most popular all time"
+      },
+      {
+       "rank": 6,
+       "type": "RATED",
+       "allTime": false,
+       "season": null,
+       "year": 2020,
+       "context": "highest rated"
+      },
+      {
+       "rank": 1,
+       "type": "POPULAR",
+       "allTime": false,
+       "season": null,
+       "year": 2020,
+       "context": "most popular"
+      },
+      {
+       "rank": 2,
+       "type": "RATED",
+       "allTime": false,
+       "season": "FALL",
+       "year": 2020,
+       "context": "highest rated"
+      },
+      {
+       "rank": 1,
+       "type": "POPULAR",
+       "allTime": false,
+       "season": "FALL",
+       "year": 2020,
+       "context": "most popular"
+      }
+     ],
+     "studios": {
+      "edges": [
+       {
+        "isMain": false,
+        "node": {
+         "id": 245,
+         "name": "Toho",
+         "isAnimationStudio": false
+        }
+       },
+       {
+        "isMain": true,
+        "node": {
+         "id": 569,
+         "name": "MAPPA",
+         "isAnimationStudio": true
+        }
+       },
+       {
+        "isMain": false,
+        "node": {
+         "id": 6570,
+         "name": "Shueisha",
+         "isAnimationStudio": false
+        }
+       },
+       {
+        "isMain": false,
+        "node": {
+         "id": 6602,
+         "name": "Sumzap",
+         "isAnimationStudio": false
+        }
+       },
+       {
+        "isMain": false,
+        "node": {
+         "id": 143,
+         "name": "Mainichi Broadcasting System",
+         "isAnimationStudio": false
+        }
+       }
+      ]
+     },
+     "nextAiringEpisode": null,
+     "externalLinks": [
+      {
+       "site": "Official Site",
+       "url": "https://jujutsukaisen.jp/",
+       "type": "INFO",
+       "language": "Japanese"
+      },
+      {
+       "site": "Twitter",
+       "url": "https://twitter.com/animejujutsu",
+       "type": "SOCIAL",
+       "language": "Japanese"
+      },
+      {
+       "site": "Crunchyroll",
+       "url": "https://www.crunchyroll.com/jujutsu-kaisen",
+       "type": "STREAMING",
+       "language": null
+      },
+      {
+       "site": "Netflix",
+       "url": "https://www.netflix.com/title/81278456",
+       "type": "STREAMING",
+       "language": null
+      },
+      {
+       "site": "iQ",
+       "url": "https://www.iq.com/album/igc33vhvex",
+       "type": "STREAMING",
+       "language": null
+      },
+      {
+       "site": "Bilibili TV",
+       "url": "https://www.bilibili.tv/media/37738",
+       "type": "STREAMING",
+       "language": null
+      },
+      {
+       "site": "Twitter",
+       "url": "https://twitter.com/Jujutsu_anime",
+       "type": "SOCIAL",
+       "language": "French"
+      },
+      {
+       "site": "YouTube",
+       "url": "https://youtube.com/playlist?list=PLxSscENEp7JisDU6GAJuyNpVwDvCm-f3J",
+       "type": "STREAMING",
+       "language": null
+      },
+      {
+       "site": "Twitter",
+       "url": "https://twitter.com/Jujutsu_Kaisen_",
+       "type": "SOCIAL",
+       "language": "English"
+      },
+      {
+       "site": "Hulu",
+       "url": "https://www.hulu.com/series/jujutsu-kaisen-382ec8bf-3650-4cde-94db-ecd18665f9e0",
+       "type": "STREAMING",
+       "language": null
+      }
+     ],
+     "streamingEpisodes": [
+      {
+       "title": "Episode 1 - Ryomen Sukuna",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire3-tmb/1ef057fb7fd088de798cc4a6571cc4a21605858787_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/G8WUND3JW/ryomen-sukuna",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 2 - For Myself",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire4-tmb/4d53a19f3832834b5eeb58494362672f1606459212_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/GWDU893ZZ/for-myself",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 3 - Girl of Steel",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire3-tmb/16220c7eddb784fbaace05b1e570e3f41607083878_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/GK9U3ZN47/girl-of-steel",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 4 - Curse Womb Must Die",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire4-tmb/dbce9a0bc0e84830bad8048ba7f7f0d11607697009_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/GN7UDZDZ3/curse-womb-must-die",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 5 - Curse Womb Must Die -II-",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire3-tmb/fc26d630619ec4865f1cc481e7452de31608308347_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/GQJUGDG1X/curse-womb-must-die-ii-",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 6 - After Rain",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire3-tmb/df185fffe015701d652f0a22f46d27491608908958_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/GQJUGDM28/after-rain",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 7 - Assault",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire2-tmb/627c45766c8bb8722b251296d8b41e0e1609491366_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/G14U4350D/assault",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 8 - Boredom",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire1-tmb/567fd3dd5850cf764721530b01231d851610114584_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/G9DUEXVE8/boredom",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 9 - Small Fry and Reverse Retribution",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire4-tmb/90fa2e82e1326a94e7779b9978b74d661610710694_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/GEVUZP13J/small-fry-and-reverse-retribution",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 10 - Idle Transfiguration",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire4-tmb/3f993b2f34efbcfe01a6d70edd94040d1611324307_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/G0DUN33DZ/idle-transfiguration",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 11 - Narrow-minded",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire4-tmb/a3415f0086b16c500c36ead2f8a6115a1611915565_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/GQJUGD77K/narrow-minded",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 12 - To You, Someday",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire4-tmb/f01e526b6246b4e39f20d3e66026291f1612528699_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/GJWU2MZ0G/to-you-someday",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 13 - Tomorrow",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire3-tmb/671e98e1b0d7adba8cd9e987bf1e4a521613119160_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/GQJUGD213/tomorrow",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 14 - Kyoto Sister School Exchange Event - Group Battle 0 -",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire4-tmb/001c1724d7377ddae5199108115301b81614961337_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/GN7UDZ19Q/kyoto-sister-school-exchange-event-group-battle-0-",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 15 - Kyoto Sister School Exchange Event - Group Battle 1 -",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire4-tmb/c256fde870bbfe5e06d262f9619e43c11615562827_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/GEVUZP7K5/kyoto-sister-school-exchange-event-group-battle-1-",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 16 - Kyoto Sister School Exchange Event - Group Battle 2 -",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire3-tmb/634b1b5aef81deacc96de1196136e3821616157733_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/GX9UQK1KJ/kyoto-sister-school-exchange-event-group-battle-2-",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 17 - Kyoto Sister School Exchange Event - Group Battle 3 -",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire3-tmb/20a611db4acbb82c4fee8e878393c6311616764686_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/GJWU2J738/kyoto-sister-school-exchange-event-group-battle-3-",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 18 - Sage",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire3-tmb/df6bc2078ddbe883c607cc0149c629411617363908_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/G8WUN2NPV/sage",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 19 - Black Flash",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire4-tmb/a8de712a35a64f0f30abcd8b356fcb511617991745_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/G7PU4W4Q8/black-flash",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 20 - Nonstandard",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire2-tmb/12f0e02621beef5c8a18e5c71c9cfe401618568707_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/GMKUX5E0V/nonstandard",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 21 - Jujutsu Koshien",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire1-tmb/2e5818ee67ec1dc39029d2ccae6af4f31619176411_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/GK9U38GQK/jujutsu-koshien",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 22 - The Origin of Blind Obedience",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire4-tmb/2bfb51c0b436a22010a1370b27b9a0f31619781911_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/G9DUED4XZ/the-origin-of-blind-obedience",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 23 - The Origin of Blind Obedience - 2 -",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire4-tmb/b2c6d9719205194dca682dd510d2969e1620403205_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/G4VUQM4K1/the-origin-of-blind-obedience-2-",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 24 - Accomplices",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire2-tmb/457da1fe491e41b44eafad8a284dc9211620982098_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/G31UX7JPM/accomplices",
+       "site": "Crunchyroll"
+      }
+     ],
+     "relations": {
+      "edges": [
+       {
+        "relationType": "ADAPTATION",
+        "node": {
+         "id": 101517,
+         "type": "MANGA",
+         "format": "MANGA",
+         "title": {
+          "romaji": "Jujutsu Kaisen",
+          "english": "Jujutsu Kaisen"
+         },
+         "startDate": {
+          "year": 2018,
+          "month": 3,
+          "day": 5
+         }
+        }
+       },
+       {
+        "relationType": "PREQUEL",
+        "node": {
+         "id": 131573,
+         "type": "ANIME",
+         "format": "MOVIE",
+         "title": {
+          "romaji": "Jujutsu Kaisen 0",
+          "english": "JUJUTSU KAISEN 0"
+         },
+         "startDate": {
+          "year": 2021,
+          "month": 12,
+          "day": 24
+         }
+        }
+       },
+       {
+        "relationType": "SEQUEL",
+        "node": {
+         "id": 145064,
+         "type": "ANIME",
+         "format": "TV",
+         "title": {
+          "romaji": "Jujutsu Kaisen 2nd Season",
+          "english": "JUJUTSU KAISEN Season 2"
+         },
+         "startDate": {
+          "year": 2023,
+          "month": 7,
+          "day": 6
+         }
+        }
+       },
+       {
+        "relationType": "OTHER",
+        "node": {
+         "id": 147463,
+         "type": "ANIME",
+         "format": "ONA",
+         "title": {
+          "romaji": "Jujutsu Kaisen PV",
+          "english": null
+         },
+         "startDate": {
+          "year": 2018,
+          "month": 12,
+          "day": 3
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": 1535,
+     "idMal": 1535,
+     "type": "ANIME",
+     "format": "TV",
+     "status": "FINISHED",
+     "season": "FALL",
+     "seasonYear": 2006,
+     "episodes": 37,
+     "duration": 23,
+     "chapters": null,
+     "volumes": null,
+     "countryOfOrigin": "JP",
+     "source": "MANGA",
+     "isAdult": false,
+     "title": {
+      "romaji": "DEATH NOTE",
+      "english": "Death Note",
+      "native": "DEATH NOTE"
+     },
+     "synonyms": [
+      "デスノート",
+      "死亡笔记",
+      "מחברת המוות",
+      "Notatnik śmierci",
+      "Carnet de la Mort",
+      "สมุดโน้ตกระชากวิญญาณ",
+      "مذكرة الموت",
+      "Тетрадь смерти"
+     ],
+     "description": "Light Yagami is a genius high school student who is about to learn about life through a book of death. When a bored shinigami, a God of Death, named Ryuk drops a black notepad called a <i>Death Note</i>, Light receives power over life and death with the stroke of a pen. Determined to use this dark gift for the best, Light sets out to rid the world of evil… namely, the people he believes to be evil. Should anyone hold such power?<br>\n<br>\nThe consequences of Light’s actions will set the world ablaze.<br>\n<br>\n(Source: VIZ Media)",
+     "startDate": {
+      "year": 2006,
+      "month": 10,
+      "day": 4
+     },
+     "endDate": {
+      "year": 2007,
+      "month": 6,
+      "day": 27
+     },
+     "coverImage": {
+      "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx1535-kUgkcrfOrkUM.jpg",
+      "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx1535-kUgkcrfOrkUM.jpg",
+      "color": null
+     },
+     "bannerImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/1535.jpg",
+     "genres": [
+      "Mystery",
+      "Psychological",
+      "Supernatural",
+      "Thriller"
+     ],
+     "tags": [
+      {
+       "name": "Crime",
+       "rank": 96,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Other"
+      },
+      {
+       "name": "Detective",
+       "rank": 95,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Traits"
+      },
+      {
+       "name": "Anti-Hero",
+       "rank": 94,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Main Cast"
+      },
+      {
+       "name": "Fugitive",
+       "rank": 91,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Action"
+      },
+      {
+       "name": "Male Protagonist",
+       "rank": 90,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Main Cast"
+      },
+      {
+       "name": "Noir",
+       "rank": 90,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Other"
+      },
+      {
+       "name": "Police",
+       "rank": 87,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Other-Organisations"
+      },
+      {
+       "name": "Philosophy",
+       "rank": 84,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Other"
+      },
+      {
+       "name": "Primarily Adult Cast",
+       "rank": 81,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Main Cast"
+      },
+      {
+       "name": "Memory Manipulation",
+       "rank": 80,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Other"
+      },
+      {
+       "name": "Gods",
+       "rank": 77,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Traits"
+      },
+      {
+       "name": "Urban Fantasy",
+       "rank": 76,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Setting-Universe"
+      },
+      {
+       "name": "Primarily Male Cast",
+       "rank": 72,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Main Cast"
+      },
+      {
+       "name": "Urban",
+       "rank": 72,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Setting-Scene"
+      },
+      {
+       "name": "Unrequited Love",
+       "rank": 70,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Romance"
+      },
+      {
+       "name": "Conspiracy",
+       "rank": 70,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Drama"
+      },
+      {
+       "name": "Shounen",
+       "rank": 69,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Demographic"
+      },
+      {
+       "name": "Kuudere",
+       "rank": 68,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Traits"
+      },
+      {
+       "name": "Amnesia",
+       "rank": 65,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Traits"
+      },
+      {
+       "name": "Espionage",
+       "rank": 64,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Action"
+      },
+      {
+       "name": "Yandere",
+       "rank": 60,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Traits"
+      },
+      {
+       "name": "Youkai",
+       "rank": 60,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Fantasy"
+      },
+      {
+       "name": "Assassins",
+       "rank": 58,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Other-Organisations"
+      },
+      {
+       "name": "Tragedy",
+       "rank": 55,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": true,
+       "category": "Theme-Drama"
+      },
+      {
+       "name": "Acting",
+       "rank": 53,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Arts"
+      },
+      {
+       "name": "Suicide",
+       "rank": 50,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Drama"
+      },
+      {
+       "name": "Time Skip",
+       "rank": 45,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": true,
+       "category": "Setting-Time"
+      },
+      {
+       "name": "Achronological Order",
+       "rank": 20,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Setting-Time"
+      }
+     ],
+     "averageScore": 84,
+     "meanScore": 84,
+     "popularity": 989671,
+     "favourites": 63627,
+     "trending": 20,
+     "hashtag": null,
+     "siteUrl": "https://anilist.co/anime/1535",
+     "trailer": {
+      "id": "NlJZ-YgAt-c",
+      "site": "youtube"
+     },
+     "rankings": [
+      {
+       "rank": 102,
+       "type": "RATED",
+       "allTime": true,
+       "season": null,
+       "year": null,
+       "context": "highest rated all time"
+      },
+      {
+       "rank": 4,
+       "type": "POPULAR",
+       "allTime": true,
+       "season": null,
+       "year": null,
+       "context": "most popular all time"
+      },
+      {
+       "rank": 4,
+       "type": "RATED",
+       "allTime": false,
+       "season": null,
+       "year": 2006,
+       "context": "highest rated"
+      },
+      {
+       "rank": 1,
+       "type": "POPULAR",
+       "allTime": false,
+       "season": null,
+       "year": 2006,
+       "context": "most popular"
+      },
+      {
+       "rank": 2,
+       "type": "RATED",
+       "allTime": false,
+       "season": "FALL",
+       "year": 2006,
+       "context": "highest rated"
+      },
+      {
+       "rank": 1,
+       "type": "POPULAR",
+       "allTime": false,
+       "season": "FALL",
+       "year": 2006,
+       "context": "most popular"
+      }
+     ],
+     "studios": {
+      "edges": [
+       {
+        "isMain": true,
+        "node": {
+         "id": 11,
+         "name": "MADHOUSE",
+         "isAnimationStudio": true
+        }
+       },
+       {
+        "isMain": false,
+        "node": {
+         "id": 29,
+         "name": "VAP",
+         "isAnimationStudio": false
+        }
+       },
+       {
+        "isMain": false,
+        "node": {
+         "id": 119,
+         "name": "Viz Media",
+         "isAnimationStudio": false
+        }
+       },
+       {
+        "isMain": false,
+        "node": {
+         "id": 6620,
+         "name": "Nippon Television Network",
+         "isAnimationStudio": false
+        }
+       },
+       {
+        "isMain": false,
+        "node": {
+         "id": 196,
+         "name": "Ashi Productions",
+         "isAnimationStudio": true
+        }
+       },
+       {
+        "isMain": false,
+        "node": {
+         "id": 6570,
+         "name": "Shueisha",
+         "isAnimationStudio": false
+        }
+       },
+       {
+        "isMain": false,
+        "node": {
+         "id": 6771,
+         "name": "Selecta Visión",
+         "isAnimationStudio": false
+        }
+       }
+      ]
+     },
+     "nextAiringEpisode": null,
+     "externalLinks": [
+      {
+       "site": "Hulu",
+       "url": "http://www.hulu.com/death-note",
+       "type": "STREAMING",
+       "language": null
+      },
+      {
+       "site": "Official Site",
+       "url": "http://www.ntv.co.jp/deathnote/",
+       "type": "INFO",
+       "language": "Japanese"
+      },
+      {
+       "site": "Netflix",
+       "url": "https://www.netflix.com/title/70204970",
+       "type": "STREAMING",
+       "language": null
+      },
+      {
+       "site": "Tubi TV",
+       "url": "https://tubitv.com/series/1630/death_note",
+       "type": "STREAMING",
+       "language": null
+      },
+      {
+       "site": "Amazon Prime Video",
+       "url": "https://www.amazon.com/Death-Note/dp/B0B6RMGK8Z",
+       "type": "STREAMING",
+       "language": null
+      },
+      {
+       "site": "YouTube",
+       "url": "https://youtube.com/playlist?list=PLDDFkfLheQ9hzlWtnCSla1DicLZkllriY",
+       "type": "STREAMING",
+       "language": null
+      },
+      {
+       "site": "Hoopla",
+       "url": "https://www.hoopladigital.com/television/death-note-subbed-season-1-mamoru-miyano/14733965",
+       "type": "STREAMING",
+       "language": null
+      },
+      {
+       "site": "Hoopla",
+       "url": "https://www.hoopladigital.com/television/death-note-dubbed-season-1-mamoru-miyano/14733986",
+       "type": "STREAMING",
+       "language": null
+      },
+      {
+       "site": "Crunchyroll",
+       "url": "https://www.crunchyroll.com/series/G6QWD3EE6",
+       "type": "STREAMING",
+       "language": null
+      }
+     ],
+     "streamingEpisodes": [
+      {
+       "title": "Episode 1 - Rebirth",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire1-tmb/01cd4172aee96c4add1272b59923f3c71576113307_full.jpg",
+       "url": "http://www.crunchyroll.com/death-note/episode-1-rebirth-791651",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 2 - Confrontation",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire2-tmb/cc1a91dec6f3da04d5a98db6ce9450561576113252_full.jpg",
+       "url": "http://www.crunchyroll.com/death-note/episode-2-confrontation-791652",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 3 - Dealings",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire2-tmb/7f74ab1a7365e7c5f4a25221fd3740da1576113447_full.jpg",
+       "url": "http://www.crunchyroll.com/death-note/episode-3-dealings-791653",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 4 - Pursuit",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire1-tmb/d0a45fd9884a86ca9ecc6254e54ed5af1576113673_full.jpg",
+       "url": "http://www.crunchyroll.com/death-note/episode-4-pursuit-791654",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 5 - Tactics",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire3-tmb/8bd8cb42853da5926af07a92f8c25e931576113789_full.jpg",
+       "url": "http://www.crunchyroll.com/death-note/episode-5-tactics-791655",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 6 - Unraveling",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire1-tmb/c2611605af19aae8f2851d4795df3b0b1576113688_full.jpg",
+       "url": "http://www.crunchyroll.com/death-note/episode-6-unraveling-791656",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 7 - Overcast",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire3-tmb/dcdc9fd72ac688b5aad8c10caf787a561576113850_full.jpg",
+       "url": "http://www.crunchyroll.com/death-note/episode-7-overcast-791658",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 8 - Glare",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire3-tmb/a5f67920269a98c696dde27b99991f641576114152_full.jpg",
+       "url": "http://www.crunchyroll.com/death-note/episode-8-glare-791660",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 9 - Encounter",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire4-tmb/df7c730c724444124e9996a6bb3d6d741576114176_full.jpg",
+       "url": "http://www.crunchyroll.com/death-note/episode-9-encounter-791662",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 10 - Doubt",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire2-tmb/fd8531b08db6fc2403d273ea16f585411576114748_full.jpg",
+       "url": "http://www.crunchyroll.com/death-note/episode-10-doubt-791669",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 11 - Assault",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire2-tmb/c9f650ff3a706136e8bae67e6f135abe1576114817_full.jpg",
+       "url": "http://www.crunchyroll.com/death-note/episode-11-assault-791670",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 12 - Love",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire2-tmb/e424604fbe8ebe9e28bc514a1c47620e1576115010_full.jpg",
+       "url": "http://www.crunchyroll.com/death-note/episode-12-love-791671",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 13 - Confession",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire2-tmb/5ed2ae1fe74d87087651bc9a4999a4161576115171_full.jpg",
+       "url": "http://www.crunchyroll.com/death-note/episode-13-confession-791672",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 14 - Friend",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire2-tmb/69e41aa1f5b55556270d0b71cd8c44141576115299_full.jpg",
+       "url": "http://www.crunchyroll.com/death-note/episode-14-friend-791674",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 15 - Wager",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire4-tmb/dab6a927372147fe1cbea0b33ecc92b31576115471_full.jpg",
+       "url": "http://www.crunchyroll.com/death-note/episode-15-wager-791676",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 16 - Decision",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire3-tmb/d1c9a03ecc00428ae9f8786b0b2f83641576115609_full.jpg",
+       "url": "http://www.crunchyroll.com/death-note/episode-16-decision-791678",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 17 - Execution",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire1-tmb/b2f6e59ab12029ed8f1b386269be7da01576115728_full.jpg",
+       "url": "http://www.crunchyroll.com/death-note/episode-17-execution-791679",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 18 - Ally",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire4-tmb/5561bf9c2ebc8cd05523a5ee670604af1576115894_full.jpg",
+       "url": "http://www.crunchyroll.com/death-note/episode-18-ally-791681",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 19 - Matsuda",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire2-tmb/43ac0ebad394f1edc3b61bd8883181bc1576116077_full.jpg",
+       "url": "http://www.crunchyroll.com/death-note/episode-19-matsuda-791682",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 20 - Makeshift",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire4-tmb/208b259a52c1b3cec4cb42da378d22851576116195_full.jpg",
+       "url": "http://www.crunchyroll.com/death-note/episode-20-makeshift-791685",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 21 - Performance",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire4-tmb/00c02ebf6c57d9b1b4298bfea79d2daa1576116263_full.jpg",
+       "url": "http://www.crunchyroll.com/death-note/episode-21-performance-791687",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 22 - Guidance",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire3-tmb/332d3f25aaf45ebcb16b0c800bf259b41576116369_full.jpg",
+       "url": "http://www.crunchyroll.com/death-note/episode-22-guidance-791688",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 23 - Frenzy",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire3-tmb/272cc1da6fe8babe940d66cf96e62d041576116491_full.jpg",
+       "url": "http://www.crunchyroll.com/death-note/episode-23-frenzy-791690",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 24 - Revival",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire2-tmb/c82317bdb114d2ab7c5c82b8ed33f6dc1576116547_full.jpg",
+       "url": "http://www.crunchyroll.com/death-note/episode-24-revival-791692",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 25 - Silence",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire2-tmb/95a91f2735e94d1bbc66fa2829b2fc1e1576116796_full.jpg",
+       "url": "http://www.crunchyroll.com/death-note/episode-25-silence-791694",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 26 - Renewal",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire4-tmb/69a7bd4d9dac1249e8be8664b0ab0c171576116921_full.jpg",
+       "url": "http://www.crunchyroll.com/death-note/episode-26-renewal-791695",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 27 - Abduction",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire2-tmb/ad7fe1871168fe5f977856af710887401576116974_full.jpg",
+       "url": "http://www.crunchyroll.com/death-note/episode-27-abduction-791698",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 28 - Impatience",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire2-tmb/f1a2832036b25949f41091384b312a161576117154_full.jpg",
+       "url": "http://www.crunchyroll.com/death-note/episode-28-impatience-791701",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 29 - Father",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire3-tmb/eabf78f1e2996feafead096eef5763761576117388_full.jpg",
+       "url": "http://www.crunchyroll.com/death-note/episode-29-father-791702",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 30 - Justice",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire4-tmb/110980a0136fc1be2817d94ae28f036d1576117273_full.jpg",
+       "url": "http://www.crunchyroll.com/death-note/episode-30-justice-791704",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 31 - Transfer",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire3-tmb/111464ff94735a2747c931207870c95a1576117449_full.jpg",
+       "url": "http://www.crunchyroll.com/death-note/episode-31-transfer-791706",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 32 - Selection",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire3-tmb/fb22a48d96400a846dd23468504a02801576117631_full.jpg",
+       "url": "http://www.crunchyroll.com/death-note/episode-32-selection-791709",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 33 - Scorn",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire2-tmb/8c962a2d7bd77cbf14b0f85ba17163ed1576117696_full.jpg",
+       "url": "http://www.crunchyroll.com/death-note/episode-33-scorn-791710",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 34 - Vigilance",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire1-tmb/a949e2fcb67224d55e563c08b0c1f6651576117808_full.jpg",
+       "url": "http://www.crunchyroll.com/death-note/episode-34-vigilance-791712",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 35 - Malice",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire3-tmb/216ef62587a7c1ca067b79233bd1e0fd1576117928_full.jpg",
+       "url": "http://www.crunchyroll.com/death-note/episode-35-malice-791714",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 36 - 1.28",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire4-tmb/f8a0ecee325a3d563b7036405f1a8dc91576118105_full.jpg",
+       "url": "http://www.crunchyroll.com/death-note/episode-36-128-791717",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 37 - New World",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire1-tmb/cd3caae91258cce539d51e031c2cfaa21576118130_full.jpg",
+       "url": "http://www.crunchyroll.com/death-note/episode-37-new-world-791719",
+       "site": "Crunchyroll"
+      }
+     ],
+     "relations": {
+      "edges": [
+       {
+        "relationType": "ADAPTATION",
+        "node": {
+         "id": 30021,
+         "type": "MANGA",
+         "format": "MANGA",
+         "title": {
+          "romaji": "DEATH NOTE",
+          "english": "Death Note"
+         },
+         "startDate": {
+          "year": 2003,
+          "month": 12,
+          "day": 1
+         }
+        }
+       },
+       {
+        "relationType": "SUMMARY",
+        "node": {
+         "id": 2994,
+         "type": "ANIME",
+         "format": "SPECIAL",
+         "title": {
+          "romaji": "DEATH NOTE Rewrite",
+          "english": "Death Note: Relight"
+         },
+         "startDate": {
+          "year": 2007,
+          "month": 8,
+          "day": 31
+         }
+        }
+       },
+       {
+        "relationType": "CHARACTER",
+        "node": {
+         "id": 20931,
+         "type": "ANIME",
+         "format": "TV",
+         "title": {
+          "romaji": "Death Parade",
+          "english": "Death Parade"
+         },
+         "startDate": {
+          "year": 2015,
+          "month": 1,
+          "day": 10
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": 21459,
+     "idMal": 31964,
+     "type": "ANIME",
+     "format": "TV",
+     "status": "FINISHED",
+     "season": "SPRING",
+     "seasonYear": 2016,
+     "episodes": 13,
+     "duration": 24,
+     "chapters": null,
+     "volumes": null,
+     "countryOfOrigin": "JP",
+     "source": "MANGA",
+     "isAdult": false,
+     "title": {
+      "romaji": "Boku no Hero Academia",
+      "english": "My Hero Academia",
+      "native": "僕のヒーローアカデミア"
+     },
+     "synonyms": [
+      "BNHA",
+      "MHA",
+      "나의 히어로 아카데미아 1기",
+      "나히아 1기",
+      "אקדמיית הגיבורים שלי",
+      "我的英雄学院",
+      "มายฮีโร่ อคาเดเมีย",
+      "أكاديميتي للأبطال",
+      "Η Δική Μου Ακαδημία Ηρώων",
+      "Akademia bohaterów",
+      "Моя геройская академия",
+      "Hősakadémia",
+      "Học Viện Anh Hùng"
+     ],
+     "description": "What would the world be like if 80 percent of the population manifested extraordinary superpowers called “Quirks” at age four? Heroes and villains would be battling it out everywhere! Becoming a hero would mean learning to use your power, but where would you go to study? U.A. High's Hero Program of course! But what would you do if you were one of the 20 percent who were born Quirkless?<br><br>\n\nMiddle school student Izuku Midoriya wants to be a hero more than anything, but he hasn't got an ounce of power in him. With no chance of ever getting into the prestigious U.A. High School for budding heroes, his life is looking more and more like a dead end. Then an encounter with All Might, the greatest hero of them all gives him a chance to change his destiny…<br><br>\n\n(Source: VIZ Media)",
+     "startDate": {
+      "year": 2016,
+      "month": 4,
+      "day": 3
+     },
+     "endDate": {
+      "year": 2016,
+      "month": 6,
+      "day": 26
+     },
+     "coverImage": {
+      "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21459-nYh85uj2Fuwr.jpg",
+      "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx21459-nYh85uj2Fuwr.jpg",
+      "color": "#f1d643"
+     },
+     "bannerImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/21459-yeVkolGKdGUV.jpg",
+     "genres": [
+      "Action",
+      "Adventure",
+      "Comedy"
+     ],
+     "tags": [
+      {
+       "name": "Super Power",
+       "rank": 98,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Fantasy"
+      },
+      {
+       "name": "Superhero",
+       "rank": 97,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Fantasy"
+      },
+      {
+       "name": "Shounen",
+       "rank": 90,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Demographic"
+      },
+      {
+       "name": "Primarily Teen Cast",
+       "rank": 87,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Main Cast"
+      },
+      {
+       "name": "Male Protagonist",
+       "rank": 86,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Main Cast"
+      },
+      {
+       "name": "Crime",
+       "rank": 84,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Other"
+      },
+      {
+       "name": "School",
+       "rank": 82,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Setting-Scene"
+      },
+      {
+       "name": "Rescue",
+       "rank": 80,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Other"
+      },
+      {
+       "name": "Urban Fantasy",
+       "rank": 78,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Setting-Universe"
+      },
+      {
+       "name": "Ensemble Cast",
+       "rank": 76,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Main Cast"
+      },
+      {
+       "name": "Bullying",
+       "rank": 65,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Drama"
+      },
+      {
+       "name": "Primarily Male Cast",
+       "rank": 62,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Main Cast"
+      },
+      {
+       "name": "Cultivation",
+       "rank": 53,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Fantasy"
+      }
+     ],
+     "averageScore": 76,
+     "meanScore": 76,
+     "popularity": 895697,
+     "favourites": 29948,
+     "trending": 11,
+     "hashtag": "#heroaca_a",
+     "siteUrl": "https://anilist.co/anime/21459",
+     "trailer": {
+      "id": "AhqVltWDqFA",
+      "site": "youtube"
+     },
+     "rankings": [
+      {
+       "rank": 5,
+       "type": "POPULAR",
+       "allTime": true,
+       "season": null,
+       "year": null,
+       "context": "most popular all time"
+      },
+      {
+       "rank": 23,
+       "type": "RATED",
+       "allTime": false,
+       "season": null,
+       "year": 2016,
+       "context": "highest rated"
+      },
+      {
+       "rank": 1,
+       "type": "POPULAR",
+       "allTime": false,
+       "season": null,
+       "year": 2016,
+       "context": "most popular"
+      },
+      {
+       "rank": 7,
+       "type": "RATED",
+       "allTime": false,
+       "season": "SPRING",
+       "year": 2016,
+       "context": "highest rated"
+      },
+      {
+       "rank": 1,
+       "type": "POPULAR",
+       "allTime": false,
+       "season": "SPRING",
+       "year": 2016,
+       "context": "most popular"
+      }
+     ],
+     "studios": {
+      "edges": [
+       {
+        "isMain": true,
+        "node": {
+         "id": 4,
+         "name": "bones",
+         "isAnimationStudio": true
+        }
+       },
+       {
+        "isMain": false,
+        "node": {
+         "id": 53,
+         "name": "Dentsu",
+         "isAnimationStudio": false
+        }
+       },
+       {
+        "isMain": false,
+        "node": {
+         "id": 143,
+         "name": "Mainichi Broadcasting System",
+         "isAnimationStudio": false
+        }
+       },
+       {
+        "isMain": false,
+        "node": {
+         "id": 245,
+         "name": "Toho",
+         "isAnimationStudio": false
+        }
+       },
+       {
+        "isMain": false,
+        "node": {
+         "id": 166,
+         "name": "Movic",
+         "isAnimationStudio": false
+        }
+       }
+      ]
+     },
+     "nextAiringEpisode": null,
+     "externalLinks": [
+      {
+       "site": "Official Site",
+       "url": "http://www.heroaca.com/",
+       "type": "INFO",
+       "language": "Japanese"
+      },
+      {
+       "site": "Twitter",
+       "url": "https://twitter.com/heroaca_anime",
+       "type": "SOCIAL",
+       "language": "Japanese"
+      },
+      {
+       "site": "Hulu",
+       "url": "http://www.hulu.com/my-hero-academia",
+       "type": "STREAMING",
+       "language": null
+      },
+      {
+       "site": "Crunchyroll",
+       "url": "http://www.crunchyroll.com/my-hero-academia",
+       "type": "STREAMING",
+       "language": null
+      },
+      {
+       "site": "Netflix",
+       "url": "https://www.netflix.com/title/80135674",
+       "type": "STREAMING",
+       "language": null
+      },
+      {
+       "site": "iQ",
+       "url": "https://www.iq.com/album/1djwf83pp09",
+       "type": "STREAMING",
+       "language": null
+      },
+      {
+       "site": "Twitter",
+       "url": "https://twitter.com/MHAOfficielFR",
+       "type": "SOCIAL",
+       "language": "French"
+      },
+      {
+       "site": "Twitter",
+       "url": "https://twitter.com/MHAOfficial",
+       "type": "SOCIAL",
+       "language": "English"
+      }
+     ],
+     "streamingEpisodes": [
+      {
+       "title": "Episode 159 - Battle Without a Quirk",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire3-tmb/6e3a2f0dc647baf6e2e8c1ef09e0d8e31728710159_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/GD9UVMQWK/battle-without-a-quirk",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 158 - A Girl's Ego",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire4-tmb/994f86bfc94acd6e787095bc2fbe098a1728108402_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/GZ7UVG2X8/a-girls-ego",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 157 - I Am Here",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire2-tmb/460041070a2508747fa15c0830d8475f1727510005_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/G8WUNJGW4/i-am-here",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 156 - It's a Small World",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire3-tmb/d75be54b3feba7246243b202d9989ece1726905127_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/G2XU0743J/its-a-small-world",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 155 - Hopes",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire1-tmb/45a70fd2c3849d4bcaba9b6d425e21691726299457_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/GPWUK9Z55/hopes",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 154 - The Chain Thus Far",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire1-tmb/1a17527b4f245297ebd24745a28315081725696729_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/G31UXNW37/the-chain-thus-far",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 153 - Butterfly Effect",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire1-tmb/fb284ef83b86ad05a309815344fc899f1725089306_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/GVWU0MWZV/butterfly-effect",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 152 - Together with Shoji",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire4-tmb/50c04ba74cc11556b7515921c4e0f53f1724485737_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/GMKUX1Q4J/together-with-shoji",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 151 - A Chain of Events, Across the Ages",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire3-tmb/265ee80f95475920d949c51bce8ab5c81723879189_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/GK9U3EM49/a-chain-of-events-across-the-ages",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 150 - Those Who Defend, Those Who Violate",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire4-tmb/65ad614940fb037c58a3ff0b8b33e0831722671283_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/GN7UDM273/those-who-defend-those-who-violate",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 149 - Light Fades to Rain",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire3-tmb/8250f2a458b3184b2875b567504c84b71721465198_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/G0DUN28DM/light-fades-to-rain",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 148 - Wounded Hero, Burning Bright and True!!",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire3-tmb/e919fb518287b54a2fb5d9c2e025c82f1720853935_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/G0DUN2NJ5/wounded-hero-burning-bright-and-true",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 147 - Extras",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire4-tmb/0f8413f50d02d4d4f1a51d42cb2f58781719640420_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/GG1U2J2Z0/extras",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 146 - Two Flashfires",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire3-tmb/5cc00774053582f64dead342d366b5521719043772_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/GWDU828QK/two-flashfires",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 145 - Inflation",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire3-tmb/2923db55047b97b0316d36af017285711718434964_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/G50UZ0Z1E/inflation",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 144 - Division",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire2-tmb/ac8e49f90cd580fa5d1562a640af2a7d1717835394_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/GQJUG5GQD/division",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 143 - Let You Down",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire2-tmb/3ed27e2dc86700d6680479aafb88b43e1717225334_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/GD9UVMV84/let-you-down",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 142 - The Story of How We All Became Heroes",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire2-tmb/6244b3a159abc4814a1bb6886bf2811f1716612557_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/GZ7UVGV1W/the-story-of-how-we-all-became-heroes",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 141 - Villain",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire1-tmb/bdd9342225fc75811450ce9f2702995d1716017961_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/G8WUNJN0Q/villain",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 140 - Specter",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire3-tmb/ec5157c085df652f0d411d6dc4d4a20a1715361412_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/G2XU070D9/specter",
+       "site": "Crunchyroll"
+      },
+      {
+       "title": "Episode 139 - In the Nick of Time! A Big-Time Maverick from the West",
+       "thumbnail": "https://img1.ak.crunchyroll.com/i/spire4-tmb/dea3db6993a42fdc04bb28348093f9e91714791613_full.jpg",
+       "url": "http://www.crunchyroll.com/watch/GPWUK9KD8/in-the-nick-of-time-a-big-time-maverick-from-the-west",
+       "site": "Crunchyroll"
+      }
+     ],
+     "relations": {
+      "edges": [
+       {
+        "relationType": "ADAPTATION",
+        "node": {
+         "id": 85486,
+         "type": "MANGA",
+         "format": "MANGA",
+         "title": {
+          "romaji": "Boku no Hero Academia",
+          "english": "My Hero Academia"
+         },
+         "startDate": {
+          "year": 2014,
+          "month": 7,
+          "day": 7
+         }
+        }
+       },
+       {
+        "relationType": "SEQUEL",
+        "node": {
+         "id": 21856,
+         "type": "ANIME",
+         "format": "TV",
+         "title": {
+          "romaji": "Boku no Hero Academia 2",
+          "english": "My Hero Academia Season 2"
+         },
+         "startDate": {
+          "year": 2017,
+          "month": 4,
+          "day": 1
+         }
+        }
+       },
+       {
+        "relationType": "SIDE_STORY",
+        "node": {
+         "id": 87486,
+         "type": "ANIME",
+         "format": "OVA",
+         "title": {
+          "romaji": "Boku no Hero Academia: Sukue! Kyuujo Kunren!",
+          "english": null
+         },
+         "startDate": {
+          "year": 2017,
+          "month": 4,
+          "day": 4
+         }
+        }
+       },
+       {
+        "relationType": "SPIN_OFF",
+        "node": {
+         "id": 185736,
+         "type": "ANIME",
+         "format": "TV",
+         "title": {
+          "romaji": "Vigilante: Boku no Hero Academia ILLEGALS",
+          "english": "My Hero Academia: Vigilantes"
+         },
+         "startDate": {
+          "year": 2025,
+          "month": 4,
+          "day": 7
+         }
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

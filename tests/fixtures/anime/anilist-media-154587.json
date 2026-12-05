@@ -1,0 +1,4370 @@
+{
+ "data": {
+  "Media": {
+   "id": 154587,
+   "idMal": 52991,
+   "type": "ANIME",
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "FALL",
+   "seasonYear": 2023,
+   "episodes": 28,
+   "duration": 24,
+   "chapters": null,
+   "volumes": null,
+   "countryOfOrigin": "JP",
+   "source": "MANGA",
+   "isAdult": false,
+   "title": {
+    "romaji": "Sousou no Frieren",
+    "english": "Frieren: Beyond Journey’s End",
+    "native": "葬送のフリーレン"
+   },
+   "synonyms": [
+    "Frieren at the Funeral",
+    "장송의 프리렌",
+    "Frieren - Oltre la Fine del Viaggio",
+    "คำอธิษฐานในวันที่จากลา Frieren",
+    "Frieren e a Jornada para o Além",
+    "Frieren – Nach dem Ende der Reise",
+    "葬送的芙莉蓮",
+    "Frieren: Más allá del final del viaje",
+    "Frieren en el funeral",
+    "Sōsō no Furīren",
+    "Frieren. U kresu drogi",
+    "Frieren - Pháp sư tiễn táng",
+    "Фрирен, провожающая в последний путь",
+    "فريرن: ما وراء نهاية الرحلة",
+    "Frieren: Tras finalizar el viaje"
+   ],
+   "description": "The adventure is over but life goes on for an elf mage just beginning to learn what living is all about. Elf mage Frieren and her courageous fellow adventurers have defeated the Demon King and brought peace to the land. But Frieren will long outlive the rest of her former party. How will she come to understand what life means to the people around her? Decades after their victory, the funeral of one her friends confronts Frieren with her own near immortality. Frieren sets out to fulfill the last wishes of her comrades and finds herself beginning a new adventure…\n<br><br>\n(Source: Crunchyroll)",
+   "startDate": {
+    "year": 2023,
+    "month": 9,
+    "day": 29
+   },
+   "endDate": {
+    "year": 2024,
+    "month": 3,
+    "day": 22
+   },
+   "coverImage": {
+    "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx154587-qQTzQnEJJ3oB.jpg",
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx154587-qQTzQnEJJ3oB.jpg",
+    "color": "#bbf1a1"
+   },
+   "bannerImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/154587-ivXNJ23SM1xB.jpg",
+   "genres": [
+    "Adventure",
+    "Drama",
+    "Fantasy"
+   ],
+   "tags": [
+    {
+     "name": "Travel",
+     "rank": 96,
+     "isMediaSpoiler": false,
+     "isGeneralSpoiler": false,
+     "category": "Theme-Other"
+    },
+    {
+     "name": "Magic",
+     "rank": 95,
+     "isMediaSpoiler": false,
+     "isGeneralSpoiler": false,
+     "category": "Theme-Fantasy"
+    },
+    {
+     "name": "Elf",
+     "rank": 91,
+     "isMediaSpoiler": false,
+     "isGeneralSpoiler": false,
+     "category": "Cast-Traits"
+    },
+    {
+     "name": "Female Protagonist",
+     "rank": 86,
+     "isMediaSpoiler": false,
+     "isGeneralSpoiler": false,
+     "category": "Cast-Main Cast"
+    },
+    {
+     "name": "Philosophy",
+     "rank": 83,
+     "isMediaSpoiler": false,
+     "isGeneralSpoiler": false,
+     "category": "Theme-Other"
+    },
+    {
+     "name": "Medieval",
+     "rank": 83,
+     "isMediaSpoiler": false,
+     "isGeneralSpoiler": false,
+     "category": "Setting-Time"
+    },
+    {
+     "name": "Time Skip",
+     "rank": 82,
+     "isMediaSpoiler": true,
+     "isGeneralSpoiler": true,
+     "category": "Setting-Time"
+    },
+    {
+     "name": "Found Family",
+     "rank": 80,
+     "isMediaSpoiler": false,
+     "isGeneralSpoiler": false,
+     "category": "Theme-Other"
+    },
+    {
+     "name": "Episodic",
+     "rank": 79,
+     "isMediaSpoiler": false,
+     "isGeneralSpoiler": false,
+     "category": "Technical"
+    },
+    {
+     "name": "Kuudere",
+     "rank": 75,
+     "isMediaSpoiler": false,
+     "isGeneralSpoiler": false,
+     "category": "Cast-Traits"
+    },
+    {
+     "name": "Demons",
+     "rank": 71,
+     "isMediaSpoiler": false,
+     "isGeneralSpoiler": false,
+     "category": "Cast-Traits"
+    },
+    {
+     "name": "Foreign",
+     "rank": 69,
+     "isMediaSpoiler": false,
+     "isGeneralSpoiler": false,
+     "category": "Setting-Scene"
+    },
+    {
+     "name": "Shounen",
+     "rank": 66,
+     "isMediaSpoiler": false,
+     "isGeneralSpoiler": false,
+     "category": "Demographic"
+    },
+    {
+     "name": "Iyashikei",
+     "rank": 63,
+     "isMediaSpoiler": false,
+     "isGeneralSpoiler": false,
+     "category": "Theme-Slice of Life"
+    },
+    {
+     "name": "Adoption",
+     "rank": 61,
+     "isMediaSpoiler": false,
+     "isGeneralSpoiler": false,
+     "category": "Theme-Other"
+    },
+    {
+     "name": "Rural",
+     "rank": 60,
+     "isMediaSpoiler": false,
+     "isGeneralSpoiler": false,
+     "category": "Setting-Scene"
+    },
+    {
+     "name": "Heterosexual",
+     "rank": 58,
+     "isMediaSpoiler": false,
+     "isGeneralSpoiler": false,
+     "category": "Theme-Romance"
+    },
+    {
+     "name": "Aromantic",
+     "rank": 56,
+     "isMediaSpoiler": false,
+     "isGeneralSpoiler": false,
+     "category": "Cast-Traits"
+    },
+    {
+     "name": "Dungeon",
+     "rank": 56,
+     "isMediaSpoiler": false,
+     "isGeneralSpoiler": false,
+     "category": "Setting-Scene"
+    },
+    {
+     "name": "Asexual",
+     "rank": 53,
+     "isMediaSpoiler": false,
+     "isGeneralSpoiler": false,
+     "category": "Cast-Traits"
+    },
+    {
+     "name": "Rotoscoping",
+     "rank": 47,
+     "isMediaSpoiler": false,
+     "isGeneralSpoiler": false,
+     "category": "Technical"
+    },
+    {
+     "name": "Religion",
+     "rank": 47,
+     "isMediaSpoiler": false,
+     "isGeneralSpoiler": false,
+     "category": "Theme-Other"
+    },
+    {
+     "name": "Snowscape",
+     "rank": 43,
+     "isMediaSpoiler": false,
+     "isGeneralSpoiler": false,
+     "category": "Setting-Scene"
+    },
+    {
+     "name": "Spearplay",
+     "rank": 42,
+     "isMediaSpoiler": false,
+     "isGeneralSpoiler": false,
+     "category": "Theme-Action"
+    },
+    {
+     "name": "Dragons",
+     "rank": 37,
+     "isMediaSpoiler": false,
+     "isGeneralSpoiler": false,
+     "category": "Cast-Traits"
+    },
+    {
+     "name": "Food",
+     "rank": 36,
+     "isMediaSpoiler": false,
+     "isGeneralSpoiler": false,
+     "category": "Theme-Arts"
+    },
+    {
+     "name": "Horticulture",
+     "rank": 36,
+     "isMediaSpoiler": false,
+     "isGeneralSpoiler": false,
+     "category": "Theme-Slice of Life"
+    },
+    {
+     "name": "CGI",
+     "rank": 32,
+     "isMediaSpoiler": false,
+     "isGeneralSpoiler": false,
+     "category": "Technical"
+    }
+   ],
+   "averageScore": 90,
+   "meanScore": 90,
+   "popularity": 505032,
+   "favourites": 57677,
+   "trending": 9,
+   "hashtag": "#フリーレン #frieren",
+   "siteUrl": "https://anilist.co/anime/154587",
+   "trailer": {
+    "id": "tR8YH0G67Rk",
+    "site": "youtube"
+   },
+   "rankings": [
+    {
+     "rank": 1,
+     "type": "RATED",
+     "allTime": true,
+     "season": null,
+     "year": null,
+     "context": "highest rated all time"
+    },
+    {
+     "rank": 50,
+     "type": "POPULAR",
+     "allTime": true,
+     "season": null,
+     "year": null,
+     "context": "most popular all time"
+    },
+    {
+     "rank": 1,
+     "type": "RATED",
+     "allTime": false,
+     "season": null,
+     "year": 2023,
+     "context": "highest rated"
+    },
+    {
+     "rank": 2,
+     "type": "POPULAR",
+     "allTime": false,
+     "season": null,
+     "year": 2023,
+     "context": "most popular"
+    },
+    {
+     "rank": 1,
+     "type": "RATED",
+     "allTime": false,
+     "season": "FALL",
+     "year": 2023,
+     "context": "highest rated"
+    },
+    {
+     "rank": 1,
+     "type": "POPULAR",
+     "allTime": false,
+     "season": "FALL",
+     "year": 2023,
+     "context": "most popular"
+    }
+   ],
+   "studios": {
+    "edges": [
+     {
+      "isMain": false,
+      "node": {
+       "id": 245,
+       "name": "Toho",
+       "isAnimationStudio": false
+      }
+     },
+     {
+      "isMain": true,
+      "node": {
+       "id": 11,
+       "name": "MADHOUSE",
+       "isAnimationStudio": true
+      }
+     },
+     {
+      "isMain": false,
+      "node": {
+       "id": 6161,
+       "name": "Shogakukan",
+       "isAnimationStudio": false
+      }
+     },
+     {
+      "isMain": false,
+      "node": {
+       "id": 6620,
+       "name": "Nippon Television Network",
+       "isAnimationStudio": false
+      }
+     },
+     {
+      "isMain": false,
+      "node": {
+       "id": 62,
+       "name": "Shogakukan-Shueisha Productions",
+       "isAnimationStudio": false
+      }
+     },
+     {
+      "isMain": false,
+      "node": {
+       "id": 17,
+       "name": "Aniplex",
+       "isAnimationStudio": false
+      }
+     },
+     {
+      "isMain": false,
+      "node": {
+       "id": 53,
+       "name": "Dentsu",
+       "isAnimationStudio": false
+      }
+     }
+    ]
+   },
+   "nextAiringEpisode": null,
+   "externalLinks": [
+    {
+     "site": "Official Site",
+     "url": "https://frieren-anime.jp/",
+     "type": "INFO",
+     "language": "Japanese"
+    },
+    {
+     "site": "Twitter",
+     "url": "https://twitter.com/anime_frieren",
+     "type": "SOCIAL",
+     "language": "Japanese"
+    },
+    {
+     "site": "Crunchyroll",
+     "url": "https://www.crunchyroll.com/series/GG5H5XQX4/frieren-beyond-journeys-end",
+     "type": "STREAMING",
+     "language": null
+    },
+    {
+     "site": "Bilibili TV",
+     "url": "https://www.bilibili.tv/en/media/2090295",
+     "type": "STREAMING",
+     "language": null
+    },
+    {
+     "site": "YouTube",
+     "url": "https://www.youtube.com/playlist?list=PLwLSw1_eDZl10YPPR7qDsVf10wZfYnIMK",
+     "type": "STREAMING",
+     "language": null
+    },
+    {
+     "site": "TikTok",
+     "url": "https://www.tiktok.com/@anime_frieren",
+     "type": "SOCIAL",
+     "language": "Japanese"
+    },
+    {
+     "site": "Netflix",
+     "url": "https://www.netflix.com/title/81726714",
+     "type": "STREAMING",
+     "language": null
+    },
+    {
+     "site": "Hulu",
+     "url": "https://www.hulu.com/series/frieren-beyond-journeys-end-1d4725f8-06d1-43fb-a077-72143ac5502f",
+     "type": "STREAMING",
+     "language": null
+    },
+    {
+     "site": "Amazon Prime Video",
+     "url": "https://www.primevideo.com/detail/0FCJEHY4FXTDVCLZ5NR9A0N42N",
+     "type": "STREAMING",
+     "language": null
+    }
+   ],
+   "streamingEpisodes": [
+    {
+     "title": "Episode 1 - The Journey's End",
+     "thumbnail": "https://img1.ak.crunchyroll.com/i/spire1-tmb/0a540e01e5d00a998a241d1ea23181ad1695991424_full.jpg",
+     "url": "http://www.crunchyroll.com/watch/G2XU04E88/the-journeys-end",
+     "site": "Crunchyroll"
+    },
+    {
+     "title": "Episode 2 - It Didn't Have to Be Magic...",
+     "thumbnail": "https://img1.ak.crunchyroll.com/i/spire1-tmb/747ed837208f39c176f3bf2b21e619cf1695997330_full.jpg",
+     "url": "http://www.crunchyroll.com/watch/G8WUNGZ48/it-didnt-have-to-be-magic",
+     "site": "Crunchyroll"
+    },
+    {
+     "title": "Episode 3 - Killing Magic",
+     "thumbnail": "https://img1.ak.crunchyroll.com/i/spire1-tmb/f5297f95ee0122d9fa2338bc02e2f0841695997426_full.jpg",
+     "url": "http://www.crunchyroll.com/watch/GZ7UV2Z0K/killing-magic",
+     "site": "Crunchyroll"
+    },
+    {
+     "title": "Episode 4 - The Land Where Souls Rest",
+     "thumbnail": "https://img1.ak.crunchyroll.com/i/spire2-tmb/be41aa39b17e6af8505008be17704fc21695997457_full.jpg",
+     "url": "http://www.crunchyroll.com/watch/GD9UVQ5P5/the-land-where-souls-rest",
+     "site": "Crunchyroll"
+    },
+    {
+     "title": "Episode 5 - Phantoms of the Dead",
+     "thumbnail": "https://img1.ak.crunchyroll.com/i/spire4-tmb/5511652dd902e2c68713a059d79524681696586792_full.jpg",
+     "url": "http://www.crunchyroll.com/watch/G14U49MDV/phantoms-of-the-dead",
+     "site": "Crunchyroll"
+    },
+    {
+     "title": "Episode 6 - The Hero of the Village",
+     "thumbnail": "https://img1.ak.crunchyroll.com/i/spire2-tmb/8f58dbe3742e24df5cfcb34e966343cb1697192129_full.jpg",
+     "url": "http://www.crunchyroll.com/watch/G0DUNDJ79/the-hero-of-the-village",
+     "site": "Crunchyroll"
+    },
+    {
+     "title": "Episode 7 - Like a Fairy Tale",
+     "thumbnail": "https://img1.ak.crunchyroll.com/i/spire4-tmb/7415f048b9950f447fe53daf052b83511697807940_full.jpg",
+     "url": "http://www.crunchyroll.com/watch/GEVUZXXN8/like-a-fairy-tale",
+     "site": "Crunchyroll"
+    },
+    {
+     "title": "Episode 8 - Frieren the Slayer",
+     "thumbnail": "https://img1.ak.crunchyroll.com/i/spire1-tmb/b4c1b2828197930c28e7222c8674f7db1698398711_full.jpg",
+     "url": "http://www.crunchyroll.com/watch/GK9U3MK1G/frieren-the-slayer",
+     "site": "Crunchyroll"
+    },
+    {
+     "title": "Episode 9 - Aura the Guillotine",
+     "thumbnail": "https://img1.ak.crunchyroll.com/i/spire3-tmb/011eed937d57541a48b41654aa7196f41699023505_full.jpg",
+     "url": "http://www.crunchyroll.com/watch/GMKUXQ1QV/aura-the-guillotine",
+     "site": "Crunchyroll"
+    },
+    {
+     "title": "Episode 10 - A Powerful Mage",
+     "thumbnail": "https://img1.ak.crunchyroll.com/i/spire2-tmb/71a64490900288c051509d5ead8078c81699629921_full.jpg",
+     "url": "http://www.crunchyroll.com/watch/GVWU07N79/a-powerful-mage",
+     "site": "Crunchyroll"
+    },
+    {
+     "title": "Episode 11 - Winter in the Northern Lands",
+     "thumbnail": "https://img1.ak.crunchyroll.com/i/spire3-tmb/1d362c34b136f3d7dae0f8e2483d292c1700200761_full.jpg",
+     "url": "http://www.crunchyroll.com/watch/G50UZVDZP/winter-in-the-northern-lands",
+     "site": "Crunchyroll"
+    },
+    {
+     "title": "Episode 12 - A Real Hero",
+     "thumbnail": "https://img1.ak.crunchyroll.com/i/spire1-tmb/a4fb43dd94ffef24c89c737cb582d9d71700837484_full.jpg",
+     "url": "http://www.crunchyroll.com/watch/G7PU414Z2/a-real-hero",
+     "site": "Crunchyroll"
+    },
+    {
+     "title": "Episode 13 - Aversion to One's Own Kind",
+     "thumbnail": "https://img1.ak.crunchyroll.com/i/spire4-tmb/daec8c87d3d141cb4db3862d6dbce8e61701407594_full.jpg",
+     "url": "http://www.crunchyroll.com/watch/GK9U3KWG4/aversion-to-ones-own-kind",
+     "site": "Crunchyroll"
+    },
+    {
+     "title": "Episode 14 - Privilege of the Young",
+     "thumbnail": "https://img1.ak.crunchyroll.com/i/spire2-tmb/571e40382b362b8e079a1c1105f9aa121702044026_full.jpg",
+     "url": "http://www.crunchyroll.com/watch/G31UX45VQ/privilege-of-the-young",
+     "site": "Crunchyroll"
+    },
+    {
+     "title": "Episode 15 - Smells Like Trouble",
+     "thumbnail": "https://img1.ak.crunchyroll.com/i/spire3-tmb/0632aa850feca384b1586dedbafc75771702649756_full.jpg",
+     "url": "http://www.crunchyroll.com/watch/GWDU8JN8Z/smells-like-trouble",
+     "site": "Crunchyroll"
+    },
+    {
+     "title": "Episode 16 - Long-Lived Friends",
+     "thumbnail": "https://img1.ak.crunchyroll.com/i/spire2-tmb/089ef00e4cd07c88f94f19cc748bcb991703259561_full.jpg",
+     "url": "http://www.crunchyroll.com/watch/GVWU07DK5/long-lived-friends",
+     "site": "Crunchyroll"
+    },
+    {
+     "title": "Episode 17 - Take Care",
+     "thumbnail": "https://img1.ak.crunchyroll.com/i/spire3-tmb/e18f2ee07942246cd068fad9d154adaa1704458527_full.jpg",
+     "url": "http://www.crunchyroll.com/watch/G50UZV29J/take-care",
+     "site": "Crunchyroll"
+    },
+    {
+     "title": "Episode 18 - First-Class Mage Exam",
+     "thumbnail": "https://img1.ak.crunchyroll.com/i/spire4-tmb/8b67d3369e6d5cff70354925f129e47a1705032276_full.jpg",
+     "url": "http://www.crunchyroll.com/watch/G7PU41VQV/first-class-mage-exam",
+     "site": "Crunchyroll"
+    },
+    {
+     "title": "Episode 19 - Well-Laid Plans",
+     "thumbnail": "https://img1.ak.crunchyroll.com/i/spire1-tmb/edc57dc72424d622047aa9ff632722d01705668067_full.jpg",
+     "url": "http://www.crunchyroll.com/watch/GD9UV3DKV/well-laid-plans",
+     "site": "Crunchyroll"
+    },
+    {
+     "title": "Episode 20 - Necessary Killing",
+     "thumbnail": "https://img1.ak.crunchyroll.com/i/spire1-tmb/5084aa3fa2b746c4d94ce982a02f53831706275610_full.jpg",
+     "url": "http://www.crunchyroll.com/watch/GMKUXP87V/necessary-killing",
+     "site": "Crunchyroll"
+    },
+    {
+     "title": "Episode 21 - The World of Magic",
+     "thumbnail": "https://img1.ak.crunchyroll.com/i/spire2-tmb/1bff419f590742822f733d968b2bfece1706866862_full.jpg",
+     "url": "http://www.crunchyroll.com/watch/GD9UV3JNQ/the-world-of-magic",
+     "site": "Crunchyroll"
+    },
+    {
+     "title": "Episode 22 - Future Enemies",
+     "thumbnail": "https://img1.ak.crunchyroll.com/i/spire1-tmb/9c5901edffefae3af8732ebad4a5a51b1707491556_full.jpg",
+     "url": "http://www.crunchyroll.com/watch/GK9U3KJWM/future-enemies",
+     "site": "Crunchyroll"
+    },
+    {
+     "title": "Episode 23 - Conquering the Labyrinth",
+     "thumbnail": "https://img1.ak.crunchyroll.com/i/spire4-tmb/f3560639fe0f53c64bf6e25cd84fb1e91708082146_full.jpg",
+     "url": "http://www.crunchyroll.com/watch/GVWU079EX/conquering-the-labyrinth",
+     "site": "Crunchyroll"
+    },
+    {
+     "title": "Episode 24 - Perfect Replicas",
+     "thumbnail": "https://img1.ak.crunchyroll.com/i/spire2-tmb/ddefe54ecd4b64728dd2aebaae6284601708700271_full.jpg",
+     "url": "http://www.crunchyroll.com/watch/GMKUXPGWJ/perfect-replicas",
+     "site": "Crunchyroll"
+    },
+    {
+     "title": "Episode 25 - A Fatal Vulnerability",
+     "thumbnail": "https://img1.ak.crunchyroll.com/i/spire3-tmb/56674020dfd38ca7445e9d1c340e81ea1709305367_full.jpg",
+     "url": "http://www.crunchyroll.com/watch/GJWU2002W/a-fatal-vulnerability",
+     "site": "Crunchyroll"
+    },
+    {
+     "title": "Episode 26 - The Height of Magic",
+     "thumbnail": "https://img1.ak.crunchyroll.com/i/spire4-tmb/8190c1e5388f2f83a19f9fd550d355801709908851_full.jpg",
+     "url": "http://www.crunchyroll.com/watch/GEVUZD79N/the-height-of-magic",
+     "site": "Crunchyroll"
+    },
+    {
+     "title": "Episode 27 - An Era of Humans",
+     "thumbnail": "https://img1.ak.crunchyroll.com/i/spire2-tmb/87a75d6cd7468397e75311ed1dee58d31710511818_full.jpg",
+     "url": "http://www.crunchyroll.com/watch/GK9U3E2EJ/an-era-of-humans",
+     "site": "Crunchyroll"
+    },
+    {
+     "title": "Episode 28 - It Would Be Embarrassing When We Met Again",
+     "thumbnail": "https://img1.ak.crunchyroll.com/i/spire1-tmb/fccf5fe3454a077e0d68299b7453e5121711114121_full.jpg",
+     "url": "http://www.crunchyroll.com/watch/G50UZ0DX4/it-would-be-embarrassing-when-we-met-again",
+     "site": "Crunchyroll"
+    }
+   ],
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 118586,
+       "type": "MANGA",
+       "format": "MANGA",
+       "title": {
+        "romaji": "Sousou no Frieren",
+        "english": "Frieren: Beyond Journey’s End"
+       },
+       "startDate": {
+        "year": 2020,
+        "month": 4,
+        "day": 28
+       }
+      }
+     },
+     {
+      "relationType": "CHARACTER",
+      "node": {
+       "id": 169811,
+       "type": "ANIME",
+       "format": "MUSIC",
+       "title": {
+        "romaji": "Yuusha",
+        "english": "The Brave"
+       },
+       "startDate": {
+        "year": 2023,
+        "month": 9,
+        "day": 29
+       }
+      }
+     },
+     {
+      "relationType": "SIDE_STORY",
+      "node": {
+       "id": 170068,
+       "type": "ANIME",
+       "format": "ONA",
+       "title": {
+        "romaji": "Sousou no Frieren: ●● no Mahou",
+        "english": null
+       },
+       "startDate": {
+        "year": 2023,
+        "month": 10,
+        "day": 11
+       }
+      }
+     },
+     {
+      "relationType": "OTHER",
+      "node": {
+       "id": 175691,
+       "type": "ANIME",
+       "format": "MUSIC",
+       "title": {
+        "romaji": "Haru",
+        "english": "Sunny"
+       },
+       "startDate": {
+        "year": 2024,
+        "month": 3,
+        "day": 5
+       }
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 182255,
+       "type": "ANIME",
+       "format": "TV",
+       "title": {
+        "romaji": "Sousou no Frieren 2nd Season",
+        "english": "Frieren: Beyond Journey’s End Season 2"
+       },
+       "startDate": {
+        "year": 2026,
+        "month": 1,
+        "day": 16
+       }
+      }
+     },
+     {
+      "relationType": "SIDE_STORY",
+      "node": {
+       "id": 189513,
+       "type": "ANIME",
+       "format": "ONA",
+       "title": {
+        "romaji": "Sousou no Frieren: ●● no Mahou Part 2",
+        "english": null
+       },
+       "startDate": {
+        "year": 2025,
+        "month": 4,
+        "day": 2
+       }
+      }
+     }
+    ]
+   },
+   "staff": {
+    "pageInfo": {
+     "hasNextPage": true
+    },
+    "edges": [
+     {
+      "role": "Original Story",
+      "node": {
+       "id": 122202,
+       "name": {
+        "full": "Kanehito Yamada",
+        "native": "山田鐘人",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n122202-lxoDudr9vaul.jpg"
+       },
+       "primaryOccupations": [
+        "Mangaka"
+       ]
+      }
+     },
+     {
+      "role": "Original Character Design",
+      "node": {
+       "id": 170189,
+       "name": {
+        "full": "Tsukasa Abe",
+        "native": "アベツカサ",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n170189-HOqnSDEYpFKZ.jpg"
+       },
+       "primaryOccupations": [
+        "Mangaka"
+       ]
+      }
+     },
+     {
+      "role": "Director",
+      "node": {
+       "id": 134254,
+       "name": {
+        "full": "Keiichirou Saitou",
+        "native": "斎藤圭一郎",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n134254-bqcsuWzJr87n.png"
+       },
+       "primaryOccupations": [
+        "Director",
+        "Animator"
+       ]
+      }
+     },
+     {
+      "role": "Series Composition",
+      "node": {
+       "id": 119119,
+       "name": {
+        "full": "Tomohiro Suzuki",
+        "native": "鈴木智尋",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n119119-VrfR5lH1CdYC.png"
+       },
+       "primaryOccupations": [
+        "Scriptwriter"
+       ]
+      }
+     },
+     {
+      "role": "Action Director",
+      "node": {
+       "id": 131949,
+       "name": {
+        "full": "Tooru Iwazawa",
+        "native": "岩澤亨",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n131949-cxKnoMZWKriL.png"
+       },
+       "primaryOccupations": [
+        "Animator"
+       ]
+      }
+     },
+     {
+      "role": "Character Design",
+      "node": {
+       "id": 140343,
+       "name": {
+        "full": "Reiko Nagasawa",
+        "native": "長澤礼子",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n140343-fJeQWHEGGWBw.png"
+       },
+       "primaryOccupations": [
+        "Animator",
+        "Designer"
+       ]
+      }
+     },
+     {
+      "role": "Original Work Assistance",
+      "node": {
+       "id": 301998,
+       "name": {
+        "full": "Hironobu Yoshinaka",
+        "native": "芳仲宏暢",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n301998-3229lHv9WaOD.jpg"
+       },
+       "primaryOccupations": []
+      }
+     },
+     {
+      "role": "Original Work Assistance",
+      "node": {
+       "id": 251859,
+       "name": {
+        "full": "Katsumasa Ogura",
+        "native": "小倉功雅",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n251859-mHnJTN94buyV.png"
+       },
+       "primaryOccupations": [
+        "Magazine Editor"
+       ]
+      }
+     },
+     {
+      "role": "Original Work Assistance",
+      "node": {
+       "id": 225507,
+       "name": {
+        "full": "Kazunori Ooshima",
+        "native": "大嶋一範",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n225507-GuvkyspimbKw.jpg"
+       },
+       "primaryOccupations": []
+      }
+     },
+     {
+      "role": "Title Logo Design",
+      "node": {
+       "id": 315812,
+       "name": {
+        "full": "Masato Ishizawa",
+        "native": "石沢将人",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/default.jpg"
+       },
+       "primaryOccupations": [
+        "Designer"
+       ]
+      }
+     },
+     {
+      "role": "Design Works",
+      "node": {
+       "id": 122660,
+       "name": {
+        "full": "Akiko Takase",
+        "native": "高瀬亜貴子",
+        "alternative": [
+         "Takasemaru (高瀬丸)"
+        ]
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n122660-pf3cXCTfaAyi.jpg"
+       },
+       "primaryOccupations": [
+        "Animator",
+        "Designer"
+       ]
+      }
+     },
+     {
+      "role": "Design Works",
+      "node": {
+       "id": 132969,
+       "name": {
+        "full": "Ran Kamezawa",
+        "native": "亀澤蘭",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/default.jpg"
+       },
+       "primaryOccupations": [
+        "Animator"
+       ]
+      }
+     },
+     {
+      "role": "Design Works",
+      "node": {
+       "id": 133157,
+       "name": {
+        "full": "Keita Nagasaka",
+        "native": "長坂慶太",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/default.jpg"
+       },
+       "primaryOccupations": [
+        "Animator"
+       ]
+      }
+     },
+     {
+      "role": "Design Works",
+      "node": {
+       "id": 157067,
+       "name": {
+        "full": "Emi Yamasaki",
+        "native": "山崎絵美",
+        "alternative": [
+         "山﨑絵美"
+        ]
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/default.jpg"
+       },
+       "primaryOccupations": [
+        "Animator"
+       ]
+      }
+     },
+     {
+      "role": "Design Works",
+      "node": {
+       "id": 157367,
+       "name": {
+        "full": "Ayaka Minoshima",
+        "native": "蓑島愛香",
+        "alternative": [
+         "蓑島綾香",
+         "簑島綾香",
+         "Shimano (しまの)"
+        ]
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n157367-73V429nOJsJ2.png"
+       },
+       "primaryOccupations": [
+        "Animator"
+       ]
+      }
+     },
+     {
+      "role": "Design Works",
+      "node": {
+       "id": 192251,
+       "name": {
+        "full": "Kako Matsumura",
+        "native": "松村佳子",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/default.jpg"
+       },
+       "primaryOccupations": [
+        "Animator"
+       ]
+      }
+     },
+     {
+      "role": "Design Works",
+      "node": {
+       "id": 118415,
+       "name": {
+        "full": "Mai Toda",
+        "native": "戸田麻衣",
+        "alternative": [
+         "とだま。"
+        ]
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n118415-iHxJPiVPsAez.jpg"
+       },
+       "primaryOccupations": [
+        "Animator",
+        "Designer"
+       ]
+      }
+     },
+     {
+      "role": "Art Director",
+      "node": {
+       "id": 112991,
+       "name": {
+        "full": "Sawako Takagi",
+        "native": "高木佐和子",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/default.jpg"
+       },
+       "primaryOccupations": [
+        "Background Artist"
+       ]
+      }
+     },
+     {
+      "role": "Art Design",
+      "node": {
+       "id": 131244,
+       "name": {
+        "full": "Shinji Sugiyama",
+        "native": "杉山晋史",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/default.jpg"
+       },
+       "primaryOccupations": [
+        "Background Artist"
+       ]
+      }
+     },
+     {
+      "role": "Concept Art",
+      "node": {
+       "id": 127377,
+       "name": {
+        "full": "Seiko Yoshioka",
+        "native": "吉岡誠子",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n127377-rXdGO7Rzm3RE.png"
+       },
+       "primaryOccupations": [
+        "Background Artist"
+       ]
+      }
+     },
+     {
+      "role": "Color Design",
+      "node": {
+       "id": 142139,
+       "name": {
+        "full": "Harue Oono",
+        "native": "大野春恵",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n142139-KGUe9JrPocMU.jpg"
+       },
+       "primaryOccupations": [
+        "Painter"
+       ]
+      }
+     },
+     {
+      "role": "Director of Photography",
+      "node": {
+       "id": 135989,
+       "name": {
+        "full": "Akane Fushihara",
+        "native": "伏原あかね",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n135989-t3fUPUxOO3aa.png"
+       },
+       "primaryOccupations": [
+        "Composite Artist"
+       ]
+      }
+     },
+     {
+      "role": "Assistant Director of Photography",
+      "node": {
+       "id": 189204,
+       "name": {
+        "full": "Mutsuki Tsugioka",
+        "native": "継岡夢月",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/default.jpg"
+       },
+       "primaryOccupations": [
+        "Composite Artist"
+       ]
+      }
+     },
+     {
+      "role": "Editing",
+      "node": {
+       "id": 134282,
+       "name": {
+        "full": "Kashiko Kimura",
+        "native": "木村佳史子",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n134282-Fz4etuxqYA9e.png"
+       },
+       "primaryOccupations": [
+        "Editor"
+       ]
+      }
+     },
+     {
+      "role": "CG Director",
+      "node": {
+       "id": 147840,
+       "name": {
+        "full": "Shigenori Hirozumi",
+        "native": "廣住茂徳",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n147840-tqqGGiuPn3t7.png"
+       },
+       "primaryOccupations": [
+        "CG Artist"
+       ]
+      }
+     }
+    ]
+   },
+   "characters": {
+    "edges": [
+     {
+      "role": "MAIN",
+      "node": {
+       "id": 176754,
+       "name": {
+        "full": "Frieren",
+        "native": "フリーレン",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/b176754-PCnpqIOkjhFk.png"
+       },
+       "description": "Frieren is the protagonist of _Sousou no Frieren_ and [Fern](https://anilist.co/character/183965)'s master. She was the Mage of the Hero Party and traveled alongside Hero [Himmel](https://anilist.co/character/184311/Himmel), Warrior [Eisen](https://anilist.co/character/184312/Eisen), and Priest [Heiter](https://anilist.co/character/184310/Heiter) in a 10-year journey to defeat the Demon King. \n\nShe was a magic prodigy at a young age, with an impressive quantity of mana, which caught the interest of [Flamme](https://anilist.co/character/219733/Flamme), a human wizard who taught her everything there is to know about magic and mana control until she passed away. Frieren persists in collecting magic knowledge no matter how trivial it may be.",
+       "gender": "Female"
+      },
+      "voiceActorRoles": [
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 112215,
+         "name": {
+          "full": "Atsumi Tanezaki",
+          "native": "種﨑敦美"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n112215-kfABGD8W2YSJ.jpg"
+         },
+         "languageV2": "Japanese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 119697,
+         "name": {
+          "full": "Mallorie Rodak",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/24697-qQBZowFoHEye.jpg"
+         },
+         "languageV2": "English"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 116893,
+         "name": {
+          "full": "Marie Nonnenmacher",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/21893.jpg"
+         },
+         "languageV2": "French"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 185758,
+         "name": {
+          "full": "Jacque Souza",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n185758-3ADD3k36LRIp.jpg"
+         },
+         "languageV2": "Portuguese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 182231,
+         "name": {
+          "full": "Erika Ugalde",
+          "native": "Erika Ugalde Cervantes"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n182231-AXClncMZZahT.png"
+         },
+         "languageV2": "Spanish"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 140688,
+         "name": {
+          "full": "Julia Casper",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/default.jpg"
+         },
+         "languageV2": "German"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 153465,
+         "name": {
+          "full": "Martina Felli",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n153465-ObheXDGsjhst.jpg"
+         },
+         "languageV2": "Italian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 324686,
+         "name": {
+          "full": "Sansanee Tinkeeradit",
+          "native": "ศันสนีย์ ติณห์กีรดิศ"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n324686-Qf65n7MqUruL.jpg"
+         },
+         "languageV2": "Thai"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 335253,
+         "name": {
+          "full": "Haniya Raisha",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n335253-Exi4W1GKwfhv.jpg"
+         },
+         "languageV2": "Indonesian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 165900,
+         "name": {
+          "full": "Ji-Hyun Lee",
+          "native": "이지현"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n165900-9ErlCQyqTe21.png"
+         },
+         "languageV2": "Korean"
+        }
+       }
+      ]
+     },
+     {
+      "role": "MAIN",
+      "node": {
+       "id": 183965,
+       "name": {
+        "full": "Fern",
+        "native": "フェルン",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/b183965-uGFohBjlFoTp.png"
+       },
+       "description": "Fern is the young mage apprentice of [Frieren](https://anilist.co/character/176754/Frieren) and accompanies her as a member of her party. She is an orphaned war refugee originally from the Southern Lands, later adopted by  [Heiter](https://anilist.co/character/184310/Heiter) and placed under Frieren's care.",
+       "gender": "Female"
+      },
+      "voiceActorRoles": [
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 124390,
+         "name": {
+          "full": "Kana Ichinose",
+          "native": "市ノ瀬加那"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n124390-03LHel2XSFel.png"
+         },
+         "languageV2": "Japanese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 120733,
+         "name": {
+          "full": "Jill Harris",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/120733-oXxfxrusFmps.jpg"
+         },
+         "languageV2": "English"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 317908,
+         "name": {
+          "full": "Jehanne Thellier",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n317908-wXOW1nI2xONo.jpg"
+         },
+         "languageV2": "French"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 251138,
+         "name": {
+          "full": "Maria Clara Rosis",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n251138-TWLgbuRWhWFv.jpg"
+         },
+         "languageV2": "Portuguese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 234058,
+         "name": {
+          "full": "Azucena Estrada",
+          "native": "Lourdes Azucena Estrada Vicencio"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n234058-lau91n3I3ksS.png"
+         },
+         "languageV2": "Spanish"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 136572,
+         "name": {
+          "full": "Linda Fölster",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n136572-Ih8Pi8K7z4jT.png"
+         },
+         "languageV2": "German"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 172670,
+         "name": {
+          "full": "Agnese Marteddu",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n172670-tePMCHl99gTw.png"
+         },
+         "languageV2": "Italian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 324682,
+         "name": {
+          "full": "Chutikan Bangdaeng",
+          "native": "ชุติกาญจน์ บางแดง"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n324682-lz05LwA8a660.jpg"
+         },
+         "languageV2": "Thai"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 334181,
+         "name": {
+          "full": "Hana Triana",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n334181-VW0ccp2Pmdav.jpg"
+         },
+         "languageV2": "Indonesian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 350481,
+         "name": {
+          "full": "Yeong Yu",
+          "native": "유영"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n350481-DoQemdwLRToD.png"
+         },
+         "languageV2": "Korean"
+        }
+       }
+      ]
+     },
+     {
+      "role": "MAIN",
+      "node": {
+       "id": 184313,
+       "name": {
+        "full": "Stark",
+        "native": "シュタルク",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/b184313-CQl6GSt4RSny.jpg"
+       },
+       "description": "Stark is a warrior who fights alongside [Frieren](https://anilist.co/character/176754/Frieren) and [Fern](https://anilist.co/character/183965/Fern). After his village was attacked by demons, he fled and became [Eisen](https://anilist.co/character/184312/Eisen)'s apprentice. At Eisen's instruction, he joined Frieren's party as their vanguard.",
+       "gender": "Male"
+      },
+      "voiceActorRoles": [
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 133507,
+         "name": {
+          "full": "Chiaki Kobayashi",
+          "native": "小林千晃"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n133507-oT1bd4Gax1Qg.jpg"
+         },
+         "languageV2": "Japanese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 148764,
+         "name": {
+          "full": "Jordan Dash Cruz",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n148764-jKjUXzYlCikt.jpg"
+         },
+         "languageV2": "English"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 284906,
+         "name": {
+          "full": "Lucas Miagusuku",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n284906-vG35rAl8u06I.jpg"
+         },
+         "languageV2": "Portuguese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 184117,
+         "name": {
+          "full": "Eduardo Martínez",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n184117-Tvl1I1VGQeVz.png"
+         },
+         "languageV2": "Spanish"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 139165,
+         "name": {
+          "full": "Janek Schächter",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n139165-ZPITMAY8KLo6.png"
+         },
+         "languageV2": "German"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 186719,
+         "name": {
+          "full": "Kelyan Blanc",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/default.jpg"
+         },
+         "languageV2": "French"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 259702,
+         "name": {
+          "full": "Tito Marteddu",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/default.jpg"
+         },
+         "languageV2": "Italian"
+        }
+       },
+       {
+        "roleNotes": "Childhood",
+        "voiceActor": {
+         "id": 115100,
+         "name": {
+          "full": "Arisa Kiyoto",
+          "native": "清都ありさ"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/20100.jpg"
+         },
+         "languageV2": "Japanese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 320413,
+         "name": {
+          "full": "Pipat Boonsittilers",
+          "native": "พิพัฒน์ บุญสิทธิเลิศ"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n320413-iw3NhXs1ndO6.jpg"
+         },
+         "languageV2": "Thai"
+        }
+       },
+       {
+        "roleNotes": "Young",
+        "voiceActor": {
+         "id": 95414,
+         "name": {
+          "full": "Brittney Karbowski",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/414.jpg"
+         },
+         "languageV2": "English"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 335254,
+         "name": {
+          "full": "Emir Bayhaqi",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n335254-sL97D9HPKsmS.png"
+         },
+         "languageV2": "Indonesian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 391018,
+         "name": {
+          "full": "Sin-U Kim",
+          "native": "김신우"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n391018-ZZ2Bzv8UT2ZU.png"
+         },
+         "languageV2": "Korean"
+        }
+       },
+       {
+        "roleNotes": "Young",
+        "voiceActor": {
+         "id": 139151,
+         "name": {
+          "full": "Sae-Byeok Lee",
+          "native": "이새벽"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n139151-TO9P79Q2Vgnl.png"
+         },
+         "languageV2": "Korean"
+        }
+       }
+      ]
+     },
+     {
+      "role": "SUPPORTING",
+      "node": {
+       "id": 184311,
+       "name": {
+        "full": "Himmel",
+        "native": "ヒンメル",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/b184311-wQFySqYXEqf1.png"
+       },
+       "description": "Hero and Leader of the party that defeated the Demon King, and a self-proclaimed handsome narcissist. He cares about his friends and can't help but help those in need. He had a great influence on [Frieren](https://anilist.co/character/176754/Frieren), with whom he had adventures for 10 years.\n",
+       "gender": "Male"
+      },
+      "voiceActorRoles": [
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 95270,
+         "name": {
+          "full": "Nobuhiko Okamoto",
+          "native": "岡本信彦"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n95270-LqNIF238L59u.png"
+         },
+         "languageV2": "Japanese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 119609,
+         "name": {
+          "full": "Clifford Chapin",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n119609-0LGmxEBb7PS9.jpg"
+         },
+         "languageV2": "English"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 313017,
+         "name": {
+          "full": "Philippe Ariotti",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n313017-QKdr6uoEfreH.jpg"
+         },
+         "languageV2": "French"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 312169,
+         "name": {
+          "full": "Yoann Borg",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/default.jpg"
+         },
+         "languageV2": "French"
+        }
+       },
+       {
+        "roleNotes": "Old",
+        "voiceActor": {
+         "id": 102351,
+         "name": {
+          "full": "Gilberto Baroli",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n102351-uEan6ihStqdz.jpg"
+         },
+         "languageV2": "Portuguese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 141356,
+         "name": {
+          "full": "Alexander Vestri",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n141356-emmd9vx87DZf.jpg"
+         },
+         "languageV2": "Portuguese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 182216,
+         "name": {
+          "full": "Miguel Ángel Leal ",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n182216-NYnHyG9gPhEw.png"
+         },
+         "languageV2": "Spanish"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 175310,
+         "name": {
+          "full": "Alexander Merbeth",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/default.jpg"
+         },
+         "languageV2": "German"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 115092,
+         "name": {
+          "full": "Manuel Meli",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n115092-aoU11KCgzHAS.png"
+         },
+         "languageV2": "Italian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 324685,
+         "name": {
+          "full": "Kittitorn Pankokgruad",
+          "native": "กิตติธร พันธ์โคกกรวด"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n324685-9cFRjoM4Ji0B.png"
+         },
+         "languageV2": "Thai"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 331783,
+         "name": {
+          "full": "Amar Saifullah",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n331783-su3bcS0LRC0p.jpg"
+         },
+         "languageV2": "Indonesian"
+        }
+       },
+       {
+        "roleNotes": "Old",
+        "voiceActor": {
+         "id": 174634,
+         "name": {
+          "full": "Gianni Giuliano",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n174634-rBI41sHSLuqo.png"
+         },
+         "languageV2": "Italian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 109853,
+         "name": {
+          "full": "Yong-U Sin",
+          "native": "신용우"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n109853-j96EqRUBocBE.jpg"
+         },
+         "languageV2": "Korean"
+        }
+       }
+      ]
+     },
+     {
+      "role": "SUPPORTING",
+      "node": {
+       "id": 184310,
+       "name": {
+        "full": "Heiter",
+        "native": "ハイター",
+        "alternative": [
+         "Corrupt Priest"
+        ]
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/b184310-tiXvrq4FINXP.jpg"
+       },
+       "description": "A priest who is a part of the Hero's party. He later took care of [Fern](https://anilist.co/character/183965/Fern) until [Frieren](https://anilist.co/character/176754/Frieren) arrived.",
+       "gender": "Male"
+      },
+      "voiceActorRoles": [
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 95236,
+         "name": {
+          "full": "Hiroki Touchi",
+          "native": "東地宏樹"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n95236-nlMo4dnjdT8p.png"
+         },
+         "languageV2": "Japanese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 95039,
+         "name": {
+          "full": "Jason Douglas",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n95039-F0UuxfqLslls.jpg"
+         },
+         "languageV2": "English"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 155419,
+         "name": {
+          "full": "Bruno Méyère",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n155419-VjhmmUgtLJxz.jpg"
+         },
+         "languageV2": "French"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 188188,
+         "name": {
+          "full": "Ettore Zuim",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n188188-krtgFU6lwCoO.png"
+         },
+         "languageV2": "Portuguese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 116355,
+         "name": {
+          "full": "Carlo Vázquez",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n116355-3TfZ2HUih1y3.png"
+         },
+         "languageV2": "Spanish"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 136567,
+         "name": {
+          "full": "Jens Wendland",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/default.jpg"
+         },
+         "languageV2": "German"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 95781,
+         "name": {
+          "full": "Massimo De Ambrosis",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/781.jpg"
+         },
+         "languageV2": "Italian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 324684,
+         "name": {
+          "full": "Rujira Khajeecharoen",
+          "native": "รุจิระ ขจีเจริญ"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n324684-FggUkg20G4YD.jpg"
+         },
+         "languageV2": "Thai"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 334178,
+         "name": {
+          "full": "Agathon Hafi",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n334178-1yRf6SI7kGyP.jpg"
+         },
+         "languageV2": "Indonesian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 109777,
+         "name": {
+          "full": "Sang-Hyeon Eom",
+          "native": "엄상현"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n109777-dtBzHQs80Jt1.png"
+         },
+         "languageV2": "Korean"
+        }
+       }
+      ]
+     },
+     {
+      "role": "SUPPORTING",
+      "node": {
+       "id": 184312,
+       "name": {
+        "full": "Eisen",
+        "native": "アイゼン",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/b184312-kxd5H6iOHIq4.png"
+       },
+       "description": "Dwarf warrior who was a part of the Hero's party, later became a mentor to [Stark](https://anilist.co/character/184313/Stark).",
+       "gender": "Male"
+      },
+      "voiceActorRoles": [
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 95926,
+         "name": {
+          "full": "Youji Ueda",
+          "native": "上田燿司"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n95926-00Pd2b8WZwQS.png"
+         },
+         "languageV2": "Japanese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 116333,
+         "name": {
+          "full": "Chris Guerrero",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/21333.jpg"
+         },
+         "languageV2": "English"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 272261,
+         "name": {
+          "full": "Laurent Blanpain",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n272261-T4egp9F52Kvg.png"
+         },
+         "languageV2": "French"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 285932,
+         "name": {
+          "full": "Sérgio Fortuna",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n285932-dUVHBK46QpUY.jpg"
+         },
+         "languageV2": "Portuguese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 184299,
+         "name": {
+          "full": "Raúl Solo",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n184299-fPLILngX27g6.jpg"
+         },
+         "languageV2": "Spanish"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 262963,
+         "name": {
+          "full": "Bojan Havic",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n262963-7esDC9F33O9J.png"
+         },
+         "languageV2": "German"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 157834,
+         "name": {
+          "full": "Dario Oppido",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n157834-YQJeBlG5IApf.jpg"
+         },
+         "languageV2": "Italian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 324683,
+         "name": {
+          "full": "Ekachai Pongsamai",
+          "native": "เอกชัย พงศ์สมัย"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n324683-Dvsx9U3QISjZ.jpg"
+         },
+         "languageV2": "Thai"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 331785,
+         "name": {
+          "full": "Toto Warsito",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n331785-g7v949lUDQ12.jpg"
+         },
+         "languageV2": "Indonesian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 109863,
+         "name": {
+          "full": "Beom-Gi Hong",
+          "native": "홍범기"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n109863-b7ZHFjR7zdis.png"
+         },
+         "languageV2": "Korean"
+        }
+       }
+      ]
+     },
+     {
+      "role": "SUPPORTING",
+      "node": {
+       "id": 219733,
+       "name": {
+        "full": "Flamme",
+        "native": "フランメ",
+        "alternative": [
+         "The Great Mage Flamme"
+        ]
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/b219733-FgXseEhMdDE9.png"
+       },
+       "description": "She lived a millennium before the story and was [Frieren](https://anilist.co/character/176754/Frieren)'s teacher.",
+       "gender": "Female"
+      },
+      "voiceActorRoles": [
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 95100,
+         "name": {
+          "full": "Atsuko Tanaka",
+          "native": "田中敦子"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n95100-v07xvA8V2Yeh.png"
+         },
+         "languageV2": "Japanese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 100999,
+         "name": {
+          "full": "Pascale Chemin",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/5999.jpg"
+         },
+         "languageV2": "French"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 195618,
+         "name": {
+          "full": "Alexandra Vicencio",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n195618-ENQoIxryHceC.png"
+         },
+         "languageV2": "Spanish"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 143795,
+         "name": {
+          "full": "Jennifer Böttcher",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/default.jpg"
+         },
+         "languageV2": "German"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 265401,
+         "name": {
+          "full": "Erica Kou",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n265401-IR0lVnti0CtY.jpg"
+         },
+         "languageV2": "Portuguese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 175398,
+         "name": {
+          "full": "Serena Sigismondo",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/default.jpg"
+         },
+         "languageV2": "Italian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 95511,
+         "name": {
+          "full": "Lydia Mackay",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/511.jpg"
+         },
+         "languageV2": "English"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 331792,
+         "name": {
+          "full": "Prinka Ashilla",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n331792-IiydBR9l2s7i.jpg"
+         },
+         "languageV2": "Indonesian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 391138,
+         "name": {
+          "full": "Hyeon-Jeong Jo",
+          "native": "조현정"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n391138-A54myi3Zl1Pn.png"
+         },
+         "languageV2": "Korean"
+        }
+       }
+      ]
+     },
+     {
+      "role": "SUPPORTING",
+      "node": {
+       "id": 315278,
+       "name": {
+        "full": "Qual",
+        "native": "クヴァール",
+        "alternative": [
+         "Fuhai no Ken Rou (腐敗の賢老)",
+         "Elder Sage of Corruption",
+         "Kvar"
+        ]
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/b315278-PKRDf4IJJ1GK.png"
+       },
+       "description": "A feared and powerful demon who served the Demon King.",
+       "gender": "Male"
+      },
+      "voiceActorRoles": [
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 95025,
+         "name": {
+          "full": "Hiroki Yasumoto",
+          "native": "安元洋貴"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n95025-LGHr4VufmfCc.jpg"
+         },
+         "languageV2": "Japanese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 200008,
+         "name": {
+          "full": "Vanderlan Mendes",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n200008-koAjQl3ElFSG.png"
+         },
+         "languageV2": "Portuguese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 198310,
+         "name": {
+          "full": "Roberto Mendiola",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n198310-yBOdbNEZylzU.png"
+         },
+         "languageV2": "Spanish"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 140007,
+         "name": {
+          "full": "Martin Sabel",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n140007-uNNzmqz7GGoP.jpg"
+         },
+         "languageV2": "German"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 96179,
+         "name": {
+          "full": "Antoine Tomé",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n96179-1gXdEKvBylBF.jpg"
+         },
+         "languageV2": "French"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 296094,
+         "name": {
+          "full": "Carlo Petruccetti",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/default.jpg"
+         },
+         "languageV2": "Italian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 138011,
+         "name": {
+          "full": "Major Attaway",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n138011-QVIVC2KA2B3C.png"
+         },
+         "languageV2": "English"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 109827,
+         "name": {
+          "full": "Wan-Gyeong Seong",
+          "native": "성완경"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/14827.jpg"
+         },
+         "languageV2": "Korean"
+        }
+       }
+      ]
+     },
+     {
+      "role": "SUPPORTING",
+      "node": {
+       "id": 205177,
+       "name": {
+        "full": "Sein",
+        "native": "ザイン",
+        "alternative": [
+         "Goatee Priest"
+        ]
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/b205177-hLV4nVQjoBIC.png"
+       },
+       "description": "Sein is a Priest from a small village in the Alt Woods. After [Frieren](https://anilist.co/character/176754/Frieren) spotted his talent, he joined her group for a period of time with the goal of reuniting with his childhood friend Gorilla.",
+       "gender": "Male"
+      },
+      "voiceActorRoles": [
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 95513,
+         "name": {
+          "full": "Yuuichi Nakamura",
+          "native": "中村悠一"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n95513-up9ZDuocHgRs.png"
+         },
+         "languageV2": "Japanese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 182622,
+         "name": {
+          "full": "Mauro Horta",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n182622-FlonRGRhLvns.jpg"
+         },
+         "languageV2": "Portuguese"
+        }
+       },
+       {
+        "roleNotes": "Childhood",
+        "voiceActor": {
+         "id": 151445,
+         "name": {
+          "full": "Natsumi Kawaida",
+          "native": "川井田夏海"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n151445-3qF3EB619d74.png"
+         },
+         "languageV2": "Japanese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 319621,
+         "name": {
+          "full": "Malte Meibauer",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n319621-qUJZuXN4xZO2.jpg"
+         },
+         "languageV2": "German"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 117629,
+         "name": {
+          "full": "Christopher Wehkamp",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n117629-w22t54KeomD3.jpg"
+         },
+         "languageV2": "English"
+        }
+       },
+       {
+        "roleNotes": "Child",
+        "voiceActor": {
+         "id": 184128,
+         "name": {
+          "full": "Enzo Dannemann",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n184128-7eRe6LrrTPAK.jpg"
+         },
+         "languageV2": "Portuguese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 339822,
+         "name": {
+          "full": "Hardi Dian Anto",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n339822-BMb7P7PBxsyY.jpg"
+         },
+         "languageV2": "Indonesian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 175399,
+         "name": {
+          "full": "Emanuele Ruzza",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/default.jpg"
+         },
+         "languageV2": "Italian"
+        }
+       },
+       {
+        "roleNotes": "Child",
+        "voiceActor": {
+         "id": 294693,
+         "name": {
+          "full": "Emanuele Suarez",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/default.jpg"
+         },
+         "languageV2": "Italian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 109919,
+         "name": {
+          "full": "Seong-Tae Park",
+          "native": "박성태"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n109919-dLRggJnlE7Mq.png"
+         },
+         "languageV2": "Korean"
+        }
+       }
+      ]
+     },
+     {
+      "role": "SUPPORTING",
+      "node": {
+       "id": 219110,
+       "name": {
+        "full": "Aura",
+        "native": "アウラ",
+        "alternative": [
+         "Dantoudai no Aura (断頭台のアウラ)",
+         "Aura the Guillotine"
+        ]
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/b219110-LEB5T4oG0gel.png"
+       },
+       "description": "Aura is one of the Seven Sages of Destruction directly serving the Demon King. \n\n~!She later was killed by [Frieren](https://anilist.co/character/176754/Frieren) after being commanded to kill herself using her own Auserlese.!~",
+       "gender": "Female"
+      },
+      "voiceActorRoles": [
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 101996,
+         "name": {
+          "full": "Ayana Taketatsu",
+          "native": "竹達彩奈"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n101996-7GM2C37RembP.jpg"
+         },
+         "languageV2": "Japanese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 210371,
+         "name": {
+          "full": "Corey Pettit",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n210371-JfKEvtmmKkey.jpg"
+         },
+         "languageV2": "English"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 193984,
+         "name": {
+          "full": "Luísa Horta",
+          "native": "Luisa Horta"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n193984-wgkgWMbbNPXY.jpg"
+         },
+         "languageV2": "Portuguese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 104886,
+         "name": {
+          "full": "Nathalie Bienaimé",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n104886-1XdG9QHBeeIE.jpg"
+         },
+         "languageV2": "French"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 277265,
+         "name": {
+          "full": "Federica Russello",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/default.jpg"
+         },
+         "languageV2": "Italian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 335258,
+         "name": {
+          "full": "Viola Athaya",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n335258-SrgPM96a9a8c.jpg"
+         },
+         "languageV2": "Indonesian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 371899,
+         "name": {
+          "full": "Mi Jang",
+          "native": "장미"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n371899-NFPXbLO4W9Jc.png"
+         },
+         "languageV2": "Korean"
+        }
+       }
+      ]
+     },
+     {
+      "role": "SUPPORTING",
+      "node": {
+       "id": 219732,
+       "name": {
+        "full": "Kraft",
+        "native": "クラフト",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/b219732-GKmSY9oTm6cR.jpg"
+       },
+       "description": "He is an elf that Frieren's group meets in a cabin in the mountains. He's a monk and believed to be the last elf alive until meeting Frieren.",
+       "gender": "Male"
+      },
+      "voiceActorRoles": [
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 95160,
+         "name": {
+          "full": "Takehito Koyasu",
+          "native": "子安武人"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n95160-jWevcH7BmfE1.jpg"
+         },
+         "languageV2": "Japanese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 100069,
+         "name": {
+          "full": "Hermes Baroli",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n100069-RPevZl0IOuJ2.jpg"
+         },
+         "languageV2": "Portuguese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 175397,
+         "name": {
+          "full": "Stefano Broccoletti",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n175397-solYEVqHA7RM.jpg"
+         },
+         "languageV2": "Italian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 143814,
+         "name": {
+          "full": "Stefan Brönneke",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/default.jpg"
+         },
+         "languageV2": "German"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 100361,
+         "name": {
+          "full": "Orion Pitts",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/5361.jpg"
+         },
+         "languageV2": "English"
+        }
+       }
+      ]
+     },
+     {
+      "role": "SUPPORTING",
+      "node": {
+       "id": 219734,
+       "name": {
+        "full": "Serie",
+        "native": "ゼーリエ",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/b219734-aS4UMAb16DGd.jpg"
+       },
+       "description": "An elven mage who is said to possess knowledge about nearly every magic that exists. She was Flamme's master. She founded the Continental Magic Association around 20 years before Himmel's death. First-class mages get the privilege of meeting her and can ask for any magic they desire.",
+       "gender": "Female"
+      },
+      "voiceActorRoles": [
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 95655,
+         "name": {
+          "full": "Mariya Ise",
+          "native": "伊瀬茉莉也"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n95655-cR519BXmteKA.png"
+         },
+         "languageV2": "Japanese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 199394,
+         "name": {
+          "full": "Paola Molinari",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n199394-4XIAzuLfWpEU.jpg"
+         },
+         "languageV2": "Portuguese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 331777,
+         "name": {
+          "full": "Anissa Anggraeni",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n331777-OQrlaC443m4N.jpg"
+         },
+         "languageV2": "Indonesian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 138554,
+         "name": {
+          "full": "Jenny Maria Meyer",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n138554-KIjy5GvNfWFx.png"
+         },
+         "languageV2": "German"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 105292,
+         "name": {
+          "full": "Anastasia Muñoz",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/10292.jpg"
+         },
+         "languageV2": "English"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 232593,
+         "name": {
+          "full": "Mattea Serpelloni",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/default.jpg"
+         },
+         "languageV2": "Italian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 139040,
+         "name": {
+          "full": "Hye-Won Jeong",
+          "native": "정혜원"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n139040-Okcw7Ruxk0XB.jpg"
+         },
+         "languageV2": "Korean"
+        }
+       }
+      ]
+     },
+     {
+      "role": "SUPPORTING",
+      "node": {
+       "id": 246055,
+       "name": {
+        "full": "Genau",
+        "native": "ゲナウ",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/b246055-3eoVNiZu3bTy.png"
+       },
+       "description": "First-class mage who was a proctor for the first examination.",
+       "gender": "Male"
+      },
+      "voiceActorRoles": [
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 102242,
+         "name": {
+          "full": "Tarusuke Shingaki",
+          "native": "新垣樽助"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n102242-bx8hrisiHiSK.jpg"
+         },
+         "languageV2": "Japanese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 179920,
+         "name": {
+          "full": "Rodolfo Novaes",
+          "native": "Rodolfo Novaes da Silva"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n179920-na8WBFpfCzX7.jpg"
+         },
+         "languageV2": "Portuguese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 114283,
+         "name": {
+          "full": "Aaron Roberts",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n114283-Th1dEKNmrHCQ.png"
+         },
+         "languageV2": "English"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 154419,
+         "name": {
+          "full": "Andrea Lavagnino",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/default.jpg"
+         },
+         "languageV2": "Italian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 235419,
+         "name": {
+          "full": "Seung-Gon Ryu",
+          "native": "류승곤"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n235419-xmq7NF1d9DA5.png"
+         },
+         "languageV2": "Korean"
+        }
+       }
+      ]
+     },
+     {
+      "role": "SUPPORTING",
+      "node": {
+       "id": 246056,
+       "name": {
+        "full": "Laufen",
+        "native": "ラオフェン",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/b246056-erQexxLtGHVU.png"
+       },
+       "description": "A third-class mage. Specializes in magic that makes her move at high speed. Treats [Denken](https://anilist.co/character/246058/Denken) as her grandfather.",
+       "gender": "Female"
+      },
+      "voiceActorRoles": [
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 118738,
+         "name": {
+          "full": "Shizuka Ishigami",
+          "native": "石上静香"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n118738-60gKflxjl80c.png"
+         },
+         "languageV2": "Japanese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 254216,
+         "name": {
+          "full": "Colombina Rivas",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n254216-36sbtPY1sDZg.jpg"
+         },
+         "languageV2": "Portuguese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 207067,
+         "name": {
+          "full": "Marisa Duran",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n207067-a3pMWQ4aj0Lv.jpg"
+         },
+         "languageV2": "English"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 300500,
+         "name": {
+          "full": "Sara Giacopello",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n300500-LLWDOoIkpWbu.jpg"
+         },
+         "languageV2": "Italian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 371846,
+         "name": {
+          "full": "Sae-Bom Kang",
+          "native": "강새봄"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n371846-tqCywrbkFDMM.png"
+         },
+         "languageV2": "Korean"
+        }
+       }
+      ]
+     },
+     {
+      "role": "SUPPORTING",
+      "node": {
+       "id": 246057,
+       "name": {
+        "full": "Übel",
+        "native": "ユーベル",
+        "alternative": [
+         "Ubel"
+        ]
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/b246057-ixvDfpng6I1S.png"
+       },
+       "description": "Übel is a third-class mage. Was disqualified in an earlier examination due to killing a first-class wizard. Specializes in magic that allows her to copy the spells of people she can empathize with. Relies mostly on her intuition and is not bound by logical reasoning. ~!Becomes a first-class mage after the examination.!~",
+       "gender": "Female"
+      },
+      "voiceActorRoles": [
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 132768,
+         "name": {
+          "full": "Ikumi Hasegawa",
+          "native": "長谷川育美"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n132768-r4FwpBpHnRtZ.png"
+         },
+         "languageV2": "Japanese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 120246,
+         "name": {
+          "full": "Morgan Berry",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n120246-G6NPhgCxKDg5.png"
+         },
+         "languageV2": "English"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 190504,
+         "name": {
+          "full": "Thay Marciano",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n190504-YI02rytEb6vO.jpg"
+         },
+         "languageV2": "Portuguese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 335258,
+         "name": {
+          "full": "Viola Athaya",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n335258-SrgPM96a9a8c.jpg"
+         },
+         "languageV2": "Indonesian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 183876,
+         "name": {
+          "full": "Sara Labidi",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n183876-qbXDhNJ09j5X.jpg"
+         },
+         "languageV2": "Italian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 216931,
+         "name": {
+          "full": "Ye-Na Jang",
+          "native": "장예나"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n216931-aBEcqRVz1nYB.png"
+         },
+         "languageV2": "Korean"
+        }
+       }
+      ]
+     },
+     {
+      "role": "SUPPORTING",
+      "node": {
+       "id": 246058,
+       "name": {
+        "full": "Denken",
+        "native": "デンケン",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/b246058-FOtuSIUBQ4WJ.png"
+       },
+       "description": "Denken is an imperial mage of the second-class. In his youth he belonged to an army but became an imperial mage after winning a power struggle. Often calm and calculating, however he still has a fire burning within despite his old age. He saw [Frieren](https://anilist.co/character/176754/Frieren) as his motivation to become a mage. ~!Becomes a first-class mage after the examination.!~",
+       "gender": "Male"
+      },
+      "voiceActorRoles": [
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 102914,
+         "name": {
+          "full": "Jirou Saitou",
+          "native": "斉藤次郎"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n102914-7ygW5ZSwODbF.jpg"
+         },
+         "languageV2": "Japanese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 185362,
+         "name": {
+          "full": "Mauro Castro",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n185362-vCZnscDiDG7o.png"
+         },
+         "languageV2": "Portuguese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 127810,
+         "name": {
+          "full": "Ben Phillips",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n127810-VtxRixMyEgee.png"
+         },
+         "languageV2": "English"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 152325,
+         "name": {
+          "full": "Rodolfo Bianchi",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n152325-deA7rWW7Y8mv.jpg"
+         },
+         "languageV2": "Italian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 250070,
+         "name": {
+          "full": "Jang-Hyeok An",
+          "native": "안장혁"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n250070-qqy1KEsZlpPb.png"
+         },
+         "languageV2": "Korean"
+        }
+       }
+      ]
+     },
+     {
+      "role": "SUPPORTING",
+      "node": {
+       "id": 293727,
+       "name": {
+        "full": "Lawine",
+        "native": "ラヴィーネ",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/b293727-Jaf2eiNfINWx.png"
+       },
+       "description": "Lawine is a third-class mage in the Second Party of the First Class Mage Examinations. She specializes in manipulating ice.",
+       "gender": "Female"
+      },
+      "voiceActorRoles": [
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 126963,
+         "name": {
+          "full": "Sayumi Suzushiro",
+          "native": "鈴代紗弓"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n126963-GnhNcLWFeKmy.png"
+         },
+         "languageV2": "Japanese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 302997,
+         "name": {
+          "full": "Bruna Martins",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n302997-xt0O8iq64kFG.jpg"
+         },
+         "languageV2": "Portuguese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 335258,
+         "name": {
+          "full": "Viola Athaya",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n335258-SrgPM96a9a8c.jpg"
+         },
+         "languageV2": "Indonesian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 318612,
+         "name": {
+          "full": "Rebecca Danae",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n318612-DAoOFyN2Sh76.png"
+         },
+         "languageV2": "English"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 137987,
+         "name": {
+          "full": "Lucrezia Marricchi",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n137987-jgPsSuyYFfkd.jpg"
+         },
+         "languageV2": "Italian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 371846,
+         "name": {
+          "full": "Sae-Bom Kang",
+          "native": "강새봄"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n371846-tqCywrbkFDMM.png"
+         },
+         "languageV2": "Korean"
+        }
+       }
+      ]
+     },
+     {
+      "role": "SUPPORTING",
+      "node": {
+       "id": 293728,
+       "name": {
+        "full": "Kanne",
+        "native": "カンネ",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/b293728-0ylNRoIOORcD.png"
+       },
+       "description": "Kanne is a third-class mage who graduated from the Academy of Magic. She is childhood friends and classmates with [Lawine](https://anilist.co/character/293727), and the two entered the first-class mage exam together. In the first stage of the exam, she was paired with Lawine and [Frieren](https://anilist.co/character/176754).",
+       "gender": "Female"
+      },
+      "voiceActorRoles": [
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 119517,
+         "name": {
+          "full": "Azumi Waki",
+          "native": "和氣あず未"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n119517-ggxWaTnTOrxW.jpg"
+         },
+         "languageV2": "Japanese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 262679,
+         "name": {
+          "full": "Nina Medeiros",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n262679-8tkWzlL7YLvV.jpg"
+         },
+         "languageV2": "Portuguese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 331792,
+         "name": {
+          "full": "Prinka Ashilla",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n331792-IiydBR9l2s7i.jpg"
+         },
+         "languageV2": "Indonesian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 127741,
+         "name": {
+          "full": "Madeleine Morris",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n127741-YLXfUKNBsclt.jpg"
+         },
+         "languageV2": "English"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 176758,
+         "name": {
+          "full": "Vittoria Bartolomei",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n176758-gNcUQQmGda61.png"
+         },
+         "languageV2": "Italian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 391137,
+         "name": {
+          "full": "Si-U Bang",
+          "native": "방시우"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n391137-2ztOLAVw9st6.png"
+         },
+         "languageV2": "Korean"
+        }
+       }
+      ]
+     },
+     {
+      "role": "SUPPORTING",
+      "node": {
+       "id": 315929,
+       "name": {
+        "full": "Edel",
+        "native": "エーデル",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/b315929-mJfCA4CLVxJZ.png"
+       },
+       "description": "Edel is a second-class mage in the Seventeenth Party, alongside Blei and Dunst, of the First Class Mage Exam. She specializes in Hypnosis Magic.",
+       "gender": "Female"
+      },
+      "voiceActorRoles": [
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 106661,
+         "name": {
+          "full": "Tomoyo Kurosawa",
+          "native": "黒沢ともよ"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n106661-xn3K6nAx2ijO.jpg"
+         },
+         "languageV2": "Japanese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 194016,
+         "name": {
+          "full": "Thay Bergamim",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n194016-dWDmsPGllnaS.png"
+         },
+         "languageV2": "Portuguese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 317122,
+         "name": {
+          "full": "Nia Celeste",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n317122-odDpuoGoiRJ3.jpg"
+         },
+         "languageV2": "English"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 155746,
+         "name": {
+          "full": "Chiara Fabiano",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n155746-rVt1iVN3cT2l.png"
+         },
+         "languageV2": "Italian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 372020,
+         "name": {
+          "full": "Yun-Chae Kim",
+          "native": "김윤채"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n372020-AM4Gl3D37SCp.png"
+         },
+         "languageV2": "Korean"
+        }
+       }
+      ]
+     },
+     {
+      "role": "SUPPORTING",
+      "node": {
+       "id": 316985,
+       "name": {
+        "full": "Lügner",
+        "native": "リュグナー",
+        "alternative": [
+         "Lugner"
+        ]
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/b316985-YkCeSIfDF7U1.png"
+       },
+       "description": "Lügner was a demon who served [Aura the Guillotine](https://anilist.co/character/219110/Aura).",
+       "gender": "Male"
+      },
+      "voiceActorRoles": [
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 95095,
+         "name": {
+          "full": "Junichi Suwabe",
+          "native": "諏訪部順一"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n95095-DvSjTQnqcgXP.png"
+         },
+         "languageV2": "Japanese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 150104,
+         "name": {
+          "full": "Blake McNamara",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n150104-1bp5fiqZsFbD.jpg"
+         },
+         "languageV2": "English"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 190265,
+         "name": {
+          "full": "Bruno Sangregório",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n190265-pQoQglTHMP4H.jpg"
+         },
+         "languageV2": "Portuguese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 101868,
+         "name": {
+          "full": "Flavio Aquilone",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/6868.jpg"
+         },
+         "languageV2": "Italian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 162288,
+         "name": {
+          "full": "Bastien Bourlé",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n162288-yqr2S6BgqRuZ.jpg"
+         },
+         "languageV2": "French"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 139106,
+         "name": {
+          "full": "Hansin",
+          "native": "한신"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n139106-bzpLruNatRH1.png"
+         },
+         "languageV2": "Korean"
+        }
+       }
+      ]
+     },
+     {
+      "role": "SUPPORTING",
+      "node": {
+       "id": 316986,
+       "name": {
+        "full": "Linie",
+        "native": "リーニエ",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/b316986-spmwGktNwX3W.png"
+       },
+       "description": "Linie is a Demon working under [Aura](https://anilist.co/character/219110/Aura). Under Aura's instruction, she was sent to assist [Lügner](https://anilist.co/character/316985/Lgner) alongside [Draht](https://anilist.co/character/316987/Draht) to perform negotiations with [Graf Granat](https://anilist.co/character/318147/Granat-Hakushaku).",
+       "gender": "Female"
+      },
+      "voiceActorRoles": [
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 121821,
+         "name": {
+          "full": "Manaka Iwami",
+          "native": "石見舞菜香"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n121821-tQSkHZEuB3XH.png"
+         },
+         "languageV2": "Japanese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 129030,
+         "name": {
+          "full": "Dani Chambers",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n129030-JpDHbjigIejb.jpg"
+         },
+         "languageV2": "English"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 197329,
+         "name": {
+          "full": "Luana Stteger",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n197329-7yIezwVgoTEG.jpg"
+         },
+         "languageV2": "Portuguese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 320512,
+         "name": {
+          "full": "Elia Carmine Robbe",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n320512-xvILoyBmEUbY.jpg"
+         },
+         "languageV2": "French"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 322890,
+         "name": {
+          "full": "Cecilia Salustri",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/default.jpg"
+         },
+         "languageV2": "Italian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 134081,
+         "name": {
+          "full": "Amira Leisner",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n134081-PsFE2JwaSynl.jpg"
+         },
+         "languageV2": "German"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 331792,
+         "name": {
+          "full": "Prinka Ashilla",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n331792-IiydBR9l2s7i.jpg"
+         },
+         "languageV2": "Indonesian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 245880,
+         "name": {
+          "full": "Sae-Ah Lee",
+          "native": "이새아"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n245880-5azI4YlfbGzH.png"
+         },
+         "languageV2": "Korean"
+        }
+       }
+      ]
+     },
+     {
+      "role": "SUPPORTING",
+      "node": {
+       "id": 316987,
+       "name": {
+        "full": "Draht",
+        "native": "ドラート",
+        "alternative": [
+         "Dorat"
+        ]
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/b316987-QDp2A6SoHsee.png"
+       },
+       "description": "Draht was a demon who served [Aura the Guillotine](https://anilist.co/character/219110/Aura).",
+       "gender": "Male"
+      },
+      "voiceActorRoles": [
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 253951,
+         "name": {
+          "full": "Kouki Oosuzu",
+          "native": "大鈴功起"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n253951-umoJLgzeroK2.jpg"
+         },
+         "languageV2": "Japanese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 205962,
+         "name": {
+          "full": "Kieran Flitton",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n205962-a7R8kdw2gLU5.png"
+         },
+         "languageV2": "English"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 306251,
+         "name": {
+          "full": "Bruno Yoshioka",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n306251-jW03AVGkt11I.jpg"
+         },
+         "languageV2": "Portuguese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 176757,
+         "name": {
+          "full": "Andrea Di Maggio",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/default.jpg"
+         },
+         "languageV2": "Italian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 353871,
+         "name": {
+          "full": "Min-Ju Kim",
+          "native": "김민주"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n353871-UFxGtP95Mp78.png"
+         },
+         "languageV2": "Korean"
+        }
+       }
+      ]
+     },
+     {
+      "role": "SUPPORTING",
+      "node": {
+       "id": 318147,
+       "name": {
+        "full": "Granat Hakushaku",
+        "native": "グラナト伯爵",
+        "alternative": [
+         "Graf Granat"
+        ]
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/b318147-BcJTRcTqSIYy.png"
+       },
+       "description": "Ruler of Graf Granat's Domain, a fortified city in the Northern Lands constantly at war with Aura.",
+       "gender": "Male"
+      },
+      "voiceActorRoles": [
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 102492,
+         "name": {
+          "full": "Shunsuke Sakuya",
+          "native": "咲野俊介"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n102492-pQ40ldxp1aXB.png"
+         },
+         "languageV2": "Japanese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 95251,
+         "name": {
+          "full": "John Burgmeier",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n95251-XG6OaR9iU39R.png"
+         },
+         "languageV2": "English"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 199071,
+         "name": {
+          "full": "Jonas Falcão",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n199071-jn3GQ2wf6ASI.jpg"
+         },
+         "languageV2": "Portuguese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 287797,
+         "name": {
+          "full": "Dimitri Winter",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n287797-ov9uw1Ff2XF2.jpg"
+         },
+         "languageV2": "Italian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 216945,
+         "name": {
+          "full": "Mike Olsowski",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/default.jpg"
+         },
+         "languageV2": "German"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 110133,
+         "name": {
+          "full": "Chae-Heon Im",
+          "native": "채헌임"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n110133-O3iH2IKVkvIS.png"
+         },
+         "languageV2": "Korean"
+        }
+       }
+      ]
+     },
+     {
+      "role": "SUPPORTING",
+      "node": {
+       "id": 318148,
+       "name": {
+        "full": "Akuma no Ko",
+        "native": "悪魔の子",
+        "alternative": [
+         "Demon Child"
+        ]
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/b318148-u49X2U8E5jS6.png"
+       },
+       "description": "A young demon girl that ate the daughter of two villagers in a town the Hero Party visited. She called for \"mother\" when Himmel attempted to kill her, and the village chief takes her in as his own family and tries to give her a chance to atone.",
+       "gender": "Female"
+      },
+      "voiceActorRoles": [
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 161267,
+         "name": {
+          "full": "Ami Naitou",
+          "native": "内藤有海"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n161267-BowvmvYRyhLy.jpg"
+         },
+         "languageV2": "Japanese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 127740,
+         "name": {
+          "full": "Brittany Lauda",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n127740-O7kEd5orxMeM.jpg"
+         },
+         "languageV2": "English"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 267566,
+         "name": {
+          "full": "Alice Caffagni",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n267566-ObpCr7U4DwoN.jpg"
+         },
+         "languageV2": "Portuguese"
+        }
+       }
+      ]
+     },
+     {
+      "role": "SUPPORTING",
+      "node": {
+       "id": 319598,
+       "name": {
+        "full": "Stoltz",
+        "native": "シュトルツ",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/b319598-R0kVKvFug65D.png"
+       },
+       "description": "Stark's older brother, referred to as the strongest warrior in the village.",
+       "gender": "Male"
+      },
+      "voiceActorRoles": [
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 102695,
+         "name": {
+          "full": "Takuya Eguchi",
+          "native": "江口拓也"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n102695-dGzsJkor0KMj.jpg"
+         },
+         "languageV2": "Japanese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 181960,
+         "name": {
+          "full": "Adrian Tatini",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n181960-bieoqYlBMJAt.jpg"
+         },
+         "languageV2": "Portuguese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 183879,
+         "name": {
+          "full": "Mirko Cannella",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n183879-UNOjvH1GjwLj.jpg"
+         },
+         "languageV2": "Italian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 325181,
+         "name": {
+          "full": "Dalton Walker",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n325181-VZDKNCLu9kEp.png"
+         },
+         "languageV2": "English"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 338804,
+         "name": {
+          "full": "Seong-Yeong Park",
+          "native": "박성영"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n338804-wdMSgKBPmmgl.png"
+         },
+         "languageV2": "Korean"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "recommendations": {
+    "nodes": [
+     {
+      "rating": 1223,
+      "mediaRecommendation": {
+       "id": 21827,
+       "title": {
+        "romaji": "Violet Evergarden",
+        "english": "Violet Evergarden"
+       }
+      }
+     },
+     {
+      "rating": 785,
+      "mediaRecommendation": {
+       "id": 153518,
+       "title": {
+        "romaji": "Dungeon Meshi",
+        "english": "Delicious in Dungeon"
+       }
+      }
+     },
+     {
+      "rating": 512,
+      "mediaRecommendation": {
+       "id": 112609,
+       "title": {
+        "romaji": "Majo no Tabitabi",
+        "english": "Wandering Witch: The Journey of Elaina"
+       }
+      }
+     },
+     {
+      "rating": 430,
+      "mediaRecommendation": {
+       "id": 147105,
+       "title": {
+        "romaji": "Tongari Boushi no Atelier",
+        "english": "Witch Hat Atelier"
+       }
+      }
+     },
+     {
+      "rating": 427,
+      "mediaRecommendation": {
+       "id": 114535,
+       "title": {
+        "romaji": "Fumetsu no Anata e",
+        "english": "To Your Eternity"
+       }
+      }
+     },
+     {
+      "rating": 302,
+      "mediaRecommendation": {
+       "id": 457,
+       "title": {
+        "romaji": "Mushishi",
+        "english": "MUSHI-SHI"
+       }
+      }
+     },
+     {
+      "rating": 281,
+      "mediaRecommendation": {
+       "id": 161645,
+       "title": {
+        "romaji": "Kusuriya no Hitorigoto",
+        "english": "The Apothecary Diaries"
+       }
+      }
+     },
+     {
+      "rating": 264,
+      "mediaRecommendation": {
+       "id": 99420,
+       "title": {
+        "romaji": "Shoujo Shuumatsu Ryokou",
+        "english": "Girls' Last Tour"
+       }
+      }
+     },
+     {
+      "rating": 261,
+      "mediaRecommendation": {
+       "id": 486,
+       "title": {
+        "romaji": "Kino no Tabi: the Beautiful World",
+        "english": "Kino's Journey"
+       }
+      }
+     },
+     {
+      "rating": 237,
+      "mediaRecommendation": {
+       "id": 99457,
+       "title": {
+        "romaji": "Sayonara no Asa ni Yakusoku no Hana wo Kazarou",
+        "english": "Maquia: When the Promised Flower Blooms"
+       }
+      }
+     }
+    ]
+   },
+   "stats": {
+    "scoreDistribution": [
+     {
+      "score": 10,
+      "amount": 1183
+     },
+     {
+      "score": 20,
+      "amount": 231
+     },
+     {
+      "score": 30,
+      "amount": 428
+     },
+     {
+      "score": 40,
+      "amount": 708
+     },
+     {
+      "score": 50,
+      "amount": 1733
+     },
+     {
+      "score": 60,
+      "amount": 2550
+     },
+     {
+      "score": 70,
+      "amount": 8587
+     },
+     {
+      "score": 80,
+      "amount": 22890
+     },
+     {
+      "score": 90,
+      "amount": 73100
+     },
+     {
+      "score": 100,
+      "amount": 109382
+     }
+    ],
+    "statusDistribution": [
+     {
+      "status": "CURRENT",
+      "amount": 75258
+     },
+     {
+      "status": "PLANNING",
+      "amount": 95942
+     },
+     {
+      "status": "COMPLETED",
+      "amount": 312677
+     },
+     {
+      "status": "DROPPED",
+      "amount": 7850
+     },
+     {
+      "status": "PAUSED",
+      "amount": 13305
+     }
+    ]
+   },
+   "airingSchedule": {
+    "nodes": []
+   }
+  }
+ }
+}
