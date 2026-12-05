@@ -1,0 +1,77 @@
+# Temporary: saves real AniList, AnimeThemes and Wikidata responses as test fixtures for the anime hub, then is removed.
+name: Anime API probe
+on:
+  push:
+    branches: [claude/dazzling-hamilton-4jcfnt]
+    paths: [.github/workflows/anime-probe.yml]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch samples
+        shell: python
+        run: |
+          import json, time, urllib.request, urllib.parse
+          out = "tests/fixtures/anime"
+          UA = {"User-Agent": "SevenChannels/1.0 (personal site; https://github.com/siballin/Seven-Channels)"}
+          def gql(name, query, variables):
+              req = urllib.request.Request("https://graphql.anilist.co", data=json.dumps({"query": query, "variables": variables}).encode(),
+                                           headers={**UA, "Content-Type": "application/json", "Accept": "application/json"})
+              try:
+                  with urllib.request.urlopen(req, timeout=40) as r:
+                      body = json.load(r)
+              except urllib.error.HTTPError as e:
+                  body = {"httpError": e.code, "body": e.read().decode()[:2000]}
+              json.dump(body, open(f"{out}/{name}.json", "w"), ensure_ascii=False, indent=1)
+              time.sleep(2)
+          MEDIA = """id idMal type format status season seasonYear episodes duration chapters volumes countryOfOrigin source isAdult
+            title { romaji english native } synonyms description(asHtml: false) startDate { year month day } endDate { year month day }
+            coverImage { extraLarge large color } bannerImage genres tags { name rank isMediaSpoiler isGeneralSpoiler category }
+            averageScore meanScore popularity favourites trending hashtag siteUrl trailer { id site }
+            rankings { rank type allTime season year context }
+            studios { edges { isMain node { id name isAnimationStudio } } }
+            nextAiringEpisode { airingAt episode timeUntilAiring }
+            externalLinks { site url type language }
+            streamingEpisodes { title thumbnail url site }
+            relations { edges { relationType node { id type format title { romaji english } startDate { year month day } } } }"""
+          gql("anilist-page", "query ($page:Int){ Page(page:$page, perPage:5){ pageInfo { total hasNextPage } media(type:ANIME, sort:POPULARITY_DESC, isAdult:false){ " + MEDIA + " } } }", {"page": 1})
+          DETAIL = MEDIA + """
+            staff(perPage: 50, sort: RELEVANCE) { pageInfo { hasNextPage } edges { role node { id name { full native alternative } image { medium } primaryOccupations } } }
+            characters(perPage: 25, sort: [ROLE, RELEVANCE]) { edges { role node { id name { full native alternative } image { medium } description gender }
+              voiceActorRoles { roleNotes voiceActor { id name { full native } image { medium } languageV2 } } } }
+            recommendations(perPage: 10, sort: RATING_DESC) { nodes { rating mediaRecommendation { id title { romaji english } } } }
+            stats { scoreDistribution { score amount } statusDistribution { status amount } }
+            airingSchedule(notYetAired: true, perPage: 5) { nodes { airingAt episode } }"""
+          gql("anilist-media-1", "query ($id:Int){ Media(id:$id){ " + DETAIL + " } }", {"id": 1})
+          gql("anilist-media-154587", "query ($id:Int){ Media(id:$id){ " + DETAIL + " } }", {"id": 154587})
+          gql("anilist-staff", "query ($id:Int){ Staff(id:$id){ id name { full native alternative } image { large } description primaryOccupations dateOfBirth { year month day } homeTown languageV2 yearsActive siteUrl staffMedia(perPage: 25, sort: START_DATE_DESC) { edges { staffRole node { id title { romaji english } format startDate { year } } } } characters(perPage: 10) { edges { role node { id name { full } } media { id title { romaji } } } } } }", {"id": 95185})
+          gql("anilist-studio", "query ($id:Int){ Studio(id:$id){ id name isAnimationStudio siteUrl favourites media(sort: START_DATE_DESC, perPage: 25) { edges { isMainStudio node { id title { romaji english } format startDate { year } averageScore } } } } }", {"id": 569})
+          gql("anilist-schedule", "query ($from:Int,$to:Int){ Page(perPage: 10){ airingSchedules(airingAt_greater:$from, airingAt_lesser:$to, sort: TIME){ id airingAt episode media { id title { romaji english } } } } }", {"from": int(time.time()), "to": int(time.time()) + 7 * 86400})
+          gql("anilist-manga", "query { Page(perPage: 3){ media(type: MANGA, sort: POPULARITY_DESC){ " + MEDIA + " staff(perPage: 5) { edges { role node { id name { full } } } } } } }", {})
+          gql("anilist-list-sample", "query ($name:String){ MediaListCollection(userName:$name, type: ANIME){ lists { name status entries { status score(format: POINT_10) progress repeat startedAt { year month day } completedAt { year month day } notes media { id idMal title { romaji } episodes } } } } }", {"name": "AniList"})
+          def get(name, url):
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(url, headers={**UA, "Accept": "application/json"}), timeout=60) as r:
+                      body = json.load(r)
+              except Exception as e:
+                  body = {"error": str(e)[:500]}
+              json.dump(body, open(f"{out}/{name}.json", "w"), ensure_ascii=False, indent=1)
+              time.sleep(2)
+          get("animethemes-1", "https://api.animethemes.moe/anime?" + urllib.parse.urlencode({"filter[has]": "resources", "filter[site]": "AniList", "filter[external_id]": "1,154587", "include": "animethemes.animethemeentries.videos,animethemes.song.artists,resources"}))
+          q = """SELECT ?item ?anilist ?tmdbMovie ?tmdbTv ?igdb ?mbrg WHERE { ?item wdt:P8729 ?anilist .
+            OPTIONAL { ?item wdt:P4947 ?tmdbMovie } OPTIONAL { ?item wdt:P4983 ?tmdbTv } OPTIONAL { ?item wdt:P5794 ?igdb } OPTIONAL { ?item wdt:P436 ?mbrg } } LIMIT 40"""
+          get("wikidata-media", "https://query.wikidata.org/sparql?" + urllib.parse.urlencode({"query": q, "format": "json"}))
+          q2 = """SELECT ?item ?anilist ?mb WHERE { ?item wdt:P11227 ?anilist . ?item wdt:P434 ?mb } LIMIT 40"""
+          get("wikidata-staff", "https://query.wikidata.org/sparql?" + urllib.parse.urlencode({"query": q2, "format": "json"}))
+          q3 = "SELECT (COUNT(*) AS ?n) WHERE { ?item wdt:P8729 ?a }"
+          get("wikidata-count", "https://query.wikidata.org/sparql?" + urllib.parse.urlencode({"query": q3, "format": "json"}))
+      - name: Commit fixtures
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add tests/fixtures/anime
+          git commit -m "Add real AniList, AnimeThemes and Wikidata samples as anime test fixtures" || exit 0
+          git push
