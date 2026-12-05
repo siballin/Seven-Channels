@@ -59,8 +59,9 @@ ANIMETHEMES = "https://api.animethemes.moe"
 SPARQL = "https://query.wikidata.org/sparql"
 USER_AGENT = "SevenChannels/1.0 (personal static site; anime hub; https://github.com/siballin/Seven-Channels)"
 SPACING = float(os.environ.get("ANIME_SPACING", "2.15"))
-ANIME_PAGES = int(os.environ.get("ANIME_CATALOG_PAGES", "120"))   # 50 per page, by popularity
-MANGA_PAGES = int(os.environ.get("ANIME_MANGA_PAGES", "60"))
+MAX_PAGES = 100   # AniList refuses pages past the 5,000th entry of a query
+ANIME_PAGES = min(MAX_PAGES, int(os.environ.get("ANIME_CATALOG_PAGES", "100")))   # 50 per page, by popularity
+MANGA_PAGES = min(MAX_PAGES, int(os.environ.get("ANIME_MANGA_PAGES", "60")))
 EXTRA_STAFF_TOP = int(os.environ.get("ANIME_EXTRA_STAFF_TOP", "300"))  # most popular titles get full staff lists
 DETAIL_REFRESH_DAYS = 45
 CATALOG_REFRESH_HOURS = 20
@@ -397,7 +398,7 @@ def fetch_catalog(client, kind, pages, log):
     """Popularity-ordered catalog pages (cached; refreshed when older than CATALOG_REFRESH_HOURS)."""
     rows = {}
     query = "query ($page: Int, $type: MediaType) { Page(page: $page, perPage: 50) { pageInfo { hasNextPage } media(type: $type, sort: POPULARITY_DESC, isAdult: false) { " + MEDIA_FIELDS + " } } }"
-    for page in range(1, pages + 1):
+    for page in range(1, min(pages, MAX_PAGES) + 1):
         name = f"catalog-{kind}-{page}"
         cached = cache_read(name)
         if cached and hours_since(cached.get("at")) < CATALOG_REFRESH_HOURS:
