@@ -681,6 +681,15 @@ def build(offline=False, budget=2400, seconds=45 * 60, limit_artists=None, log_s
             if cid < other and count >= 2:
                 edges.append([cid, other, count, "co"])
 
+    # The cache can be smaller than the published data (a fresh cache, or a cache evicted by GitHub): keep the published
+    # files until the cache covers at least as much, so the site never loses coverage it already had.
+    previous = load_json(OUT / "meta.json", {}).get("coverage") or {}
+    fetched_now = sum(1 for t in targets if t["mbid"] in artists_raw)
+    credited_now = sum(1 for d in release_detail.values() if d["fetched"])
+    if previous and previous.get("artistsFetched", 0) > fetched_now and previous.get("releaseGroupsWithCredits", 0) > credited_now:
+        print(f"music core: cache covers {fetched_now} artists / {credited_now} credited releases, fewer than the published "
+              f"{previous['artistsFetched']} / {previous['releaseGroupsWithCredits']}; keeping the published data", file=log_stream)
+        return {"entities": None, "releases": None, "songs": None, "contributors": None, "kept": True}
     write_outputs(entities, releases_index, songs_index, release_detail, contributors, collaborators, artist_groups, edges,
                   crosswalk, duplicates, targets, artists_raw, label_counter, idol_index, log, client)
     return {"entities": len(entities), "releases": len(releases_index), "songs": len(songs_index), "contributors": len(contributors)}

@@ -1,6 +1,7 @@
 """Tests for scripts/build_kpop_records.py (Wikipedia table parsing) and scripts/update_kpop_youtube.py (pure helpers).
 Run: python scripts/test_build_kpop_records.py"""
 
+import json
 import os
 import sys
 import unittest
@@ -117,6 +118,22 @@ class YouTubeHelpers(unittest.TestCase):
         self.assertEqual(history, [["2026-01-01", 10, 1], ["2026-01-02", 25, 3]])
         long = [[f"d{i:04d}", i, 0] for i in range(400)]
         self.assertEqual(len(Y.add_point(long, "z", 1, 0)), Y.HISTORY_DAYS)
+
+
+class YouTubeErrors(unittest.TestCase):
+    def error(self, code, body):
+        import io
+        from urllib.error import HTTPError
+        return HTTPError("https://example.com", code, "error", {}, io.BytesIO(json.dumps(body).encode()))
+
+    def test_reasons(self):
+        bad_key = self.error(400, {"error": {"message": "API key not valid.", "errors": [{"reason": "badRequest"}], "details": [{"reason": "API_KEY_INVALID"}]}})
+        self.assertEqual(Y.youtube_error(bad_key)[0], "API_KEY_INVALID")
+        disabled = self.error(403, {"error": {"message": "YouTube Data API v3 has not been used in project 1", "errors": [{"reason": "accessNotConfigured"}]}})
+        self.assertEqual(Y.youtube_error(disabled), ("accessNotConfigured", "YouTube Data API v3 has not been used in project 1"))
+        missing = self.error(404, {"error": {"errors": [{"reason": "playlistNotFound"}]}})
+        self.assertEqual(Y.youtube_error(missing)[0], "playlistNotFound")
+        self.assertNotIn("playlistNotFound", Y.FATAL_REASONS)
 
 
 if __name__ == "__main__":

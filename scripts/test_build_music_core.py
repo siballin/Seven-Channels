@@ -147,6 +147,13 @@ class OfflineBuild(unittest.TestCase):
         meta = json.loads((M.OUT / "meta.json").read_text())
         self.assertEqual(meta["coverage"]["releaseGroupsWithCredits"], 1)
         contributor = json.loads((M.OUT / "contributors" / f"{M.shard_of('yoo-young-jin')}.json").read_text())["yoo-young-jin"]
+        # A smaller cache than the published data keeps the published files.
+        meta["coverage"].update({"artistsFetched": 999, "releaseGroupsWithCredits": 999})
+        (M.OUT / "meta.json").write_text(json.dumps(meta))
+        with open(os.devnull, "w") as quiet:
+            again = M.build(offline=True, log_stream=quiet)
+        self.assertTrue(again.get("kept"))
+        self.assertEqual(json.loads((M.OUT / "meta.json").read_text())["coverage"]["artistsFetched"], 999)
         self.assertTrue(contributor["credits"])
         self.assertEqual(contributor["artists"][0][0], "Q100877982")
 
