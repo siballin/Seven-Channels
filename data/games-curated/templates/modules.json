@@ -1,0 +1,56 @@
+{
+  "about": "Game tool modules. Each module is a set of tables you fill in yourself (no proprietary game data is bundled). A module is offered for a game when one of its IGDB genres, themes or keywords matches 'match'. Franchise templates match by name.",
+  "modules": [
+    {"id": "rpg", "label": "RPG tools", "match": {"genres": ["Role-playing (RPG)"]}, "tables": [
+      {"id": "builds", "label": "Character builds", "fields": [["name", "Build"], ["class", "Class / job"], ["level", "Level"], ["stats", "Stat spread"], ["gear", "Key equipment"], ["notes", "Notes"]]},
+      {"id": "party", "label": "Party", "fields": [["member", "Member"], ["role", "Role"], ["level", "Level"], ["equipment", "Equipment"], ["skills", "Skills"]]},
+      {"id": "quests", "label": "Quests", "fields": [["quest", "Quest"], ["giver", "Giver / location"], ["reward", "Reward"], ["status", "Status"]], "check": true},
+      {"id": "bosses", "label": "Boss progression", "fields": [["boss", "Boss"], ["level", "Level I fought it at"], ["strategy", "Strategy"], ["attempts", "Attempts"]], "check": true},
+      {"id": "crafting", "label": "Crafting", "fields": [["item", "Item"], ["materials", "Materials"], ["where", "Where to craft"]], "check": true}]},
+    {"id": "fighting", "label": "Fighting game tools", "match": {"genres": ["Fighting"]}, "tables": [
+      {"id": "combos", "label": "Combos", "fields": [["character", "Character"], ["inputs", "Inputs"], ["damage", "Damage"], ["meter", "Meter"], ["notes", "Notes"]], "check": true},
+      {"id": "matchups", "label": "Matchups", "fields": [["vs", "Versus"], ["record", "My record"], ["notes", "What works"]]},
+      {"id": "frames", "label": "Frame data I've noted", "fields": [["move", "Move"], ["startup", "Startup"], ["onblock", "On block"], ["source", "Source"]]},
+      {"id": "training", "label": "Training routine", "fields": [["drill", "Drill"], ["reps", "Reps / time"]], "check": true}]},
+    {"id": "shooter", "label": "Shooter tools", "match": {"genres": ["Shooter"]}, "tables": [
+      {"id": "loadouts", "label": "Loadouts", "fields": [["name", "Loadout"], ["primary", "Primary"], ["attachments", "Attachments"], ["secondary", "Secondary"], ["perks", "Perks"]]},
+      {"id": "maps", "label": "Map notes", "fields": [["map", "Map"], ["spots", "Spots / routes"], ["notes", "Notes"]]},
+      {"id": "sessions", "label": "Match log", "fields": [["date", "Date"], ["mode", "Mode"], ["result", "Result"], ["kd", "K/D"], ["notes", "Notes"]]}]},
+    {"id": "strategy", "label": "Strategy tools", "match": {"genres": ["Strategy", "Real Time Strategy (RTS)", "Turn-based strategy (TBS)", "Tactical"]}, "tables": [
+      {"id": "factions", "label": "Factions", "fields": [["faction", "Faction"], ["strengths", "Strengths"], ["weaknesses", "Weaknesses"]]},
+      {"id": "builds", "label": "Build orders", "fields": [["name", "Build"], ["steps", "Steps / timings"], ["vs", "Good against"]]},
+      {"id": "tech", "label": "Tech tree priorities", "fields": [["tech", "Technology"], ["why", "Why"]], "check": true}]},
+    {"id": "openworld", "label": "Open-world tools", "match": {"themes": ["Open world"]}, "tables": [
+      {"id": "regions", "label": "Regions", "fields": [["region", "Region"], ["completion", "Completion %"], ["notes", "Notes"]]},
+      {"id": "collectibles", "label": "Collectibles", "fields": [["type", "Type"], ["found", "Found"], ["total", "Total"], ["notes", "Notes"]]}]},
+    {"id": "mmo", "label": "MMO tools", "match": {"genres": [], "themes": [], "keywords": ["mmorpg", "mmo"]}, "modes": ["Massively Multiplayer Online (MMO)"], "tables": [
+      {"id": "characters", "label": "Characters", "fields": [["name", "Character"], ["class", "Class"], ["level", "Level"], ["server", "Server"], ["gear", "Gear score / ilvl"]]},
+      {"id": "raids", "label": "Raids & dungeons", "fields": [["raid", "Raid / dungeon"], ["difficulty", "Difficulty"], ["progress", "Progress"]], "check": true}]},
+    {"id": "survival", "label": "Survival tools", "match": {"themes": ["Survival"]}, "tables": [
+      {"id": "recipes", "label": "Crafting recipes", "fields": [["item", "Item"], ["materials", "Materials"], ["station", "Station"]], "check": true},
+      {"id": "resources", "label": "Resources", "fields": [["resource", "Resource"], ["where", "Where found"], ["notes", "Notes"]]},
+      {"id": "base", "label": "Base plan", "fields": [["structure", "Structure"], ["materials", "Materials"], ["status", "Status"]], "check": true}]},
+    {"id": "sports", "label": "Sports game tools", "match": {"genres": ["Sport"]}, "tables": [
+      {"id": "squad", "label": "Squad / roster", "fields": [["player", "Player"], ["position", "Position"], ["rating", "In-game rating"], ["edition", "Game edition / patch"], ["notes", "Notes"]]},
+      {"id": "tactics", "label": "Formations & tactics", "fields": [["name", "Formation / play"], ["setup", "Setup"], ["instructions", "Instructions"]]},
+      {"id": "builds", "label": "Player builds (MyCareer, Pro Clubs…)", "fields": [["build", "Build"], ["position", "Position"], ["attributes", "Attribute distribution"], ["badges", "Badges / traits"]]},
+      {"id": "career", "label": "Career / MyTeam progress", "fields": [["season", "Season"], ["result", "Result"], ["notes", "Notes"]]}]},
+    {"id": "racing", "label": "Racing tools", "match": {"genres": ["Racing"]}, "link": "#games/racing", "tables": []}
+  ],
+  "franchises": [
+    {"id": "kingdom-hearts", "label": "Kingdom Hearts research hub", "match": "Kingdom Hearts", "note": "A reusable RPG-franchise template: fill in worlds, bosses, Keyblades and more from your own play; play order, trophies and the soundtrack come from the franchise, Achievements and Soundtrack tabs.", "tables": [
+      {"id": "worlds", "label": "World progression", "fields": [["world", "World"], ["visit", "Visit"], ["chests", "Treasures found"], ["notes", "Notes"]], "check": true},
+      {"id": "bosses", "label": "Boss database", "fields": [["boss", "Boss"], ["world", "World"], ["level", "Recommended level"], ["strategy", "Strategy"]], "check": true, "spoiler": true},
+      {"id": "keyblades", "label": "Keyblades", "fields": [["keyblade", "Keyblade"], ["strength", "Strength"], ["magic", "Magic"], ["ability", "Ability"], ["how", "How obtained"]], "check": true},
+      {"id": "abilities", "label": "Abilities", "fields": [["ability", "Ability"], ["ap", "AP cost"], ["source", "Source"]], "check": true},
+      {"id": "synthesis", "label": "Synthesis materials", "fields": [["material", "Material"], ["have", "Have"], ["need", "Need"], ["where", "Where to farm"]]},
+      {"id": "secret", "label": "Secret bosses", "fields": [["boss", "Secret boss"], ["requirement", "Requirement"], ["strategy", "Strategy"]], "check": true, "spoiler": true},
+      {"id": "critical", "label": "Critical Mode strategies", "fields": [["situation", "Fight / section"], ["setup", "Setup"], ["notes", "Notes"]]},
+      {"id": "challenges", "label": "Personal challenge runs", "fields": [["rule", "Rule"], ["status", "Status"]], "check": true}]},
+    {"id": "final-fantasy", "label": "Final Fantasy research hub", "match": "Final Fantasy", "note": "The same RPG-franchise template.", "tables": [
+      {"id": "party", "label": "Party & jobs", "fields": [["member", "Character"], ["job", "Job / materia / sphere path"], ["level", "Level"]]},
+      {"id": "bosses", "label": "Bosses", "fields": [["boss", "Boss"], ["weakness", "Weakness"], ["strategy", "Strategy"]], "check": true, "spoiler": true},
+      {"id": "summons", "label": "Summons / espers", "fields": [["summon", "Summon"], ["how", "How obtained"]], "check": true},
+      {"id": "sidequests", "label": "Side quests", "fields": [["quest", "Quest"], ["reward", "Reward"]], "check": true}]}
+  ]
+}

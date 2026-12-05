@@ -8774,7 +8774,7 @@
       if (route === "sports-standings" || /^sports-leaders(\/[a-z]+)?$/.test(route) || /^sports\/standings(\/[a-z]+)?$/.test(route) || route === "sports/my-teams" || /^sports\/ufc(\/[\w-]+)*\/?$/.test(route) ||
         /^sports\/nba\/(teams|games)\//.test(route)) return "sports";
       if (/^bowling\/(scorer|stats|balls|releases|leagues)$/.test(route)) return "bowling";
-      if (/^games\/(releases|discover|top|esports|game\/\d+)$/.test(route)) return "games";
+      if (/^games\/.+/.test(route)) return "games";
       if (/^music\/.+/.test(route)) return "music";
       if (/^kpop\/.+/.test(route)) return "kpop";
       if (/^anime\/.+/.test(route)) return "anime";
@@ -13312,6 +13312,8 @@
       wrapped: ["year-in-review.js"],
       idols: ["idols.js"],
       kpop: ["music-core.js", "idols.js", "kpop-hub.js", "kpop-artists.js", "kpop-music.js", "kpop-credits.js", "kpop-charts.js", "kpop-release.js", "kpop-history.js", "kpop-media.js", "kpop-personal.js"],
+      games: ["music-core.js", "games-data.js", "games-platform.js", "games-db.js", "games-discover.js", "games-library.js", "games-tech.js", "games-deals.js", "games-encyclopedia.js",
+        "games-music.js", "games-guides.js", "games-modules.js", "games-racing.js", "games-media.js"],
       anime: ["movies-db.js", "music-core.js", "anime-data.js", "anime-hub.js", "anime-db.js", "anime-discover.js", "anime-season.js", "anime-people.js", "anime-music.js",
         "anime-franchise.js", "anime-personal.js", "anime-media.js"],
       nbaPlayers: ["nba-players.js"],
@@ -13369,6 +13371,7 @@
 
     let lastKpopRoute = null;
     let lastAnimeRoute = null;
+    let lastGamesRoute = null;
     let lastBettingSection = "";
 
     function renderChannel(channel, page = null) {
@@ -13491,7 +13494,12 @@
       }
 
       if (channel.id === "games") {
-        view.replaceChildren(heading, description, withChannelNews("games", [resources, createGamesHub()]));
+        // Video Games hub (games-*.js, loaded by the lazyScripts check above). The classic list (games-hub.js) is handed
+        // in and lives under My Library → Classic list; it also keeps powering Steam import, top 10, esports and alerts.
+        const gamesRoute = location.hash.slice(1).replace(/^games\/?/, "");
+        if (gamesRoute.split("?")[0] !== lastGamesRoute) window.scrollTo({ top: 0 });
+        lastGamesRoute = gamesRoute.split("?")[0];
+        view.replaceChildren(heading, description, createGamesPlatform(gamesRoute, { resources, classic: () => createGamesHub(), news: () => createChannelNews(channel.id) }));
         return;
       }
       const isBetting = channel.id === "betting";

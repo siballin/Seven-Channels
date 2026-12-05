@@ -15,6 +15,8 @@ Output (data/games-catalog/):
   with the catalog games they developed, published, power or contain.
 - events.json: IGDB's showcase and event calendar (past year and upcoming).
 - platforms.json: platforms with generation, family, first release date and catalog counts (for History).
+- facets.json: compact per-game filter data (genres, themes, perspectives, modes, engines, developers, publishers,
+  scores, time to beat, keywords) for filtering the whole catalog.
 - popularity.json: IGDB popularity lists (visits, want to play, playing, Steam 24h peak, most wishlisted upcoming).
 
 Games are included when people have rated or anticipated them (enough ratings, critic reviews or
@@ -452,6 +454,22 @@ def related_outputs(index, shards, related):
     return {"companies": companies, "engines": engines, "franchises": franchises, "events": events, "popularity": related.get("popularity", {}), "platforms": platforms}
 
 
+def facets(shards):
+    """facets.json: compact per-game filter data (dictionary-coded) so the database can filter all games at once:
+    [id, genres, themes, perspectives, modes, engines, developers, publishers, critic, rating, ttbMain, keywords]."""
+    dicts = {key: {} for key in ("genres", "themes", "perspectives", "modes", "keywords")}
+    code = lambda key, values: [dicts[key].setdefault(v, len(dicts[key])) for v in values]
+    rows = []
+    for shard in shards.values():
+        for gid, d in shard.items():
+            rows.append([int(gid), code("genres", d.get("genres", [])), code("themes", d.get("themes", [])), code("perspectives", d.get("perspectives", [])),
+                         code("modes", d.get("modes", [])), [e[0] for e in d.get("engines", [])], [c[0] for c in d.get("companies", []) if "d" in c[2]],
+                         [c[0] for c in d.get("companies", []) if "p" in c[2]], d.get("criticScore"), d.get("rating"), (d.get("timeToBeat") or {}).get("main"),
+                         code("keywords", d.get("keywords", [])[:8])])
+    rows.sort()
+    return {key: list(values) for key, values in dicts.items()} | {"rows": rows}
+
+
 def write_related(outputs, now):
     for name, value in outputs.items():
         if not value:
@@ -488,6 +506,7 @@ def main():
         return
     write(index, shards, now)
     outputs = related_outputs(index, shards, related)
+    outputs["facets"] = facets(shards)
     write_related(outputs, now)
     print(f"Game catalog extras: {len(outputs['companies'])} companies, {len(outputs['engines'])} engines, {len(outputs['franchises'])} franchises, "
           f"{len(outputs['events'])} events, {len(outputs['platforms'])} platforms, popularity lists {sorted(outputs['popularity'])}")

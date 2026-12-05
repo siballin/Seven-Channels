@@ -106,6 +106,10 @@ class GameCatalogTests(unittest.TestCase):
         related = {"companies": json.loads((Path(__file__).resolve().parents[1] / "tests" / "fixtures" / "games" / "igdb-companies.json").read_text()),
                    "engines": [{"id": 24, "name": "REDengine", "description": "CD Projekt's engine"}], "events": [], "popularity": {"visits": [[1942, 0.5]]}}
         out = catalog.related_outputs(index, shards, related)
+        f = catalog.facets(shards)
+        wrow = next(r for r in f["rows"] if r[0] == 1942)
+        self.assertIn("Open world", [f["themes"][i] for i in wrow[2]])
+        self.assertEqual(wrow[5], [24])
         self.assertIn(1942, out["engines"]["24"]["games"])
         self.assertTrue(any(1942 in c.get("developed", []) for c in out["companies"].values()))
         self.assertTrue(any(f["name"] == "The Witcher" for f in out["franchises"]) or not any(len(f["games"]) >= 2 for f in out["franchises"]))
