@@ -195,6 +195,13 @@ class Client:
             except HTTPError as error:
                 if error.code == 404:
                     return None
+                if error.code == 400:
+                    try:
+                        detail = json.loads(error.read().decode("utf-8"))
+                        message = "; ".join(e.get("message", "") for e in detail.get("errors", []))
+                    except (ValueError, OSError):
+                        message = ""
+                    raise RuntimeError(f"AniList rejected the query (400): {message or 'no detail'}") from None
                 if error.code in (429, 500, 502, 503, 504) and attempt < 5:
                     retry = error.headers.get("Retry-After")
                     time.sleep(min(90, int(retry) + 1 if retry and retry.isdigit() else 10 * (attempt + 1)))

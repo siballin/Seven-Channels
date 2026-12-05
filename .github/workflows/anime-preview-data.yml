@@ -19,7 +19,7 @@ jobs:
         env:
           ANIME_BUDGET: "2500"
           ANIME_SECONDS: "5400"
-        run: python scripts/build_anime.py 2>&1 | tail -20
+        run: python scripts/build_anime.py 2>&1 | tail -80
       - name: Commit preview data
         run: |
           python -c "import json; m=json.load(open('data/anime/meta.json')); print(m['coverage'], m['run'])"
