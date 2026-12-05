@@ -368,9 +368,11 @@ function anIndex() {
     const media = data.media.map((row) => Object.fromEntries(data.fields.map((field, i) => [field, row[i]])));
     for (const m of media) m.title = m.english || m.romaji;
     const byId = new Map(media.map((m) => [m.id, m]));
-    const byMal = new Map(media.filter((m) => m.mal).map((m) => [m.mal, m]));
+    // MyAnimeList numbers anime and manga separately, so the two lookups are kept apart.
+    const byMal = new Map(media.filter((m) => m.mal && m.type === "ANIME").map((m) => [m.mal, m]));
+    const byMalManga = new Map(media.filter((m) => m.mal && m.type === "MANGA").map((m) => [m.mal, m]));
     const studios = new Map(data.studios.map(([id, name, anim, count, founded]) => [id, { id, name, anim, count, founded }]));
-    return { media, byId, byMal, studios, anime: media.filter((m) => m.type === "ANIME"), manga: media.filter((m) => m.type === "MANGA"), meta, generatedAt: data.generatedAt };
+    return { media, byId, byMal, byMalManga, studios, anime: media.filter((m) => m.type === "ANIME"), manga: media.filter((m) => m.type === "MANGA"), meta, generatedAt: data.generatedAt };
   });
   anIndexPromise.catch(() => { anIndexPromise = null; });
   return anIndexPromise;
