@@ -143,6 +143,12 @@ class OfflineBuild(unittest.TestCase):
         with open(os.devnull, "w") as quiet:
             A.build(offline=True, log_stream=quiet)
         self.assertEqual(json.loads((A.OUT / "meta.json").read_text())["coverage"]["anime"], 99999)
+        # Fewer detailed titles alone is enough to keep it (the main deploy once replaced 1,032 with 315).
+        meta["coverage"].update({"anime": 1, "animeWithDetails": 99999})
+        (A.OUT / "meta.json").write_text(json.dumps(meta))
+        with open(os.devnull, "w") as quiet:
+            A.build(offline=True, log_stream=quiet)
+        self.assertEqual(json.loads((A.OUT / "meta.json").read_text())["coverage"]["animeWithDetails"], 99999)
 
 
 if __name__ == "__main__":
