@@ -1,0 +1,21 @@
+# Temporary: checks why the YouTube Data API returned no videos (prints the API's error reason, never the key), then is removed.
+name: YouTube key check
+on:
+  push:
+    branches: [claude/dazzling-hamilton-4jcfnt]
+    paths: [.github/workflows/youtube-check.yml]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Try five channels
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: |
+          rm -f data/kpop/youtube.json
+          python scripts/update_kpop_youtube.py --max-channels 5
+          python -c "import json; d=json.load(open('data/kpop/youtube.json')); print('videos', len(d['videos']), 'channels', len(d['channels']))"
