@@ -58,8 +58,9 @@ function searchRemoteRecords() {
     fetch(new URL("data/politics-news.json", location.href)).then((response) => response.ok ? response.json() : null),
     fetch(new URL("data/music-lab.json", location.href)).then((response) => response.ok ? response.json() : null),
     fetch(new URL("data/idols/index.json", location.href)).then((response) => response.ok ? response.json() : null),
-    fetch(new URL("data/nba/index.json", location.href)).then((response) => response.ok ? response.json() : null)
-  ]).then(([news, politics, musicLab, idols, nbaPlayers]) => {
+    fetch(new URL("data/nba/index.json", location.href)).then((response) => response.ok ? response.json() : null),
+    fetch(new URL("data/ufc/index.json", location.href)).then((response) => response.ok ? response.json() : null)
+  ]).then(([news, politics, musicLab, idols, nbaPlayers, ufc]) => {
     const records = [];
     const seen = new Set();
     const headline = (item, channelName) => {
@@ -96,6 +97,15 @@ function searchRemoteRecords() {
         const groups = (person.g || []).map((id) => groupNames.get(id)).filter(Boolean);
         records.push({ group: "K-pop idols", title: person.n, detail: [person.k, groups.slice(0, 2).join(", ") || "Soloist"].filter(Boolean).join(" · "),
           href: `#kpop/idol/${person.id}`, external: false, text: searchFold([person.n, person.k, ...(person.a || []), ...groups].join(" ")) });
+      }
+    }
+    if (ufc?.status === "fulfilled" && ufc.value) {
+      // UFC fighters with at least one UFC fight, linked to their hub profile.
+      for (const fighter of ufc.value.fighters || []) {
+        if (!fighter.nf || !/^[a-z0-9-]{1,40}$/.test(fighter.id || "") || !fighter.n) continue;
+        const record = Array.isArray(fighter.rec) ? `${fighter.rec[0]}-${fighter.rec[1]}${fighter.rec[2] ? `-${fighter.rec[2]}` : ""} UFC` : "";
+        records.push({ group: "UFC fighters", title: fighter.n, detail: [fighter.champ ? `${fighter.champ} champion` : fighter.div, record, fighter.act ? "" : "inactive"].filter(Boolean).join(" · "),
+          href: `#sports/ufc/fighter/${fighter.id}`, external: false, text: searchFold([fighter.n, fighter.nk || ""].join(" ")) });
       }
     }
     if (nbaPlayers.status === "fulfilled" && nbaPlayers.value) {

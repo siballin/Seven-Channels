@@ -4230,6 +4230,7 @@
   <script src="betting-stats.js"></script>
   <script src="bet-ledger.js"></script>
   <script src="prop-data.js"></script>
+  <script src="ufc-state.js"></script>
   <script src="movies-data.js"></script>
   <script src="sports-leagues.js"></script>
   <script src="league-hub.js"></script>
@@ -8202,7 +8203,8 @@
         live: liveGetState(),
         idolEdits: idolEditsGet(),
         propResearch: propGetState(),
-        movieLibrary: movieLibGet()
+        movieLibrary: movieLibGet(),
+        ufc: ufcGetState()
       };
       try {
         localStorage.setItem(`${syncBackupPrefix}${userId}`, JSON.stringify(state));
@@ -8241,7 +8243,8 @@
         (value.live === undefined || liveValidState(value.live)) &&
         (value.idolEdits === undefined || idolValidState(value.idolEdits)) &&
         (value.propResearch === undefined || propValidState(value.propResearch)) &&
-        (value.movieLibrary === undefined || movieLibValidState(value.movieLibrary));
+        (value.movieLibrary === undefined || movieLibValidState(value.movieLibrary)) &&
+        (value.ufc === undefined || ufcValidState(value.ufc));
     }
 
     function mergeAccountState(localState, remoteState) {
@@ -8277,7 +8280,8 @@
         live: liveMergeState(localState?.live, remoteState?.live),
         idolEdits: idolMergeState(localState?.idolEdits, remoteState?.idolEdits),
         propResearch: propMergeState(localState?.propResearch, remoteState?.propResearch),
-        movieLibrary: movieLibMerge(localState?.movieLibrary, remoteState?.movieLibrary)
+        movieLibrary: movieLibMerge(localState?.movieLibrary, remoteState?.movieLibrary),
+        ufc: ufcMergeState(localState?.ufc, remoteState?.ufc)
       };
     }
 
@@ -8296,7 +8300,8 @@
         live: liveGetState(),
         idolEdits: idolEditsGet(),
         propResearch: propGetState(),
-        movieLibrary: movieLibGet()
+        movieLibrary: movieLibGet(),
+        ufc: ufcGetState()
       };
     }
 
@@ -8318,6 +8323,7 @@
       if (state.idolEdits) idolEditsReplace(state.idolEdits);
       if (state.propResearch) propReplaceState(state.propResearch);
       if (state.movieLibrary) movieLibReplace(state.movieLibrary);
+      if (state.ufc) ufcReplaceState(state.ufc);
       Object.assign(appearance, loadAppearanceFromValue(state.appearance));
       try {
         localStorage.setItem(storageKey, JSON.stringify(entries));
@@ -8387,6 +8393,8 @@
             musicLabReplaceState(mergedMusicLab);
             if (currentRoute() === "music" && typeof musicLabRefresh === "function") musicLabRefresh();
           }
+          const mergedUfc = ufcMergeState(ufcGetState(), remoteBeforeWrite?.ufc);
+          if (JSON.stringify(mergedUfc) !== JSON.stringify(ufcGetState())) ufcReplaceState(mergedUfc);
           const mergedCreator = creatorMergeState(creatorGetState(), remoteBeforeWrite?.creator);
           if (JSON.stringify(mergedCreator) !== JSON.stringify(creatorGetState())) {
             creatorReplaceState(mergedCreator);
@@ -8728,7 +8736,7 @@
 
     function currentRoute() {
       const route = location.hash.slice(1);
-      if (route === "sports-standings" || /^sports-leaders(\/[a-z]+)?$/.test(route) || /^sports\/standings(\/[a-z]+)?$/.test(route) || route === "sports/my-teams" || route === "sports/ufc" ||
+      if (route === "sports-standings" || /^sports-leaders(\/[a-z]+)?$/.test(route) || /^sports\/standings(\/[a-z]+)?$/.test(route) || route === "sports/my-teams" || /^sports\/ufc(\/[\w-]+)*\/?$/.test(route) ||
         /^sports\/nba\/(teams|games)\//.test(route)) return "sports";
       if (/^bowling\/(scorer|stats|balls|releases|leagues)$/.test(route)) return "bowling";
       if (/^games\/(releases|discover|top|esports|game\/\d+)$/.test(route)) return "games";
@@ -8753,7 +8761,7 @@
       if (/^sports-leaders(\/[a-z]+)?$/.test(route)) return "sports-leaders";
       if (/^sports\/standings(\/[a-z]+)?$/.test(route)) return "sports-standings-page";
       if (route === "sports/my-teams") return "sports-my-teams";
-      if (route === "sports/ufc") return "sports-ufc";
+      if (/^sports\/ufc(\/[\w-]+)*\/?$/.test(route)) return "sports-ufc";
       return route === "sports-standings" ? route : "sports-scores";
     }
 
@@ -13268,6 +13276,7 @@
       wrapped: ["year-in-review.js"],
       idols: ["idols.js"],
       nbaPlayers: ["nba-players.js"],
+      ufc: ["ufc-data.js", "ufc-hub.js", "ufc-fighters.js", "ufc-analyzer.js", "ufc-lab.js", "ufc-personal.js"],
       betting: ["prop-research.js", "bet-charts.js", "betting-dashboard.js", "bet-props.js", "bet-matchups.js", "bet-portfolio.js", "bet-odds.js"],
       sports: ["bet-charts.js", "sports-home.js", "sports-gamecenter.js", "sports-standings.js", "sports-news.js", "sports-ufc.js"],
       moviesDb: ["movies-db.js", "movies-discover.js", "movies-personal.js", "movies-tv.js"]
@@ -13407,7 +13416,9 @@
       }
 
       if (channel.id === "sports" && page === "sports-ufc") {
-        view.replaceChildren(heading, description, withRedditSidebar(channel.id, [createUfcPage()]));
+        // The UFC hub (ufc-*.js, lazy): #sports/ufc[/section[/id]].
+        if (needsLazy("ufc", heading, description)) return;
+        view.replaceChildren(heading, description, createUfcHub(location.hash.slice("#sports/ufc".length).replace(/^\//, "")));
         return;
       }
 
@@ -14146,6 +14157,7 @@
     bowlingOnChange = scheduleCloudSync;
     musicLabOnChange = scheduleCloudSync;
     creatorOnChange = scheduleCloudSync;
+    ufcOnChange = scheduleCloudSync;
     liveOnChange = scheduleCloudSync;
     idolEditsOnChange = scheduleCloudSync;
     propOnChange = scheduleCloudSync;

@@ -1,0 +1,334 @@
+{
+ "generatedAt": "2026-12-05T01:25:07+00:00",
+ "features": [
+  "elo",
+  "reach",
+  "age",
+  "form",
+  "slpm",
+  "sapm",
+  "tdAvg",
+  "tdDef",
+  "n"
+ ],
+ "weights": [
+  0.66731,
+  0.07074,
+  0.19866,
+  0.01225,
+  0.09175,
+  0.15772,
+  0.05815,
+  0.06041,
+  0.04114
+ ],
+ "scales": {
+  "elo": 100,
+  "reach": 3,
+  "age": 3,
+  "form": 1,
+  "slpm": 1,
+  "sapm": 1,
+  "tdAvg": 1,
+  "tdDef": 0.2
+ },
+ "backtest": {
+  "method": "walk-forward by year: each year's fights are predicted by a model fitted only on earlier fights",
+  "from": 2010,
+  "model": {
+   "n": 7606,
+   "accuracy": 0.6016,
+   "brier": 0.2351,
+   "logLoss": 0.6624,
+   "calibration": [
+    {
+     "from": 0.1,
+     "to": 0.2,
+     "n": 36,
+     "predicted": 0.1701,
+     "actual": 0.2778
+    },
+    {
+     "from": 0.2,
+     "to": 0.3,
+     "n": 248,
+     "predicted": 0.2593,
+     "actual": 0.3347
+    },
+    {
+     "from": 0.3,
+     "to": 0.4,
+     "n": 888,
+     "predicted": 0.3597,
+     "actual": 0.4392
+    },
+    {
+     "from": 0.4,
+     "to": 0.5,
+     "n": 1931,
+     "predicted": 0.4535,
+     "actual": 0.5075
+    },
+    {
+     "from": 0.5,
+     "to": 0.6,
+     "n": 2465,
+     "predicted": 0.5481,
+     "actual": 0.6057
+    },
+    {
+     "from": 0.6,
+     "to": 0.7,
+     "n": 1434,
+     "predicted": 0.6437,
+     "actual": 0.6897
+    },
+    {
+     "from": 0.7,
+     "to": 0.8,
+     "n": 500,
+     "predicted": 0.7368,
+     "actual": 0.744
+    },
+    {
+     "from": 0.8,
+     "to": 0.9,
+     "n": 100,
+     "predicted": 0.8353,
+     "actual": 0.81
+    },
+    {
+     "from": 0.9,
+     "to": 1.0,
+     "n": 4,
+     "predicted": 0.9131,
+     "actual": 1.0
+    }
+   ]
+  },
+  "elo": {
+   "n": 7606,
+   "accuracy": 0.5358,
+   "brier": 0.2448,
+   "logLoss": 0.6825,
+   "calibration": [
+    {
+     "from": 0.3,
+     "to": 0.4,
+     "n": 95,
+     "predicted": 0.3807,
+     "actual": 0.4842
+    },
+    {
+     "from": 0.4,
+     "to": 0.5,
+     "n": 2484,
+     "predicted": 0.4683,
+     "actual": 0.5217
+    },
+    {
+     "from": 0.5,
+     "to": 0.6,
+     "n": 4594,
+     "predicted": 0.5364,
+     "actual": 0.5997
+    },
+    {
+     "from": 0.6,
+     "to": 0.7,
+     "n": 428,
+     "predicted": 0.625,
+     "actual": 0.7009
+    },
+    {
+     "from": 0.7,
+     "to": 0.8,
+     "n": 5,
+     "predicted": 0.7158,
+     "actual": 1.0
+    }
+   ]
+  },
+  "coinFlipBrier": 0.25,
+  "yearly": [
+   {
+    "year": 2010,
+    "n": 250,
+    "accuracy": 0.588,
+    "brier": 0.2369,
+    "logLoss": 0.6688
+   },
+   {
+    "year": 2011,
+    "n": 295,
+    "accuracy": 0.5661,
+    "brier": 0.2428,
+    "logLoss": 0.6774
+   },
+   {
+    "year": 2012,
+    "n": 333,
+    "accuracy": 0.5586,
+    "brier": 0.2442,
+    "logLoss": 0.682
+   },
+   {
+    "year": 2013,
+    "n": 376,
+    "accuracy": 0.5718,
+    "brier": 0.2381,
+    "logLoss": 0.6684
+   },
+   {
+    "year": 2014,
+    "n": 494,
+    "accuracy": 0.5891,
+    "brier": 0.2393,
+    "logLoss": 0.6707
+   },
+   {
+    "year": 2015,
+    "n": 464,
+    "accuracy": 0.5819,
+    "brier": 0.2415,
+    "logLoss": 0.6762
+   },
+   {
+    "year": 2016,
+    "n": 483,
+    "accuracy": 0.6128,
+    "brier": 0.2323,
+    "logLoss": 0.6571
+   },
+   {
+    "year": 2017,
+    "n": 446,
+    "accuracy": 0.6121,
+    "brier": 0.2398,
+    "logLoss": 0.6725
+   },
+   {
+    "year": 2018,
+    "n": 469,
+    "accuracy": 0.6055,
+    "brier": 0.2359,
+    "logLoss": 0.6646
+   },
+   {
+    "year": 2019,
+    "n": 506,
+    "accuracy": 0.5929,
+    "brier": 0.2419,
+    "logLoss": 0.6766
+   },
+   {
+    "year": 2020,
+    "n": 444,
+    "accuracy": 0.6171,
+    "brier": 0.2327,
+    "logLoss": 0.6584
+   },
+   {
+    "year": 2021,
+    "n": 497,
+    "accuracy": 0.5936,
+    "brier": 0.2349,
+    "logLoss": 0.6619
+   },
+   {
+    "year": 2022,
+    "n": 506,
+    "accuracy": 0.5988,
+    "brier": 0.2365,
+    "logLoss": 0.6652
+   },
+   {
+    "year": 2023,
+    "n": 504,
+    "accuracy": 0.6171,
+    "brier": 0.2287,
+    "logLoss": 0.6486
+   },
+   {
+    "year": 2024,
+    "n": 513,
+    "accuracy": 0.6121,
+    "brier": 0.2296,
+    "logLoss": 0.6507
+   },
+   {
+    "year": 2025,
+    "n": 513,
+    "accuracy": 0.6569,
+    "brier": 0.2232,
+    "logLoss": 0.6373
+   },
+   {
+    "year": 2026,
+    "n": 513,
+    "accuracy": 0.6101,
+    "brier": 0.227,
+    "logLoss": 0.6449
+   }
+  ]
+ },
+ "validated": true,
+ "methods": {
+  "baseRates": {
+   "KO": 0.3373,
+   "SUB": 0.197,
+   "DEC": 0.4657
+  },
+  "smoothing": 6.0,
+  "logLossModel": 0.9803,
+  "logLossBase": 1.0374,
+  "validated": true
+ },
+ "elo": {
+  "start": 1500.0,
+  "kNew": 40.0,
+  "k": 24.0,
+  "newFights": 5,
+  "finishMultiplier": 1.1,
+  "layoffDays": 548,
+  "layoffShrink": 0.1,
+  "draws": 0.5,
+  "noContests": "skipped",
+  "weightChanges": "rating carries over"
+ },
+ "styles": {
+  "volume": {
+   "label": "Volume striker",
+   "inputs": "Significant strikes landed per minute (SLpM)."
+  },
+  "counter": {
+   "label": "Counterstriker",
+   "inputs": "Low output relative to the division, high striking defense and a positive strike differential."
+  },
+  "power": {
+   "label": "Power puncher",
+   "inputs": "Knockdowns per 15 minutes and share of wins by KO/TKO."
+  },
+  "pressure": {
+   "label": "Pressure fighter",
+   "inputs": "Total strike output plus the share of significant strikes landed in the clinch."
+  },
+  "offWrestler": {
+   "label": "Offensive wrestler",
+   "inputs": "Takedowns landed per 15 minutes and takedown accuracy."
+  },
+  "defWrestler": {
+   "label": "Defensive wrestler",
+   "inputs": "Takedown defense."
+  },
+  "submission": {
+   "label": "Submission specialist",
+   "inputs": "Submission attempts per 15 minutes and share of wins by submission."
+  },
+  "control": {
+   "label": "Control grappler",
+   "inputs": "Share of fight time spent in control."
+  },
+  "minimumFights": 5
+ }
+}

@@ -166,6 +166,23 @@ jobs:
         with:
           path: data/movies/cache
           key: tmdb-movies-${{ github.run_id }}
+      - name: Restore last UFC hub data
+        uses: actions/cache/restore@v4
+        with:
+          path: data/ufc
+          key: ufc-data-${{ github.run_id }}
+          restore-keys: ufc-data-
+      # UFC hub: UFC Stats dataset (Greco1899/scrape_ufc_stats, GPL-3.0, credited), Wikipedia rankings/champions and ESPN
+      # cards and bios. Keeps the previous output for any source that fails.
+      - name: Build UFC hub data (UFC Stats dataset, Wikipedia, ESPN)
+        continue-on-error: true
+        run: python scripts/build_ufc.py
+      - name: Cache UFC hub data
+        if: hashFiles('data/ufc/index.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: data/ufc
+          key: ufc-data-${{ github.run_id }}
       - name: Restore last live odds
         uses: actions/cache/restore@v4
         with:
@@ -184,8 +201,16 @@ jobs:
           ODDS_MAX_EVENTS: ${{ vars.ODDS_MAX_EVENTS }}
           ODDS_MIN_REMAINING: ${{ vars.ODDS_MIN_REMAINING }}
         run: python scripts/update_nba_odds.py
+      # UFC moneylines: the bout list is free; odds (1 credit) only when a bout starts within 3 days.
+      - name: Fetch UFC moneylines on fight weeks (The Odds API, needs the ODDS_API_KEY secret)
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '40 17 * * *'
+        continue-on-error: true
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          ODDS_MIN_REMAINING: ${{ vars.ODDS_MIN_REMAINING }}
+        run: python scripts/update_ufc_odds.py
       - name: Cache live odds
-        if: hashFiles('data/odds/nba-player-props.json') != ''
+        if: hashFiles('data/odds/nba-player-props.json') != '' || hashFiles('data/odds/ufc.json') != ''
         uses: actions/cache/save@v4
         with:
           path: data/odds
