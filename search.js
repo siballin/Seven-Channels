@@ -59,8 +59,10 @@ function searchRemoteRecords() {
     fetch(new URL("data/music-lab.json", location.href)).then((response) => response.ok ? response.json() : null),
     fetch(new URL("data/idols/index.json", location.href)).then((response) => response.ok ? response.json() : null),
     fetch(new URL("data/nba/index.json", location.href)).then((response) => response.ok ? response.json() : null),
-    fetch(new URL("data/ufc/index.json", location.href)).then((response) => response.ok ? response.json() : null)
-  ]).then(([news, politics, musicLab, idols, nbaPlayers, ufc]) => {
+    fetch(new URL("data/ufc/index.json", location.href)).then((response) => response.ok ? response.json() : null),
+    fetch(new URL("data/music/index.json", location.href)).then((response) => response.ok ? response.json() : null),
+    fetch(new URL("data/music/releases.json", location.href)).then((response) => response.ok ? response.json() : null)
+  ]).then(([news, politics, musicLab, idols, nbaPlayers, ufc, musicCore, musicReleases]) => {
     const records = [];
     const seen = new Set();
     const headline = (item, channelName) => {
@@ -91,12 +93,31 @@ function searchRemoteRecords() {
       const groupNames = new Map((idols.value.groups || []).map((group) => [group.id, group.n]));
       for (const group of idols.value.groups || []) {
         records.push({ group: "K-pop idols", title: group.n, detail: ["Group", group.k, group.d ? `debut ${group.d.slice(0, 4)}` : "", group.x ? "disbanded" : ""].filter(Boolean).join(" · "),
-          href: `#kpop/group/${group.id}`, external: false, text: searchFold([group.n, group.k, ...(group.a || []), ...(group.ag || [])].join(" ")) });
+          href: `#kpop/artist/${group.id}`, external: false, text: searchFold([group.n, group.k, ...(group.a || []), ...(group.ag || [])].join(" ")) });
       }
       for (const person of idols.value.people || []) {
         const groups = (person.g || []).map((id) => groupNames.get(id)).filter(Boolean);
         records.push({ group: "K-pop idols", title: person.n, detail: [person.k, groups.slice(0, 2).join(", ") || "Soloist"].filter(Boolean).join(" · "),
-          href: `#kpop/idol/${person.id}`, external: false, text: searchFold([person.n, person.k, ...(person.a || []), ...groups].join(" ")) });
+          href: `#kpop/artist/${person.id}`, external: false, text: searchFold([person.n, person.k, ...(person.a || []), ...groups].join(" ")) });
+      }
+    }
+    if (musicCore?.status === "fulfilled" && musicCore.value) {
+      // The shared music database: producers and writers credited on K-pop releases who aren't tracked by Music Lab
+      // (tracked ones are listed above under Music Lab, so nobody appears twice), linked to their Music Lab profile.
+      const names = new Map((musicCore.value.entities || []).map((entity) => [entity.id, entity.n]));
+      for (const entity of musicCore.value.entities || []) {
+        if (entity.t !== "contributor" || entity.lab || !(entity.cr >= 3) || !/^[0-9a-f-]{36}$/.test(entity.mb || "")) continue;
+        const roles = Object.keys(entity.roles || {}).slice(0, 2).join(", ");
+        records.push({ group: "Producers & writers", title: entity.n, detail: [roles, `${entity.cr} K-pop credits`].filter(Boolean).join(" · "), href: `#music/person/${entity.mb}`, external: false,
+          text: searchFold([entity.n, entity.ko || "", ...(entity.aka || [])].join(" ")) });
+      }
+      if (musicReleases?.status === "fulfilled" && musicReleases.value) {
+        for (const [id, title, type, secondary, date, artists] of musicReleases.value.releases || []) {
+          if (!["Album", "EP"].includes(type) || (secondary || []).length || !/^[0-9a-f-]{36}$/.test(id)) continue;
+          const by = (artists || []).map((a) => names.get(a)).filter(Boolean).join(", ");
+          records.push({ group: "K-pop releases", title, detail: [by, type, String(date || "").slice(0, 4)].filter(Boolean).join(" · "), href: `#kpop/release/${id}`, external: false,
+            text: searchFold([title, by].join(" ")) });
+        }
       }
     }
     if (ufc?.status === "fulfilled" && ufc.value) {

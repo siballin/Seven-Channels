@@ -94,6 +94,40 @@ jobs:
         with:
           path: .cache/idols
           key: idols-v2-${{ github.run_id }}
+      # Shared music database for the K-pop channel and Music Lab: MusicBrainz discographies, versions and credits for
+      # every directory artist, fetched within a per-run budget and kept in the cache so coverage grows run by run.
+      - name: Restore shared music database cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            .cache/music-core
+            .cache/kpop-records
+            data/kpop/youtube.json
+          key: music-core-${{ github.run_id }}
+          restore-keys: music-core-
+      - name: Build shared music database (MusicBrainz; idol directory + Music Lab crosswalk)
+        continue-on-error: true
+        env:
+          MUSIC_CORE_BUDGET: "2400"
+          MUSIC_CORE_SECONDS: "2700"
+        run: python scripts/build_music_core.py
+      - name: Build K-pop records (music show winners, awards, Circle Chart, sales, survival shows; Wikipedia)
+        continue-on-error: true
+        run: python scripts/build_kpop_records.py
+      - name: Refresh K-pop YouTube statistics (official channels; needs the YOUTUBE_API_KEY secret)
+        continue-on-error: true
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python scripts/update_kpop_youtube.py
+      - name: Cache shared music database
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            .cache/music-core
+            .cache/kpop-records
+            data/kpop/youtube.json
+          key: music-core-${{ github.run_id }}
       - name: Refresh motorsports (F1, NASCAR, IMSA, WEC)
         continue-on-error: true
         run: python scripts/update_motorsports.py

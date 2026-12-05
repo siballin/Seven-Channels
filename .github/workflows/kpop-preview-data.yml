@@ -1,0 +1,40 @@
+# Temporary: builds the shared music database and K-pop records for the branch preview (the daily Pages build keeps
+# them current on main), then is removed.
+name: K-pop hub data (branch preview)
+on:
+  push:
+    branches: [claude/dazzling-hamilton-4jcfnt]
+    paths: [.github/workflows/kpop-preview-data.yml]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build K-pop records from Wikipedia
+        run: python scripts/build_kpop_records.py 2>&1 | tail -20
+      - name: Build the shared music database from MusicBrainz
+        env:
+          MUSIC_CORE_BUDGET: "4200"
+          MUSIC_CORE_SECONDS: "5100"
+        run: python scripts/build_music_core.py 2>&1 | tail -20
+      - name: Commit preview data
+        run: |
+          python - <<'EOF'
+          import json
+          m = json.load(open("data/music/meta.json"))
+          print("coverage", m["coverage"], "run", m["run"], "duplicates", len(m["duplicates"]))
+          r = json.load(open("data/kpop/records.json"))
+          print("shows", sum(len(s["wins"]) for s in r["shows"]), "awards", sum(len(a["wins"]) for a in r["awards"]), "survival", len(r["survival"]))
+          EOF
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add data/music data/kpop
+          git commit -m "Build shared music database and K-pop records for the branch preview" || exit 0
+          git pull --rebase origin claude/dazzling-hamilton-4jcfnt
+          git push

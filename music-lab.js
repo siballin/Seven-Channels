@@ -694,6 +694,47 @@ function musicLabProfileLinks(person) {
   return row;
 }
 
+/**
+ * K-pop work from the shared music database (data/music, music-core.js): this person's credits on K-pop releases,
+ * linking to the K-pop channel's release pages. The same records the K-pop channel shows, never a separate copy.
+ */
+function musicLabKpopWork(person) {
+  const panel = musicLabPanel("K-pop work", "music-kpop-title");
+  if (typeof mcContributor !== "function") { panel.hidden = true; return panel; }
+  const body = element("div", "music-kpop-work");
+  body.append(musicLabLoading("Checking the shared K-pop database…"));
+  panel.append(body);
+  const ids = [person.id, person.mbid].filter(Boolean);
+  (async () => {
+    let detail = null;
+    for (const id of ids) {
+      detail = await mcContributor(id).catch(() => null);
+      if (detail?.credits?.length) break;
+    }
+    if (!detail?.credits?.length) { panel.hidden = true; return; }
+    const [releases, names] = await Promise.all([mcReleases(), mcIndex().then((index) => new Map(index.list.map((e) => [e.id, e.n])))]);
+    const byRelease = new Map();
+    for (const [, rg, role] of detail.credits) {
+      if (!byRelease.has(rg)) byRelease.set(rg, new Set());
+      byRelease.get(rg).add(role);
+    }
+    const rows = [...byRelease].map(([rg, roles]) => ({ release: releases.byId.get(rg), roles })).filter((row) => row.release)
+      .sort((a, b) => String(b.release.date).localeCompare(String(a.release.date)));
+    body.replaceChildren();
+    const summary = element("p", "music-meta", `${new Set(detail.credits.map((c) => c[0])).size} songs on ${rows.length} K-pop releases for ${detail.artists.length} artists, from MusicBrainz credits in the shared database.`);
+    const list = element("div", "music-card-row");
+    for (const { release, roles } of rows.slice(0, 18)) {
+      list.append(musicLabCard({ href: `#kpop/release/${release.id}`, image: `https://coverartarchive.org/release-group/${release.id}/front-250`, title: release.title,
+        subtitle: [(release.artists || []).map((a) => names.get(a)).filter(Boolean).join(", "), String(release.date || "").slice(0, 4), [...roles].map((r) => musicLabRoleLabels[r] || r).join(", ")].filter(Boolean).join(" · ") }));
+    }
+    const links = element("div", "music-actions");
+    links.append(musicLabLink("Open in the K-pop channel", `#kpop/credits/person/${encodeURIComponent(detail.id)}`, "music-text-link"),
+      musicLabLink("K-pop creative network", `#kpop/credits/network/${encodeURIComponent(detail.id)}`, "music-text-link"));
+    body.append(summary, list, links);
+  })().catch(() => { panel.hidden = true; });
+  return panel;
+}
+
 function createMusicLabProfile(route, snapshot) {
   const id = route.id;
   const tracked = musicLabResolvePerson(id, snapshot);
@@ -795,7 +836,7 @@ function createMusicLabProfile(route, snapshot) {
   if (tab === "overview") {
     const about = musicLabPanel("About", "music-about-title");
     about.append(musicLabBio(person));
-    wrap.append(about, musicLabProfileOverview(person, snapshot));
+    wrap.append(about, musicLabKpopWork(person), musicLabProfileOverview(person, snapshot));
     const corrections = musicLabCorrectionsFor(person);
     if (corrections.length) wrap.append(createMusicLabCorrectionList(corrections, "Your additions naming this person", false));
     if (person.live) wrap.append(createMusicLabCollaborators(person));
