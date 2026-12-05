@@ -1,0 +1,1227 @@
+{
+ "generatedAt": "2026-12-05T09:10:38+00:00",
+ "sources": [
+  {
+   "name": "MusicBrainz",
+   "url": "https://musicbrainz.org/",
+   "license": "CC0 (core data)"
+  },
+  {
+   "name": "Cover Art Archive",
+   "url": "https://coverartarchive.org/",
+   "license": "Artwork © its owners; linked, not copied"
+  },
+  {
+   "name": "Wikidata",
+   "url": "https://www.wikidata.org/",
+   "license": "CC0"
+  },
+  {
+   "name": "Music Lab",
+   "url": "#music",
+   "license": "Seven Channels' own curation"
+  }
+ ],
+ "coverage": {
+  "artists": 1897,
+  "artistsFetched": 776,
+  "releaseGroups": 9110,
+  "releaseGroupsWithCredits": 1473,
+  "songs": 9921,
+  "contributors": 3106
+ },
+ "run": {
+  "requests": 3867,
+  "artistLists": 776,
+  "releaseLookups": 1666
+ },
+ "duplicates": [
+  {
+   "name": "bb girls",
+   "ids": [
+    "Q25542911",
+    "Q492721"
+   ]
+  },
+  {
+   "name": "yuna",
+   "ids": [
+    "Q108261504",
+    "Q117830695"
+   ]
+  },
+  {
+   "name": "woonhak",
+   "ids": [
+    "Q123329024",
+    "b78b5783-e814-4ce2-bb8e-9e3a2b4f7354"
+   ]
+  },
+  {
+   "name": "sihyeon",
+   "ids": [
+    "Q62919296",
+    "Q117830693"
+   ]
+  },
+  {
+   "name": "kim dong yoon",
+   "ids": [
+    "Q97232704",
+    "bb50d2e8-acf1-4d9a-9811-0ee28d8c18e1"
+   ]
+  },
+  {
+   "name": "jongseob",
+   "ids": [
+    "Q30006465",
+    "5139d541-5d2c-4e4a-804d-b4437d985be0"
+   ]
+  },
+  {
+   "name": "siwoo",
+   "ids": [
+    "Q57600321",
+    "Q138520581"
+   ]
+  },
+  {
+   "name": "soobin",
+   "ids": [
+    "Q60917505",
+    "Q62396828"
+   ]
+  },
+  {
+   "name": "roa",
+   "ids": [
+    "Q134561346",
+    "Q117706594"
+   ]
+  },
+  {
+   "name": "leedo",
+   "ids": [
+    "Q60529282",
+    "46e0e640-79b4-4a67-8002-6de27dfbb350"
+   ]
+  },
+  {
+   "name": "j",
+   "ids": [
+    "Q266051",
+    "Q106518625",
+    "Q81811194"
+   ]
+  },
+  {
+   "name": "kim na young",
+   "ids": [
+    "Q28819523",
+    "Q19939491",
+    "Q110405051"
+   ]
+  },
+  {
+   "name": "minnie",
+   "ids": [
+    "Q56761923",
+    "50259c88-f747-4279-8d97-694cabde390f"
+   ]
+  },
+  {
+   "name": "coco",
+   "ids": [
+    "Q102477188",
+    "Q61540408"
+   ]
+  },
+  {
+   "name": "lee seo young",
+   "ids": [
+    "Q112020932",
+    "Q64177114"
+   ]
+  },
+  {
+   "name": "haneul",
+   "ids": [
+    "Q120960068",
+    "0e145129-bbf7-4e0a-807b-ac9cfe52c636"
+   ]
+  },
+  {
+   "name": "siyeon",
+   "ids": [
+    "Q126202948",
+    "Q59313326",
+    "d3e8e772-8e3a-4aaf-aac9-c0c758fe50a2"
+   ]
+  },
+  {
+   "name": "kim jong hyun",
+   "ids": [
+    "Q484484",
+    "Q27951585"
+   ]
+  },
+  {
+   "name": "lee ji hoon",
+   "ids": [
+    "Q486084",
+    "2bbdd36a-0b0f-423c-afb5-c2ea6f46e33d"
+   ]
+  },
+  {
+   "name": "yubin",
+   "ids": [
+    "Q496580",
+    "Q123156640",
+    "Q21577062"
+   ]
+  },
+  {
+   "name": "kim chae won",
+   "ids": [
+    "Q62984452",
+    "Q21060406"
+   ]
+  },
+  {
+   "name": "kang yeo sang",
+   "ids": [
+    "Q85878532",
+    "010dae07-caed-448f-91cb-d8ba9b2d9946"
+   ]
+  },
+  {
+   "name": "e u",
+   "ids": [
+    "Q62920133",
+    "9021b30d-f0bd-4bdf-9a33-467d4d4ad150"
+   ]
+  },
+  {
+   "name": "riwoo",
+   "ids": [
+    "Q126683846",
+    "c3b65d3d-d608-4ed1-ad75-e7df93d0b76e"
+   ]
+  },
+  {
+   "name": "kim woo seok",
+   "ids": [
+    "Q28698246",
+    "Q130539632"
+   ]
+  },
+  {
+   "name": "sam lewis",
+   "ids": [
+    "Q12615047",
+    "d46f4afe-20e7-49b8-aa8f-8609fc4b4716"
+   ]
+  },
+  {
+   "name": "vicky",
+   "ids": [
+    "Q16083143",
+    "Q18684347"
+   ]
+  },
+  {
+   "name": "jin",
+   "ids": [
+    "Q24276424",
+    "Q18381209"
+   ]
+  },
+  {
+   "name": "lim seo won",
+   "ids": [
+    "Q125223945",
+    "b8885c4c-936e-4871-8af9-241e90004d08"
+   ]
+  },
+  {
+   "name": "lee jeong hyeon",
+   "ids": [
+    "Q270857",
+    "7a159a72-557a-40c6-81cc-a348045dc942"
+   ]
+  },
+  {
+   "name": "noa",
+   "ids": [
+    "Q107109130",
+    "26ab9e74-8012-43e6-b171-4c7a89620371"
+   ]
+  },
+  {
+   "name": "kim yun ji",
+   "ids": [
+    "Q80126986",
+    "cf537397-ff6b-4690-9bb4-c5426b06904a"
+   ]
+  },
+  {
+   "name": "choi san",
+   "ids": [
+    "Q85879242",
+    "9597bc5f-fa4d-49e0-9494-72bf37fa8476"
+   ]
+  },
+  {
+   "name": "nana",
+   "ids": [
+    "Q111264395",
+    "Q125221721",
+    "Q491515"
+   ]
+  },
+  {
+   "name": "danny chung",
+   "ids": [
+    "Q65998923",
+    "072fa314-f544-4943-8dd5-afa37b55e696"
+   ]
+  },
+  {
+   "name": "daisy",
+   "ids": [
+    "Q43110988",
+    "ce1e1668-f0ac-46ae-8403-7cd79dcb1351"
+   ]
+  },
+  {
+   "name": "kim dong hyun",
+   "ids": [
+    "Q16080205",
+    "Q34438189",
+    "Q78123184",
+    "2f1a78d2-ebdc-4aaa-a8b3-5058ce724745",
+    "87d67f5b-2a2a-4b29-b98c-2200e97ee9f3"
+   ]
+  },
+  {
+   "name": "gaeul",
+   "ids": [
+    "Q134704078",
+    "Q109420011"
+   ]
+  },
+  {
+   "name": "mun jung hyun",
+   "ids": [
+    "Q140397198",
+    "0200ba5e-1690-43b8-95f5-90f613c5b930"
+   ]
+  },
+  {
+   "name": "yeonji",
+   "ids": [
+    "Q16177614",
+    "Q123156641"
+   ]
+  },
+  {
+   "name": "ji in",
+   "ids": [
+    "Q16183118",
+    "b9dd19de-0ddf-422a-b10b-b083b7b6f08f"
+   ]
+  },
+  {
+   "name": "haru",
+   "ids": [
+    "Q60993166",
+    "Q61098087"
+   ]
+  },
+  {
+   "name": "sio",
+   "ids": [
+    "Q112692559",
+    "Q117178613"
+   ]
+  },
+  {
+   "name": "kim jin hwan",
+   "ids": [
+    "Q18550351",
+    "4dd59866-0b45-4a2b-a823-6f60016d052a"
+   ]
+  },
+  {
+   "name": "lisa",
+   "ids": [
+    "Q26707663",
+    "85d76093-9865-4605-97fa-8c910929d366"
+   ]
+  },
+  {
+   "name": "kim min ji",
+   "ids": [
+    "Q69697295",
+    "aaa4f3af-a639-471b-bceb-ae3f015248c8"
+   ]
+  },
+  {
+   "name": "dino",
+   "ids": [
+    "Q85977615",
+    "Q20779386"
+   ]
+  },
+  {
+   "name": "lee jin woo",
+   "ids": [
+    "Q97308623",
+    "Q97339428"
+   ]
+  },
+  {
+   "name": "lucy",
+   "ids": [
+    "Q111264400",
+    "Q27951671"
+   ]
+  },
+  {
+   "name": "wyatt",
+   "ids": [
+    "Q120792977",
+    "98392301-650f-4f94-9c2f-2e7e96ff4bf6"
+   ]
+  },
+  {
+   "name": "may",
+   "ids": [
+    "Q132007185",
+    "70729cca-c5d7-472f-8065-c7d2e6d4cdc0"
+   ]
+  },
+  {
+   "name": "song hee jin",
+   "ids": [
+    "Q24855825",
+    "cdfe55d9-fc3d-4ede-be9b-170cc278006f"
+   ]
+  },
+  {
+   "name": "minseo",
+   "ids": [
+    "Q111264402",
+    "Q43111017"
+   ]
+  },
+  {
+   "name": "jeong dong hwan",
+   "ids": [
+    "Q115528147",
+    "824507e1-6eda-4526-831f-a41455fd6295"
+   ]
+  },
+  {
+   "name": "younghoon",
+   "ids": [
+    "Q117746197",
+    "Q61863509"
+   ]
+  },
+  {
+   "name": "kim jae hyun",
+   "ids": [
+    "Q18444053",
+    "8c6a4d29-0beb-4a01-be25-a1925ad7fbae"
+   ]
+  },
+  {
+   "name": "sori",
+   "ids": [
+    "Q61612053",
+    "a8a5e8f2-dcfa-428f-ab28-bb242ae84bda"
+   ]
+  },
+  {
+   "name": "sena",
+   "ids": [
+    "Q134316630",
+    "151c8b32-83a6-4220-95dd-f6abeb985d5f"
+   ]
+  },
+  {
+   "name": "kim yu min",
+   "ids": [
+    "Q24857942",
+    "b591799c-ede5-4887-8462-f32a4801b1ae"
+   ]
+  },
+  {
+   "name": "ayaka arai",
+   "ids": [
+    "Q138005079",
+    "Q106926437"
+   ]
+  },
+  {
+   "name": "kim ji hyun",
+   "ids": [
+    "Q12588824",
+    "3241280d-dd3c-453f-a684-9ca72ab9e0ad"
+   ]
+  },
+  {
+   "name": "kim jin ho",
+   "ids": [
+    "Q12588889",
+    "28ee019d-e9ad-4eba-9808-50f35415f0e4"
+   ]
+  },
+  {
+   "name": "kim so hee",
+   "ids": [
+    "Q26260697",
+    "Q65920474",
+    "Q30337148"
+   ]
+  },
+  {
+   "name": "lee hae in",
+   "ids": [
+    "Q26710937",
+    "Q12613091"
+   ]
+  },
+  {
+   "name": "park ji sung",
+   "ids": [
+    "Q27477017",
+    "Q112965877"
+   ]
+  },
+  {
+   "name": "q",
+   "ids": [
+    "Q61863833",
+    "f31c708c-8f5d-4bb7-872a-76a9db508ccb"
+   ]
+  },
+  {
+   "name": "jiwoo",
+   "ids": [
+    "Q125894490",
+    "Q109308189",
+    "Q131932320"
+   ]
+  },
+  {
+   "name": "leo",
+   "ids": [
+    "Q126282778",
+    "Q18550576"
+   ]
+  },
+  {
+   "name": "songsun",
+   "ids": [
+    "Q124791451",
+    "163f26bb-2e71-4f31-88c9-a46698203836"
+   ]
+  },
+  {
+   "name": "hana",
+   "ids": [
+    "Q47506267",
+    "Q111492536",
+    "Q129548220",
+    "fde47586-5780-482a-9849-4f23346cf2fd"
+   ]
+  },
+  {
+   "name": "karin",
+   "ids": [
+    "Q54597211",
+    "e102ac8f-7622-4edd-bf87-ec6bd437cf27"
+   ]
+  },
+  {
+   "name": "athena",
+   "ids": [
+    "Q129548317",
+    "3124f7d0-5565-4ef7-b985-80ac56673136"
+   ]
+  },
+  {
+   "name": "yoo seung eon",
+   "ids": [
+    "Q139959901",
+    "a3330986-7473-4be0-8f3c-1e508628667b"
+   ]
+  },
+  {
+   "name": "choa",
+   "ids": [
+    "Q17159005",
+    "Q16092089"
+   ]
+  },
+  {
+   "name": "chowon",
+   "ids": [
+    "Q112966238",
+    "Q132171318"
+   ]
+  },
+  {
+   "name": "seoyeon",
+   "ids": [
+    "Q126684254",
+    "Q141030878",
+    "Q117830694"
+   ]
+  },
+  {
+   "name": "lee ju yeon",
+   "ids": [
+    "Q61863774",
+    "Q62984234"
+   ]
+  },
+  {
+   "name": "park su min",
+   "ids": [
+    "Q63791518",
+    "b1481802-adae-4181-b608-4430821b80b7"
+   ]
+  },
+  {
+   "name": "hina",
+   "ids": [
+    "Q112966239",
+    "Q126202942",
+    "f89a6eef-ccb4-4c42-86d4-41a5c4122f25"
+   ]
+  },
+  {
+   "name": "eugene",
+   "ids": [
+    "Q489952",
+    "Q112692522"
+   ]
+  },
+  {
+   "name": "kim ji hun",
+   "ids": [
+    "Q12588833",
+    "Q12588834"
+   ]
+  },
+  {
+   "name": "kim joo young",
+   "ids": [
+    "Q21060321",
+    "82d20131-3e3d-4413-8b4e-88c2db9d6e56"
+   ]
+  },
+  {
+   "name": "matthew tishler",
+   "ids": [
+    "Q6791329",
+    "5938fddf-aa23-4da2-871b-b75ab12e1d64"
+   ]
+  },
+  {
+   "name": "yuha",
+   "ids": [
+    "Q131932322",
+    "3849334e-25c6-48db-a5f8-0f8d26e6c7fe"
+   ]
+  },
+  {
+   "name": "jungwoo",
+   "ids": [
+    "Q64039138",
+    "39d5088d-f037-46b7-bf17-4e07f6e54b42"
+   ]
+  },
+  {
+   "name": "jeon woong",
+   "ids": [
+    "Q64684322",
+    "3d352db5-4ec8-4ce1-8259-9df68d31cd4d"
+   ]
+  },
+  {
+   "name": "kim hong joong",
+   "ids": [
+    "Q85864418",
+    "700100c5-b91d-430b-8cca-bdc391e504a1"
+   ]
+  },
+  {
+   "name": "sua",
+   "ids": [
+    "Q117830691",
+    "Q59313270"
+   ]
+  },
+  {
+   "name": "yeoreum",
+   "ids": [
+    "Q28524707",
+    "Q110118380"
+   ]
+  },
+  {
+   "name": "jia",
+   "ids": [
+    "Q141030884",
+    "Q105718392"
+   ]
+  },
+  {
+   "name": "sung yoojin",
+   "ids": [
+    "Q11074533",
+    "eadcc123-93cb-4795-b7b6-496ebbe96d71"
+   ]
+  },
+  {
+   "name": "jay",
+   "ids": [
+    "Q105717862",
+    "80380eec-7d56-4643-b6c2-506de2113cbf"
+   ]
+  },
+  {
+   "name": "taesan",
+   "ids": [
+    "Q125473767",
+    "2a07c922-877d-4f6a-a51b-a04d1c2bb9df"
+   ]
+  },
+  {
+   "name": "jiyoon",
+   "ids": [
+    "Q132171303",
+    "Q136913526"
+   ]
+  },
+  {
+   "name": "buffy",
+   "ids": [
+    "Q25190568",
+    "1950bc4c-7187-4105-b7e6-d22ec69b63a0"
+   ]
+  },
+  {
+   "name": "lee jung hoon",
+   "ids": [
+    "Q105706537",
+    "Q112020842"
+   ]
+  },
+  {
+   "name": "harin",
+   "ids": [
+    "Q111307945",
+    "c1edd439-8c75-4001-9cf5-4379ca7d8773"
+   ]
+  },
+  {
+   "name": "gehlee dangca",
+   "ids": [
+    "Q124295849",
+    "a887a52d-56b4-4078-881a-e141bcd033d3"
+   ]
+  },
+  {
+   "name": "kim sung joo",
+   "ids": [
+    "Q21040489",
+    "298c8523-c679-474d-b597-9d537ba86632"
+   ]
+  },
+  {
+   "name": "brave brothers",
+   "ids": [
+    "Q6362153",
+    "brave-brothers"
+   ]
+  },
+  {
+   "name": "sian",
+   "ids": [
+    "Q107109354",
+    "Q134561342"
+   ]
+  },
+  {
+   "name": "kang seok hwa",
+   "ids": [
+    "Q78116330",
+    "272bf259-ada7-4c45-8926-41db53bfaac3"
+   ]
+  },
+  {
+   "name": "yujeong",
+   "ids": [
+    "Q109257515",
+    "Q108261425"
+   ]
+  },
+  {
+   "name": "shion",
+   "ids": [
+    "Q127110827",
+    "c35e96ad-132d-41e6-99b5-8df1ea6f7941"
+   ]
+  },
+  {
+   "name": "lee su hyun",
+   "ids": [
+    "Q18697707",
+    "Q26710971"
+   ]
+  },
+  {
+   "name": "park jung min",
+   "ids": [
+    "Q484843",
+    "2df5b6f3-70b1-4e60-b954-43f1b3625c0b"
+   ]
+  },
+  {
+   "name": "ravn",
+   "ids": [
+    "Q60529323",
+    "2ee9e4de-d64e-4f2a-a512-4b1552a65831"
+   ]
+  },
+  {
+   "name": "kim jungwoo",
+   "ids": [
+    "Q60831979",
+    "Q16233274"
+   ]
+  },
+  {
+   "name": "hwanhee",
+   "ids": [
+    "Q67981163",
+    "Q368308"
+   ]
+  },
+  {
+   "name": "ara",
+   "ids": [
+    "Q111492589",
+    "d9adf567-26c1-492c-9e99-4b3b48884835"
+   ]
+  },
+  {
+   "name": "mia",
+   "ids": [
+    "Q112230446",
+    "8363906c-a906-4873-ae1b-db1a734d21b9",
+    "2895dd11-59b2-48e9-9bd0-c640f4dcb941"
+   ]
+  },
+  {
+   "name": "e chan",
+   "ids": [
+    "Q112023536",
+    "32a1e332-4812-42e6-9a0b-e57ee3f740f9"
+   ]
+  },
+  {
+   "name": "kevin",
+   "ids": [
+    "Q11704112",
+    "Q107109809"
+   ]
+  },
+  {
+   "name": "ejae",
+   "ids": [
+    "Q135108208",
+    "0f0a0c02-0aa6-4fc0-aad0-bb2e9d5bcbbb"
+   ]
+  },
+  {
+   "name": "junseo",
+   "ids": [
+    "Q107109745",
+    "762b8ef7-fb02-4797-b955-ed16caae4dbb",
+    "7d2b36e8-d49f-4108-9126-477c16d431f3"
+   ]
+  },
+  {
+   "name": "swan",
+   "ids": [
+    "Q107559922",
+    "0bbd3c42-5f4a-46f2-b8b6-5820222b7ec6",
+    "20e41b74-470c-45ec-964f-fe7a42d6b0b2"
+   ]
+  },
+  {
+   "name": "yuki",
+   "ids": [
+    "Q107559923",
+    "1c7b2e14-3f38-4219-acfe-fd70af414676"
+   ]
+  },
+  {
+   "name": "mint",
+   "ids": [
+    "Q23895155",
+    "301a6922-d13f-42aa-bc87-0501745608e7"
+   ]
+  },
+  {
+   "name": "maya",
+   "ids": [
+    "Q4121203",
+    "Q122981309"
+   ]
+  },
+  {
+   "name": "yoo yong ha",
+   "ids": [
+    "Q105717556",
+    "377b3752-4059-43d7-b6d4-c741c66c5fad"
+   ]
+  },
+  {
+   "name": "rocky",
+   "ids": [
+    "Q60991220",
+    "3ccd3f66-009f-43e2-ad82-28953910fdd5"
+   ]
+  },
+  {
+   "name": "park so hyun",
+   "ids": [
+    "Q126006327",
+    "21170f37-04cf-4b52-949f-518323da3d8b"
+   ]
+  },
+  {
+   "name": "yoon san",
+   "ids": [
+    "Q141168952",
+    "ab2c393c-856f-44f6-b6b5-5bbec21e3bfa"
+   ]
+  },
+  {
+   "name": "lee seung yeop",
+   "ids": [
+    "Q9205048",
+    "9d03e13c-7887-4fa5-a43a-6e1a8c7e72b8"
+   ]
+  },
+  {
+   "name": "jang dae hyeon",
+   "ids": [
+    "Q67934969",
+    "620b9611-7e2b-47c0-b1c0-93abeadbb1c4"
+   ]
+  },
+  {
+   "name": "jeong yun ho",
+   "ids": [
+    "Q85873722",
+    "5d23fc1d-9ce0-4b86-b87b-94de1bb3f3b6"
+   ]
+  },
+  {
+   "name": "chodan",
+   "ids": [
+    "Q126202939",
+    "a49cb4de-9b05-460b-bfd8-db7a88dfc4c6"
+   ]
+  },
+  {
+   "name": "sumin",
+   "ids": [
+    "Q106518333",
+    "sumin"
+   ]
+  },
+  {
+   "name": "magenta",
+   "ids": [
+    "Q126202943",
+    "dd0ee118-4181-4f7d-aec2-3dcc314990a9"
+   ]
+  },
+  {
+   "name": "leehan",
+   "ids": [
+    "Q127427967",
+    "0d44f12e-2f9d-4351-b69d-f31f92c433a5"
+   ]
+  },
+  {
+   "name": "kiggen",
+   "ids": [
+    "Q16177791",
+    "404f3fd7-99ce-4d1a-ad42-df7f59c99539"
+   ]
+  },
+  {
+   "name": "jung woo young",
+   "ids": [
+    "Q65054015",
+    "cb9b83b8-fa4c-47bc-a436-a55e98e1ade7"
+   ]
+  },
+  {
+   "name": "moonshine",
+   "ids": [
+    "d7867de6-f803-43c4-81b0-ed2d2a9504db",
+    "moonshine"
+   ]
+  },
+  {
+   "name": "adrian mckinnon",
+   "ids": [
+    "75fcb0af-b701-4f71-b57f-f451cfe61c5b",
+    "adrian-mckinnon"
+   ]
+  },
+  {
+   "name": "vincenzo",
+   "ids": [
+    "e08e97f1-c5d5-4ac7-b2f1-aae617990640",
+    "fba73ef3-fd4c-4a4e-ae5a-d5fb2b95d16e"
+   ]
+  },
+  {
+   "name": "adora",
+   "ids": [
+    "73bb1496-ab61-4a39-bfbb-cd20f9527393",
+    "adora"
+   ]
+  },
+  {
+   "name": "badd",
+   "ids": [
+    "f0ae2dd7-2636-4fc2-8839-f36652d100c6",
+    "327e358c-09f6-41eb-b241-1bf352b30405"
+   ]
+  },
+  {
+   "name": "sam carter",
+   "ids": [
+    "a3dedf5d-9606-4977-9b03-9584942f54c2",
+    "342854ed-d1f8-4a94-8a13-86db4bdeb898"
+   ]
+  },
+  {
+   "name": "liljune",
+   "ids": [
+    "3b0fb005-52f5-4a6e-a693-a439fd98e670",
+    "46c9f8ed-cc38-48e4-a6d5-f5fddcb8e2ac"
+   ]
+  },
+  {
+   "name": "garden",
+   "ids": [
+    "0f562f09-04c7-4c99-a87d-678c6cce341b",
+    "51d15940-37af-4da7-95b8-e066a5367e2a"
+   ]
+  },
+  {
+   "name": "anchor",
+   "ids": [
+    "a449baec-8687-4c5a-b03a-b2810df8fbd1",
+    "a1401665-d999-4241-90f3-b10e25430f87"
+   ]
+  },
+  {
+   "name": "tom norris",
+   "ids": [
+    "ae98aed2-5623-4a69-9c24-1a8b8c4afaf7",
+    "a7c6bd1b-236d-4d09-b9a1-7863a5fc1bb5"
+   ]
+  },
+  {
+   "name": "blssd",
+   "ids": [
+    "3b4e8a00-22d2-4451-87a7-c1a0454d5bbc",
+    "abb2b6b0-2c17-46ba-8604-31eec6617ae5"
+   ]
+  },
+  {
+   "name": "kz",
+   "ids": [
+    "12a7be61-0a53-4c49-99c1-62fc8e52ffac",
+    "kz"
+   ]
+  },
+  {
+   "name": "mlc",
+   "ids": [
+    "3a7f3445-3749-4034-bde4-61468ace82d9",
+    "a27267b1-4ae6-4e9a-9cc5-f5c812af13ee"
+   ]
+  },
+  {
+   "name": "galactika",
+   "ids": [
+    "369adea6-1e38-4c51-a2b3-9c7120c61a3b",
+    "galactika"
+   ]
+  },
+  {
+   "name": "1take",
+   "ids": [
+    "370a4661-c6db-4078-8ffd-135cd2a52bda",
+    "p-1take"
+   ]
+  },
+  {
+   "name": "tak",
+   "ids": [
+    "ad8b42fd-e001-4946-ba7f-fdea2462062c",
+    "tak"
+   ]
+  },
+  {
+   "name": "daniel kim",
+   "ids": [
+    "c5819a2a-2c20-4555-98d7-23ee3e17414e",
+    "ca358f24-ec7c-4c8d-afd8-20c10eab1adf"
+   ]
+  },
+  {
+   "name": "kim tae hyun",
+   "ids": [
+    "1f283525-5707-41cb-9a8f-87b880e3bf63",
+    "55e3425c-b103-4c57-bbb8-a31ed3d7a22b"
+   ]
+  },
+  {
+   "name": "dem jointz",
+   "ids": [
+    "b228cdc8-0f48-47b5-b812-62fdc416bad3",
+    "dem-jointz"
+   ]
+  },
+  {
+   "name": "rado",
+   "ids": [
+    "24b199a3-6add-47a8-8239-3de7425be0f9",
+    "rado"
+   ]
+  },
+  {
+   "name": "r tee",
+   "ids": [
+    "6cd75047-3090-46d8-910b-6149238da324",
+    "r-tee"
+   ]
+  },
+  {
+   "name": "versachoi",
+   "ids": [
+    "8deab5c7-3cc0-4aa2-8384-7d5738c415b9",
+    "versachoi"
+   ]
+  },
+  {
+   "name": "eve",
+   "ids": [
+    "66bdd1c9-d1c5-40b7-a487-5061fffbd87d",
+    "1ac10f5e-2079-4435-b78f-dda6ecdeba15"
+   ]
+  },
+  {
+   "name": "park eun jung",
+   "ids": [
+    "7f15f0d8-d759-46c1-bd1c-1b4d54c0f6fd",
+    "eb54aa95-ec09-4c66-be9e-5c96f1ca5402"
+   ]
+  },
+  {
+   "name": "gavin jones",
+   "ids": [
+    "15d074af-a127-478e-ac36-f0f626de6d9f",
+    "0cdf8be3-db6d-47f0-9b18-4663555d3cc5"
+   ]
+  },
+  {
+   "name": "boytoy",
+   "ids": [
+    "9a1e87c0-a7a0-4610-9317-7fcadf7ce408",
+    "d1ff4c5e-4ea0-41ce-8ca7-6b9c66594a55"
+   ]
+  },
+  {
+   "name": "kim ji yeon",
+   "ids": [
+    "71baf794-5e21-44bf-ac0c-e9a1ab832107",
+    "554eb82e-99b8-407d-b4fd-d09fa44f12a6"
+   ]
+  },
+  {
+   "name": "e one",
+   "ids": [
+    "b94df6a4-8f7c-4d4a-a684-cebb785eb063",
+    "e-one"
+   ]
+  },
+  {
+   "name": "mq",
+   "ids": [
+    "da07be45-602a-4b52-a5ac-59c6ed8c5247",
+    "67468092-e60a-4fa1-91fb-fbea372fe909"
+   ]
+  },
+  {
+   "name": "kang tae woo",
+   "ids": [
+    "48262b69-1c3f-417d-812f-95a9eef33099",
+    "0bcc213c-f43b-4c62-9feb-497a3f093dfb"
+   ]
+  },
+  {
+   "name": "frants",
+   "ids": [
+    "274e5aeb-6f07-4429-b74e-02d4e3b83344",
+    "frants"
+   ]
+  },
+  {
+   "name": "go tae young",
+   "ids": [
+    "bde92441-80ad-4d90-9506-3394d0d198fe",
+    "45c9d123-8de1-4c59-93fe-bbf778e30404"
+   ]
+  },
+  {
+   "name": "misfit",
+   "ids": [
+    "658c869d-19a2-41b3-ab97-6fd3ec14191b",
+    "6afa222c-8998-4bf6-b619-5378bb1bdb7a"
+   ]
+  },
+  {
+   "name": "choi kyu sung",
+   "ids": [
+    "ffb5458d-e94a-4ed0-87ce-bb16e97ab8a2",
+    "choi-kyu-sung"
+   ]
+  },
+  {
+   "name": "j lewis",
+   "ids": [
+    "f831e220-f57c-426c-bda9-f1db860b94bb",
+    "3b979c3c-a8ba-4f42-b40f-0c5c0c602ab1"
+   ]
+  }
+ ],
+ "crosswalk": 11
+}
