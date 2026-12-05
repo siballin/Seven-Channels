@@ -81,11 +81,29 @@ def add_point(history, day, views, likes):
     return history[-HISTORY_DAYS:]
 
 
+# Errors that mean the key itself can't be used: stop and say so instead of skipping every channel.
+FATAL_REASONS = {"keyInvalid", "accessNotConfigured", "API_KEY_INVALID", "API_KEY_HTTP_REFERRER_BLOCKED", "API_KEY_IP_ADDRESS_BLOCKED",
+                 "API_KEY_SERVICE_BLOCKED", "SERVICE_DISABLED", "ipRefererBlocked", "forbidden", "quotaExceeded", "dailyLimitExceeded", "rateLimitExceeded"}
+
+
+def youtube_error(error):
+    """(reason, message) from a YouTube API error response."""
+    try:
+        body = json.loads(error.read().decode("utf-8"))
+    except (ValueError, OSError, AttributeError):
+        return "", ""
+    info = body.get("error") or {}
+    reasons = [item.get("reason", "") for item in info.get("errors") or []] + [d.get("reason", "") for d in info.get("details") or [] if isinstance(d, dict)]
+    reason = next((r for r in reasons if r in FATAL_REASONS), next((r for r in reasons if r), info.get("status", "")))
+    return reason, info.get("message", "")
+
+
 class YouTube:
     def __init__(self, key, limit=QUOTA_LIMIT):
         self.key = key
         self.units = 0
         self.limit = limit
+        self.skipped = {}
 
     def get(self, path, params, cost=1):
         if self.units + cost > self.limit:
@@ -96,7 +114,11 @@ class YouTube:
             with urlopen(Request(url, headers={"User-Agent": "SevenChannels/1.0"}), timeout=30) as response:
                 return json.loads(response.read().decode("utf-8"))
         except HTTPError as error:
+            reason, message = youtube_error(error)
+            if reason in FATAL_REASONS:
+                raise RuntimeError(f"YouTube refused the request ({error.code} {reason}): {message}") from None
             if error.code in (403, 404):
+                self.skipped[reason or str(error.code)] = self.skipped.get(reason or str(error.code), 0) + 1
                 return None
             raise
 
@@ -185,7 +207,9 @@ def run(key, max_channels=None):
                     entry["h"] = add_point(entry.get("h", []), today, int(stats["viewCount"]), int(stats["likeCount"]) if "likeCount" in stats else None)
                 videos[vid] = entry
     except (RuntimeError, URLError, HTTPError, TimeoutError) as error:
-        print(f"YouTube: stopped early ({error}); keeping what was fetched", file=sys.stderr)
+        print(f"YouTube: stopped early ({error}); keeping what was fetched")
+    if api.skipped:
+        print(f"YouTube: requests skipped by reason: {api.skipped}")
     result = {"generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"), "source": "YouTube Data API v3 (official channels)",
               "quotaUsed": api.units, "channels": channels, "videos": videos}
     OUT.parent.mkdir(parents=True, exist_ok=True)
