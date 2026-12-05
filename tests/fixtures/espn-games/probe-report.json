@@ -1,0 +1,46 @@
+{
+ "probe-athlete": [
+  200,
+  144805
+ ],
+ "probe-athlete-stats": [
+  200,
+  17452
+ ],
+ "probe-athlete-fights": [
+  404,
+  0
+ ],
+ "probe-summary": [
+  404,
+  0
+ ],
+ "probe-fightcenter": [
+  200,
+  222451
+ ],
+ "probe-news-ufc": [
+  200,
+  112052
+ ],
+ "probe-news-mma": [
+  404,
+  0
+ ],
+ "probe-rankings": [
+  200,
+  241315
+ ],
+ "probe-scoreboard-2025": [
+  200,
+  1561862
+ ],
+ "probe-core-athletes": [
+  200,
+  343
+ ],
+ "probe-core-event": [
+  200,
+  56755
+ ]
+}
