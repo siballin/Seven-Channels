@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 import unittest
 from unittest.mock import patch
 
@@ -68,7 +69,7 @@ class GameCatalogTests(unittest.TestCase):
         ]
         times = {1001: {"game_id": 1001, "hastily": 88200, "normally": 144000, "completely": 324000, "count": 120}}
         index, shards = catalog.build(games, times)
-        self.assertEqual(index, [[1001, "Hades II", 2025, "co1abc"], [7, "No Date", None, ""]])
+        self.assertEqual(index, [[1001, "Hades II", 2025, "co1abc", 0, None, "ns pc", None, None], [7, "No Date", None, "", 0, None, "", None, None]])
         detail = shards[1001 % catalog.SHARDS]["1001"]
         self.assertEqual(detail["released"], "2025-09-25")
         self.assertEqual(detail["platforms"], ["Nintendo Switch 2", "PC", "Switch"])
@@ -84,6 +85,43 @@ class GameCatalogTests(unittest.TestCase):
         self.assertEqual(extras, {"summary": "A game.", "screenshots": ["sc1"], "video": "abcdefghijk", "similar": [3, 4], "developers": ["Dev Co"],
                                   "publishers": ["Pub Co"], "stores": {"Steam": "https://store.steampowered.com/app/1", "itch.io": "https://foo.itch.io/game"}})
         self.assertEqual(catalog.extras({}), {})
+
+    def test_extended_fields_from_igdb(self):
+        games = json.loads((Path(__file__).resolve().parents[1] / "tests" / "fixtures" / "games" / "igdb-games.json").read_text())
+        witcher = next(g for g in games if g["id"] == 1942)
+        extra = catalog.more(witcher)
+        self.assertEqual(extra["slug"], "the-witcher-3-wild-hunt")
+        self.assertEqual(extra["steam"], 292030)
+        self.assertIn([452, "The Witcher"], extra["franchises"])
+        self.assertEqual(extra["engines"], [[24, "REDengine"]])
+        self.assertIn("Open world", extra["themes"])
+        self.assertIn("Witcher III", extra["alt"])
+        self.assertIn(["PEGI", "18"], extra["ages"])
+        self.assertTrue(any(c[2] == "d" and "CD PROJEKT" in c[1].upper() for c in extra["companies"]))
+        self.assertTrue(all(len(r) == 5 for r in extra["releases"]))
+        self.assertIn("pc", extra["families"])
+        index, shards = catalog.build(games, {}, {"visits": [[1942, 0.5], [119133, 0.4]]})
+        row = next(r for r in index if r[0] == 1942)
+        self.assertEqual((row[5], row[7], row[8]), (1, 292030, 452))
+        related = {"companies": json.loads((Path(__file__).resolve().parents[1] / "tests" / "fixtures" / "games" / "igdb-companies.json").read_text()),
+                   "engines": [{"id": 24, "name": "REDengine", "description": "CD Projekt's engine"}], "events": [], "popularity": {"visits": [[1942, 0.5]]}}
+        out = catalog.related_outputs(index, shards, related)
+        self.assertIn(1942, out["engines"]["24"]["games"])
+        self.assertTrue(any(1942 in c.get("developed", []) for c in out["companies"].values()))
+        self.assertTrue(any(f["name"] == "The Witcher" for f in out["franchises"]) or not any(len(f["games"]) >= 2 for f in out["franchises"]))
+
+    def test_base_fields_fallback(self):
+        class Fake:
+            def __init__(self): self.calls = []
+            def query(self, endpoint, body):
+                self.calls.append(body)
+                if "slug" in body:
+                    raise RuntimeError("400 Invalid field")
+                return [{"id": 1, "name": "A"}]
+        fake = Fake()
+        with patch("sys.stderr"):
+            self.assertEqual(catalog.fetch_games(fake), [{"id": 1, "name": "A"}])
+        self.assertEqual(len(fake.calls), 2)
 
     def test_skips_without_credentials(self):
         with patch.dict("os.environ", {"TWITCH_CLIENT_ID": "", "TWITCH_CLIENT_SECRET": ""}), patch.object(catalog, "write") as write:

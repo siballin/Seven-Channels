@@ -4233,6 +4233,8 @@
   <script src="ufc-state.js"></script>
   <script src="kpop-state.js"></script>
   <script src="anime-state.js"></script>
+  <script src="games-state.js"></script>
+  <script src="gear-state.js"></script>
   <script src="movies-data.js"></script>
   <script src="sports-leagues.js"></script>
   <script src="league-hub.js"></script>
@@ -8211,7 +8213,9 @@
         movieLibrary: movieLibGet(),
         ufc: ufcGetState(),
         kpop: kpopGetState(),
-        anime: animeGetState()
+        anime: animeGetState(),
+        gamesLib: gamesLibGetState(),
+        gear: gearGetState()
       };
       try {
         localStorage.setItem(`${syncBackupPrefix}${userId}`, JSON.stringify(state));
@@ -8253,7 +8257,9 @@
         (value.movieLibrary === undefined || movieLibValidState(value.movieLibrary)) &&
         (value.ufc === undefined || ufcValidState(value.ufc)) &&
         (value.kpop === undefined || kpopValidState(value.kpop)) &&
-        (value.anime === undefined || animeValidState(value.anime));
+        (value.anime === undefined || animeValidState(value.anime)) &&
+        (value.gamesLib === undefined || gamesLibValidState(value.gamesLib)) &&
+        (value.gear === undefined || gearValidState(value.gear));
     }
 
     function mergeAccountState(localState, remoteState) {
@@ -8292,7 +8298,9 @@
         movieLibrary: movieLibMerge(localState?.movieLibrary, remoteState?.movieLibrary),
         ufc: ufcMergeState(localState?.ufc, remoteState?.ufc),
         kpop: kpopMergeState(localState?.kpop, remoteState?.kpop),
-        anime: animeMergeState(localState?.anime, remoteState?.anime)
+        anime: animeMergeState(localState?.anime, remoteState?.anime),
+        gamesLib: gamesLibMergeState(localState?.gamesLib, remoteState?.gamesLib),
+        gear: gearMergeState(localState?.gear, remoteState?.gear)
       };
     }
 
@@ -8314,7 +8322,9 @@
         movieLibrary: movieLibGet(),
         ufc: ufcGetState(),
         kpop: kpopGetState(),
-        anime: animeGetState()
+        anime: animeGetState(),
+        gamesLib: gamesLibGetState(),
+        gear: gearGetState()
       };
     }
 
@@ -8339,6 +8349,8 @@
       if (state.ufc) ufcReplaceState(state.ufc);
       if (state.kpop) kpopReplaceState(state.kpop);
       if (state.anime) animeReplaceState(state.anime);
+      if (state.gamesLib) gamesLibReplaceState(state.gamesLib);
+      if (state.gear) gearReplaceState(state.gear);
       Object.assign(appearance, loadAppearanceFromValue(state.appearance));
       try {
         localStorage.setItem(storageKey, JSON.stringify(entries));
@@ -8414,6 +8426,10 @@
           if (JSON.stringify(mergedKpop) !== JSON.stringify(kpopGetState())) kpopReplaceState(mergedKpop);
           const mergedAnime = animeMergeState(animeGetState(), remoteBeforeWrite?.anime);
           if (JSON.stringify(mergedAnime) !== JSON.stringify(animeGetState())) animeReplaceState(mergedAnime);
+          const mergedGames = gamesLibMergeState(gamesLibGetState(), remoteBeforeWrite?.gamesLib);
+          if (JSON.stringify(mergedGames) !== JSON.stringify(gamesLibGetState())) gamesLibReplaceState(mergedGames);
+          const mergedGear = gearMergeState(gearGetState(), remoteBeforeWrite?.gear);
+          if (JSON.stringify(mergedGear) !== JSON.stringify(gearGetState())) gearReplaceState(mergedGear);
           const mergedCreator = creatorMergeState(creatorGetState(), remoteBeforeWrite?.creator);
           if (JSON.stringify(mergedCreator) !== JSON.stringify(creatorGetState())) {
             creatorReplaceState(mergedCreator);
@@ -14196,6 +14212,8 @@
     ufcOnChange = scheduleCloudSync;
     kpopOnChange = scheduleCloudSync;
     animeOnChange = scheduleCloudSync;
+    gamesLibOnChange = scheduleCloudSync;
+    gearOnChange = scheduleCloudSync;
     liveOnChange = scheduleCloudSync;
     idolEditsOnChange = scheduleCloudSync;
     propOnChange = scheduleCloudSync;

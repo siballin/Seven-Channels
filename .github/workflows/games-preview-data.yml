@@ -1,0 +1,41 @@
+name: Games hub data (branch preview)
+on:
+  push:
+    branches: [claude/dazzling-hamilton-4jcfnt]
+    paths: [.github/workflows/games-preview-data.yml]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Steam library
+        continue-on-error: true
+        env:
+          STEAM_API_KEY: ${{ secrets.STEAM_API_KEY }}
+          STEAM_ID: ${{ secrets.STEAM_ID }}
+        run: python scripts/update_steam.py
+      - name: Game catalog from IGDB
+        env:
+          TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
+          TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
+        run: python scripts/update_game_catalog.py 2>&1 | tail -30
+      - name: Games research
+        env:
+          GAMES_RESEARCH_SECONDS: "3600"
+          GAMES_PCGW_PAGES: "1500"
+        run: python scripts/build_games_research.py 2>&1 | tail -30
+      - name: Commit preview data
+        run: |
+          cat data/games-research/meta.json || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add -f data/games-catalog data/games-research
+          git commit -m "Build games hub data for the branch preview" || exit 0
+          git pull --rebase origin claude/dazzling-hamilton-4jcfnt
+          git push

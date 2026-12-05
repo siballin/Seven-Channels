@@ -1,0 +1,89 @@
+"""Tests for scripts/build_games_research.py: PCGamingWiki wikitext parsing, the Wikidata crosswalk, player and price
+history points, and Steam patch-note filtering, against fixtures saved from the real sources.
+Run: python scripts/test_build_games_research.py"""
+
+import json
+import os
+from pathlib import Path
+import sys
+import unittest
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import build_games_research as R  # noqa: E402
+
+FIX = Path(__file__).resolve().parents[1] / "tests" / "fixtures" / "games"
+
+
+class PCGamingWiki(unittest.TestCase):
+    def setUp(self):
+        self.text = json.loads((FIX / "pcgw-probe2.json").read_text())["parse"]["parse"]["wikitext"]
+
+    def test_parse(self):
+        data = R.parse_pcgw("Cyberpunk 2077", self.text)
+        self.assertEqual(data["url"], "https://www.pcgamingwiki.com/wiki/Cyberpunk_2077")
+        self.assertEqual(data["video"]["ultrawidescreen"]["state"], "limited")
+        self.assertIn("Hor+", data["video"]["ultrawidescreen"]["note"])
+        self.assertEqual(data["api"]["Direct3D"], "12")
+        self.assertEqual(data["audio"]["subtitles"]["state"], "true")
+        self.assertEqual(data["audio"]["closed_captions"]["state"], "false")
+        self.assertIn("REDengine", data["engines"][0])
+        tiers = data["requirements"][0]["tiers"]
+        self.assertEqual(tiers[0]["label"], "Minimum")
+        self.assertEqual(tiers[0]["cpu"], ["Intel Core i7-6700", "AMD Ryzen 5 1600"])
+        self.assertEqual(tiers[0]["vram"], "6 GB")
+        self.assertTrue(any(t["label"] == "RT Minimum" for t in tiers))
+
+    def test_clean(self):
+        self.assertEqual(R.clean("Use {{file|a.ini}} [[Foo|bar]]<ref>x</ref> '''now'''"), "Use a.ini bar now")
+        self.assertEqual(R.state("true<ref>x</ref>"), "true")
+
+
+class Crosswalk(unittest.TestCase):
+    def test_build(self):
+        w1 = json.loads((FIX / "wikidata.json").read_text())
+        w2 = json.loads((FIX / "wikidata2.json").read_text())
+        parts = {"base": [{"item": "http://www.wikidata.org/entity/Q733561", "slug": "bulletstorm", "pcgw": "Bulletstorm", "rg": ""}],
+                 "soundtrack": R.sparql_rows(w2["soundtrack"]), "composer": R.sparql_rows(w1["composers"]), "adaptations": R.sparql_rows(w2["adaptations"])}
+        slugs = {"bulletstorm": 10, "destiny": 20, "resident-evil-directors-cut": 30, "the-secret-of-monkey-island": 40}
+        cw = R.build_crosswalk(parts, slugs)
+        self.assertEqual(cw["games"]["10"]["pcgw"], "Bulletstorm")
+        self.assertTrue(cw["games"]["30"]["soundtracks"][0].startswith("22dfecf8"))
+        mccartney = cw["people"]["Q2599"]
+        self.assertEqual(mccartney["n"], "Paul McCartney")
+        self.assertEqual(mccartney["mb"], "ba550d0e-adac-4864-b88b-407cab5e76af")
+        self.assertIn(20, mccartney["roles"]["composer"])
+        self.assertIn("Q2599", cw["games"]["20"]["credits"]["composer"])
+        self.assertNotIn("unrelated", cw["slugs"])
+
+
+class Series(unittest.TestCase):
+    def test_players(self):
+        s = R.add_point([], "2026-12-01", 100)
+        s = R.add_point(s, "2026-12-01", 150)
+        s = R.add_point(s, "2026-12-01", 120)
+        s = R.add_point(s, "2026-12-02", 90)
+        self.assertEqual(s, [["2026-12-01", 120, 150], ["2026-12-02", 90, 90]])
+        long = [[f"d{i}", 1, 1] for i in range(800)]
+        self.assertEqual(len(R.add_point(long, "z", 1)), R.HISTORY_DAYS)
+
+    def test_prices(self):
+        h = R.price_point([], "2026-12-01", 20.0, "Steam", 40.0)
+        h = R.price_point(h, "2026-12-01", 25.0, "GOG", 40.0)
+        h = R.price_point(h, "2026-12-01", 15.0, "GOG", 40.0)
+        self.assertEqual(h, [["2026-12-01", 15.0, "GOG", 40.0]])
+
+    def test_patch_notes(self):
+        items = [{"title": "Patch 2.31 – Hotfix", "feedname": "steam_community_announcements", "date": 1796000000, "url": "https://store.steampowered.com/news/1",
+                  "contents": "[b]Fixes[/b] crashes {STEAM_CLAN_IMAGE}/a.png"},
+                 {"title": "Community spotlight", "feedname": "steam_community_announcements", "date": 1796000000, "url": "https://x"},
+                 {"title": "Update 1.5 out", "feedname": "pcgamer", "date": 1796000000, "url": "https://x"}]
+        out = R.parse_news(items)
+        self.assertEqual(len(out), 1)
+        self.assertEqual(out[0]["version"], "2.31")
+        self.assertEqual(out[0]["excerpt"], "Fixes crashes")
+        real = json.loads((FIX / "steam-news.json").read_text())["appnews"]["newsitems"]
+        self.assertTrue(all("title" in n for n in R.parse_news(real)))
+
+
+if __name__ == "__main__":
+    unittest.main()
