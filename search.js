@@ -61,8 +61,10 @@ function searchRemoteRecords() {
     fetch(new URL("data/nba/index.json", location.href)).then((response) => response.ok ? response.json() : null),
     fetch(new URL("data/ufc/index.json", location.href)).then((response) => response.ok ? response.json() : null),
     fetch(new URL("data/music/index.json", location.href)).then((response) => response.ok ? response.json() : null),
-    fetch(new URL("data/music/releases.json", location.href)).then((response) => response.ok ? response.json() : null)
-  ]).then(([news, politics, musicLab, idols, nbaPlayers, ufc, musicCore, musicReleases]) => {
+    fetch(new URL("data/music/releases.json", location.href)).then((response) => response.ok ? response.json() : null),
+    fetch(new URL("data/anime/index.json", location.href)).then((response) => response.ok ? response.json() : null),
+    fetch(new URL("data/anime/people.json", location.href)).then((response) => response.ok ? response.json() : null)
+  ]).then(([news, politics, musicLab, idols, nbaPlayers, ufc, musicCore, musicReleases, anime, animePeople]) => {
     const records = [];
     const seen = new Set();
     const headline = (item, channelName) => {
@@ -118,6 +120,31 @@ function searchRemoteRecords() {
           records.push({ group: "K-pop releases", title, detail: [by, type, String(date || "").slice(0, 4)].filter(Boolean).join(" · "), href: `#kpop/release/${id}`, external: false,
             text: searchFold([title, by].join(" ")) });
         }
+      }
+    }
+    if (anime?.status === "fulfilled" && anime.value) {
+      // The anime hub's AniList snapshot: titles (English, romaji, native and synonyms all searchable), studios and people.
+      const field = Object.fromEntries((anime.value.fields || []).map((name, i) => [name, i]));
+      const formats = { TV: "TV", TV_SHORT: "TV short", MOVIE: "Film", SPECIAL: "Special", OVA: "OVA", ONA: "ONA", MUSIC: "Music", MANGA: "Manga", NOVEL: "Light novel", ONE_SHOT: "One-shot" };
+      for (const row of anime.value.media || []) {
+        const id = row[field.id];
+        if (!Number.isInteger(id)) continue;
+        const title = row[field.english] || row[field.romaji];
+        if (!title) continue;
+        const isManga = row[field.type] === "MANGA";
+        records.push({ group: isManga ? "Manga" : "Anime", title, detail: [row[field.english] && row[field.romaji] !== title ? row[field.romaji] : "", formats[row[field.format]] || "", row[field.year] || ""].filter(Boolean).join(" · "),
+          href: `#anime/title/${id}`, external: false, text: searchFold([row[field.english], row[field.romaji], row[field.native], ...(row[field.synonyms] || [])].filter(Boolean).join(" ")) });
+      }
+      for (const [id, name, animation, count] of anime.value.studios || []) {
+        if (!Number.isInteger(id) || !name || !animation || count < 2) continue;
+        records.push({ group: "Anime studios", title: name, detail: `${count} titles`, href: `#anime/studio/${id}`, external: false, text: searchFold(name) });
+      }
+    }
+    if (animePeople?.status === "fulfilled" && animePeople.value) {
+      for (const [id, name, native, alt, , occupations, , credits, voices] of animePeople.value.people || []) {
+        if (!Number.isInteger(id) || !name || credits + voices < 3) continue;
+        records.push({ group: "Anime people", title: name, detail: [native, (occupations || []).slice(0, 2).join(", ") || (voices ? "Voice actor" : "Staff")].filter(Boolean).join(" · "),
+          href: `#anime/person/${id}`, external: false, text: searchFold([name, native, ...(alt || [])].filter(Boolean).join(" ")) });
       }
     }
     if (ufc?.status === "fulfilled" && ufc.value) {

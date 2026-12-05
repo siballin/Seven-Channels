@@ -1,0 +1,4418 @@
+{
+ "data": {
+  "Media": {
+   "id": 1,
+   "idMal": 1,
+   "type": "ANIME",
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "SPRING",
+   "seasonYear": 1998,
+   "episodes": 26,
+   "duration": 24,
+   "chapters": null,
+   "volumes": null,
+   "countryOfOrigin": "JP",
+   "source": "ORIGINAL",
+   "isAdult": false,
+   "title": {
+    "romaji": "Cowboy Bebop",
+    "english": "Cowboy Bebop",
+    "native": "カウボーイビバップ"
+   },
+   "synonyms": [
+    "카우보이 비밥",
+    "קאובוי ביבופ",
+    "คาวบอย บีบ๊อป",
+    "Ковбой Бибоп",
+    "Καουμπόηδες του Διαστήματος",
+    "Kowboj Bebop"
+   ],
+   "description": "Enter a world in the distant future, where Bounty Hunters roam the solar system. Spike and Jet, bounty hunting partners, set out on journeys in an ever struggling effort to win bounty rewards to survive.<br><br>\nWhile traveling, they meet up with other very interesting people. Could Faye, the beautiful and ridiculously poor gambler, Edward, the computer genius, and Ein, the engineered dog be a good addition to the group?",
+   "startDate": {
+    "year": 1998,
+    "month": 4,
+    "day": 3
+   },
+   "endDate": {
+    "year": 1999,
+    "month": 4,
+    "day": 24
+   },
+   "coverImage": {
+    "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx1-GCsPm7waJ4kS.png",
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx1-GCsPm7waJ4kS.png",
+    "color": "#f16b50"
+   },
+   "bannerImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/1-OquNCNB6srGe.jpg",
+   "genres": [
+    "Action",
+    "Adventure",
+    "Drama",
+    "Sci-Fi"
+   ],
+   "tags": [
+    {
+     "name": "Space",
+     "rank": 94,
+     "isMediaSpoiler": false,
+     "isGeneralSpoiler": false,
+     "category": "Setting-Universe"
+    },
+    {
+     "name": "Crime",
+     "rank": 92,
+     "isMediaSpoiler": false,
+     "isGeneralSpoiler": false,
+     "category": "Theme-Other"
+    },
+    {
+     "name": "Episodic",
+     "rank": 89,
+     "isMediaSpoiler": false,
+     "isGeneralSpoiler": false,
+     "category": "Technical"
+    },
+    {
+     "name": "Primarily Adult Cast",
+     "rank": 85,
+     "isMediaSpoiler": false,
+     "isGeneralSpoiler": false,
+     "category": "Cast-Main Cast"
+    },
+    {
+     "name": "Ensemble Cast",
+     "rank": 85,
+     "isMediaSpoiler": false,
+     "isGeneralSpoiler": false,
+     "category": "Cast-Main Cast"
+    },
+    {
+     "name": "Anti-Hero",
+     "rank": 84,
+     "isMediaSpoiler": false,
+     "isGeneralSpoiler": false,
+     "category": "Cast-Main Cast"
+    },
+    {
+     "name": "Philosophy",
+     "rank": 83,
+     "isMediaSpoiler": false,
+     "isGeneralSpoiler": false,
+     "category": "Theme-Other"
+    },
+    {
+     "name": "Travel",
+     "rank": 82,
+     "isMediaSpoiler": false,
+     "isGeneralSpoiler": false,
+     "category": "Theme-Other"
+    },
+    {
+     "name": "Tragedy",
+     "rank": 82,
+     "isMediaSpoiler": true,
+     "isGeneralSpoiler": true,
+     "category": "Theme-Drama"
+    },
+    {
+     "name": "Noir",
+     "rank": 80,
+     "isMediaSpoiler": false,
+     "isGeneralSpoiler": false,
+     "category": "Theme-Other"
+    },
+    {
+     "name": "Found Family",
+     "rank": 80,
+     "isMediaSpoiler": false,
+     "isGeneralSpoiler": false,
+     "category": "Theme-Other"
+    },
+    {
+     "name": "Guns",
+     "rank": 79,
+     "isMediaSpoiler": false,
+     "isGeneralSpoiler": false,
+     "category": "Theme-Action"
+    },
+    {
+     "name": "Male Protagonist",
+     "rank": 78,
+     "isMediaSpoiler": false,
+     "isGeneralSpoiler": false,
+     "category": "Cast-Main Cast"
+    },
+    {
+     "name": "Cyberpunk",
+     "rank": 78,
+     "isMediaSpoiler": false,
+     "isGeneralSpoiler": false,
+     "category": "Theme-Sci-Fi"
+    },
+    {
+     "name": "Heterosexual",
+     "rank": 73,
+     "isMediaSpoiler": true,
+     "isGeneralSpoiler": false,
+     "category": "Theme-Romance"
+    },
+    {
+     "name": "Female Protagonist",
+     "rank": 72,
+     "isMediaSpoiler": false,
+     "isGeneralSpoiler": false,
+     "category": "Cast-Main Cast"
+    },
+    {
+     "name": "Terrorism",
+     "rank": 70,
+     "isMediaSpoiler": false,
+     "isGeneralSpoiler": false,
+     "category": "Theme-Other"
+    },
+    {
+     "name": "Cyborg",
+     "rank": 67,
+     "isMediaSpoiler": false,
+     "isGeneralSpoiler": false,
+     "category": "Cast-Traits"
+    },
+    {
+     "name": "Work",
+     "rank": 66,
+     "isMediaSpoiler": false,
+     "isGeneralSpoiler": false,
+     "category": "Setting-Scene"
+    },
+    {
+     "name": "Martial Arts",
+     "rank": 65,
+     "isMediaSpoiler": false,
+     "isGeneralSpoiler": false,
+     "category": "Theme-Action"
+    },
+    {
+     "name": "Cowboys",
+     "rank": 64,
+     "isMediaSpoiler": false,
+     "isGeneralSpoiler": false,
+     "category": "Cast-Traits"
+    },
+    {
+     "name": "Amnesia",
+     "rank": 63,
+     "isMediaSpoiler": true,
+     "isGeneralSpoiler": false,
+     "category": "Cast-Traits"
+    },
+    {
+     "name": "Tomboy",
+     "rank": 62,
+     "isMediaSpoiler": false,
+     "isGeneralSpoiler": false,
+     "category": "Cast-Traits"
+    },
+    {
+     "name": "Gambling",
+     "rank": 60,
+     "isMediaSpoiler": false,
+     "isGeneralSpoiler": false,
+     "category": "Theme-Other"
+    },
+    {
+     "name": "Police",
+     "rank": 55,
+     "isMediaSpoiler": false,
+     "isGeneralSpoiler": false,
+     "category": "Theme-Other-Organisations"
+    },
+    {
+     "name": "Yakuza",
+     "rank": 52,
+     "isMediaSpoiler": false,
+     "isGeneralSpoiler": false,
+     "category": "Theme-Other-Organisations"
+    },
+    {
+     "name": "Drugs",
+     "rank": 50,
+     "isMediaSpoiler": false,
+     "isGeneralSpoiler": false,
+     "category": "Theme-Other"
+    },
+    {
+     "name": "Cult",
+     "rank": 48,
+     "isMediaSpoiler": false,
+     "isGeneralSpoiler": false,
+     "category": "Theme-Other-Organisations"
+    },
+    {
+     "name": "Nudity",
+     "rank": 48,
+     "isMediaSpoiler": false,
+     "isGeneralSpoiler": false,
+     "category": "Cast-Traits"
+    },
+    {
+     "name": "CGI",
+     "rank": 46,
+     "isMediaSpoiler": false,
+     "isGeneralSpoiler": false,
+     "category": "Technical"
+    },
+    {
+     "name": "Tanned Skin",
+     "rank": 42,
+     "isMediaSpoiler": false,
+     "isGeneralSpoiler": false,
+     "category": "Cast-Traits"
+    },
+    {
+     "name": "LGBTQ+ Themes",
+     "rank": 37,
+     "isMediaSpoiler": false,
+     "isGeneralSpoiler": false,
+     "category": "Theme-Other"
+    },
+    {
+     "name": "Circus",
+     "rank": 36,
+     "isMediaSpoiler": false,
+     "isGeneralSpoiler": false,
+     "category": "Setting-Scene"
+    }
+   ],
+   "averageScore": 86,
+   "meanScore": 86,
+   "popularity": 479360,
+   "favourites": 32736,
+   "trending": 4,
+   "hashtag": null,
+   "siteUrl": "https://anilist.co/anime/1",
+   "trailer": {
+    "id": "OhNwckCLzis",
+    "site": "youtube"
+   },
+   "rankings": [
+    {
+     "rank": 54,
+     "type": "RATED",
+     "allTime": true,
+     "season": null,
+     "year": null,
+     "context": "highest rated all time"
+    },
+    {
+     "rank": 54,
+     "type": "POPULAR",
+     "allTime": true,
+     "season": null,
+     "year": null,
+     "context": "most popular all time"
+    },
+    {
+     "rank": 1,
+     "type": "RATED",
+     "allTime": false,
+     "season": null,
+     "year": 1998,
+     "context": "highest rated"
+    },
+    {
+     "rank": 1,
+     "type": "POPULAR",
+     "allTime": false,
+     "season": null,
+     "year": 1998,
+     "context": "most popular"
+    }
+   ],
+   "studios": {
+    "edges": [
+     {
+      "isMain": true,
+      "node": {
+       "id": 14,
+       "name": "Sunrise",
+       "isAnimationStudio": true
+      }
+     },
+     {
+      "isMain": false,
+      "node": {
+       "id": 23,
+       "name": "Bandai Visual",
+       "isAnimationStudio": false
+      }
+     },
+     {
+      "isMain": false,
+      "node": {
+       "id": 233,
+       "name": "Bandai Entertainment",
+       "isAnimationStudio": false
+      }
+     }
+    ]
+   },
+   "nextAiringEpisode": null,
+   "externalLinks": [
+    {
+     "site": "Hulu",
+     "url": "http://www.hulu.com/cowboy-bebop",
+     "type": "STREAMING",
+     "language": null
+    },
+    {
+     "site": "Crunchyroll",
+     "url": "http://www.crunchyroll.com/cowboy-bebop",
+     "type": "STREAMING",
+     "language": null
+    },
+    {
+     "site": "Amazon Prime Video",
+     "url": "https://www.amazon.com/gp/video/detail/B00R2KO8ZE/",
+     "type": "STREAMING",
+     "language": null
+    },
+    {
+     "site": "Tubi TV",
+     "url": "https://tubitv.com/series/2052",
+     "type": "STREAMING",
+     "language": null
+    },
+    {
+     "site": "Adult Swim",
+     "url": "https://www.adultswim.com/videos/cowboy-bebop",
+     "type": "STREAMING",
+     "language": null
+    },
+    {
+     "site": "Netflix",
+     "url": "https://www.netflix.com/title/80001305",
+     "type": "STREAMING",
+     "language": null
+    },
+    {
+     "site": "Official Site",
+     "url": "https://cowboy-bebop.net/",
+     "type": "INFO",
+     "language": "Japanese"
+    }
+   ],
+   "streamingEpisodes": [
+    {
+     "title": "Episode 1 - Asteroid Blues",
+     "thumbnail": "https://img1.ak.crunchyroll.com/i/spire2-tmb/e3a45e86c597fe16f02d29efcadedcd81473268732_full.jpg",
+     "url": "http://www.crunchyroll.com/watch/G7PU4VJEJ/asteroid-blues",
+     "site": "Crunchyroll"
+    },
+    {
+     "title": "Episode 2 - Stray Dog Strut",
+     "thumbnail": "https://img1.ak.crunchyroll.com/i/spire3-tmb/0eea0ce5c2a92b72fd633e5cbabd17b81473277532_full.jpg",
+     "url": "http://www.crunchyroll.com/watch/GX9UQ7ZXW/stray-dog-strut",
+     "site": "Crunchyroll"
+    },
+    {
+     "title": "Episode 3 - Honky Tonk Women",
+     "thumbnail": "https://img1.ak.crunchyroll.com/i/spire4-tmb/f007ab7cb899b5ca83b8e8d07a1067d51473125168_full.jpg",
+     "url": "http://www.crunchyroll.com/watch/G14U4EGNQ/honky-tonk-women",
+     "site": "Crunchyroll"
+    },
+    {
+     "title": "Episode 4 - Gateway Shuffle",
+     "thumbnail": "https://img1.ak.crunchyroll.com/i/spire4-tmb/8395f1edb9b86ec69777bdd84a9bf7921473115214_full.jpg",
+     "url": "http://www.crunchyroll.com/watch/GK9U34D13/gateway-shuffle",
+     "site": "Crunchyroll"
+    },
+    {
+     "title": "Episode 5 - Ballad of Fallen Angels",
+     "thumbnail": "https://img1.ak.crunchyroll.com/i/spire3-tmb/180d486bb9c563491f417eea1985c1de1473112114_full.jpg",
+     "url": "http://www.crunchyroll.com/watch/GVWU0Z4K1/ballad-of-fallen-angels",
+     "site": "Crunchyroll"
+    },
+    {
+     "title": "Episode 6 - Sympathy for the Devil",
+     "thumbnail": "https://img1.ak.crunchyroll.com/i/spire1-tmb/24668be96b09d1356709e04a3daa161f1473114965_full.jpg",
+     "url": "http://www.crunchyroll.com/watch/GPWUK5DP3/sympathy-for-the-devil",
+     "site": "Crunchyroll"
+    },
+    {
+     "title": "Episode 7 - Heavy Metal Queen",
+     "thumbnail": "https://img1.ak.crunchyroll.com/i/spire2-tmb/d2d71facab3a707cd6480df47c78c2fe1473112459_full.jpg",
+     "url": "http://www.crunchyroll.com/watch/GZ7UVX1ZP/heavy-metal-queen",
+     "site": "Crunchyroll"
+    },
+    {
+     "title": "Episode 8 - Waltz for Venus",
+     "thumbnail": "https://img1.ak.crunchyroll.com/i/spire4-tmb/c82f024aa8e91377f1fd1f31a732ed211473138815_full.jpg",
+     "url": "http://www.crunchyroll.com/watch/GWDU8KQ1W/waltz-for-venus",
+     "site": "Crunchyroll"
+    },
+    {
+     "title": "Episode 9 - Jamming with Edward",
+     "thumbnail": "https://img1.ak.crunchyroll.com/i/spire2-tmb/48d53aa4330ef9268c31db12def817ae1473113990_full.jpg",
+     "url": "http://www.crunchyroll.com/watch/G0DUN0J77/jamming-with-edward",
+     "site": "Crunchyroll"
+    },
+    {
+     "title": "Episode 10 - Ganymede Elegy",
+     "thumbnail": "https://img1.ak.crunchyroll.com/i/spire2-tmb/0b1fe4247b00a2a96cd724c978f2e9301473126093_full.jpg",
+     "url": "http://www.crunchyroll.com/watch/G9DUEPG85/ganymede-elegy",
+     "site": "Crunchyroll"
+    },
+    {
+     "title": "Episode 11 - Toys in the Attic",
+     "thumbnail": "https://img1.ak.crunchyroll.com/i/spire1-tmb/77098545eaa70378a9ef1cdd995015641473117569_full.jpg",
+     "url": "http://www.crunchyroll.com/watch/GJWU2XEV7/toys-in-the-attic",
+     "site": "Crunchyroll"
+    },
+    {
+     "title": "Episode 12 - Jupiter Jazz (part 1)",
+     "thumbnail": "https://img1.ak.crunchyroll.com/i/spire3-tmb/cd71c0f3bcf0cb5559d0939e583daf361473118196_full.jpg",
+     "url": "http://www.crunchyroll.com/watch/GK9U34DX3/jupiter-jazz-part-1",
+     "site": "Crunchyroll"
+    },
+    {
+     "title": "Episode 13 - Jupiter Jazz (part 2)",
+     "thumbnail": "https://img1.ak.crunchyroll.com/i/spire2-tmb/e289707b5fc232b037a3e7d0e2a7959c1473119423_full.jpg",
+     "url": "http://www.crunchyroll.com/watch/GPWUK5DG3/jupiter-jazz-part-2",
+     "site": "Crunchyroll"
+    },
+    {
+     "title": "Episode 14 - Bohemian Rhapsody",
+     "thumbnail": "https://img1.ak.crunchyroll.com/i/spire3-tmb/44580eb7cc5740f63f3170265de80b561473120654_full.jpg",
+     "url": "http://www.crunchyroll.com/watch/GD9UVW8XW/bohemian-rhapsody",
+     "site": "Crunchyroll"
+    },
+    {
+     "title": "Episode 15 - My Funny Valentine",
+     "thumbnail": "https://img1.ak.crunchyroll.com/i/spire1-tmb/efb53c03f2ec8c0470275bb3cd32c6aa1473119912_full.jpg",
+     "url": "http://www.crunchyroll.com/watch/GG1U2EZG9/my-funny-valentine",
+     "site": "Crunchyroll"
+    },
+    {
+     "title": "Episode 16 - Black Dog Serenade",
+     "thumbnail": "https://img1.ak.crunchyroll.com/i/spire2-tmb/c4138c03816a57f8e28e112875767dff1473121102_full.jpg",
+     "url": "http://www.crunchyroll.com/watch/G9DUEPG35/black-dog-serenade",
+     "site": "Crunchyroll"
+    },
+    {
+     "title": "Episode 17 - Mushroom Samba",
+     "thumbnail": "https://img1.ak.crunchyroll.com/i/spire3-tmb/2140460e2f69b8a124f812b31b2f0e991473122552_full.jpg",
+     "url": "http://www.crunchyroll.com/watch/G4VUQX825/mushroom-samba",
+     "site": "Crunchyroll"
+    },
+    {
+     "title": "Episode 18 - Speak Like a Child",
+     "thumbnail": "https://img1.ak.crunchyroll.com/i/spire2-tmb/22ab56e337990440b8b3dde252b64b321473122227_full.jpg",
+     "url": "http://www.crunchyroll.com/watch/GN7UD7VVJ/speak-like-a-child",
+     "site": "Crunchyroll"
+    },
+    {
+     "title": "Episode 19 - Wild Horses",
+     "thumbnail": "https://img1.ak.crunchyroll.com/i/spire1-tmb/3288ad0b33dcfc5e1af91497d280b4fe1473124229_full.jpg",
+     "url": "http://www.crunchyroll.com/watch/GWDU8KQQ0/wild-horses",
+     "site": "Crunchyroll"
+    },
+    {
+     "title": "Episode 20 - Pierrot Le Fou",
+     "thumbnail": "https://img1.ak.crunchyroll.com/i/spire3-tmb/785ef5c25a046832b3513089c6f3d9941473123758_full.jpg",
+     "url": "http://www.crunchyroll.com/watch/G7PU4VJJ5/pierrot-le-fou",
+     "site": "Crunchyroll"
+    },
+    {
+     "title": "Episode 21 - Boogie Woogie Feng Shui",
+     "thumbnail": "https://img1.ak.crunchyroll.com/i/spire2-tmb/13dbb524b4b6bbc4cd1d36719d789b2f1473126565_full.jpg",
+     "url": "http://www.crunchyroll.com/watch/G4VUQX88Z/boogie-woogie-feng-shui",
+     "site": "Crunchyroll"
+    },
+    {
+     "title": "Episode 22 - Cowboy Funk",
+     "thumbnail": "https://img1.ak.crunchyroll.com/i/spire1-tmb/c71fbb3f7b06b6747208d3d966aaa1b91473125734_full.jpg",
+     "url": "http://www.crunchyroll.com/watch/GN7UD7VVE/cowboy-funk",
+     "site": "Crunchyroll"
+    },
+    {
+     "title": "Episode 23 - Brain Scratch",
+     "thumbnail": "https://img1.ak.crunchyroll.com/i/spire3-tmb/0d7ddcae6489ee5aae1c2cccf09f73991473126176_full.jpg",
+     "url": "http://www.crunchyroll.com/watch/GVWU0Z444/brain-scratch",
+     "site": "Crunchyroll"
+    },
+    {
+     "title": "Episode 24 - Hard Luck Woman",
+     "thumbnail": "https://img1.ak.crunchyroll.com/i/spire4-tmb/9d2308b354746a3fb84152526b195e1c1473128052_full.jpg",
+     "url": "http://www.crunchyroll.com/watch/G8WUNW0G3/hard-luck-woman",
+     "site": "Crunchyroll"
+    },
+    {
+     "title": "Episode 25 - The Real Folk Blues (part 1)",
+     "thumbnail": "https://img1.ak.crunchyroll.com/i/spire2-tmb/7e9bb2a05eb81b701cdf115710d659291473127483_full.jpg",
+     "url": "http://www.crunchyroll.com/watch/GG1U2EZ4P/the-real-folk-blues-part-1",
+     "site": "Crunchyroll"
+    },
+    {
+     "title": "Episode 26 - The Real Folk Blues (part 2)",
+     "thumbnail": "https://img1.ak.crunchyroll.com/i/spire1-tmb/191b230426f0b0e6568b4ca6edab47321473136587_full.jpg",
+     "url": "http://www.crunchyroll.com/watch/G9DUEPG5D/the-real-folk-blues-part-2",
+     "site": "Crunchyroll"
+    }
+   ],
+   "relations": {
+    "edges": [
+     {
+      "relationType": "SIDE_STORY",
+      "node": {
+       "id": 5,
+       "type": "ANIME",
+       "format": "MOVIE",
+       "title": {
+        "romaji": "Cowboy Bebop: Tengoku no Tobira",
+        "english": "Cowboy Bebop: The Movie - Knockin' on Heaven's Door"
+       },
+       "startDate": {
+        "year": 2001,
+        "month": 9,
+        "day": 1
+       }
+      }
+     },
+     {
+      "relationType": "SIDE_STORY",
+      "node": {
+       "id": 17205,
+       "type": "ANIME",
+       "format": "SPECIAL",
+       "title": {
+        "romaji": "Cowboy Bebop: Ein no Natsuyasumi",
+        "english": "Ein's Summer Vacation"
+       },
+       "startDate": {
+        "year": 2012,
+        "month": 12,
+        "day": 21
+       }
+      }
+     },
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 30173,
+       "type": "MANGA",
+       "format": "MANGA",
+       "title": {
+        "romaji": "Cowboy Bebop",
+        "english": "Cowboy Bebop"
+       },
+       "startDate": {
+        "year": 1999,
+        "month": 4,
+        "day": 1
+       }
+      }
+     },
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 30174,
+       "type": "MANGA",
+       "format": "MANGA",
+       "title": {
+        "romaji": "Shooting Star Bebop: Cowboy Bebop",
+        "english": "Cowboy Bebop Shooting Star"
+       },
+       "startDate": {
+        "year": 1998,
+        "month": 5,
+        "day": 1
+       }
+      }
+     },
+     {
+      "relationType": "SUMMARY",
+      "node": {
+       "id": 4037,
+       "type": "ANIME",
+       "format": "SPECIAL",
+       "title": {
+        "romaji": "Cowboy Bebop: Yoseatsume Blues",
+        "english": null
+       },
+       "startDate": {
+        "year": 1998,
+        "month": 6,
+        "day": 26
+       }
+      }
+     }
+    ]
+   },
+   "staff": {
+    "pageInfo": {
+     "hasNextPage": true
+    },
+    "edges": [
+     {
+      "role": "Original Creator",
+      "node": {
+       "id": 97197,
+       "name": {
+        "full": "Hajime Yatate",
+        "native": "矢立肇",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n97197-6NsKNt4EPoul.jpg"
+       },
+       "primaryOccupations": []
+      }
+     },
+     {
+      "role": "Director",
+      "node": {
+       "id": 97009,
+       "name": {
+        "full": "Shinichirou Watanabe",
+        "native": "渡辺信一郎",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n97009-4K1Wc7JG9iLR.png"
+       },
+       "primaryOccupations": [
+        "Director",
+        "Producer"
+       ]
+      }
+     },
+     {
+      "role": "Series Composition",
+      "node": {
+       "id": 97334,
+       "name": {
+        "full": "Keiko Nobumoto",
+        "native": "信本敬子",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n97334-ewqQWYWhU3wm.png"
+       },
+       "primaryOccupations": [
+        "Scriptwriter"
+       ]
+      }
+     },
+     {
+      "role": "Literary Arts",
+      "node": {
+       "id": 143033,
+       "name": {
+        "full": "Akira Toba",
+        "native": "鳥羽聡",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/default.jpg"
+       },
+       "primaryOccupations": [
+        "Director",
+        "Storyboard Artist"
+       ]
+      }
+     },
+     {
+      "role": "Character Design",
+      "node": {
+       "id": 103531,
+       "name": {
+        "full": "Toshihiro Kawamoto",
+        "native": "川元利浩",
+        "alternative": [
+         "Yoshiki Toki (土岐義芸)"
+        ]
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n103531-vNFYQvYyUFs8.png"
+       },
+       "primaryOccupations": [
+        "Designer",
+        "Animator"
+       ]
+      }
+     },
+     {
+      "role": "Mechanical Design",
+      "node": {
+       "id": 106476,
+       "name": {
+        "full": "Kimitoshi Yamane",
+        "native": "山根公利",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n106476-pzrMSb7jlA04.png"
+       },
+       "primaryOccupations": [
+        "Designer"
+       ]
+      }
+     },
+     {
+      "role": "Set Design",
+      "node": {
+       "id": 140797,
+       "name": {
+        "full": "Isamu Imakake",
+        "native": "今掛勇",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n140797-dYXGAewnESJc.png"
+       },
+       "primaryOccupations": [
+        "Designer",
+        "Director"
+       ]
+      }
+     },
+     {
+      "role": "Setting Design Assistance",
+      "node": {
+       "id": 97501,
+       "name": {
+        "full": "Shouji Kawamori",
+        "native": "河森正治",
+        "alternative": [
+         "Meiji Shirakawa (白河明次)",
+         "Eiji Kurokawa (黒河影次)",
+         "Takaji Kuromori (黒森鷹治)"
+        ]
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/97501-fy8TgOjYJwIi.jpg"
+       },
+       "primaryOccupations": [
+        "Director",
+        "Scriptwriter",
+        "Designer"
+       ]
+      }
+     },
+     {
+      "role": "Setting Design Assistance",
+      "node": {
+       "id": 100245,
+       "name": {
+        "full": "Dai Satou",
+        "native": "佐藤大",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n100245-5IiemeCT9AHa.png"
+       },
+       "primaryOccupations": [
+        "Scriptwriter"
+       ]
+      }
+     },
+     {
+      "role": "Art Director",
+      "node": {
+       "id": 119687,
+       "name": {
+        "full": "Junichi Higashi",
+        "native": "東潤一",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n119687-SuG63thkVsP0.png"
+       },
+       "primaryOccupations": [
+        "Background Artist"
+       ]
+      }
+     },
+     {
+      "role": "Color Design",
+      "node": {
+       "id": 129878,
+       "name": {
+        "full": "Shihoko Nakayama",
+        "native": "中山しほ子",
+        "alternative": [
+         "中山志甫子"
+        ]
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/default.jpg"
+       },
+       "primaryOccupations": [
+        "Painter"
+       ]
+      }
+     },
+     {
+      "role": "Director of Photography",
+      "node": {
+       "id": 155592,
+       "name": {
+        "full": "Youichi Oogami",
+        "native": "大神洋一",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/default.jpg"
+       },
+       "primaryOccupations": [
+        "Composite Artist"
+       ]
+      }
+     },
+     {
+      "role": "Editing",
+      "node": {
+       "id": 161042,
+       "name": {
+        "full": "Tomoaki Tsurubuchi",
+        "native": "鶴渕友彰",
+        "alternative": [
+         "鶴渕友影",
+         "鶴淵友彰"
+        ]
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n161042-pUsUftoaAaN6.jpg"
+       },
+       "primaryOccupations": [
+        "Editor"
+       ]
+      }
+     },
+     {
+      "role": "Sound Director",
+      "node": {
+       "id": 115050,
+       "name": {
+        "full": "Katsuyoshi Kobayashi",
+        "native": "小林克良",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n115050-m4IN3QWk3iUn.png"
+       },
+       "primaryOccupations": [
+        "Audio Engineer"
+       ]
+      }
+     },
+     {
+      "role": "Sound Effects",
+      "node": {
+       "id": 119567,
+       "name": {
+        "full": "Shizuo Kurahashi",
+        "native": "倉橋静男",
+        "alternative": [
+         "倉橋靜男"
+        ]
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n119567-d0eeNK1m2Oq4.png"
+       },
+       "primaryOccupations": [
+        "Audio Engineer"
+       ]
+      }
+     },
+     {
+      "role": "Music",
+      "node": {
+       "id": 95508,
+       "name": {
+        "full": "Youko Kanno",
+        "native": "菅野よう子",
+        "alternative": [
+         "Yoko Kanno",
+         "菅野洋子",
+         "Gabriela Robin"
+        ]
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n95508-CRYonC3sfc4S.png"
+       },
+       "primaryOccupations": [
+        "Composer",
+        "Musician"
+       ]
+      }
+     },
+     {
+      "role": "Music Director",
+      "node": {
+       "id": 104326,
+       "name": {
+        "full": "Shirou Sasaki",
+        "native": "佐々木史朗",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n104326-IDhVhFXOpj3F.png"
+       },
+       "primaryOccupations": [
+        "Producer"
+       ]
+      }
+     },
+     {
+      "role": "Music Director",
+      "node": {
+       "id": 162349,
+       "name": {
+        "full": "Yukako Inoue",
+        "native": "井上裕香子",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/default.jpg"
+       },
+       "primaryOccupations": [
+        "Producer"
+       ]
+      }
+     },
+     {
+      "role": "Music Producer",
+      "node": {
+       "id": 150957,
+       "name": {
+        "full": "Toshiaki Oota",
+        "native": "太田敏明",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/default.jpg"
+       },
+       "primaryOccupations": [
+        "Producer"
+       ]
+      }
+     },
+     {
+      "role": "Production Desk",
+      "node": {
+       "id": 150320,
+       "name": {
+        "full": "Keiichi Matsumura",
+        "native": "松村圭一",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/default.jpg"
+       },
+       "primaryOccupations": [
+        "Producer"
+       ]
+      }
+     },
+     {
+      "role": "Design Manager",
+      "node": {
+       "id": 143033,
+       "name": {
+        "full": "Akira Toba",
+        "native": "鳥羽聡",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/default.jpg"
+       },
+       "primaryOccupations": [
+        "Director",
+        "Storyboard Artist"
+       ]
+      }
+     },
+     {
+      "role": "Special Effects",
+      "node": {
+       "id": 154460,
+       "name": {
+        "full": "Toshio Hasegawa",
+        "native": "長谷川敏生",
+        "alternative": [
+         "長谷川敏夫"
+        ]
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/default.jpg"
+       },
+       "primaryOccupations": [
+        "Painter"
+       ]
+      }
+     },
+     {
+      "role": "Producer",
+      "node": {
+       "id": 101519,
+       "name": {
+        "full": "Masahiko Minami",
+        "native": "南雅彦",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n101519-THVBejDRSLaO.png"
+       },
+       "primaryOccupations": [
+        "Producer"
+       ]
+      }
+     },
+     {
+      "role": "Producer",
+      "node": {
+       "id": 155553,
+       "name": {
+        "full": "Kazuhiko Ikeguchi",
+        "native": "池口和彦",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/default.jpg"
+       },
+       "primaryOccupations": [
+        "Producer"
+       ]
+      }
+     },
+     {
+      "role": "Assistant Producer",
+      "node": {
+       "id": 157746,
+       "name": {
+        "full": "Katsumichi Umezawa",
+        "native": "梅澤勝路",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/default.jpg"
+       },
+       "primaryOccupations": [
+        "Producer"
+       ]
+      }
+     }
+    ]
+   },
+   "characters": {
+    "edges": [
+     {
+      "role": "MAIN",
+      "node": {
+       "id": 1,
+       "name": {
+        "full": "Spike Spiegel",
+        "native": "スパイク・スピーゲル",
+        "alternative": [
+         "Spike Spike",
+         "Swimming Bird"
+        ]
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/b1-ChxaldmieFlQ.png"
+       },
+       "description": "Spike Spiegel is a tall and lean 27-year-old bounty hunter born on Mars.\n\nHe is a former member of the criminal Red Dragon Syndicate, which he left by faking his death after falling in love with a woman named Julia. He is first introduced as the partner of Jet Black, captain of the spaceship Bebop: the two are legalized bounty hunters pursuing criminals across the populated planets and moons of the Solar System. During his adventures on board the Bebop, he is drawn back into a bitter feud with Vicious, a rival from the Syndicate who seeks to kill him.",
+       "gender": "Male"
+      },
+      "voiceActorRoles": [
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 95011,
+         "name": {
+          "full": "Kouichi Yamadera",
+          "native": "山寺宏一"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n95011-2RfLzncNyvbR.png"
+         },
+         "languageV2": "Japanese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 95012,
+         "name": {
+          "full": "Steven Blum",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n95012-jnlK6VyCTf9P.png"
+         },
+         "languageV2": "English"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 95781,
+         "name": {
+          "full": "Massimo De Ambrosis",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/781.jpg"
+         },
+         "languageV2": "Italian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 96638,
+         "name": {
+          "full": "Viktor Neumann",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/1638.jpg"
+         },
+         "languageV2": "German"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 102787,
+         "name": {
+          "full": "Zoltán Juhász",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/default.jpg"
+         },
+         "languageV2": "Hungarian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 104237,
+         "name": {
+          "full": "Yann Pichon",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/9237.jpg"
+         },
+         "languageV2": "French"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 109781,
+         "name": {
+          "full": "Ja-Hyeong Koo",
+          "native": "구자형"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n109781-wjjUigU8ZlFq.png"
+         },
+         "languageV2": "Korean"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 96099,
+         "name": {
+          "full": "Guilherme Briggs",
+          "native": "Guilherme Neves Briggs"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n96099-n1wxTRslU9gj.jpg"
+         },
+         "languageV2": "Portuguese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 105028,
+         "name": {
+          "full": "Yamil Atala",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/10028.jpg"
+         },
+         "languageV2": "Spanish"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 206333,
+         "name": {
+          "full": "Genaro Vásquez",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n206333-oYkemxJhn4bk.png"
+         },
+         "languageV2": "Spanish"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 105021,
+         "name": {
+          "full": "José Gilberto Vilchis",
+          "native": "José Gilberto Vilchis Barrero"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n105021-Bn6vy2ClY3uX.png"
+         },
+         "languageV2": "Spanish"
+        }
+       }
+      ]
+     },
+     {
+      "role": "MAIN",
+      "node": {
+       "id": 2,
+       "name": {
+        "full": "Faye Valentine",
+        "native": "フェイ・バレンタイン",
+        "alternative": [
+         "Poker Alice",
+         "Queen of Hearts",
+         "Romani"
+        ]
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/b2-0Iszg6Izgt4p.png"
+       },
+       "description": "One of the members of the bounty hunting crew in the anime series Cowboy Bebop. Although appearing to be no more than her 23 years alive suggests, Faye is actually upwards of 74-years-old, having been put into cryogenic freeze after a space shuttle accident. During the course of the series (set in 2071), Faye manages to cross paths with [Spike](https://anilist.co/character/1) and [Jet](https://anilist.co/character/3) twice before she finally makes herself at home aboard their ship the second time, much to the consternation and disapproval of the two men, both of whom have their own reservations about women in general. Faye herself is brash, egotistical, and quite lazy, despite taking plenty of time to pamper and care for her own appearance. Faye has also been placed under arrest several times in the series and spends much time in handcuffs on the ship. She, at times, expects the boys to take care of bounties for her, while she sits by idly to reap the benefits and eat all their food, another source of conflict.  \n\nSeemingly little more than a thorn in her partners’ sides, Faye is actually a well-rounded member of the team. She can handle herself exceptionally well for a woman of her slight appearance, displaying at least once in the series that she packs quite a mean punch. Adept at flying, Faye has stood her ground just as well as Spike has in an aerial dogfight in her ship Red Tail, at times even against Spike in an aerial dogfight. She also excels with guns, and is first seen in the series completely disabling a ship with a Heckler &amp; Koch MP5, though she is immediately apprehended afterward. In the movie, she is seen with the same gun, in addition to her normal companion: a Glock 30. Where Faye really shines, however, is with her mouth. She has an almost unstoppable attitude, and even her sometimes innocent smile can be seen as dangerous. Sarcastic and presumptuous, she rarely appears weak or in need of support. She brags and takes care of herself, never trusting others, cheating and lying her way from one day to the next.",
+       "gender": "Female"
+      },
+      "voiceActorRoles": [
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 95014,
+         "name": {
+          "full": "Megumi Hayashibara",
+          "native": "林原めぐみ"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n95014-tFYQYYhlVOF0.png"
+         },
+         "languageV2": "Japanese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 95036,
+         "name": {
+          "full": "Wendee Lee",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n95036-UkyIYVtEhoPk.png"
+         },
+         "languageV2": "English"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 95763,
+         "name": {
+          "full": "Barbara De Bortoli",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n95763-Ci0xdLc6Z3a0.jpg"
+         },
+         "languageV2": "Italian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 102828,
+         "name": {
+          "full": "Barbara Szitás",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/7828.jpg"
+         },
+         "languageV2": "Hungarian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 103549,
+         "name": {
+          "full": "Antje von der Ahe",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/8549.jpg"
+         },
+         "languageV2": "German"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 103812,
+         "name": {
+          "full": "Mi-Sook Jeong",
+          "native": "정미숙"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n103812-Zim0JLIuWLRC.png"
+         },
+         "languageV2": "Korean"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 115494,
+         "name": {
+          "full": "Carmen Ambrós",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/default.jpg"
+         },
+         "languageV2": "Spanish"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 163357,
+         "name": {
+          "full": "Bérangère Jean",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n163357-UI9zFTe0wI6y.png"
+         },
+         "languageV2": "French"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 95540,
+         "name": {
+          "full": "Miriam Ficher",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/540.jpg"
+         },
+         "languageV2": "Portuguese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 153194,
+         "name": {
+          "full": "Elsa Covián",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n153194-gLoOTnSq8k6H.jpg"
+         },
+         "languageV2": "Spanish"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 181977,
+         "name": {
+          "full": "Karla Falcón",
+          "native": "Karla Paola Falcón Castrejón"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n181977-cMmWSouBCpJN.png"
+         },
+         "languageV2": "Spanish"
+        }
+       },
+       {
+        "roleNotes": "Young",
+        "voiceActor": {
+         "id": 95163,
+         "name": {
+          "full": "Sherry Lynn",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n95163-q7DJQ5g1XEPJ.jpg"
+         },
+         "languageV2": "English"
+        }
+       }
+      ]
+     },
+     {
+      "role": "MAIN",
+      "node": {
+       "id": 3,
+       "name": {
+        "full": "Jet Black",
+        "native": "ジェット・ブラック",
+        "alternative": [
+         "Running Rock",
+         "Black Dog",
+         "Jet Jet"
+        ]
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/b3-JjH9Si9UM1NZ.png"
+       },
+       "description": "Jet, known on his home satellite as the \"Black Dog\" for his tenacity, is a 36-year-old former cop from Ganymede (a Jovian satellite) and acts as [Spike](https://anilist.co/character/1/Spiegel-Spike)'s foil during the series.\n\nPhysically, Jet is very tall with a muscular build. He wears a beard with no mustache, and is completely bald save for the back of his head. Spike acts lazy and uninterested, whereas Jet is hard working and a jack-of-all-trades. Jet was once an investigator in the Inter Solar System Police (ISSP) for many years until he lost his arm in an investigation that went awry when his corrupt partner (and friend at the time) betrayed him. His arm was replaced with a cybernetic limb (later revealed to be by choice, as biological replacements were possible, he wanted the fake arm as a reminder of what happened), yet his loss of limb coupled with the general corruption of the police force prompted Jet to quit the ISSP in disgust and become a freelance bounty hunter.\n\nJet also considers himself something of a renaissance man: he cultivates bonsai trees, cooks, enjoys jazz/blues music (he named his ship the Bebop, referring to a type of jazz), especially Charlie Parker, and even has interest in Goethe. As a character, Jet is the quintessential oyaji or \"dad\" even though he often wishes people would view him as a more brotherly figure (so as not to seem old).\n\nJet is skilled with handguns, typically carrying a pre-2004 Walther P99, as well as the use of the netgun. He is good with hand to hand combat as well. Unlike Spike, Jet tends to use more raw muscle than technique. He is also a great mechanic and pilot. Aside from the converted interplanetary fishing trawler vessel Bebop, Jet flies a smaller ship called Hammerhead. The Hammerhead appears to be a modified (Jet added larger engines and fuel tanks) salvage-craft that uses a mechanical arm equipped with a harpoon as its main weapon, which is somewhat analogous to his own mechanical arm. Both the Hammerhead and the Bebop are able to land on water, and have a fishing theme, most likely because Ganymede's surface is mostly covered with water (it is later revealed that the Bebop was originally a fishing ship that Jet \"customized\" with larger engines).\n\n~!During the series, it is revealed that Jet once lived with a woman named [Alisa](https://anilist.co/character/213076/Alisa), who left him because he was too controlling. Later they meet up again when Alisa's new boyfriend [Rhint](https://anilist.co/character/23687/Celonias-Rhint) is wanted for murder. Jet then ends up in a situation somewhat similar to that of [Vicious](https://anilist.co/character/2734/Vicious), where he must hunt down a woman who broke his heart, and her lover.\n\nIn a later episode, another Vicious/Spike parallel is set up when Jet finds out that it was his old partner [Fad](https://anilist.co/character/42425/Fad) who betrayed him (though in Jet's case, there was no love affair involved). Fad arranged for Jet's death in a setup, but he survived with only a missing arm and a scar on his face. It is worth noting that Jet managed to face the demons of his past and let them go, in contrast to Spike, who was killed when he confronted his. This is likely due to the contrast in the two approaches to the past. While Spike hid and fled from his past, Jet tracked it down and confronted it.!~",
+       "gender": "Male"
+      },
+      "voiceActorRoles": [
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 95357,
+         "name": {
+          "full": "Unshou Ishizuka",
+          "native": "石塚運昇"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n95357-umndcceko65h.png"
+         },
+         "languageV2": "Japanese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 95358,
+         "name": {
+          "full": "Beau Billingslea",
+          "native": "John Daniel Billingslea Jr."
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n95358-WswC6Q3j7dnB.jpg"
+         },
+         "languageV2": "English"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 104256,
+         "name": {
+          "full": "Philippe Roullier",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/9256.jpg"
+         },
+         "languageV2": "French"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 105030,
+         "name": {
+          "full": "Alfonso Ramírez",
+          "native": "José Alfonso Ramírez Torres"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n105030-gxZbxXNbufOh.jpg"
+         },
+         "languageV2": "Spanish"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 109779,
+         "name": {
+          "full": "Ki-Hyun Kim",
+          "native": "김기현"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n109779-eOSC5vshn4m9.png"
+         },
+         "languageV2": "Korean"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 139110,
+         "name": {
+          "full": "Karl Schulz",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/default.jpg"
+         },
+         "languageV2": "German"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 174947,
+         "name": {
+          "full": "Nino Prester",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/default.jpg"
+         },
+         "languageV2": "Italian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 180569,
+         "name": {
+          "full": "Mauro Ramos",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n180569-d5ctTE6UNLfi.jpg"
+         },
+         "languageV2": "Portuguese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 182551,
+         "name": {
+          "full": "Ricardo Tejedo",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n182551-z5pxnDy9L0DJ.jpg"
+         },
+         "languageV2": "Spanish"
+        }
+       }
+      ]
+     },
+     {
+      "role": "MAIN",
+      "node": {
+       "id": 16,
+       "name": {
+        "full": "Edward Wong Hau Pepelu Tivrusky IV",
+        "native": "エドワード・ウォン・ハウ・ペペル・チブルスキー4世",
+        "alternative": [
+         "Edward IV",
+         "Ed",
+         "Radical Ed",
+         "Radical Edward",
+         "Ed the Hacker",
+         "Françoise"
+        ]
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/b16-80wd87nl1Rue.png"
+       },
+       "description": "Ed is an eccentric, resourceful, childlike, tomboyish, and intelligent teenager. Ed first encounters the Bebop and its crew when she hacks the ship on its way to Earth. After Ed helps the Bebop crew cash in the Earth hacker bounty, she insists on joining the crew. When [Faye](https://anilist.co/character/2/Valentine-Faye) tries to leave Earth without her, Ed hacks the Bebop and holds it hostage until she is permitted to join.\n\n~!Later in the story when the Bebop is back on Earth, the crew stumbles across an orphanage that Ed used to live in. After seeing some old friends there, Ed is informed that her father has come looking for her recently. Ed decides to make up a bounty on her father to convince [Spike](https://anilist.co/character/1/Spiegel-Spike) to find him. When Spike finds him, Ed decides to leave the Bebop with [Ein](https://anilist.co/character/4/Ein) to live with her father on Earth.!~",
+       "gender": "Female"
+      },
+      "voiceActorRoles": [
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 95452,
+         "name": {
+          "full": "Melissa Fahn",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n95452-ID2nbW1E8fLk.png"
+         },
+         "languageV2": "English"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 95658,
+         "name": {
+          "full": "Aoi Tada",
+          "native": "多田葵"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n95658-paHKYOWkhoOd.png"
+         },
+         "languageV2": "Japanese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 96686,
+         "name": {
+          "full": "Isabel Martiñón",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/1686.jpg"
+         },
+         "languageV2": "Spanish"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 101138,
+         "name": {
+          "full": "Ilona Brokowski",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n101138-asiTDK0Ql1eV.png"
+         },
+         "languageV2": "German"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 102223,
+         "name": {
+          "full": "Patricia Legrand",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/7223.jpg"
+         },
+         "languageV2": "French"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 109755,
+         "name": {
+          "full": "Jeong-Hwa Yang",
+          "native": "양정화"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n109755-kmZFyqK6iQEX.png"
+         },
+         "languageV2": "Korean"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 156992,
+         "name": {
+          "full": "Gemma Donati",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/default.jpg"
+         },
+         "languageV2": "Italian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 180473,
+         "name": {
+          "full": "Leticia Celini",
+          "native": "Letícia Celini"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n180473-RxcWwuazq2t5.png"
+         },
+         "languageV2": "Portuguese"
+        }
+       }
+      ]
+     },
+     {
+      "role": "SUPPORTING",
+      "node": {
+       "id": 4,
+       "name": {
+        "full": "Ein",
+        "native": "アイン",
+        "alternative": [
+         "Poochie"
+        ]
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/4.jpg"
+       },
+       "description": "Ein is a Pembroke Welsh Corgi brought aboard the Bebop by Spike after a failed attempt to capture a bounty. Ein is a \"data dog\": while the televised series only briefly hints on the fact that this means Ein's brain was somehow enhanced drastically, the manga shows Ed accessing data stored in Ein's brain via a virtual reality-type interface with which she has a conversation with a human proprietor. It is obvious that Ein is abnormally intelligent, as he is able to answer the telephone, drive a car (just the wheel), use the SSW, play shōgi, and generally do a number of other things that an average canine should not be able to do, but he never talks in a human language during the show. He does, however, speak in Session 18 \"Speak Like A Child\" after the credits Ein tells Spike \"Next Episode: Wild Horses\". He is able to \"speak\" to other species, as demonstrated in Session 17, \"Mushroom Samba\" (he spoke to a cow with a subtitled bark of \"Thanks\", to which the cow has a subtitled moo back of \"No problem\"). It is likely that Ed is the only crew member with any idea of Ein's capabilities, as the other crew members are quick to dismiss Ein, and never seem to acknowledge him as more than a pet. Ein initially takes a shine to Jet, but when Ed joins the crew, he comes around to her as well. Frequently the two trade roles, with Ein expressing very human sentiments via facial expression and Ed regressing to a feral state. He went with Ed after she left the crew, probably because of his attachment to her. His name is a pun on the Japanese word for \"dog\" (犬 inu) but is also German for \"one\". \"Ein\" may also be short for \"Einstein\", after Albert Einstein, because of the extraordinary intelligence he possesses.",
+       "gender": null
+      },
+      "voiceActorRoles": [
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 95011,
+         "name": {
+          "full": "Kouichi Yamadera",
+          "native": "山寺宏一"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n95011-2RfLzncNyvbR.png"
+         },
+         "languageV2": "Japanese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 231351,
+         "name": {
+          "full": "Jonatas Carmona",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n231351-hjXONdRlwtsG.jpg"
+         },
+         "languageV2": "Portuguese"
+        }
+       }
+      ]
+     },
+     {
+      "role": "SUPPORTING",
+      "node": {
+       "id": 2734,
+       "name": {
+        "full": "Vicious",
+        "native": "ビシャス",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/b2734-aglO8RKNVxnn.jpg"
+       },
+       "description": "It's all in the name with Vicious: he is ruthless, bloodthirsty, cunning and ambitious, willing to do anything in order to secure a position of power. He is a member of the Red Dragon Crime Syndicate in Tharsis, and is often referred to or depicted as a venomous snake. His weapon of choice is not a firearm, but a katana which he wields skillfully, even against gun-wielders. \n\n~!After [Spike](https://anilist.co/character/1/Spiegel-Spike)'s supposed death, Vicious also leaves the Red Dragons briefly to fight in the Titan War of 2068 although his precise motivations for enlisting are debated.!~",
+       "gender": "Male"
+      },
+      "voiceActorRoles": [
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 95084,
+         "name": {
+          "full": "Norio Wakamoto",
+          "native": "若本規夫"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n95084-RTrZSU38POPF.png"
+         },
+         "languageV2": "Japanese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 95384,
+         "name": {
+          "full": "Skip Stellrecht",
+          "native": "Henry Stellrecht, Jr."
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/384.jpg"
+         },
+         "languageV2": "English"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 96266,
+         "name": {
+          "full": "Roberto Chevalier",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/1266.jpg"
+         },
+         "languageV2": "Italian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 102814,
+         "name": {
+          "full": "Szabolcs Pálmai",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/7814.jpg"
+         },
+         "languageV2": "Hungarian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 105020,
+         "name": {
+          "full": "Marcos Patiño",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n105020-ZpspJDXu5iTS.png"
+         },
+         "languageV2": "Spanish"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 156039,
+         "name": {
+          "full": "Andreas Hosang",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/default.jpg"
+         },
+         "languageV2": "German"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 113869,
+         "name": {
+          "full": "Jacques Albaret",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n113869-wF45sVu1JAxR.jpg"
+         },
+         "languageV2": "French"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 153462,
+         "name": {
+          "full": "William Viana",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n153462-TiLeyrUYBRTa.jpg"
+         },
+         "languageV2": "Portuguese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 182222,
+         "name": {
+          "full": "Rafael Pacheco",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n182222-0Fz9qcwIYdVr.jpg"
+         },
+         "languageV2": "Spanish"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 108301,
+         "name": {
+          "full": "Andrés Gutiérrez Coto",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n108301-MdWBMH4h79NP.png"
+         },
+         "languageV2": "Spanish"
+        }
+       }
+      ]
+     },
+     {
+      "role": "SUPPORTING",
+      "node": {
+       "id": 2735,
+       "name": {
+        "full": "Julia",
+        "native": "ジュリア",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/b2735-0NRiXHK4PSWs.png"
+       },
+       "description": "Julia is a beautiful and mysterious woman from both Spike and Vicious&#039; pasts. A love triangle among the three caused Spike to leave the syndicate rather than challenge Vicious. Spike had wanted to take her with him when he left the syndicate, but she was blackmailed by Vicious into almost shooting Spike. Vicious found out they were planning to run away together and confronted Julia, telling her that she would have to kill Spike, or both of them would be killed. To protect not only herself but also the man she loved, she ran away, never meeting Spike at the cemetery as both of them had planned. (from Wikipedia)",
+       "gender": null
+      },
+      "voiceActorRoles": [
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 95269,
+         "name": {
+          "full": "Mary Elizabeth McGlynn",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n95269-PhQ87wkVzLBb.jpg"
+         },
+         "languageV2": "English"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 95497,
+         "name": {
+          "full": "Gara Takashima",
+          "native": "高島雅羅"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n95497-ZisMmeLQfZr7.png"
+         },
+         "languageV2": "Japanese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 102811,
+         "name": {
+          "full": "Orsolya Oláh",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/default.jpg"
+         },
+         "languageV2": "Hungarian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 104747,
+         "name": {
+          "full": "Susan Sindberg",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n104747-3HN1vSuPSlEb.jpg"
+         },
+         "languageV2": "French"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 106424,
+         "name": {
+          "full": "Dulce Guerrero",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n106424-aHMqVAmkh5OD.png"
+         },
+         "languageV2": "Spanish"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 156040,
+         "name": {
+          "full": "Anke Reitzenstein",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/default.jpg"
+         },
+         "languageV2": "German"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 157374,
+         "name": {
+          "full": "Eleonora De Angelis",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n157374-iq3dNBXijHRy.jpg"
+         },
+         "languageV2": "Italian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 100136,
+         "name": {
+          "full": "Letícia Quinto",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n100136-x5kzXdgnFpS2.jpg"
+         },
+         "languageV2": "Portuguese"
+        }
+       }
+      ]
+     },
+     {
+      "role": "SUPPORTING",
+      "node": {
+       "id": 2736,
+       "name": {
+        "full": "Grencia Mars Elijah Guo Eckener",
+        "native": "グレン",
+        "alternative": [
+         "Gren"
+        ]
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/b2736-0Eoluq9UxXu4.png"
+       },
+       "description": "Gren was once a soldier for the war on Titan, and appears in the two-part episodes of &#039;Jupiter Jazz&#039;. On Titan he fought beside Vicious, who he admired and found encouragement in, during the war. After the war, Gren came back hoping to be a jazz musician, but that plan was cut short when he was arrested on the pretense of being a spy. In prison, Gren heard that Vicious testified against him; this and the isolation drove him mad. The prison used prisoners for drug experiments, and he was forced to become a test subject. (from Wikipedia)    Height: 6ft 2 inches  Age : 29  Weight : 172 pounds",
+       "gender": null
+      },
+      "voiceActorRoles": [
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 95262,
+         "name": {
+          "full": "Kenyuu Horiuchi",
+          "native": "堀内賢雄"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/262.jpg"
+         },
+         "languageV2": "Japanese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 95668,
+         "name": {
+          "full": "Michael Gregory",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/668.jpg"
+         },
+         "languageV2": "English"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 109819,
+         "name": {
+          "full": "Seung-Jun Kim",
+          "native": "김승준"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n109819-5416YOKyJakW.png"
+         },
+         "languageV2": "Korean"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 156036,
+         "name": {
+          "full": "Charles Rettinghaus",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n156036-a3yI3vcZscWP.jpg"
+         },
+         "languageV2": "German"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 96423,
+         "name": {
+          "full": "Marcelo Campos",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n96423-YaAvwaxG5fNk.jpg"
+         },
+         "languageV2": "Portuguese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 182235,
+         "name": {
+          "full": "Luis Leonardo Suárez",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n182235-4nWPBHLcz65x.png"
+         },
+         "languageV2": "Spanish"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 198310,
+         "name": {
+          "full": "Roberto Mendiola",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n198310-yBOdbNEZylzU.png"
+         },
+         "languageV2": "Spanish"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 158538,
+         "name": {
+          "full": "Vittorio De Angelis",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n158538-6FsfCIOtHUzx.png"
+         },
+         "languageV2": "Italian"
+        }
+       }
+      ]
+     },
+     {
+      "role": "SUPPORTING",
+      "node": {
+       "id": 6693,
+       "name": {
+        "full": "Punch",
+        "native": "パンチ",
+        "alternative": [
+         "Alfredo"
+        ]
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/b6693-g9dxF2QkMkUZ.png"
+       },
+       "description": "Co-hosts the TV show Big Shot along with Judy. The show features the duo in western attire and provides information on popular Bounty Heads throughout the star system. Punch speaks with a faked western/Mexican accent, and tends to spout out various old-West sayings.",
+       "gender": null
+      },
+      "voiceActorRoles": [
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 102035,
+         "name": {
+          "full": "Jean-Claude Vandeville",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/default.jpg"
+         },
+         "languageV2": "French"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 107112,
+         "name": {
+          "full": "Tsutomu Tareki",
+          "native": "垂木勉"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/12112.jpg"
+         },
+         "languageV2": "Japanese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 96562,
+         "name": {
+          "full": "Paul St. Peter",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n96562-2ycAuMOiEUGX.png"
+         },
+         "languageV2": "English"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 156037,
+         "name": {
+          "full": "Hans-Jürgen Dittberner",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/default.jpg"
+         },
+         "languageV2": "German"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 182675,
+         "name": {
+          "full": "Márcio Simões",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n182675-Kt6LI3iFdkML.jpg"
+         },
+         "languageV2": "Portuguese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 139014,
+         "name": {
+          "full": "Abraham Vega",
+          "native": "Abraham Hersrom Herrera Vega"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n139014-JoANCq89OfrD.png"
+         },
+         "languageV2": "Spanish"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 196338,
+         "name": {
+          "full": "Eduardo Fonseca",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n196338-OuL78IQg5Y4j.png"
+         },
+         "languageV2": "Spanish"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 155489,
+         "name": {
+          "full": "Gaetano Varcasia",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n155489-PUKpMkaQY768.jpg"
+         },
+         "languageV2": "Italian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 113875,
+         "name": {
+          "full": "Thierry Kazazian",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/18875.jpg"
+         },
+         "languageV2": "French"
+        }
+       }
+      ]
+     },
+     {
+      "role": "SUPPORTING",
+      "node": {
+       "id": 6694,
+       "name": {
+        "full": "Judy",
+        "native": "ジュディ",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/b6694-y0PmKzrcVa7A.png"
+       },
+       "description": "Co-hosts the TV show Big Shot along with Punch. The show features the duo in western attire and provides information on popular Bounty Heads throughout the star system. Judy acts like a stereotypical dumb-blonde, and wears a very revealing outfit. After Punch announces that the show has been cancelled, Judy reacts violently and exclaims that &quot;The station will hear from her agent about this!&quot;  Later, it is revealed that she is engaged to be married to her agent.",
+       "gender": null
+      },
+      "voiceActorRoles": [
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 95209,
+         "name": {
+          "full": "Miki Nagasawa",
+          "native": "長沢美樹"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n95209-9RHgLGkMrska.png"
+         },
+         "languageV2": "Japanese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 95835,
+         "name": {
+          "full": "Lia Sargent",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/835.jpg"
+         },
+         "languageV2": "English"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 96677,
+         "name": {
+          "full": "Rossella Acerbo",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/1677.jpg"
+         },
+         "languageV2": "Italian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 153697,
+         "name": {
+          "full": "Angela Ringer",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/default.jpg"
+         },
+         "languageV2": "German"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 104747,
+         "name": {
+          "full": "Susan Sindberg",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n104747-3HN1vSuPSlEb.jpg"
+         },
+         "languageV2": "French"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 107095,
+         "name": {
+          "full": "Cecília Lemes",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/12095.jpg"
+         },
+         "languageV2": "Portuguese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 182221,
+         "name": {
+          "full": "Alicia Barragán",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n182221-N9LZsRKJBTCd.jpg"
+         },
+         "languageV2": "Spanish"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 139011,
+         "name": {
+          "full": "Monserrat Mendoza",
+          "native": "Monserrat Mendoza González"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n139011-PtSpM8k7zwlf.png"
+         },
+         "languageV2": "Spanish"
+        }
+       }
+      ]
+     },
+     {
+      "role": "SUPPORTING",
+      "node": {
+       "id": 13249,
+       "name": {
+        "full": "Appledelhi Siniz Hesap Lütfen",
+        "native": "アップルデリー・シニズ・ヘサップ・リュトフェン",
+        "alternative": [
+         "Afedersiniz Hesap Lutfen"
+        ]
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/b13249-cRGVNX7B9RRY.png"
+       },
+       "description": "__Height:__ 6'0\"\n__Birthplace:__ Earth\n\nAfedersiniz Hesap Lutfen (which means &quot;excuse me, check please&quot; in Turkish), is Ed&#039;s father. He is a cartographer on Earth (a questionable occupation on a planet which undergoes changes to its landscape daily due to asteroid impacts). In episode 24 of Cowboy Bebop, Ed put a 50.000 000 Oolong bounty on him, which Jet and Spike saw as 50 million Oolongs (it is in fact only 50) and decided to collect his bounty. This allowed Edward to find her father, who asked her if she wanted to come along with her, but left without hearing her answer because a meteor struck.",
+       "gender": null
+      },
+      "voiceActorRoles": [
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 95138,
+         "name": {
+          "full": "Kenji Utsumi",
+          "native": "内海賢二"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n95138-0iK7jnkuJb6o.png"
+         },
+         "languageV2": "Japanese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 104906,
+         "name": {
+          "full": "Barry Stigler",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/9906.jpg"
+         },
+         "languageV2": "English"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 104613,
+         "name": {
+          "full": "Tatá Guarnieri",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/9613.jpg"
+         },
+         "languageV2": "Portuguese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 203263,
+         "name": {
+          "full": "Miguel Ángel Ghigliazza",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n203263-sDquJllz30Yw.png"
+         },
+         "languageV2": "Spanish"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 96461,
+         "name": {
+          "full": "Mario Castañeda",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n96461-Oa02kFQ4wXPL.jpg"
+         },
+         "languageV2": "Spanish"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 96025,
+         "name": {
+          "full": "Bruno Magne",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n96025-FBV94GDI70gg.jpg"
+         },
+         "languageV2": "French"
+        }
+       }
+      ]
+     },
+     {
+      "role": "SUPPORTING",
+      "node": {
+       "id": 15713,
+       "name": {
+        "full": "Coffee",
+        "native": "コフィ",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/b15713-UBG3R1CYJkYG.png"
+       },
+       "description": null,
+       "gender": null
+      },
+      "voiceActorRoles": [
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 95100,
+         "name": {
+          "full": "Atsuko Tanaka",
+          "native": "田中敦子"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n95100-v07xvA8V2Yeh.png"
+         },
+         "languageV2": "Japanese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 132011,
+         "name": {
+          "full": "Nicole Edward",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/default.jpg"
+         },
+         "languageV2": "English"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 195050,
+         "name": {
+          "full": "Carol Crespo",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n195050-ItWEnQQuwlNx.jpg"
+         },
+         "languageV2": "Portuguese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 199502,
+         "name": {
+          "full": "Mónica Manjarrez",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n199502-0PUA4VRg4e4u.png"
+         },
+         "languageV2": "Spanish"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 182444,
+         "name": {
+          "full": "Erica Edwards",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n182444-GocS3ZtFfU5m.jpg"
+         },
+         "languageV2": "Spanish"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 174952,
+         "name": {
+          "full": "Isabella Pasanisi",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/default.jpg"
+         },
+         "languageV2": "Italian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 104747,
+         "name": {
+          "full": "Susan Sindberg",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n104747-3HN1vSuPSlEb.jpg"
+         },
+         "languageV2": "French"
+        }
+       }
+      ]
+     },
+     {
+      "role": "SUPPORTING",
+      "node": {
+       "id": 18441,
+       "name": {
+        "full": "Dr. Londez",
+        "native": "ロンデス",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/b18441-o4hphgnOerjz.png"
+       },
+       "description": null,
+       "gender": null
+      },
+      "voiceActorRoles": [
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 95974,
+         "name": {
+          "full": "Chikao Ootsuka",
+          "native": "大塚周夫"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n95974-SvJQqqEApoSf.png"
+         },
+         "languageV2": "Japanese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 101918,
+         "name": {
+          "full": "Robert Axelrod",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/6918.jpg"
+         },
+         "languageV2": "English"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 95389,
+         "name": {
+          "full": "Klaus-Dieter Klebsch",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/389.jpg"
+         },
+         "languageV2": "German"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 175188,
+         "name": {
+          "full": "Carlos Gesteira",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n175188-hQyo38BXillT.jpg"
+         },
+         "languageV2": "Portuguese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 105024,
+         "name": {
+          "full": "Gerardo Reyero",
+          "native": "Gerardo Reyero Muñoz"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n105024-xEhNocWa1Rew.png"
+         },
+         "languageV2": "Spanish"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 190005,
+         "name": {
+          "full": "Alejandro Villeli",
+          "native": "Alejandro López Maldonado"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n190005-TfRLJr3hMiZW.jpg"
+         },
+         "languageV2": "Spanish"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 96587,
+         "name": {
+          "full": "Sandro Iovino",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n96587-aublVi7fbtde.jpg"
+         },
+         "languageV2": "Italian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 186519,
+         "name": {
+          "full": "Bernard Demory",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/default.jpg"
+         },
+         "languageV2": "French"
+        }
+       }
+      ]
+     },
+     {
+      "role": "SUPPORTING",
+      "node": {
+       "id": 19117,
+       "name": {
+        "full": "Bob",
+        "native": "ボブ",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/b19117-h2JeUQavQxfz.png"
+       },
+       "description": "&quot;Bob&quot; is an ISSP policeman based on Ganymede to whom Jet frequently goes to for inside information when looking for bounty heads. Throughout the series, and especially in the film, Bob provides (sometimes reluctantly) crucial information.    (wikipedia)",
+       "gender": null
+      },
+      "voiceActorRoles": [
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 102095,
+         "name": {
+          "full": "John Snyder",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n102095-hiTu942cMfWJ.png"
+         },
+         "languageV2": "English"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 102260,
+         "name": {
+          "full": "Yutaka Nakano",
+          "native": "仲野裕"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n102260-OSLwIM0iBKFa.jpg"
+         },
+         "languageV2": "Japanese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 156038,
+         "name": {
+          "full": "Martin Schmitz",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/default.jpg"
+         },
+         "languageV2": "German"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 222238,
+         "name": {
+          "full": "César Soto",
+          "native": "César Soto Valenzuela"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n222238-zFm15GyhAO2H.png"
+         },
+         "languageV2": "Spanish"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 105004,
+         "name": {
+          "full": "Jorge Vasconcellos",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n105004-uPmPFtge6kjY.jpg"
+         },
+         "languageV2": "Portuguese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 182226,
+         "name": {
+          "full": "José Luis Orozco",
+          "native": "José Luis Orozco Flores"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n182226-a5yX20hpnBwh.png"
+         },
+         "languageV2": "Spanish"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 199294,
+         "name": {
+          "full": "Ricardo Brust",
+          "native": "Ricardo Salas Brust"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n199294-ALZ45Jgn1mcp.png"
+         },
+         "languageV2": "Spanish"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 96189,
+         "name": {
+          "full": "Dario Penne",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n96189-azI9yLnwmNp4.png"
+         },
+         "languageV2": "Italian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 113875,
+         "name": {
+          "full": "Thierry Kazazian",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/18875.jpg"
+         },
+         "languageV2": "French"
+        }
+       }
+      ]
+     },
+     {
+      "role": "SUPPORTING",
+      "node": {
+       "id": 19118,
+       "name": {
+        "full": "Bull",
+        "native": "ブル",
+        "alternative": [
+         "Laughing Bull"
+        ]
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/b19118-5xDFbLvjIeLp.png"
+       },
+       "description": "A kind old shaman, apparently of Native American descent. Laughing Bull lives on Mars, and figures prominently in a number of Cowboy Bebop sessions. Spike goes to Laughing Bull for advice in Session 1 while looking for bounty head Asimov; in &quot;The Real Folk Blues, Part 2&quot;, Jet goes to him for information on Spike&#039;s whereabouts. Laughing Bull also succors Spike after his fight with Vincent in Cowboy Bebop: The Movie. Laughing Bull has a son, to whom he occasionally imparts his wisdom.    Laughing Bull refers to Spike as &quot;Swimming Bird&quot;, and calls Jet &quot;Running Rock&quot;.    (wikipedia)",
+       "gender": null
+      },
+      "voiceActorRoles": [
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 95668,
+         "name": {
+          "full": "Michael Gregory",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/668.jpg"
+         },
+         "languageV2": "English"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 106923,
+         "name": {
+          "full": "Takehiro Koyama",
+          "native": "小山武宏"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/11923.jpg"
+         },
+         "languageV2": "Japanese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 179087,
+         "name": {
+          "full": "Antônio Moreno",
+          "native": "Antonio Moreno"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n179087-t14Nih0Q4n4l.jpg"
+         },
+         "languageV2": "Portuguese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 194141,
+         "name": {
+          "full": "Leonardo Jose",
+          "native": "Leonardo José"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n194141-xC2OXSa5RgAI.jpg"
+         },
+         "languageV2": "Portuguese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 196338,
+         "name": {
+          "full": "Eduardo Fonseca",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n196338-OuL78IQg5Y4j.png"
+         },
+         "languageV2": "Spanish"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 153195,
+         "name": {
+          "full": "Herman López",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n153195-sp4pkAtrl8tO.png"
+         },
+         "languageV2": "Spanish"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 181526,
+         "name": {
+          "full": "Mario Milita",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n181526-sAtD9ERftWrq.png"
+         },
+         "languageV2": "Italian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 113875,
+         "name": {
+          "full": "Thierry Kazazian",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/18875.jpg"
+         },
+         "languageV2": "French"
+        }
+       }
+      ]
+     },
+     {
+      "role": "SUPPORTING",
+      "node": {
+       "id": 19119,
+       "name": {
+        "full": "Wen",
+        "native": "ウェン",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/b19119-dTpS5sAhlTD2.jpg"
+       },
+       "description": "Wen was a victim of the Astral Gate accident that caused his body to stop aging. He was a gifted harmonica player that became jaded over time and held people hostage, like Zebra, in order to keep his condition a secret.",
+       "gender": null
+      },
+      "voiceActorRoles": [
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 95319,
+         "name": {
+          "full": "Mona Marshall",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n95319-3WvgbpEGuhzQ.jpg"
+         },
+         "languageV2": "English"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 95435,
+         "name": {
+          "full": "Yumi Touma",
+          "native": "冬馬由美"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n95435-REiTyMQqIfH4.jpg"
+         },
+         "languageV2": "Japanese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 115268,
+         "name": {
+          "full": "Alessio Puccio",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/20268.jpg"
+         },
+         "languageV2": "Italian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 104747,
+         "name": {
+          "full": "Susan Sindberg",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n104747-3HN1vSuPSlEb.jpg"
+         },
+         "languageV2": "French"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 158618,
+         "name": {
+          "full": "Pedro Alcântara",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n158618-dCengn9tc0YG.jpg"
+         },
+         "languageV2": "Portuguese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 199500,
+         "name": {
+          "full": "Jared Mendoza",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n199500-U9MWNn2d69Ip.png"
+         },
+         "languageV2": "Spanish"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 182199,
+         "name": {
+          "full": "Alan Fernando Velázquez",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n182199-jQt3eVObCAfT.png"
+         },
+         "languageV2": "Spanish"
+        }
+       }
+      ]
+     },
+     {
+      "role": "SUPPORTING",
+      "node": {
+       "id": 23611,
+       "name": {
+        "full": "Udai Taxim",
+        "native": "ウダイ",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/b23611-mseTShkrE2H3.png"
+       },
+       "description": "Udai Taxim was an assassin and former member of the European syndicate. He was involved in a plot to kill or injure the former ISSP agent Jet Black, who was one of the few police officers not on the syndicate payroll. As a result Jet lost his arm and was forced to use a prosthetic one. In 2071 Udai was transferred on a transport prison ship to Pluto when an electrically short-circuiting allowed him and his fellow inmates to hijack the ship. Jet and his former partner at the ISSP, Fad, tracked the ship down and boarded it. Fad killed Udai after he revealed that his partner was the shooter that took Jet's arm.  He uses the same knives as Navajas, the knife thrower from Desperados (1995).",
+       "gender": null
+      },
+      "voiceActorRoles": [
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 102321,
+         "name": {
+          "full": "Kousei Hirota",
+          "native": "廣田行生"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n102321-RGZyzVH6DAhs.png"
+         },
+         "languageV2": "Japanese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 104906,
+         "name": {
+          "full": "Barry Stigler",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/9906.jpg"
+         },
+         "languageV2": "English"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 102974,
+         "name": {
+          "full": "Wellington Lima",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n102974-PW4xc2DMIK0d.png"
+         },
+         "languageV2": "Portuguese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 222238,
+         "name": {
+          "full": "César Soto",
+          "native": "César Soto Valenzuela"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n222238-zFm15GyhAO2H.png"
+         },
+         "languageV2": "Spanish"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 184397,
+         "name": {
+          "full": "Octavio Rojas",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n184397-AVFS6OxXj0aI.jpg"
+         },
+         "languageV2": "Spanish"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 113875,
+         "name": {
+          "full": "Thierry Kazazian",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/18875.jpg"
+         },
+         "languageV2": "French"
+        }
+       }
+      ]
+     },
+     {
+      "role": "SUPPORTING",
+      "node": {
+       "id": 23686,
+       "name": {
+        "full": "Roco Bonnaro",
+        "native": "ロコ",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/b23686-kI8TJoYQ4G5v.png"
+       },
+       "description": "Rocco Bonnaro  is a member of Piccaro Calvino&#039;s gang. He is involved in organized crime in order to support his blind younger sister, Stella Bonnaro and does everything he can to help her regain her sight. Rocco sees Spike effortlessly take out several hijackers on a spaceliner and begs Spike to teach him how to fight. He befriends Spike although he does not tell him about the bounty on his head. Everything goes awry when Rocco gives Spike a package to hold onto, which contains a plant called &quot;Grey Ash&quot; that he stole from Calvino. This plant, worth millions upon millions of woolongs, is capable of curing &quot;Venus Sickness&quot;, the disease which has blinded Stella. Rocco has a rendezvous with Spike and they fight against Calvino&#039;s gang.   ~!He ends up dead protecting the plant.!~",
+       "gender": null
+      },
+      "voiceActorRoles": [
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 95259,
+         "name": {
+          "full": "Ryuusei Nakao",
+          "native": "中尾隆聖"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n95259-A1sNVqfD2MWp.png"
+         },
+         "languageV2": "Japanese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 95771,
+         "name": {
+          "full": "Tom Fahn",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n95771-l8xYc7jIvq3o.png"
+         },
+         "languageV2": "English"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 96483,
+         "name": {
+          "full": "Björn Schalla",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/1483.jpg"
+         },
+         "languageV2": "German"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 96830,
+         "name": {
+          "full": "Wendel Bezerra",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n96830-z4QYyXcQgjHB.png"
+         },
+         "languageV2": "Portuguese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 96462,
+         "name": {
+          "full": "Irwin Daayán",
+          "native": "Irwin Daayán Rosenthal Sarlí"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n96462-PWlPtfZ1sHX7.png"
+         },
+         "languageV2": "Spanish"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 117179,
+         "name": {
+          "full": "Arturo Castañeda",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n117179-7jGqruzVaaSq.png"
+         },
+         "languageV2": "Spanish"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 101720,
+         "name": {
+          "full": "Riccardo Rossi",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/6720.jpg"
+         },
+         "languageV2": "Italian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 154153,
+         "name": {
+          "full": "Constantin Pappas",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n154153-y6Y8JWyyPnBG.png"
+         },
+         "languageV2": "French"
+        }
+       }
+      ]
+     },
+     {
+      "role": "SUPPORTING",
+      "node": {
+       "id": 23687,
+       "name": {
+        "full": "Rhint Celonias",
+        "native": "リンド",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/b23687-uzV1PzEyejhW.png"
+       },
+       "description": "Rhint is the boyfriend of Jet's old girlfriend that killed an loan shark in Jet's hometown. He has an bounty on his head and he ends up caught by Jet and goes to jail.",
+       "gender": null
+      },
+      "voiceActorRoles": [
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 95067,
+         "name": {
+          "full": "Kappei Yamaguchi",
+          "native": "山口勝平"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n95067-hqIpNxMfAuN2.png"
+         },
+         "languageV2": "Japanese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 95281,
+         "name": {
+          "full": "Steve Staley",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n95281-pM54mfq6s7F8.jpg"
+         },
+         "languageV2": "English"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 185307,
+         "name": {
+          "full": "Lucas Gama",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n185307-mcsoFC8pZYCG.jpg"
+         },
+         "languageV2": "Portuguese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 103590,
+         "name": {
+          "full": "Michael Deffert",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/8590.jpg"
+         },
+         "languageV2": "German"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 230427,
+         "name": {
+          "full": "Maurizio Fiorentini",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/default.jpg"
+         },
+         "languageV2": "Italian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 96025,
+         "name": {
+          "full": "Bruno Magne",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n96025-FBV94GDI70gg.jpg"
+         },
+         "languageV2": "French"
+        }
+       }
+      ]
+     },
+     {
+      "role": "SUPPORTING",
+      "node": {
+       "id": 23740,
+       "name": {
+        "full": "Andy Von de Oniyate",
+        "native": "アンディ・フォン・デ・オニアテ",
+        "alternative": [
+         "Wyatt Earp",
+         "Cowboy Andy",
+         "Musashi"
+        ]
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/b23740-NCE7b9okKmeI.png"
+       },
+       "description": "Andy is a hunter who went after a criminal called Teddy Bomber whom he thought to be Spike. He is always with his mare, Onyx. He&#039;s a member of YMCA, Young Man&#039;s Cowboy Association. After fighting and losing he gives his cowboy title to Spike and turns into a samurai.",
+       "gender": null
+      },
+      "voiceActorRoles": [
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 95179,
+         "name": {
+          "full": "Masashi Ebara",
+          "native": "江原正士"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n95179-ZXxATX9muGcD.png"
+         },
+         "languageV2": "Japanese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 95719,
+         "name": {
+          "full": "Daran Norris",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n95719-xM38IFuIRqgv.jpg"
+         },
+         "languageV2": "English"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 102786,
+         "name": {
+          "full": "Nándor Holl",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/7786.jpg"
+         },
+         "languageV2": "Hungarian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 154153,
+         "name": {
+          "full": "Constantin Pappas",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n154153-y6Y8JWyyPnBG.png"
+         },
+         "languageV2": "French"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 191888,
+         "name": {
+          "full": "Marco Antônio Costa",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n191888-8c9SpkajaMmq.png"
+         },
+         "languageV2": "Portuguese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 108299,
+         "name": {
+          "full": "Idzi Dutkiewicz",
+          "native": "Idzi Dutkiewicz Sánchez"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n108299-vems5azPxtU5.png"
+         },
+         "languageV2": "Spanish"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 232410,
+         "name": {
+          "full": "Ulises Zavala",
+          "native": "Ulises Maynardo Zavala Pérez"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n232410-ZNSOyFA2EHO7.png"
+         },
+         "languageV2": "Spanish"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 96096,
+         "name": {
+          "full": "Sandro Acerbo",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/1096.jpg"
+         },
+         "languageV2": "Italian"
+        }
+       }
+      ]
+     },
+     {
+      "role": "SUPPORTING",
+      "node": {
+       "id": 29313,
+       "name": {
+        "full": "Tongpu",
+        "native": "東風",
+        "alternative": [
+         "Mad Pierrot"
+        ]
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/b29313-F2xCYvnsemie.png"
+       },
+       "description": "Mad &quot;Tongpu&quot; Pierrot is an assassin who targets high ranking syndicate officials. He is highly skilled with all manner of firearms and is armed with an armory equal to a military platoon under his large coat. He takes a child-like enjoyment in killing and causing destruction, always arriving and leaving with a smile, always laughing when &quot;working&quot;.     ~!Mad Pierrot was a patient in a program to develop a super soldier. The process was, however, too much for him to handle, and his mental state degraded to an almost vegetative state. As he was transported to his permanent holding cell after being removed from the program, he freed himself and killed everybody he encountered in the facility - all while smiling. Since the experiment made him bulletproof, Pierrot has never felt pain, and thus his mind collapsed when Spike made him suffer a minor leg wound. Pierrot died in a theme park, squashed by a giant robotic dog&#039;s foot. !~",
+       "gender": null
+      },
+      "voiceActorRoles": [
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 95330,
+         "name": {
+          "full": "Banjou Ginga",
+          "native": "銀河万丈"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n95330-PHDm9uDhKAsT.png"
+         },
+         "languageV2": "Japanese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 132010,
+         "name": {
+          "full": "Kevin Seymour",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n132010-xkOMBeK0Tfk3.jpg"
+         },
+         "languageV2": "English"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 185047,
+         "name": {
+          "full": "Elcio Romar",
+          "native": "Élcio Romar"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n185047-bPfq44pgB2CH.jpg"
+         },
+         "languageV2": "Portuguese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 283821,
+         "name": {
+          "full": "Massimo Pizzirani",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/default.jpg"
+         },
+         "languageV2": "Italian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 96025,
+         "name": {
+          "full": "Bruno Magne",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n96025-FBV94GDI70gg.jpg"
+         },
+         "languageV2": "French"
+        }
+       }
+      ]
+     },
+     {
+      "role": "SUPPORTING",
+      "node": {
+       "id": 29559,
+       "name": {
+        "full": "Abdul Hakim",
+        "native": "ハキム",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/b29559-qOTqO50T3EUx.png"
+       },
+       "description": "The notorious serial pet thief who went after Ein. His appearance and fighting style were modeled after the NBA star Kareem Abdul-Jabbar.    source: http://cowboybebop.wikia.com/wiki/Abdul_Hakim",
+       "gender": null
+      },
+      "voiceActorRoles": [
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 95836,
+         "name": {
+          "full": "Ryuuzaburou Ootomo",
+          "native": "大友龍三郎"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n95836-cHQyycQ0PWo2.jpg"
+         },
+         "languageV2": "Japanese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 104693,
+         "name": {
+          "full": "Joe Romersa",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/9693.jpg"
+         },
+         "languageV2": "English"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 96218,
+         "name": {
+          "full": "Matthias Klages",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n96218-wKWtJISIYwX3.jpg"
+         },
+         "languageV2": "German"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 177125,
+         "name": {
+          "full": "Francisco Junior",
+          "native": "Francisco Júnior"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n177125-bfwA5g2AW0oX.jpg"
+         },
+         "languageV2": "Portuguese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 164921,
+         "name": {
+          "full": "Sandro Sardone",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/default.jpg"
+         },
+         "languageV2": "Italian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 189454,
+         "name": {
+          "full": "Óscar Flores",
+          "native": "Óscar Diego Flores López"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n189454-PJYePcOETBIb.jpg"
+         },
+         "languageV2": "Spanish"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 113875,
+         "name": {
+          "full": "Thierry Kazazian",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/18875.jpg"
+         },
+         "languageV2": "French"
+        }
+       }
+      ]
+     },
+     {
+      "role": "SUPPORTING",
+      "node": {
+       "id": 30572,
+       "name": {
+        "full": "Katerina Solensan",
+        "native": "カテリーナ",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/b30572-YNz2H3RivVp1.png"
+       },
+       "description": "Katerina Solensan was a drug smuggler and woman of the criminal Asimov Solensan. She dreamed of leaving the Tijuana asteroid for a better life on Mars, but died in her escape attempt alongside Asimov.",
+       "gender": "Female"
+      },
+      "voiceActorRoles": [
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 102001,
+         "name": {
+          "full": "Yurika Hino",
+          "native": "日野由利加"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n102001-T8ryqiXT5Na8.jpg"
+         },
+         "languageV2": "Japanese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 132012,
+         "name": {
+          "full": "Katia Moraes",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/default.jpg"
+         },
+         "languageV2": "English"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 101102,
+         "name": {
+          "full": "Heide Domanowski",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/6102.jpg"
+         },
+         "languageV2": "German"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 104747,
+         "name": {
+          "full": "Susan Sindberg",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n104747-3HN1vSuPSlEb.jpg"
+         },
+         "languageV2": "French"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 180472,
+         "name": {
+          "full": "Carol Valença",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n180472-5L4cJwC0une2.png"
+         },
+         "languageV2": "Portuguese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 100682,
+         "name": {
+          "full": "Laura Torres",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n100682-ZmEiSYSR5l0n.png"
+         },
+         "languageV2": "Spanish"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 96846,
+         "name": {
+          "full": "Cristina Hernández",
+          "native": "Helga Cristina Hernández Ramírez"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n96846-1tJ46kl7SBgd.jpg"
+         },
+         "languageV2": "Spanish"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 234173,
+         "name": {
+          "full": "Cristina Boraschi",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/default.jpg"
+         },
+         "languageV2": "Italian"
+        }
+       }
+      ]
+     },
+     {
+      "role": "SUPPORTING",
+      "node": {
+       "id": 35870,
+       "name": {
+        "full": "Shin",
+        "native": "シン",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/b35870-pw3TfWPtAoxJ.jpg"
+       },
+       "description": "Shin is Lin&#039;s brother who proves to be more loyal to his friends than to the Red Dragon Crime Syndicate. He appeared in Session 25: The Real Folk Blues (Part One), where he assists Spike in a duel against members of the Syndicate. He is the one who informs Spike that Vicious has tried to seize control of the organization and was sentenced to death. Shin also states that everyone close to Spike is being hunted down.",
+       "gender": "Male"
+      },
+      "voiceActorRoles": [
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 95257,
+         "name": {
+          "full": "Nobuyuki Hiyama",
+          "native": "檜山修之"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n95257-PgYwsBplRSJa.png"
+         },
+         "languageV2": "Japanese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 105954,
+         "name": {
+          "full": "Kirk Baily",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n105954-mLFWdqSwYpAo.jpg"
+         },
+         "languageV2": "English"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 109757,
+         "name": {
+          "full": "Won-Hyeong Choi",
+          "native": "최원형"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n109757-J7IN2FNG6FKD.png"
+         },
+         "languageV2": "Korean"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 96025,
+         "name": {
+          "full": "Bruno Magne",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n96025-FBV94GDI70gg.jpg"
+         },
+         "languageV2": "French"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 104253,
+         "name": {
+          "full": "Francesco Bulckaen",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/9253.jpg"
+         },
+         "languageV2": "Italian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 184978,
+         "name": {
+          "full": "André Sauer",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n184978-ltKhZ1Q4ukkG.jpg"
+         },
+         "languageV2": "Portuguese"
+        }
+       }
+      ]
+     },
+     {
+      "role": "SUPPORTING",
+      "node": {
+       "id": 36364,
+       "name": {
+        "full": "Meifa Puzi",
+        "native": "メイファ",
+        "alternative": []
+       },
+       "image": {
+        "medium": "https://s4.anilist.co/file/anilistcdn/character/medium/b36364-jGuXkkNyIkl3.png"
+       },
+       "description": null,
+       "gender": null
+      },
+      "voiceActorRoles": [
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 95768,
+         "name": {
+          "full": "Perla Liberatori",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n95768-yFfBr9YadCpl.jpg"
+         },
+         "languageV2": "Italian"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 95802,
+         "name": {
+          "full": "Arisa Ogasawara",
+          "native": "小笠原亜里沙"
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n95802-IWZwHQjai8Ld.jpg"
+         },
+         "languageV2": "Japanese"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 102070,
+         "name": {
+          "full": "Patricia Ja Lee",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n102070-CuKyEVjkQ66h.jpg"
+         },
+         "languageV2": "English"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 113871,
+         "name": {
+          "full": "Marjolaine Poulain",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n113871-eF1KJdVcFQ5i.jpg"
+         },
+         "languageV2": "French"
+        }
+       },
+       {
+        "roleNotes": null,
+        "voiceActor": {
+         "id": 168030,
+         "name": {
+          "full": "Isabella Simi",
+          "native": null
+         },
+         "image": {
+          "medium": "https://s4.anilist.co/file/anilistcdn/staff/medium/n168030-zjaIEePUCB4i.jpg"
+         },
+         "languageV2": "Portuguese"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "recommendations": {
+    "nodes": [
+     {
+      "rating": 1671,
+      "mediaRecommendation": {
+       "id": 205,
+       "title": {
+        "romaji": "Samurai Champloo",
+        "english": "Samurai Champloo"
+       }
+      }
+     },
+     {
+      "rating": 664,
+      "mediaRecommendation": {
+       "id": 6,
+       "title": {
+        "romaji": "TRIGUN",
+        "english": "Trigun"
+       }
+      }
+     },
+     {
+      "rating": 427,
+      "mediaRecommendation": {
+       "id": 110349,
+       "title": {
+        "romaji": "GREAT PRETENDER",
+        "english": "Great Pretender"
+       }
+      }
+     },
+     {
+      "rating": 318,
+      "mediaRecommendation": {
+       "id": 20057,
+       "title": {
+        "romaji": "Space☆Dandy",
+        "english": "Space Dandy"
+       }
+      }
+     },
+     {
+      "rating": 301,
+      "mediaRecommendation": {
+       "id": 889,
+       "title": {
+        "romaji": "BLACK LAGOON",
+        "english": "Black Lagoon"
+       }
+      }
+     },
+     {
+      "rating": 180,
+      "mediaRecommendation": {
+       "id": 167336,
+       "title": {
+        "romaji": "Lazarus",
+        "english": "LAZARUS"
+       }
+      }
+     },
+     {
+      "rating": 170,
+      "mediaRecommendation": {
+       "id": 2251,
+       "title": {
+        "romaji": "Baccano!",
+        "english": "Baccano!"
+       }
+      }
+     },
+     {
+      "rating": 118,
+      "mediaRecommendation": {
+       "id": 4087,
+       "title": {
+        "romaji": "Michiko to Hatchin",
+        "english": "Michiko & Hatchin"
+       }
+      }
+     },
+     {
+      "rating": 88,
+      "mediaRecommendation": {
+       "id": 467,
+       "title": {
+        "romaji": "Koukaku Kidoutai: STAND ALONE COMPLEX",
+        "english": "Ghost in the Shell: Stand Alone Complex"
+       }
+      }
+     },
+     {
+      "rating": 84,
+      "mediaRecommendation": {
+       "id": 400,
+       "title": {
+        "romaji": "Seihou Bukyou Outlaw Star",
+        "english": "Outlaw Star"
+       }
+      }
+     }
+    ]
+   },
+   "stats": {
+    "scoreDistribution": [
+     {
+      "score": 10,
+      "amount": 626
+     },
+     {
+      "score": 20,
+      "amount": 202
+     },
+     {
+      "score": 30,
+      "amount": 486
+     },
+     {
+      "score": 40,
+      "amount": 973
+     },
+     {
+      "score": 50,
+      "amount": 2627
+     },
+     {
+      "score": 60,
+      "amount": 5239
+     },
+     {
+      "score": 70,
+      "amount": 15734
+     },
+     {
+      "score": 80,
+      "amount": 34332
+     },
+     {
+      "score": 90,
+      "amount": 56401
+     },
+     {
+      "score": 100,
+      "amount": 53685
+     }
+    ],
+    "statusDistribution": [
+     {
+      "status": "CURRENT",
+      "amount": 42614
+     },
+     {
+      "status": "PLANNING",
+      "amount": 158294
+     },
+     {
+      "status": "COMPLETED",
+      "amount": 239159
+     },
+     {
+      "status": "DROPPED",
+      "amount": 11059
+     },
+     {
+      "status": "PAUSED",
+      "amount": 28234
+     }
+    ]
+   },
+   "airingSchedule": {
+    "nodes": []
+   }
+  }
+ }
+}

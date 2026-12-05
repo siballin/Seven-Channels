@@ -1,0 +1,128 @@
+{
+ "data": {
+  "Page": {
+   "airingSchedules": [
+    {
+     "id": 419833,
+     "airingAt": 1796472000,
+     "episode": 10,
+     "media": {
+      "id": 180894,
+      "title": {
+       "romaji": "Romelia Senki: Maou wo Taoshita nochi mo Jinrui Yabasou dakara Guntai Soshiki Shita",
+       "english": "Romelia War Chronicle"
+      }
+     }
+    },
+    {
+     "id": 421891,
+     "airingAt": 1796475600,
+     "episode": 11,
+     "media": {
+      "id": 187402,
+      "title": {
+       "romaji": "Tensei shita Dai Seijo wa, Seijo de Aru Koto wo Hita Kakusu",
+       "english": "A Tale of the Secret Saint"
+      }
+     }
+    },
+    {
+     "id": 420150,
+     "airingAt": 1796477400,
+     "episode": 11,
+     "media": {
+      "id": 204389,
+      "title": {
+       "romaji": "Yasei no Last Boss ga Arawareta! 2nd Season",
+       "english": "A Wild Last Boss Appeared! Season 2"
+      }
+     }
+    },
+    {
+     "id": 419559,
+     "airingAt": 1796479200,
+     "episode": 10,
+     "media": {
+      "id": 195604,
+      "title": {
+       "romaji": "Black Clover 2nd Season",
+       "english": "Black Clover Season 2"
+      }
+     }
+    },
+    {
+     "id": 419809,
+     "airingAt": 1796481000,
+     "episode": 10,
+     "media": {
+      "id": 209562,
+      "title": {
+       "romaji": "Vertex Force",
+       "english": "VERTEX FORCE"
+      }
+     }
+    },
+    {
+     "id": 423121,
+     "airingAt": 1796481000,
+     "episode": 9,
+     "media": {
+      "id": 199007,
+      "title": {
+       "romaji": "#Zombie Sagashitemasu",
+       "english": "#I'm Looking For a Zombie"
+      }
+     }
+    },
+    {
+     "id": 420248,
+     "airingAt": 1796481900,
+     "episode": 9,
+     "media": {
+      "id": 203473,
+      "title": {
+       "romaji": "Kyoufu Collector",
+       "english": "HORROR COLLECTOR"
+      }
+     }
+    },
+    {
+     "id": 422402,
+     "airingAt": 1796482800,
+     "episode": 11,
+     "media": {
+      "id": 169581,
+      "title": {
+       "romaji": "Magical★Explorer: Eroge no Yuujin Chara ni Tensei Shitakedo, Game Chishiki Tsukatte Jiyuu ni Ikiru",
+       "english": "Magical Explorer"
+      }
+     }
+    },
+    {
+     "id": 424444,
+     "airingAt": 1796484600,
+     "episode": 9,
+     "media": {
+      "id": 191656,
+      "title": {
+       "romaji": "Seitokai ni mo Ana wa Aru!",
+       "english": "Even the Student Council Has Its Holes!"
+      }
+     }
+    },
+    {
+     "id": 424345,
+     "airingAt": 1796486100,
+     "episode": 10,
+     "media": {
+      "id": 209872,
+      "title": {
+       "romaji": "Ranma 1/2 (2024) 3rd Season",
+       "english": "Ranma1/2 (2024) Season 3"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

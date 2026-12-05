@@ -1,0 +1,390 @@
+{
+ "data": {
+  "Studio": {
+   "id": 569,
+   "name": "MAPPA",
+   "isAnimationStudio": true,
+   "siteUrl": "https://anilist.co/studio/569",
+   "favourites": 18718,
+   "media": {
+    "edges": [
+     {
+      "isMainStudio": true,
+      "node": {
+       "id": 213338,
+       "title": {
+        "romaji": "Jimoto Saikou!",
+        "english": null
+       },
+       "format": "ONA",
+       "startDate": {
+        "year": null
+       },
+       "averageScore": null
+      }
+     },
+     {
+      "isMainStudio": true,
+      "node": {
+       "id": 212618,
+       "title": {
+        "romaji": "Dorohedoro Season 3",
+        "english": null
+       },
+       "format": null,
+       "startDate": {
+        "year": null
+       },
+       "averageScore": null
+      }
+     },
+     {
+      "isMainStudio": true,
+      "node": {
+       "id": 204429,
+       "title": {
+        "romaji": "Chainsaw Man: Shikaku-hen",
+        "english": null
+       },
+       "format": null,
+       "startDate": {
+        "year": null
+       },
+       "averageScore": null
+      }
+     },
+     {
+      "isMainStudio": true,
+      "node": {
+       "id": 98656,
+       "title": {
+        "romaji": "Yuuri!!! on ICE The Movie: ICE ADOLESCENCE",
+        "english": null
+       },
+       "format": "MOVIE",
+       "startDate": {
+        "year": null
+       },
+       "averageScore": 79
+      }
+     },
+     {
+      "isMainStudio": true,
+      "node": {
+       "id": 209895,
+       "title": {
+        "romaji": "Jujutsu Kaisen: Shimetsu Kaiyuu - Kouhen",
+        "english": null
+       },
+       "format": "TV",
+       "startDate": {
+        "year": null
+       },
+       "averageScore": null
+      }
+     },
+     {
+      "isMainStudio": false,
+      "node": {
+       "id": 6585,
+       "title": {
+        "romaji": "Yume Miru Kikai",
+        "english": "The Dream Machine"
+       },
+       "format": "MOVIE",
+       "startDate": {
+        "year": null
+       },
+       "averageScore": null
+      }
+     },
+     {
+      "isMainStudio": true,
+      "node": {
+       "id": 184141,
+       "title": {
+        "romaji": "Boukyaku Battery (TV) 2nd Season",
+        "english": null
+       },
+       "format": "TV",
+       "startDate": {
+        "year": 2027
+       },
+       "averageScore": null
+      }
+     },
+     {
+      "isMainStudio": true,
+      "node": {
+       "id": 213131,
+       "title": {
+        "romaji": "Koiseyo Mayakashi Tenshi-domo",
+        "english": null
+       },
+       "format": "TV",
+       "startDate": {
+        "year": 2027
+       },
+       "averageScore": null
+      }
+     },
+     {
+      "isMainStudio": true,
+      "node": {
+       "id": 169102,
+       "title": {
+        "romaji": "BEAT&MOTION",
+        "english": "BEAT & MOTION"
+       },
+       "format": "ONA",
+       "startDate": {
+        "year": 2027
+       },
+       "averageScore": null
+      }
+     },
+     {
+      "isMainStudio": true,
+      "node": {
+       "id": 209872,
+       "title": {
+        "romaji": "Ranma 1/2 (2024) 3rd Season",
+        "english": "Ranma1/2 (2024) Season 3"
+       },
+       "format": "TV",
+       "startDate": {
+        "year": 2026
+       },
+       "averageScore": 79
+      }
+     },
+     {
+      "isMainStudio": false,
+      "node": {
+       "id": 209872,
+       "title": {
+        "romaji": "Ranma 1/2 (2024) 3rd Season",
+        "english": "Ranma1/2 (2024) Season 3"
+       },
+       "format": "TV",
+       "startDate": {
+        "year": 2026
+       },
+       "averageScore": 79
+      }
+     },
+     {
+      "isMainStudio": true,
+      "node": {
+       "id": 213343,
+       "title": {
+        "romaji": "MAPPA 15th Anniversary Movie",
+        "english": null
+       },
+       "format": "SPECIAL",
+       "startDate": {
+        "year": 2026
+       },
+       "averageScore": 55
+      }
+     },
+     {
+      "isMainStudio": true,
+      "node": {
+       "id": 211607,
+       "title": {
+        "romaji": "Jujutsu Kaisen Modulo PV",
+        "english": null
+       },
+       "format": "SPECIAL",
+       "startDate": {
+        "year": 2026
+       },
+       "averageScore": 79
+      }
+     },
+     {
+      "isMainStudio": true,
+      "node": {
+       "id": 173172,
+       "title": {
+        "romaji": "Dorohedoro Season 2",
+        "english": "Dorohedoro Season 2"
+       },
+       "format": "ONA",
+       "startDate": {
+        "year": 2026
+       },
+       "averageScore": 83
+      }
+     },
+     {
+      "isMainStudio": true,
+      "node": {
+       "id": 207082,
+       "title": {
+        "romaji": "Cardfight!! Vanguard 15 Shuunen Kinen PV",
+        "english": null
+       },
+       "format": "SPECIAL",
+       "startDate": {
+        "year": 2026
+       },
+       "averageScore": 61
+      }
+     },
+     {
+      "isMainStudio": true,
+      "node": {
+       "id": 166613,
+       "title": {
+        "romaji": "Jigokuraku 2nd Season",
+        "english": "Hell’s Paradise Season 2"
+       },
+       "format": "TV",
+       "startDate": {
+        "year": 2026
+       },
+       "averageScore": 82
+      }
+     },
+     {
+      "isMainStudio": false,
+      "node": {
+       "id": 166613,
+       "title": {
+        "romaji": "Jigokuraku 2nd Season",
+        "english": "Hell’s Paradise Season 2"
+       },
+       "format": "TV",
+       "startDate": {
+        "year": 2026
+       },
+       "averageScore": 82
+      }
+     },
+     {
+      "isMainStudio": true,
+      "node": {
+       "id": 172463,
+       "title": {
+        "romaji": "Jujutsu Kaisen: Shimetsu Kaiyuu - Zenpen",
+        "english": "JUJUTSU KAISEN Season 3: The Culling Game Part 1"
+       },
+       "format": "TV",
+       "startDate": {
+        "year": 2026
+       },
+       "averageScore": 86
+      }
+     },
+     {
+      "isMainStudio": false,
+      "node": {
+       "id": 172463,
+       "title": {
+        "romaji": "Jujutsu Kaisen: Shimetsu Kaiyuu - Zenpen",
+        "english": "JUJUTSU KAISEN Season 3: The Culling Game Part 1"
+       },
+       "format": "TV",
+       "startDate": {
+        "year": 2026
+       },
+       "averageScore": 86
+      }
+     },
+     {
+      "isMainStudio": true,
+      "node": {
+       "id": 204080,
+       "title": {
+        "romaji": "IRIS OUT",
+        "english": null
+       },
+       "format": "ONA",
+       "startDate": {
+        "year": 2025
+       },
+       "averageScore": 83
+      }
+     },
+     {
+      "isMainStudio": true,
+      "node": {
+       "id": 204066,
+       "title": {
+        "romaji": "Jujutsu Kaisen: Shibuya Jihen Tokubetsu Henshuu-ban × Shimetsu Kaiyuu Senkou Jouei",
+        "english": "JUJUTSU KAISEN: Execution -Shibuya Incident x The Culling Game Begins-"
+       },
+       "format": "MOVIE",
+       "startDate": {
+        "year": 2025
+       },
+       "averageScore": 77
+      }
+     },
+     {
+      "isMainStudio": true,
+      "node": {
+       "id": 140337,
+       "title": {
+        "romaji": "Zombie Land Saga: Yume Ginga Paradise",
+        "english": "Zombie Land Saga: Yumeginga Paradise"
+       },
+       "format": "MOVIE",
+       "startDate": {
+        "year": 2025
+       },
+       "averageScore": 82
+      }
+     },
+     {
+      "isMainStudio": true,
+      "node": {
+       "id": 170577,
+       "title": {
+        "romaji": "Tondemo Skill de Isekai Hourou Meshi 2",
+        "english": "Campfire Cooking in Another World with my Absurd Skill Season 2"
+       },
+       "format": "TV",
+       "startDate": {
+        "year": 2025
+       },
+       "averageScore": 77
+      }
+     },
+     {
+      "isMainStudio": false,
+      "node": {
+       "id": 170577,
+       "title": {
+        "romaji": "Tondemo Skill de Isekai Hourou Meshi 2",
+        "english": "Campfire Cooking in Another World with my Absurd Skill Season 2"
+       },
+       "format": "TV",
+       "startDate": {
+        "year": 2025
+       },
+       "averageScore": 77
+      }
+     },
+     {
+      "isMainStudio": true,
+      "node": {
+       "id": 185731,
+       "title": {
+        "romaji": "Ranma 1/2 (2024) 2nd Season",
+        "english": "Ranma1/2 (2024) Season 2"
+       },
+       "format": "TV",
+       "startDate": {
+        "year": 2025
+       },
+       "averageScore": 77
+      }
+     }
+    ]
+   }
+  }
+ }
+}

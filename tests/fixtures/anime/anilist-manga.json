@@ -1,0 +1,2043 @@
+{
+ "data": {
+  "Page": {
+   "media": [
+    {
+     "id": 105778,
+     "idMal": 116778,
+     "type": "MANGA",
+     "format": "MANGA",
+     "status": "FINISHED",
+     "season": null,
+     "seasonYear": null,
+     "episodes": null,
+     "duration": null,
+     "chapters": 232,
+     "volumes": 24,
+     "countryOfOrigin": "JP",
+     "source": "ORIGINAL",
+     "isAdult": false,
+     "title": {
+      "romaji": "Chainsaw Man",
+      "english": "Chainsaw Man",
+      "native": "チェンソーマン"
+     },
+     "synonyms": [
+      "CSM",
+      "رجل المنشار",
+      "Человек-бензопила",
+      "체인소 맨",
+      "鏈鋸人",
+      "电锯人",
+      "มนุษย์เลื่อยยนต์",
+      "Testere Adam"
+     ],
+     "description": "The name says it all! Denji's life of poverty is changed forever when he merges with his pet chainsaw dog, Pochita! Now he's living in the big city and an official Devil Hunter. But he's got a lot to learn about his new job and chainsaw powers!<br>\n<br>\n(Source: MANGA Plus)<br>\n<br>\n<i>Notes:<br>\n- Nominated for the 2020 Manga Taisho Award.<br>\n- Winner of the 2021 Kono Manga ga Sugoi Award.<br>\n- Winner of the 66th Shogakukan Manga Award in the shounen category.<br>\n- Winner of the 2021 and 2022 Harvey Award for Best Manga.<br>\n- Chapters 1-97 were released in Weekly Shounen Jump from Dec 3, 2018 to Dec 13, 2020. The series resumed from Ch. 98 in Shounen Jump+ on July 12, 2022</i>",
+     "startDate": {
+      "year": 2018,
+      "month": 12,
+      "day": 3
+     },
+     "endDate": {
+      "year": 2026,
+      "month": 3,
+      "day": 25
+     },
+     "coverImage": {
+      "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx105778-euxXZEIfDY2u.png",
+      "large": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx105778-euxXZEIfDY2u.png",
+      "color": "#f1c90d"
+     },
+     "bannerImage": "https://s4.anilist.co/file/anilistcdn/media/manga/banner/105778-ppHaMwown6c9.jpg",
+     "genres": [
+      "Action",
+      "Comedy",
+      "Drama",
+      "Horror",
+      "Supernatural"
+     ],
+     "tags": [
+      {
+       "name": "Demons",
+       "rank": 96,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Traits"
+      },
+      {
+       "name": "Tragedy",
+       "rank": 96,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": true,
+       "category": "Theme-Drama"
+      },
+      {
+       "name": "Urban Fantasy",
+       "rank": 92,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Setting-Universe"
+      },
+      {
+       "name": "Psychosexual",
+       "rank": 90,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Other"
+      },
+      {
+       "name": "Coming of Age",
+       "rank": 90,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Drama"
+      },
+      {
+       "name": "Male Protagonist",
+       "rank": 89,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Main Cast"
+      },
+      {
+       "name": "Dissociative Identities",
+       "rank": 89,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Traits"
+      },
+      {
+       "name": "Gore",
+       "rank": 88,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Other"
+      },
+      {
+       "name": "Body Horror",
+       "rank": 88,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Other"
+      },
+      {
+       "name": "Cosmic Horror",
+       "rank": 86,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Other"
+      },
+      {
+       "name": "Henshin",
+       "rank": 85,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Fantasy"
+      },
+      {
+       "name": "Urban",
+       "rank": 84,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Setting-Scene"
+      },
+      {
+       "name": "Monster Boy",
+       "rank": 84,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Traits"
+      },
+      {
+       "name": "Survival",
+       "rank": 82,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Other"
+      },
+      {
+       "name": "Found Family",
+       "rank": 82,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Other"
+      },
+      {
+       "name": "Female Protagonist",
+       "rank": 82,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Main Cast"
+      },
+      {
+       "name": "Work",
+       "rank": 80,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Setting-Scene"
+      },
+      {
+       "name": "Memory Manipulation",
+       "rank": 79,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Other"
+      },
+      {
+       "name": "Shounen",
+       "rank": 79,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Demographic"
+      },
+      {
+       "name": "Anti-Hero",
+       "rank": 79,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Main Cast"
+      },
+      {
+       "name": "Unrequited Love",
+       "rank": 79,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Romance"
+      },
+      {
+       "name": "Ensemble Cast",
+       "rank": 77,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Main Cast"
+      },
+      {
+       "name": "Heterosexual",
+       "rank": 77,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Romance"
+      },
+      {
+       "name": "Politics",
+       "rank": 77,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Other"
+      },
+      {
+       "name": "Guns",
+       "rank": 75,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Action"
+      },
+      {
+       "name": "Cult",
+       "rank": 75,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Other-Organisations"
+      },
+      {
+       "name": "Yandere",
+       "rank": 74,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Traits"
+      },
+      {
+       "name": "Human Pet",
+       "rank": 73,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Sexual Content"
+      },
+      {
+       "name": "Assassins",
+       "rank": 73,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Other-Organisations"
+      },
+      {
+       "name": "Monster Girl",
+       "rank": 72,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Traits"
+      },
+      {
+       "name": "Revenge",
+       "rank": 71,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Drama"
+      },
+      {
+       "name": "Femdom",
+       "rank": 70,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Sexual Content"
+      },
+      {
+       "name": "Shapeshifting",
+       "rank": 69,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Fantasy"
+      },
+      {
+       "name": "Terrorism",
+       "rank": 69,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Other"
+      },
+      {
+       "name": "Surreal Comedy",
+       "rank": 68,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Comedy"
+      },
+      {
+       "name": "Super Power",
+       "rank": 66,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Fantasy"
+      },
+      {
+       "name": "Slapstick",
+       "rank": 63,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Comedy"
+      },
+      {
+       "name": "Meta",
+       "rank": 63,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Other"
+      },
+      {
+       "name": "Philosophy",
+       "rank": 62,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Other"
+      },
+      {
+       "name": "Primarily Teen Cast",
+       "rank": 61,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Main Cast"
+      },
+      {
+       "name": "Afterlife",
+       "rank": 60,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": true,
+       "category": "Setting-Universe"
+      },
+      {
+       "name": "Nudity",
+       "rank": 57,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Traits"
+      },
+      {
+       "name": "School",
+       "rank": 56,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Setting-Scene"
+      },
+      {
+       "name": "Cannibalism",
+       "rank": 55,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Other"
+      },
+      {
+       "name": "Delinquents",
+       "rank": 54,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Traits"
+      },
+      {
+       "name": "Angels",
+       "rank": 54,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Traits"
+      },
+      {
+       "name": "Necromancy",
+       "rank": 54,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Fantasy"
+      },
+      {
+       "name": "Time Skip",
+       "rank": 53,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": true,
+       "category": "Setting-Time"
+      },
+      {
+       "name": "Amnesia",
+       "rank": 51,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Traits"
+      },
+      {
+       "name": "Yakuza",
+       "rank": 51,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Other-Organisations"
+      },
+      {
+       "name": "Mafia",
+       "rank": 50,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Other-Organisations"
+      },
+      {
+       "name": "Tsundere",
+       "rank": 50,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Traits"
+      },
+      {
+       "name": "Alternate Universe",
+       "rank": 50,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": true,
+       "category": "Setting-Universe"
+      },
+      {
+       "name": "Time Manipulation",
+       "rank": 45,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": true,
+       "category": "Theme-Sci-Fi"
+      },
+      {
+       "name": "Zombie",
+       "rank": 40,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Traits"
+      },
+      {
+       "name": "Chimera",
+       "rank": 40,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Traits"
+      },
+      {
+       "name": "Denpa",
+       "rank": 40,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Other"
+      },
+      {
+       "name": "Motorcycles",
+       "rank": 33,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Other-Vehicle"
+      },
+      {
+       "name": "Vore",
+       "rank": 27,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": false,
+       "category": "Sexual Content"
+      },
+      {
+       "name": "Prophecy",
+       "rank": 20,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Other"
+      },
+      {
+       "name": "Bisexual",
+       "rank": 15,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Traits"
+      },
+      {
+       "name": "Scissoring",
+       "rank": 15,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": false,
+       "category": "Sexual Content"
+      }
+     ],
+     "averageScore": 84,
+     "meanScore": 84,
+     "popularity": 339062,
+     "favourites": 48671,
+     "trending": 4,
+     "hashtag": "#チェンソーマン",
+     "siteUrl": "https://anilist.co/manga/105778",
+     "trailer": {
+      "id": "VPB_J6Egi28",
+      "site": "youtube"
+     },
+     "rankings": [
+      {
+       "rank": 101,
+       "type": "RATED",
+       "allTime": true,
+       "season": null,
+       "year": null,
+       "context": "highest rated all time"
+      },
+      {
+       "rank": 1,
+       "type": "POPULAR",
+       "allTime": true,
+       "season": null,
+       "year": null,
+       "context": "most popular all time"
+      },
+      {
+       "rank": 6,
+       "type": "RATED",
+       "allTime": false,
+       "season": null,
+       "year": 2018,
+       "context": "highest rated"
+      },
+      {
+       "rank": 1,
+       "type": "POPULAR",
+       "allTime": false,
+       "season": null,
+       "year": 2018,
+       "context": "most popular"
+      }
+     ],
+     "studios": {
+      "edges": []
+     },
+     "nextAiringEpisode": null,
+     "externalLinks": [
+      {
+       "site": "Shonen Jump",
+       "url": "https://www.shonenjump.com/j/rensai/chainsaw.html",
+       "type": "STREAMING",
+       "language": "Japanese"
+      },
+      {
+       "site": "MANGA Plus",
+       "url": "https://mangaplus.shueisha.co.jp/titles/100037",
+       "type": "STREAMING",
+       "language": "English"
+      },
+      {
+       "site": "Shonen Jump Plus",
+       "url": "https://shonenjumpplus.com/episode/10834108156650024834",
+       "type": "STREAMING",
+       "language": "Japanese"
+      },
+      {
+       "site": "Shonen Jump Plus",
+       "url": "https://shonenjumpplus.com/episode/3270375685341574016",
+       "type": "STREAMING",
+       "language": "Japanese"
+      },
+      {
+       "site": "MANGA Plus",
+       "url": "https://mangaplus.shueisha.co.jp/titles/300002",
+       "type": "STREAMING",
+       "language": "Thai"
+      },
+      {
+       "site": "MANGA Plus",
+       "url": "https://mangaplus.shueisha.co.jp/titles/700011",
+       "type": "STREAMING",
+       "language": "French"
+      },
+      {
+       "site": "MANGA Plus",
+       "url": "https://mangaplus.shueisha.co.jp/titles/200098",
+       "type": "STREAMING",
+       "language": "Spanish"
+      },
+      {
+       "site": "Official Site",
+       "url": "https://ebook.tongli.com.tw/book?id=52ffcfe8-e56a-e911-90ce-00155d020a17&isGroup=true&isSerials=true",
+       "type": "INFO",
+       "language": "Chinese"
+      },
+      {
+       "site": "Twitter",
+       "url": "https://twitter.com/CHAINSAWMAN_PR",
+       "type": "SOCIAL",
+       "language": "Japanese"
+      },
+      {
+       "site": "VIZ",
+       "url": "https://www.viz.com/chainsaw-man",
+       "type": "STREAMING",
+       "language": "English"
+      },
+      {
+       "site": "VIZ",
+       "url": "https://www.viz.com/shonenjump/chapters/chainsaw-man",
+       "type": "STREAMING",
+       "language": "English"
+      },
+      {
+       "site": "Naver Series",
+       "url": "https://series.naver.com/comic/detail.series?productNo=5373690",
+       "type": "STREAMING",
+       "language": "Korean"
+      },
+      {
+       "site": "MANGA Plus",
+       "url": "https://mangaplus.shueisha.co.jp/titles/500001",
+       "type": "STREAMING",
+       "language": "Portuguese"
+      },
+      {
+       "site": "MANGA Plus",
+       "url": "https://mangaplus.shueisha.co.jp/titles/800002",
+       "type": "STREAMING",
+       "language": "German"
+      },
+      {
+       "site": "Pixiv Comic",
+       "url": "https://comic.pixiv.net/works/8744",
+       "type": "STREAMING",
+       "language": "Japanese"
+      },
+      {
+       "site": "Official Site",
+       "url": "https://zebrack-comic.shueisha.co.jp/title/3659",
+       "type": "INFO",
+       "language": "Japanese"
+      },
+      {
+       "site": "Official Site",
+       "url": "https://zebrack-comic.shueisha.co.jp/title/19174",
+       "type": "INFO",
+       "language": "Japanese"
+      },
+      {
+       "site": "MANGA MILLION",
+       "url": "https://mangamillion.shueisha.co.jp/en/title/28",
+       "type": "STREAMING",
+       "language": "English"
+      }
+     ],
+     "streamingEpisodes": [],
+     "relations": {
+      "edges": [
+       {
+        "relationType": "ADAPTATION",
+        "node": {
+         "id": 127230,
+         "type": "ANIME",
+         "format": "TV",
+         "title": {
+          "romaji": "Chainsaw Man",
+          "english": "Chainsaw Man"
+         },
+         "startDate": {
+          "year": 2022,
+          "month": 10,
+          "day": 12
+         }
+        }
+       },
+       {
+        "relationType": "SIDE_STORY",
+        "node": {
+         "id": 138829,
+         "type": "MANGA",
+         "format": "NOVEL",
+         "title": {
+          "romaji": "Chainsaw Man: Buddy Stories",
+          "english": "Chainsaw Man: Buddy Stories"
+         },
+         "startDate": {
+          "year": 2021,
+          "month": 11,
+          "day": 4
+         }
+        }
+       },
+       {
+        "relationType": "ADAPTATION",
+        "node": {
+         "id": 171627,
+         "type": "ANIME",
+         "format": "MOVIE",
+         "title": {
+          "romaji": "Chainsaw Man: Reze-hen",
+          "english": "Chainsaw Man – The Movie: Reze Arc"
+         },
+         "startDate": {
+          "year": 2025,
+          "month": 9,
+          "day": 19
+         }
+        }
+       },
+       {
+        "relationType": "ADAPTATION",
+        "node": {
+         "id": 198726,
+         "type": "ANIME",
+         "format": "ONA",
+         "title": {
+          "romaji": "Chainsaw Biyori",
+          "english": "Chainsaw Days"
+         },
+         "startDate": {
+          "year": 2025,
+          "month": 9,
+          "day": 5
+         }
+        }
+       },
+       {
+        "relationType": "ADAPTATION",
+        "node": {
+         "id": 204429,
+         "type": "ANIME",
+         "format": null,
+         "title": {
+          "romaji": "Chainsaw Man: Shikaku-hen",
+          "english": null
+         },
+         "startDate": {
+          "year": null,
+          "month": null,
+          "day": null
+         }
+        }
+       }
+      ]
+     },
+     "staff": {
+      "edges": [
+       {
+        "role": "Story & Art",
+        "node": {
+         "id": 119917,
+         "name": {
+          "full": "Tatsuki Fujimoto"
+         }
+        }
+       },
+       {
+        "role": "Assistant",
+        "node": {
+         "id": 183882,
+         "name": {
+          "full": "Hanachika Toyama"
+         }
+        }
+       },
+       {
+        "role": "Assistant",
+        "node": {
+         "id": 185558,
+         "name": {
+          "full": "Norihito Sasaki"
+         }
+        }
+       },
+       {
+        "role": "Lettering (English)",
+        "node": {
+         "id": 214044,
+         "name": {
+          "full": "Sabrina Heep"
+         }
+        }
+       },
+       {
+        "role": "Assistant",
+        "node": {
+         "id": 216878,
+         "name": {
+          "full": "Yukinobu Tatsu"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": 105398,
+     "idMal": 121496,
+     "type": "MANGA",
+     "format": "MANGA",
+     "status": "FINISHED",
+     "season": null,
+     "seasonYear": null,
+     "episodes": null,
+     "duration": null,
+     "chapters": 201,
+     "volumes": 15,
+     "countryOfOrigin": "KR",
+     "source": "OTHER",
+     "isAdult": false,
+     "title": {
+      "romaji": "Na Honjaman Level Up",
+      "english": "Solo Leveling",
+      "native": "나 혼자만 레벨업"
+     },
+     "synonyms": [
+      "I Level Up Alone",
+      "Only I Level Up",
+      "俺だけレベルアップな件",
+      "我獨自升級",
+      "Ore dake Level Up na Ken",
+      "Поднятие уровня в одиночку",
+      "Тільки я візьму новий рівень",
+      "Вебтун. Поднятие уровня в одиночку. Solo Leveling"
+     ],
+     "description": "In a world where awakened beings called “Hunters” must battle deadly monsters to protect humanity, Seong Jin-U, nicknamed “the weakest hunter of all mankind,” finds himself in a constant struggle for survival. One day, after a brutal encounter in an overpowered dungeon wipes out his party and threatens to end his life, a mysterious System chooses him as its sole player: Jin-U has been granted the rare opportunity to level up his abilities, possibly beyond any known limits. Follow Jin-U’s journey as he takes on ever-stronger enemies, both human and monster, to discover the secrets deep within the dungeons and the ultimate extent of his powers.\n<br><br>\n(Source: Tappytoon)\n<br><br>\n<i>Note: Includes 22 extra chapters.</i>",
+     "startDate": {
+      "year": 2018,
+      "month": 3,
+      "day": 4
+     },
+     "endDate": {
+      "year": 2023,
+      "month": 5,
+      "day": 31
+     },
+     "coverImage": {
+      "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx105398-b673Vt5ZSuz3.jpg",
+      "large": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx105398-b673Vt5ZSuz3.jpg",
+      "color": null
+     },
+     "bannerImage": "https://s4.anilist.co/file/anilistcdn/media/manga/banner/105398-4UrEhdqZukrg.jpg",
+     "genres": [
+      "Action",
+      "Adventure",
+      "Fantasy"
+     ],
+     "tags": [
+      {
+       "name": "Dungeon",
+       "rank": 95,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Setting-Scene"
+      },
+      {
+       "name": "Male Protagonist",
+       "rank": 93,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Main Cast"
+      },
+      {
+       "name": "Super Power",
+       "rank": 92,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Fantasy"
+      },
+      {
+       "name": "War",
+       "rank": 90,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Other"
+      },
+      {
+       "name": "Full Color",
+       "rank": 89,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Technical"
+      },
+      {
+       "name": "Necromancy",
+       "rank": 87,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Fantasy"
+      },
+      {
+       "name": "Magic",
+       "rank": 86,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Fantasy"
+      },
+      {
+       "name": "Urban Fantasy",
+       "rank": 84,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Setting-Universe"
+      },
+      {
+       "name": "Gods",
+       "rank": 79,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Traits"
+      },
+      {
+       "name": "Creature Taming",
+       "rank": 79,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Other"
+      },
+      {
+       "name": "Primarily Adult Cast",
+       "rank": 68,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Main Cast"
+      },
+      {
+       "name": "Long Strip",
+       "rank": 66,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Technical"
+      },
+      {
+       "name": "Politics",
+       "rank": 65,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Other"
+      },
+      {
+       "name": "Demons",
+       "rank": 64,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Traits"
+      },
+      {
+       "name": "Post-Apocalyptic",
+       "rank": 64,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Setting-Universe"
+      },
+      {
+       "name": "Video Games",
+       "rank": 62,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Game"
+      },
+      {
+       "name": "Tragedy",
+       "rank": 60,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": true,
+       "category": "Theme-Drama"
+      },
+      {
+       "name": "Foreign",
+       "rank": 59,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Setting-Scene"
+      },
+      {
+       "name": "Memory Manipulation",
+       "rank": 59,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Other"
+      },
+      {
+       "name": "Anti-Hero",
+       "rank": 57,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Main Cast"
+      },
+      {
+       "name": "Time Manipulation",
+       "rank": 57,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": true,
+       "category": "Theme-Sci-Fi"
+      },
+      {
+       "name": "Age Regression",
+       "rank": 56,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Traits"
+      },
+      {
+       "name": "Heterosexual",
+       "rank": 55,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Romance"
+      },
+      {
+       "name": "Assassins",
+       "rank": 54,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Other-Organisations"
+      },
+      {
+       "name": "Chimera",
+       "rank": 53,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Traits"
+      },
+      {
+       "name": "Estranged Family",
+       "rank": 53,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Main Cast"
+      },
+      {
+       "name": "Language Barrier",
+       "rank": 47,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Other"
+      },
+      {
+       "name": "Time Skip",
+       "rank": 46,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": true,
+       "category": "Setting-Time"
+      },
+      {
+       "name": "Bullying",
+       "rank": 40,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Drama"
+      },
+      {
+       "name": "Snowscape",
+       "rank": 20,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Setting-Scene"
+      },
+      {
+       "name": "Marriage",
+       "rank": 16,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Other"
+      }
+     ],
+     "averageScore": 84,
+     "meanScore": 84,
+     "popularity": 290441,
+     "favourites": 33246,
+     "trending": 6,
+     "hashtag": null,
+     "siteUrl": "https://anilist.co/manga/105398",
+     "trailer": {
+      "id": "JRXcbcEnqEs",
+      "site": "youtube"
+     },
+     "rankings": [
+      {
+       "rank": 120,
+       "type": "RATED",
+       "allTime": true,
+       "season": null,
+       "year": null,
+       "context": "highest rated all time"
+      },
+      {
+       "rank": 2,
+       "type": "POPULAR",
+       "allTime": true,
+       "season": null,
+       "year": null,
+       "context": "most popular all time"
+      },
+      {
+       "rank": 8,
+       "type": "RATED",
+       "allTime": false,
+       "season": null,
+       "year": 2018,
+       "context": "highest rated"
+      },
+      {
+       "rank": 2,
+       "type": "POPULAR",
+       "allTime": false,
+       "season": null,
+       "year": 2018,
+       "context": "most popular"
+      }
+     ],
+     "studios": {
+      "edges": []
+     },
+     "nextAiringEpisode": null,
+     "externalLinks": [
+      {
+       "site": "KakaoPage",
+       "url": "https://page.kakao.com/content/50866481",
+       "type": "STREAMING",
+       "language": "Korean"
+      },
+      {
+       "site": "Webnovel",
+       "url": "https://www.webnovel.com/comic/15227640605485101",
+       "type": "STREAMING",
+       "language": "English"
+      },
+      {
+       "site": "Tappytoon",
+       "url": "https://www.tappytoon.com/en/book/solo-leveling-official",
+       "type": "STREAMING",
+       "language": "English"
+      },
+      {
+       "site": "Tapas",
+       "url": "https://tapas.io/series/solo-leveling-comic/info",
+       "type": "STREAMING",
+       "language": "English"
+      },
+      {
+       "site": "Piccoma",
+       "url": "https://piccoma.com/web/product/5523?etype=episode",
+       "type": "STREAMING",
+       "language": "Japanese"
+      },
+      {
+       "site": "Kakao Webtoon",
+       "url": "https://th.kakaowebtoon.com/content/solo_leveling/48",
+       "type": "STREAMING",
+       "language": "Thai"
+      },
+      {
+       "site": "Lezhin",
+       "url": "https://www.delitoon.de/detail/dad_4100014",
+       "type": "STREAMING",
+       "language": "German"
+      },
+      {
+       "site": "Manta",
+       "url": "https://manta.net/en/series/solo-leveling?seriesId=2729",
+       "type": "STREAMING",
+       "language": "English"
+      },
+      {
+       "site": "Yen Press",
+       "url": "https://yenpress.com/series/solo-leveling-comic",
+       "type": "INFO",
+       "language": "English"
+      },
+      {
+       "site": "Lezhin",
+       "url": "https://www.delitoon.com/detail/daf_4100080",
+       "type": "STREAMING",
+       "language": "French"
+      },
+      {
+       "site": "ONO",
+       "url": "https://www.ono.live/webtoon/solo-leveling",
+       "type": "STREAMING",
+       "language": "French"
+      },
+      {
+       "site": "WebComics",
+       "url": "https://webcomicsapp.com/comic/Solo-Leveling/6887312562661d31bc3c2952",
+       "type": "STREAMING",
+       "language": "English"
+      }
+     ],
+     "streamingEpisodes": [],
+     "relations": {
+      "edges": [
+       {
+        "relationType": "ADAPTATION",
+        "node": {
+         "id": 151807,
+         "type": "ANIME",
+         "format": "TV",
+         "title": {
+          "romaji": "Ore dake Level Up na Ken",
+          "english": "Solo Leveling"
+         },
+         "startDate": {
+          "year": 2024,
+          "month": 1,
+          "day": 7
+         }
+        }
+       },
+       {
+        "relationType": "ADAPTATION",
+        "node": {
+         "id": 176496,
+         "type": "ANIME",
+         "format": "TV",
+         "title": {
+          "romaji": "Ore dake Level Up na Ken: Season 2 - Arise from the Shadow",
+          "english": "Solo Leveling Season 2 -Arise from the Shadow-"
+         },
+         "startDate": {
+          "year": 2025,
+          "month": 1,
+          "day": 5
+         }
+        }
+       },
+       {
+        "relationType": "SEQUEL",
+        "node": {
+         "id": 179445,
+         "type": "MANGA",
+         "format": "MANGA",
+         "title": {
+          "romaji": "Na Honjaman Level Up: Ragnarok",
+          "english": "Solo Leveling: Ragnarok"
+         },
+         "startDate": {
+          "year": 2024,
+          "month": 7,
+          "day": 31
+         }
+        }
+       },
+       {
+        "relationType": "ADAPTATION",
+        "node": {
+         "id": 184694,
+         "type": "ANIME",
+         "format": "MOVIE",
+         "title": {
+          "romaji": "Ore dake Level Up na Ken: ReAwakening",
+          "english": "Solo Leveling -ReAwakening-"
+         },
+         "startDate": {
+          "year": 2024,
+          "month": 11,
+          "day": 29
+         }
+        }
+       },
+       {
+        "relationType": "ADAPTATION",
+        "node": {
+         "id": 213846,
+         "type": "ANIME",
+         "format": "MOVIE",
+         "title": {
+          "romaji": "Ore dake Level Up na Ken: Beyond the System",
+          "english": "Solo Leveling: Beyond the System"
+         },
+         "startDate": {
+          "year": null,
+          "month": null,
+          "day": null
+         }
+        }
+       }
+      ]
+     },
+     "staff": {
+      "edges": [
+       {
+        "role": "Art (chs 1-179)",
+        "node": {
+         "id": 120178,
+         "name": {
+          "full": "Seong-Rak Jang"
+         }
+        }
+       },
+       {
+        "role": "Story (chs 1-92)",
+        "node": {
+         "id": 129339,
+         "name": {
+          "full": "So-Ryeong Gi"
+         }
+        }
+       },
+       {
+        "role": "Original Story",
+        "node": {
+         "id": 213723,
+         "name": {
+          "full": "Chu-Gong"
+         }
+        }
+       },
+       {
+        "role": "Story (chs 93-201)",
+        "node": {
+         "id": 213724,
+         "name": {
+          "full": "Hyeon-Gun"
+         }
+        }
+       },
+       {
+        "role": "Lettering (English)",
+        "node": {
+         "id": 225310,
+         "name": {
+          "full": "Abigail Blackman"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": 101517,
+     "idMal": 113138,
+     "type": "MANGA",
+     "format": "MANGA",
+     "status": "FINISHED",
+     "season": null,
+     "seasonYear": null,
+     "episodes": null,
+     "duration": null,
+     "chapters": 272,
+     "volumes": 30,
+     "countryOfOrigin": "JP",
+     "source": "ORIGINAL",
+     "isAdult": false,
+     "title": {
+      "romaji": "Jujutsu Kaisen",
+      "english": "Jujutsu Kaisen",
+      "native": "呪術廻戦"
+     },
+     "synonyms": [
+      "Sorcery Fight",
+      "주술회전",
+      "咒术回战",
+      "Guerra de Hechiceros",
+      "Batalha de Feiticeiros",
+      "JJK",
+      "มหาเวทย์ผนึกมาร",
+      "Chú thuật hồi chiến",
+      "Магическая битва",
+      "La guerra màgica",
+      "Prokleté války",
+      "咒術迴戰",
+      "Contiendas de Brujería",
+      "Lanet Savaşları"
+     ],
+     "description": "Although Yuji Itadori looks like your average teenager, his immense physical strength is something to behold! Every sports club wants him to join, but Itadori would rather hang out with the school outcasts in the Occult Research Club. One day, the club manages to get their hands on a sealed cursed object. Little do they know the terror they’ll unleash when they break the seal…\n<br><br>\n(Source: VIZ Media)\n<br><br>\n<i>Notes:<br>\n- Ranked 1st in Japan's Bookstore Employees Top Manga of 2018.<br>\n- Nominated for the 25th Annual Tezuka Osamu Cultural Prize in 2021.<br>\n- Nominated for the 65th Shogakukan Manga Award in the Shounen Category in 2019.<br>\n- Includes one extra chapter.</i>",
+     "startDate": {
+      "year": 2018,
+      "month": 3,
+      "day": 5
+     },
+     "endDate": {
+      "year": 2024,
+      "month": 9,
+      "day": 30
+     },
+     "coverImage": {
+      "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx101517-H3TdM3g5ZUe9.jpg",
+      "large": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx101517-H3TdM3g5ZUe9.jpg",
+      "color": "#e4a15d"
+     },
+     "bannerImage": "https://s4.anilist.co/file/anilistcdn/media/manga/banner/101517-FrJtb3Th3HtF.jpg",
+     "genres": [
+      "Action",
+      "Drama",
+      "Supernatural"
+     ],
+     "tags": [
+      {
+       "name": "Urban Fantasy",
+       "rank": 97,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Setting-Universe"
+      },
+      {
+       "name": "Demons",
+       "rank": 93,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Traits"
+      },
+      {
+       "name": "Super Power",
+       "rank": 93,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Fantasy"
+      },
+      {
+       "name": "Shounen",
+       "rank": 91,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Demographic"
+      },
+      {
+       "name": "Curses",
+       "rank": 91,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Fantasy"
+      },
+      {
+       "name": "Male Protagonist",
+       "rank": 87,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Main Cast"
+      },
+      {
+       "name": "Tragedy",
+       "rank": 87,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": true,
+       "category": "Theme-Drama"
+      },
+      {
+       "name": "Youkai",
+       "rank": 87,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Fantasy"
+      },
+      {
+       "name": "Monster Boy",
+       "rank": 86,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Traits"
+      },
+      {
+       "name": "Magic",
+       "rank": 83,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Fantasy"
+      },
+      {
+       "name": "Martial Arts",
+       "rank": 79,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Action"
+      },
+      {
+       "name": "Body Horror",
+       "rank": 77,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Other"
+      },
+      {
+       "name": "Dissociative Identities",
+       "rank": 75,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Traits"
+      },
+      {
+       "name": "Gore",
+       "rank": 73,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Other"
+      },
+      {
+       "name": "Death Game",
+       "rank": 73,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Other"
+      },
+      {
+       "name": "Primarily Teen Cast",
+       "rank": 73,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Main Cast"
+      },
+      {
+       "name": "Battle Royale",
+       "rank": 73,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Action"
+      },
+      {
+       "name": "Urban",
+       "rank": 73,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Setting-Scene"
+      },
+      {
+       "name": "Exorcism",
+       "rank": 73,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Fantasy"
+      },
+      {
+       "name": "Ensemble Cast",
+       "rank": 67,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Main Cast"
+      },
+      {
+       "name": "Cosmic Horror",
+       "rank": 61,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Other"
+      },
+      {
+       "name": "Body Swapping",
+       "rank": 60,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": true,
+       "category": "Theme-Fantasy"
+      },
+      {
+       "name": "Primarily Male Cast",
+       "rank": 60,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Main Cast"
+      },
+      {
+       "name": "Sadism",
+       "rank": 58,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": false,
+       "category": "Sexual Content"
+      },
+      {
+       "name": "Anthropomorphism",
+       "rank": 56,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Traits"
+      },
+      {
+       "name": "School",
+       "rank": 53,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Setting-Scene"
+      },
+      {
+       "name": "Cult",
+       "rank": 53,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Other-Organisations"
+      },
+      {
+       "name": "Slapstick",
+       "rank": 48,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Comedy"
+      },
+      {
+       "name": "Assassins",
+       "rank": 45,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Other-Organisations"
+      },
+      {
+       "name": "Transgender",
+       "rank": 45,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Traits"
+      },
+      {
+       "name": "Time Skip",
+       "rank": 43,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": true,
+       "category": "Setting-Time"
+      },
+      {
+       "name": "Swordplay",
+       "rank": 41,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Action"
+      },
+      {
+       "name": "Amnesia",
+       "rank": 40,
+       "isMediaSpoiler": false,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Traits"
+      },
+      {
+       "name": "Time Manipulation",
+       "rank": 38,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": true,
+       "category": "Theme-Sci-Fi"
+      },
+      {
+       "name": "Nudity",
+       "rank": 37,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": false,
+       "category": "Cast-Traits"
+      },
+      {
+       "name": "LGBTQ+ Themes",
+       "rank": 30,
+       "isMediaSpoiler": true,
+       "isGeneralSpoiler": false,
+       "category": "Theme-Other"
+      }
+     ],
+     "averageScore": 80,
+     "meanScore": 80,
+     "popularity": 258280,
+     "favourites": 24177,
+     "trending": 9,
+     "hashtag": "#呪術廻戦 #JujutsuKaisen",
+     "siteUrl": "https://anilist.co/manga/101517",
+     "trailer": {
+      "id": "R60IExw7v8A",
+      "site": "youtube"
+     },
+     "rankings": [
+      {
+       "rank": 428,
+       "type": "RATED",
+       "allTime": true,
+       "season": null,
+       "year": null,
+       "context": "highest rated all time"
+      },
+      {
+       "rank": 3,
+       "type": "POPULAR",
+       "allTime": true,
+       "season": null,
+       "year": null,
+       "context": "most popular all time"
+      },
+      {
+       "rank": 30,
+       "type": "RATED",
+       "allTime": false,
+       "season": null,
+       "year": 2018,
+       "context": "highest rated"
+      },
+      {
+       "rank": 3,
+       "type": "POPULAR",
+       "allTime": false,
+       "season": null,
+       "year": 2018,
+       "context": "most popular"
+      }
+     ],
+     "studios": {
+      "edges": []
+     },
+     "nextAiringEpisode": null,
+     "externalLinks": [
+      {
+       "site": "Shonen Jump",
+       "url": "https://www.shonenjump.com/j/rensai/jujutsu.html",
+       "type": "STREAMING",
+       "language": "Japanese"
+      },
+      {
+       "site": "MANGA Plus",
+       "url": "https://mangaplus.shueisha.co.jp/titles/100034",
+       "type": "STREAMING",
+       "language": "English"
+      },
+      {
+       "site": "Shonen Jump Plus",
+       "url": "https://shonenjumpplus.com/episode/10834108156650001170",
+       "type": "STREAMING",
+       "language": "Japanese"
+      },
+      {
+       "site": "Twitter",
+       "url": "https://twitter.com/jujutsu_PR",
+       "type": "SOCIAL",
+       "language": "Japanese"
+      },
+      {
+       "site": "Bilibili",
+       "url": "https://manga.bilibili.com/detail/mc26505",
+       "type": "STREAMING",
+       "language": "Chinese"
+      },
+      {
+       "site": "MANGA Plus",
+       "url": "https://mangaplus.shueisha.co.jp/titles/200018",
+       "type": "STREAMING",
+       "language": "Spanish"
+      },
+      {
+       "site": "MANGA Plus",
+       "url": "https://mangaplus.shueisha.co.jp/titles/700004",
+       "type": "STREAMING",
+       "language": "French"
+      },
+      {
+       "site": "VIZ",
+       "url": "https://www.viz.com/jujutsu-kaisen",
+       "type": "STREAMING",
+       "language": "English"
+      },
+      {
+       "site": "VIZ",
+       "url": "https://www.viz.com/shonenjump/chapters/jujutsu-kaisen",
+       "type": "STREAMING",
+       "language": "English"
+      },
+      {
+       "site": "Official Site",
+       "url": "https://www.shueisha.co.jp/books/search/search.html?seriesid=37298",
+       "type": "INFO",
+       "language": "Japanese"
+      },
+      {
+       "site": "Official Site",
+       "url": "https://ebook.tongli.com.tw/book?id=b2ea1507-cd37-42d1-8d52-08ddffe4f983&isGroup=false&isSerials=false",
+       "type": "INFO",
+       "language": "Chinese"
+      },
+      {
+       "site": "Official Site",
+       "url": "https://www.normaeditorial.com/catalogo/manga/serie/jujutsu-kaisen",
+       "type": "INFO",
+       "language": "Spanish"
+      },
+      {
+       "site": "KakaoPage",
+       "url": "https://page.kakao.com/content/53478091",
+       "type": "STREAMING",
+       "language": "Korean"
+      },
+      {
+       "site": "Naver Series",
+       "url": "https://series.naver.com/comic/detail.series?productNo=4358797",
+       "type": "STREAMING",
+       "language": "Korean"
+      },
+      {
+       "site": "MANGA MILLION",
+       "url": "https://mangamillion.shueisha.co.jp/en/title/31",
+       "type": "STREAMING",
+       "language": "English"
+      }
+     ],
+     "streamingEpisodes": [],
+     "relations": {
+      "edges": [
+       {
+        "relationType": "PREQUEL",
+        "node": {
+         "id": 105469,
+         "type": "MANGA",
+         "format": "MANGA",
+         "title": {
+          "romaji": "Jujutsu Kaisen 0: Tokyo Toritsu Jujutsu Koutou Senmon Gakkou",
+          "english": "Jujutsu Kaisen 0"
+         },
+         "startDate": {
+          "year": 2017,
+          "month": 4,
+          "day": 28
+         }
+        }
+       },
+       {
+        "relationType": "ADAPTATION",
+        "node": {
+         "id": 113415,
+         "type": "ANIME",
+         "format": "TV",
+         "title": {
+          "romaji": "Jujutsu Kaisen",
+          "english": "JUJUTSU KAISEN"
+         },
+         "startDate": {
+          "year": 2020,
+          "month": 10,
+          "day": 3
+         }
+        }
+       },
+       {
+        "relationType": "SIDE_STORY",
+        "node": {
+         "id": 117024,
+         "type": "MANGA",
+         "format": "NOVEL",
+         "title": {
+          "romaji": "Jujutsu Kaisen: Yoake no Ibara Michi",
+          "english": "Jujutsu Kaisen: Thorny Road at Dawn"
+         },
+         "startDate": {
+          "year": 2020,
+          "month": 1,
+          "day": 4
+         }
+        }
+       },
+       {
+        "relationType": "SIDE_STORY",
+        "node": {
+         "id": 117042,
+         "type": "MANGA",
+         "format": "NOVEL",
+         "title": {
+          "romaji": "Jujutsu Kaisen: Iku Natsu to Kaeru Aki",
+          "english": "Jujutsu Kaisen: Summer of Ashes, Autumn of Dust"
+         },
+         "startDate": {
+          "year": 2019,
+          "month": 5,
+          "day": 1
+         }
+        }
+       },
+       {
+        "relationType": "SIDE_STORY",
+        "node": {
+         "id": 142781,
+         "type": "MANGA",
+         "format": "ONE_SHOT",
+         "title": {
+          "romaji": "Jujutsu Kaisen Bangai-hen",
+          "english": "Jujutsu Kaisen: Bonus Manga"
+         },
+         "startDate": {
+          "year": 2021,
+          "month": 12,
+          "day": 13
+         }
+        }
+       },
+       {
+        "relationType": "ADAPTATION",
+        "node": {
+         "id": 145064,
+         "type": "ANIME",
+         "format": "TV",
+         "title": {
+          "romaji": "Jujutsu Kaisen 2nd Season",
+          "english": "JUJUTSU KAISEN Season 2"
+         },
+         "startDate": {
+          "year": 2023,
+          "month": 7,
+          "day": 6
+         }
+        }
+       },
+       {
+        "relationType": "ADAPTATION",
+        "node": {
+         "id": 147463,
+         "type": "ANIME",
+         "format": "ONA",
+         "title": {
+          "romaji": "Jujutsu Kaisen PV",
+          "english": null
+         },
+         "startDate": {
+          "year": 2018,
+          "month": 12,
+          "day": 3
+         }
+        }
+       },
+       {
+        "relationType": "ADAPTATION",
+        "node": {
+         "id": 172463,
+         "type": "ANIME",
+         "format": "TV",
+         "title": {
+          "romaji": "Jujutsu Kaisen: Shimetsu Kaiyuu - Zenpen",
+          "english": "JUJUTSU KAISEN Season 3: The Culling Game Part 1"
+         },
+         "startDate": {
+          "year": 2026,
+          "month": 1,
+          "day": 9
+         }
+        }
+       },
+       {
+        "relationType": "ADAPTATION",
+        "node": {
+         "id": 192809,
+         "type": "ANIME",
+         "format": "MOVIE",
+         "title": {
+          "romaji": "Jujutsu Kaisen: Kaigyoku・Gyokusetsu",
+          "english": "JUJUTSU KAISEN: Hidden Inventory / Premature Death – The Movie"
+         },
+         "startDate": {
+          "year": 2025,
+          "month": 5,
+          "day": 30
+         }
+        }
+       },
+       {
+        "relationType": "SPIN_OFF",
+        "node": {
+         "id": 198372,
+         "type": "MANGA",
+         "format": "MANGA",
+         "title": {
+          "romaji": "Jujutsu Kaisen Modulo",
+          "english": "Jujutsu Kaisen Modulo"
+         },
+         "startDate": {
+          "year": 2025,
+          "month": 9,
+          "day": 8
+         }
+        }
+       },
+       {
+        "relationType": "ADAPTATION",
+        "node": {
+         "id": 204066,
+         "type": "ANIME",
+         "format": "MOVIE",
+         "title": {
+          "romaji": "Jujutsu Kaisen: Shibuya Jihen Tokubetsu Henshuu-ban × Shimetsu Kaiyuu Senkou Jouei",
+          "english": "JUJUTSU KAISEN: Execution -Shibuya Incident x The Culling Game Begins-"
+         },
+         "startDate": {
+          "year": 2025,
+          "month": 11,
+          "day": 7
+         }
+        }
+       },
+       {
+        "relationType": "ADAPTATION",
+        "node": {
+         "id": 209895,
+         "type": "ANIME",
+         "format": "TV",
+         "title": {
+          "romaji": "Jujutsu Kaisen: Shimetsu Kaiyuu - Kouhen",
+          "english": null
+         },
+         "startDate": {
+          "year": null,
+          "month": null,
+          "day": null
+         }
+        }
+       }
+      ]
+     },
+     "staff": {
+      "edges": [
+       {
+        "role": "Assistant",
+        "node": {
+         "id": 124694,
+         "name": {
+          "full": "Shiro Usazaki"
+         }
+        }
+       },
+       {
+        "role": "Story & Art",
+        "node": {
+         "id": 125415,
+         "name": {
+          "full": "Gege Akutami"
+         }
+        }
+       },
+       {
+        "role": "Assistant",
+        "node": {
+         "id": 130104,
+         "name": {
+          "full": "Mizuki Yoda"
+         }
+        }
+       },
+       {
+        "role": "Editor",
+        "node": {
+         "id": 190878,
+         "name": {
+          "full": "Tatsuhiko Katayama"
+         }
+        }
+       },
+       {
+        "role": "Translator (Spanish)",
+        "node": {
+         "id": 216335,
+         "name": {
+          "full": "Carlos Mingo"
+         }
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

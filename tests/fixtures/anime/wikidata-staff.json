@@ -1,0 +1,573 @@
+{
+ "head": {
+  "vars": [
+   "item",
+   "anilist",
+   "mb"
+  ]
+ },
+ "results": {
+  "bindings": [
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q905"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "101693"
+    },
+    "mb": {
+     "type": "literal",
+     "value": "43b658ff-e3e4-4928-9685-b1b7224d61d4"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q335080"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "96117"
+    },
+    "mb": {
+     "type": "literal",
+     "value": "8d23b3bb-681d-4522-966b-08bc1560a0a7"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q573748"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "104034"
+    },
+    "mb": {
+     "type": "literal",
+     "value": "373fe908-2054-4ad2-a3ba-18db1308b3f4"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q573748"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "104034"
+    },
+    "mb": {
+     "type": "literal",
+     "value": "975a3671-5afd-4bc3-8da0-d5d89f7b0b6b"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q642027"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "95420"
+    },
+    "mb": {
+     "type": "literal",
+     "value": "b0a45554-ae54-490b-8b73-934253b7b8b9"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q783233"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "102578"
+    },
+    "mb": {
+     "type": "literal",
+     "value": "cf60cc6b-ace1-42a1-85ae-b17197944980"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q941314"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "100070"
+    },
+    "mb": {
+     "type": "literal",
+     "value": "c7b20a7d-bf0e-45f8-9ea4-6ddcae9c49dd"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1074694"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "103767"
+    },
+    "mb": {
+     "type": "literal",
+     "value": "9c98108e-ee2b-4d99-a54c-279e5f32b25b"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1078175"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "100517"
+    },
+    "mb": {
+     "type": "literal",
+     "value": "6a660d90-a560-4b63-b2d4-caa521f837c5"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1154195"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "148222"
+    },
+    "mb": {
+     "type": "literal",
+     "value": "28cafcc3-7a67-430e-a57c-6143a2ad7cdd"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1190098"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "150329"
+    },
+    "mb": {
+     "type": "literal",
+     "value": "8c5c2d59-5097-48a6-b286-36df6dad64e8"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1317635"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "95899"
+    },
+    "mb": {
+     "type": "literal",
+     "value": "5f553bfc-ae3e-4e86-a5ec-a0bbf461637a"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1891026"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "104259"
+    },
+    "mb": {
+     "type": "literal",
+     "value": "002286a6-853d-4008-b1b6-678fcd47899d"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q2713581"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "95277"
+    },
+    "mb": {
+     "type": "literal",
+     "value": "ec34f1ac-dfc6-479f-aec3-8e0bbda92a85"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3090527"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "101872"
+    },
+    "mb": {
+     "type": "literal",
+     "value": "c16fd0df-0957-4aba-9185-5e4598e193d4"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3338344"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "158671"
+    },
+    "mb": {
+     "type": "literal",
+     "value": "53c60eaf-e273-4a89-96ad-88c49293e7c8"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3905267"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "179819"
+    },
+    "mb": {
+     "type": "literal",
+     "value": "57983e92-a2c3-4ac8-8c73-11ca95aa04ae"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3980246"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "105564"
+    },
+    "mb": {
+     "type": "literal",
+     "value": "3d319a13-0faf-42d5-87ea-83078fded8d1"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q4687588"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "102322"
+    },
+    "mb": {
+     "type": "literal",
+     "value": "e0ba7c80-3b30-41fd-8570-3467d34666c4"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6654883"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "101003"
+    },
+    "mb": {
+     "type": "literal",
+     "value": "53ed0b30-4c8a-44a6-a921-8628a8d6eee5"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6763461"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "186542"
+    },
+    "mb": {
+     "type": "literal",
+     "value": "a0fdccc8-e196-4f1d-b76a-4f6bae4789f8"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q6788483"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "250014"
+    },
+    "mb": {
+     "type": "literal",
+     "value": "0548db45-27a2-4ec0-beb0-4156ffa55bc2"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q9040356"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "102093"
+    },
+    "mb": {
+     "type": "literal",
+     "value": "ea9709e6-5cac-4bd8-bd64-c308cec0e101"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q10851186"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "113249"
+    },
+    "mb": {
+     "type": "literal",
+     "value": "6aaeb333-31bd-42e8-af37-5516a9d5797f"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q10854926"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "102073"
+    },
+    "mb": {
+     "type": "literal",
+     "value": "a47618f8-bb56-4abb-8db1-c620d44ffccb"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q11382156"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "106675"
+    },
+    "mb": {
+     "type": "literal",
+     "value": "7a2afc01-744b-46c3-9339-44067f02277b"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q11399532"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "140677"
+    },
+    "mb": {
+     "type": "literal",
+     "value": "816398aa-4a64-4dba-9404-2c93439c711e"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q11481469"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "170385"
+    },
+    "mb": {
+     "type": "literal",
+     "value": "79c176f2-52da-477b-bfe4-f65e3eb2fe84"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q11584083"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "202453"
+    },
+    "mb": {
+     "type": "literal",
+     "value": "84b640fe-53f7-4311-b612-df4edd25adec"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q17159583"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "118841"
+    },
+    "mb": {
+     "type": "literal",
+     "value": "6053e47e-eaa5-43aa-801a-67be72314d36"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q20041113"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "125920"
+    },
+    "mb": {
+     "type": "literal",
+     "value": "d3675d57-bd47-4b23-af63-f490803bf030"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q106248049"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "206031"
+    },
+    "mb": {
+     "type": "literal",
+     "value": "8a9d0b90-951e-4ab8-b2dc-9d3618af3d28"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q136258323"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "239555"
+    },
+    "mb": {
+     "type": "literal",
+     "value": "bc1cecf7-b744-4a6c-95aa-5b0839846883"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q315003"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "214482"
+    },
+    "mb": {
+     "type": "literal",
+     "value": "d7d4ac23-df79-4103-8b57-7a5fbf5c7200"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q501495"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "167494"
+    },
+    "mb": {
+     "type": "literal",
+     "value": "90583694-1c5f-486a-afd8-05b43c0c5ee1"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q710937"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "101277"
+    },
+    "mb": {
+     "type": "literal",
+     "value": "9c547ab6-01af-4a10-9b18-f12ba5d24a48"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q718358"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "95212"
+    },
+    "mb": {
+     "type": "literal",
+     "value": "d6726173-a711-4201-9bb1-f36f984985a3"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q847133"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "104528"
+    },
+    "mb": {
+     "type": "literal",
+     "value": "ef6d9227-936b-4fbb-9244-b0ce05e00b5d"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1054384"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "95700"
+    },
+    "mb": {
+     "type": "literal",
+     "value": "93105e5d-37fa-4495-84f2-e85a7d1d6bb5"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1066537"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "95374"
+    },
+    "mb": {
+     "type": "literal",
+     "value": "4ab4f57a-6ec8-44fa-a2c0-a8dbaac86025"
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,598 @@
+{
+ "data": {
+  "Staff": {
+   "id": 95185,
+   "name": {
+    "full": "Kana Hanazawa",
+    "native": "花澤香菜",
+    "alternative": [
+     "KanaHana",
+     "HanaKana"
+    ]
+   },
+   "image": {
+    "large": "https://s4.anilist.co/file/anilistcdn/staff/large/n95185-x8ZYvtN7SegC.png"
+   },
+   "description": "[Profile](https://osawa-inc.co.jp/women/hanazawakana/) | [Website](https://hanazawa-kana.com/) | [Twitter](https://twitter.com/hanazawa_staff) | [Instagram](https://www.instagram.com/hanazawa_kana.official/)  | [YouTube]( https://www.youtube.com/@hanazawa_kana/) | [Radio page](https://www.joqr.co.jp/qr/program/dekirukana/) | [TikTok](https://www.tiktok.com/@hanazawa_kana.official)\n\n__Introduction__\nKana Hanazawa is a voice actress, actress, singer, former child actress, and talent represented by Office Osawa. In July 2020, she married fellow voice actor [Kensho Ono](https://anilist.co/staff/95819), whom she had been dating since 2017. They separated in 2025 due to differences in lifestyle, which made it difficult to spend time together. \n\n__Early Career__\nHanazawa originally became a child actress at the age of 8. Amongst other roles, she starred in the well-known TV school show _Appare Sanma Daisensei_ and the TV series _Gakkou no Sensei_. At that time she was contracted to Big Apple, and later to Five Eight and Smile Monkey.\n\n__Voice Acting Career__\nAt the age of 14, she made her voice acting debut in 2003 as Holly in _[Last Exile](https://anilist.co/anime/97/)_. Three years later in 2006, she was selected for a major role in TV Tokyo's anime mecha series _[Zegapain](https://anilist.co/anime/878/)_. She was playing the main character's childhood friend, [Kaminagi Ryouko](https://anilist.co/character/2578/), and her performance was one of the main reasons for the character's popularity amongst fans. It was afterwards that she came under contract at prestigious voice acting talent agency Office Osawa in 2007.\n\nHanazawa went to university in 2007, while at the same time, she began to make her mark as a voice actress. She was voted in 2010 as \"Best Female Voice Actress\" by listeners of the radio program Nonko and Nobita's Anime Scramble. She graduated from university in 2011, and in the same year became a full-time voice actress.\n\nHanazawa won Best Supporting Actress at the 9th Seiyuu Awards for her role as [Kosaki Onodera](https://anilist.co/character/52723/) in _[Nisekoi](https://anilist.co/anime/18897/)_. She also won Newtype's Best Voice Actress award in 2015 and later in 2018.\n\n__Music Career__\nOn February 23, 2012, it was announced that Hanazawa would launch her official website. A few days later, during the Kana Hanazawa Solo Debut Presentation Party event, it was announced that she would release four singles within a year: \"Hoshizora Destination\" on April 25, \"Hatsukoi no Oto\" released on July 18, \"Happy Endings\" on October 24 (an ending theme for _[Zetsuen no Tempest](https://anilist.co/anime/14075/)_), and \"Silent Snow\" on January 16, 2013. Her first album Claire was released on February 20, 2013, and her second album 25 was released on February 26, 2014. She released an album title Blue Avenue in April 2015 and went on a concert tour starting at the Nippon Budokan on May 3. The Blu-ray release of the show, Live Avenue Kana Hanazawa in Budokan, ranked number six in sales.\n\n__Trivia__\n- She was invited to Anime Festival Asia 2010 on stage.\n- She used to be a junior idol in Akihabara where hundreds of people came to watch her, which is how she got her breakthrough for her acting career in commercials before becoming a voice actress.\n\n**Non-Anime Roles:**\n~!- [Marie](https://anilist.co/character/89069/Marie) - Persona 4 Golden (VG)\n- Hakari Atsuko - Blue Archive (VG)\n- Illya - Memento Mori (VG)\n- Marian - Goddess of Victory: Nikke (VG)\n- Modernia - Goddess of Victory: Nikke (VG)\n- Alice Kuonji (Caster) - Fate/Grand Order (VG)\n- Yao Guang - Honkai: Star Rail (VG)\n!~",
+   "primaryOccupations": [
+    "Voice Actor",
+    "Vocalist"
+   ],
+   "dateOfBirth": {
+    "year": 1989,
+    "month": 2,
+    "day": 25
+   },
+   "homeTown": "Tokyo, Japan",
+   "languageV2": "Japanese",
+   "yearsActive": [
+    2003
+   ],
+   "siteUrl": "https://anilist.co/staff/95185",
+   "staffMedia": {
+    "edges": [
+     {
+      "staffRole": "Theme Song Lyrics (ED)",
+      "node": {
+       "id": 204269,
+       "title": {
+        "romaji": "Odekake Kozame Season 2",
+        "english": "Little Shark's Day Out Season 2"
+       },
+       "format": "TV_SHORT",
+       "startDate": {
+        "year": 2026
+       }
+      }
+     },
+     {
+      "staffRole": "Theme Song Performance (ED1)",
+      "node": {
+       "id": 176276,
+       "title": {
+        "romaji": "Mato Seihei no Slave 2",
+        "english": "Chained Soldier Season 2"
+       },
+       "format": "TV",
+       "startDate": {
+        "year": 2026
+       }
+      }
+     },
+     {
+      "staffRole": "Theme Song Performance (ED)",
+      "node": {
+       "id": 211271,
+       "title": {
+        "romaji": "Odekake Kozame Kurashiki-shi Collab Movie",
+        "english": null
+       },
+       "format": "ONA",
+       "startDate": {
+        "year": 2025
+       }
+      }
+     },
+     {
+      "staffRole": "Theme Song Performance (ED)",
+      "node": {
+       "id": 180460,
+       "title": {
+        "romaji": "Mattaku Saikin no Tantei to Kitara",
+        "english": "Detectives These Days Are Crazy!"
+       },
+       "format": "TV",
+       "startDate": {
+        "year": 2025
+       }
+      }
+     },
+     {
+      "staffRole": "Theme Song Performance (OP)",
+      "node": {
+       "id": 177120,
+       "title": {
+        "romaji": "Ninja to Koroshiya no Futarigurashi",
+        "english": "A Ninja and an Assassin Under One Roof"
+       },
+       "format": "TV",
+       "startDate": {
+        "year": 2025
+       }
+      }
+     },
+     {
+      "staffRole": "Theme Song Performance (OP, ED)",
+      "node": {
+       "id": 177191,
+       "title": {
+        "romaji": "Go-toubun no Hanayome *",
+        "english": "The Quintessential Quintuplets Specials 2"
+       },
+       "format": "SPECIAL",
+       "startDate": {
+        "year": 2024
+       }
+      }
+     },
+     {
+      "staffRole": "Insert Song Performance (ep 2)",
+      "node": {
+       "id": 177191,
+       "title": {
+        "romaji": "Go-toubun no Hanayome *",
+        "english": "The Quintessential Quintuplets Specials 2"
+       },
+       "format": "SPECIAL",
+       "startDate": {
+        "year": 2024
+       }
+      }
+     },
+     {
+      "staffRole": "Theme Song Performance (OP1)",
+      "node": {
+       "id": 173533,
+       "title": {
+        "romaji": "Monogatari Series: Off & Monster Season",
+        "english": "MONOGATARI Series: OFF & MONSTER Season"
+       },
+       "format": "ONA",
+       "startDate": {
+        "year": 2024
+       }
+      }
+     },
+     {
+      "staffRole": "Music Vocal Performance",
+      "node": {
+       "id": 178051,
+       "title": {
+        "romaji": "Tokyo Friday Night",
+        "english": null
+       },
+       "format": "MUSIC",
+       "startDate": {
+        "year": 2024
+       }
+      }
+     },
+     {
+      "staffRole": "Theme Song Performance (ED)",
+      "node": {
+       "id": 173534,
+       "title": {
+        "romaji": "Odekake Kozame × Chiba-ken Kuro Ajillo",
+        "english": null
+       },
+       "format": "ONA",
+       "startDate": {
+        "year": 2024
+       }
+      }
+     },
+     {
+      "staffRole": "Theme Song Performance (ED)",
+      "node": {
+       "id": 169442,
+       "title": {
+        "romaji": "Odekake Kozame × GAMERA: Rebirth",
+        "english": null
+       },
+       "format": "ONA",
+       "startDate": {
+        "year": 2023
+       }
+      }
+     },
+     {
+      "staffRole": "Theme Song Performance (OP, ED)",
+      "node": {
+       "id": 163327,
+       "title": {
+        "romaji": "Go-toubun no Hanayome∽",
+        "english": "The Quintessential Quintuplets Specials"
+       },
+       "format": "SPECIAL",
+       "startDate": {
+        "year": 2023
+       }
+      }
+     },
+     {
+      "staffRole": "Theme Song Performance (ED)",
+      "node": {
+       "id": 165426,
+       "title": {
+        "romaji": "Odekake Kozame",
+        "english": "Little Shark's Day Out"
+       },
+       "format": "ONA",
+       "startDate": {
+        "year": 2023
+       }
+      }
+     },
+     {
+      "staffRole": "Theme Song Performance (ED1, ED2)",
+      "node": {
+       "id": 152802,
+       "title": {
+        "romaji": "Dark Gathering",
+        "english": "Dark Gathering"
+       },
+       "format": "TV",
+       "startDate": {
+        "year": 2023
+       }
+      }
+     },
+     {
+      "staffRole": "Music Vocal Performance",
+      "node": {
+       "id": 163446,
+       "title": {
+        "romaji": "Circle",
+        "english": "Circle"
+       },
+       "format": "MUSIC",
+       "startDate": {
+        "year": 2023
+       }
+      }
+     },
+     {
+      "staffRole": "Music Chorus Performance",
+      "node": {
+       "id": 163446,
+       "title": {
+        "romaji": "Circle",
+        "english": "Circle"
+       },
+       "format": "MUSIC",
+       "startDate": {
+        "year": 2023
+       }
+      }
+     },
+     {
+      "staffRole": "Theme Song Performance (OP)",
+      "node": {
+       "id": 148969,
+       "title": {
+        "romaji": "Kubo-san wa Mob wo Yurusanai",
+        "english": "Kubo Won't Let Me Be Invisible"
+       },
+       "format": "TV",
+       "startDate": {
+        "year": 2023
+       }
+      }
+     },
+     {
+      "staffRole": "Theme Song Performance (OP)",
+      "node": {
+       "id": 128223,
+       "title": {
+        "romaji": "Soredemo Ayumu wa Yosetekuru",
+        "english": "When Will Ayumu Make His Move?"
+       },
+       "format": "TV",
+       "startDate": {
+        "year": 2022
+       }
+      }
+     },
+     {
+      "staffRole": "Theme Song Performance (OP, ED)",
+      "node": {
+       "id": 131520,
+       "title": {
+        "romaji": "Go-toubun no Hanayome Movie",
+        "english": "The Quintessential Quintuplets Movie"
+       },
+       "format": "MOVIE",
+       "startDate": {
+        "year": 2022
+       }
+      }
+     },
+     {
+      "staffRole": "Theme Song Performance (OP, ED)",
+      "node": {
+       "id": 122292,
+       "title": {
+        "romaji": "Yuuki Yuuna wa Yuusha de Aru: Dai-Mankai no Shou",
+        "english": "Yuki Yuna is a Hero: The Great Mankai Chapter"
+       },
+       "format": "TV",
+       "startDate": {
+        "year": 2021
+       }
+      }
+     },
+     {
+      "staffRole": "Theme Song Performance (OP, ED)",
+      "node": {
+       "id": 109261,
+       "title": {
+        "romaji": "Go-toubun no Hanayome ∬",
+        "english": "The Quintessential Quintuplets 2"
+       },
+       "format": "TV",
+       "startDate": {
+        "year": 2021
+       }
+      }
+     },
+     {
+      "staffRole": "Theme Song Performance (OP)",
+      "node": {
+       "id": 108631,
+       "title": {
+        "romaji": "Hataraku Saibou!!",
+        "english": "Cells at Work!!"
+       },
+       "format": "TV",
+       "startDate": {
+        "year": 2021
+       }
+      }
+     },
+     {
+      "staffRole": "Theme Song Performance (OP)",
+      "node": {
+       "id": 104937,
+       "title": {
+        "romaji": "Lapis Re:LiGHTs",
+        "english": "Lapis Re:LiGHTs"
+       },
+       "format": "TV",
+       "startDate": {
+        "year": 2020
+       }
+      }
+     },
+     {
+      "staffRole": "Insert Song Performance (ep 1)",
+      "node": {
+       "id": 112522,
+       "title": {
+        "romaji": "LINE Novel CMs",
+        "english": null
+       },
+       "format": "ONA",
+       "startDate": {
+        "year": 2019
+       }
+      }
+     },
+     {
+      "staffRole": "Theme Song Performance (ED1)",
+      "node": {
+       "id": 101814,
+       "title": {
+        "romaji": "Shoumetsu Toshi",
+        "english": "AFTERLOST"
+       },
+       "format": "TV",
+       "startDate": {
+        "year": 2019
+       }
+      }
+     }
+    ]
+   },
+   "characters": {
+    "edges": [
+     {
+      "role": "MAIN",
+      "node": {
+       "id": 2022,
+       "name": {
+        "full": "Angelica"
+       }
+      },
+      "media": [
+       {
+        "id": 3231,
+        "title": {
+         "romaji": "GUNSLINGER GIRL -IL TEATRINO-"
+        }
+       },
+       {
+        "id": 4765,
+        "title": {
+         "romaji": "GUNSLINGER GIRL -IL TEATRINO- OVA"
+        }
+       }
+      ]
+     },
+     {
+      "role": "MAIN",
+      "node": {
+       "id": 2578,
+       "name": {
+        "full": "Ryouko Kaminagi"
+       }
+      },
+      "media": [
+       {
+        "id": 878,
+        "title": {
+         "romaji": "Zegapain"
+        }
+       },
+       {
+        "id": 21766,
+        "title": {
+         "romaji": "Zegapain ADP"
+        }
+       },
+       {
+        "id": 168998,
+        "title": {
+         "romaji": "Zegapain STA"
+        }
+       }
+      ]
+     },
+     {
+      "role": "SUPPORTING",
+      "node": {
+       "id": 2796,
+       "name": {
+        "full": "Alvis E. Hamilton"
+       }
+      },
+      "media": [
+       {
+        "id": 10336,
+        "title": {
+         "romaji": "Last Exile: Ginyoku no Fam"
+        }
+       }
+      ]
+     },
+     {
+      "role": "MAIN",
+      "node": {
+       "id": 3369,
+       "name": {
+        "full": "Potemayo"
+       }
+      },
+      "media": [
+       {
+        "id": 2744,
+        "title": {
+         "romaji": "Potemayo"
+        }
+       },
+       {
+        "id": 3292,
+        "title": {
+         "romaji": "Potemayo Specials"
+        }
+       }
+      ]
+     },
+     {
+      "role": "MAIN",
+      "node": {
+       "id": 3413,
+       "name": {
+        "full": "Shiika Anmoto"
+       }
+      },
+      "media": [
+       {
+        "id": 2603,
+        "title": {
+         "romaji": "Mushi-Uta"
+        }
+       }
+      ]
+     },
+     {
+      "role": "MAIN",
+      "node": {
+       "id": 3763,
+       "name": {
+        "full": "Cibo"
+       }
+      },
+      "media": [
+       {
+        "id": 21498,
+        "title": {
+         "romaji": "BLAME!"
+        }
+       }
+      ]
+     },
+     {
+      "role": "MAIN",
+      "node": {
+       "id": 4722,
+       "name": {
+        "full": "Honey Kisaragi"
+       }
+      },
+      "media": [
+       {
+        "id": 100814,
+        "title": {
+         "romaji": "Cutie Honey Universe"
+        }
+       }
+      ]
+     },
+     {
+      "role": "MAIN",
+      "node": {
+       "id": 5343,
+       "name": {
+        "full": "Kobato Hanato"
+       }
+      },
+      "media": [
+       {
+        "id": 5678,
+        "title": {
+         "romaji": "Kobato."
+        }
+       },
+       {
+        "id": 10098,
+        "title": {
+         "romaji": "Kobato. Special: Hajimete no Kobato."
+        }
+       }
+      ]
+     },
+     {
+      "role": "MAIN",
+      "node": {
+       "id": 5690,
+       "name": {
+        "full": "Sora Kajiwara"
+       }
+      },
+      "media": [
+       {
+        "id": 2942,
+        "title": {
+         "romaji": "Sketchbook: full color's"
+        }
+       },
+       {
+        "id": 20528,
+        "title": {
+         "romaji": "Sketchbook: full color's Picture Drama"
+        }
+       }
+      ]
+     },
+     {
+      "role": "MAIN",
+      "node": {
+       "id": 6841,
+       "name": {
+        "full": "Haruka"
+       }
+      },
+      "media": [
+       {
+        "id": 20956,
+        "title": {
+         "romaji": "Pocket Monsters Omega Ruby & Alpha Sapphire: Mega Special Animation"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

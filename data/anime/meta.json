@@ -1,0 +1,38 @@
+{
+ "generatedAt": "2026-12-05T13:22:41+00:00",
+ "sources": [
+  {
+   "name": "AniList",
+   "url": "https://anilist.co/",
+   "license": "AniList API terms (non-commercial use); scores are AniList's"
+  },
+  {
+   "name": "AnimeThemes",
+   "url": "https://animethemes.moe/",
+   "license": "AnimeThemes API; videos linked, not copied"
+  },
+  {
+   "name": "Wikidata",
+   "url": "https://www.wikidata.org/",
+   "license": "CC0"
+  }
+ ],
+ "coverage": {
+  "anime": 6052,
+  "manga": 3000,
+  "animeWithDetails": 1032,
+  "people": 27694,
+  "characters": 14951,
+  "themes": 0,
+  "crosswalkMedia": 7379,
+  "crosswalkStaff": 15312
+ },
+ "run": {
+  "requests": 2500,
+  "catalog": 160,
+  "seasons": 14,
+  "schedule": 1,
+  "details": 1032,
+  "crosswalk": 1
+ }
+}

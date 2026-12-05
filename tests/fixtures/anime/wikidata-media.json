@@ -1,0 +1,560 @@
+{
+ "head": {
+  "vars": [
+   "item",
+   "anilist",
+   "tmdbMovie",
+   "tmdbTv",
+   "igdb",
+   "mbrg"
+  ]
+ },
+ "results": {
+  "bindings": [
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q141982036"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "101097"
+    },
+    "tmdbTv": {
+     "type": "literal",
+     "value": "78482"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q4316"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "212"
+    },
+    "tmdbMovie": {
+     "type": "literal",
+     "value": "42025"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q143276"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "205"
+    },
+    "tmdbTv": {
+     "type": "literal",
+     "value": "1063"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q155653"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "199"
+    },
+    "tmdbMovie": {
+     "type": "literal",
+     "value": "129"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q186572"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "164"
+    },
+    "tmdbMovie": {
+     "type": "literal",
+     "value": "128"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q547812"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "1797"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q579962"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "128"
+    },
+    "tmdbTv": {
+     "type": "literal",
+     "value": "255965"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q615245"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "150"
+    },
+    "tmdbTv": {
+     "type": "literal",
+     "value": "19849"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q702373"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "1088"
+    },
+    "tmdbTv": {
+     "type": "literal",
+     "value": "21734"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q711257"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "121"
+    },
+    "tmdbTv": {
+     "type": "literal",
+     "value": "37863"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q747417"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "202"
+    },
+    "tmdbTv": {
+     "type": "literal",
+     "value": "34801"
+    },
+    "mbrg": {
+     "type": "literal",
+     "value": "57084d7c-27ac-3686-8e59-fd14ffe6f1b0"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q747417"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "202"
+    },
+    "tmdbTv": {
+     "type": "literal",
+     "value": "34801"
+    },
+    "mbrg": {
+     "type": "literal",
+     "value": "aa8d20f8-709a-3f4c-b531-b2c12da8c8d7"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q877938"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "2032"
+    },
+    "tmdbMovie": {
+     "type": "literal",
+     "value": "141247"
+    },
+    "tmdbTv": {
+     "type": "literal",
+     "value": "37538"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q939736"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "1033"
+    },
+    "tmdbMovie": {
+     "type": "literal",
+     "value": "33320"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q954612"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "2116"
+    },
+    "tmdbTv": {
+     "type": "literal",
+     "value": "25707"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q957889"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "195"
+    },
+    "tmdbTv": {
+     "type": "literal",
+     "value": "19780"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1477323"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "198"
+    },
+    "tmdbTv": {
+     "type": "literal",
+     "value": "20432"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1626862"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "1838"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1888501"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "113"
+    },
+    "tmdbTv": {
+     "type": "literal",
+     "value": "34767"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1945339"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "1469"
+    },
+    "tmdbTv": {
+     "type": "literal",
+     "value": "15130"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q2477539"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "1709"
+    },
+    "tmdbMovie": {
+     "type": "literal",
+     "value": "36897"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q2487170"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "1450"
+    },
+    "tmdbTv": {
+     "type": "literal",
+     "value": "9297"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q2631228"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "1258"
+    },
+    "tmdbMovie": {
+     "type": "literal",
+     "value": "83091"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3094536"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "1301"
+    },
+    "tmdbMovie": {
+     "type": "literal",
+     "value": "15227"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3104605"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "132"
+    },
+    "tmdbTv": {
+     "type": "literal",
+     "value": "62883"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3273878"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "1991"
+    },
+    "tmdbTv": {
+     "type": "literal",
+     "value": "20592"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3538112"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "1980"
+    },
+    "tmdbTv": {
+     "type": "literal",
+     "value": "131941"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3570324"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "155"
+    },
+    "tmdbMovie": {
+     "type": "literal",
+     "value": "44587"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3636834"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "1185"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3786532"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "16"
+    },
+    "tmdbTv": {
+     "type": "literal",
+     "value": "35415"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3840831"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "1427"
+    },
+    "tmdbMovie": {
+     "type": "literal",
+     "value": "33176"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3893490"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "1597"
+    },
+    "tmdbTv": {
+     "type": "literal",
+     "value": "44942"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3911723"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "2129"
+    },
+    "tmdbTv": {
+     "type": "literal",
+     "value": "34162"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q3962747"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "1171"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q5511916"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "1623"
+    },
+    "tmdbTv": {
+     "type": "literal",
+     "value": "34764"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q7505626"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "1227"
+    },
+    "tmdbTv": {
+     "type": "literal",
+     "value": "114236"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q11270454"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "19999"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q11336670"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "11411"
+    },
+    "tmdbMovie": {
+     "type": "literal",
+     "value": "73708"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q11411017"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "13501"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q11610981"
+    },
+    "anilist": {
+     "type": "literal",
+     "value": "1772"
+    }
+   }
+  ]
+ }
+}

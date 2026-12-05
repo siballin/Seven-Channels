@@ -1,0 +1,4 @@
+{
+  "about": "Recommended viewing orders that differ from release order. Add an entry only with a citable source: { \"title\": \"…\", \"members\": [AniList ids in order], \"order\": [AniList ids in order], \"source\": \"who recommends it\", \"url\": \"https://…\" }. Orders computed from AniList relations (release, main story, everything, alternative versions) need no entry here.",
+  "orders": []
+}

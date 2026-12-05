@@ -128,6 +128,26 @@ jobs:
             .cache/kpop-records
             data/kpop/youtube.json
           key: music-core-${{ github.run_id }}
+      # Anime hub: AniList catalog, staff, characters, studios and schedules (paced for AniList's rate limit; coverage grows
+      # through the cache), AnimeThemes openings/endings, and the Wikidata crosswalk to TMDB, IGDB and MusicBrainz.
+      - name: Restore anime hub cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/anime
+          key: anime-data-${{ github.run_id }}
+          restore-keys: anime-data-
+      - name: Build anime hub data (AniList, AnimeThemes, Wikidata)
+        continue-on-error: true
+        env:
+          ANIME_BUDGET: "1250"
+          ANIME_SECONDS: "2700"
+        run: python scripts/build_anime.py
+      - name: Cache anime hub data
+        if: always() && hashFiles('.cache/anime/**') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/anime
+          key: anime-data-${{ github.run_id }}
       - name: Refresh motorsports (F1, NASCAR, IMSA, WEC)
         continue-on-error: true
         run: python scripts/update_motorsports.py

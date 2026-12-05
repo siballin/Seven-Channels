@@ -735,6 +735,48 @@ function musicLabKpopWork(person) {
   return panel;
 }
 
+/**
+ * Anime work from the anime hub's AniList snapshot. A person is matched only when Wikidata links their MusicBrainz id
+ * to an AniList staff id (data/anime/crosswalk.json); the panel stays hidden otherwise.
+ */
+function musicLabAnimeWork(person) {
+  const panel = musicLabPanel("Anime work", "music-anime-title");
+  const body = element("div", "music-kpop-work");
+  panel.append(body);
+  panel.hidden = true;
+  if (!/^[0-9a-f-]{36}$/.test(person.mbid || "")) return panel;
+  const json = (path) => fetch(new URL(path, location.href)).then((response) => (response.ok ? response.json() : null)).catch(() => null);
+  (async () => {
+    const crosswalk = await json("data/anime/crosswalk.json");
+    const staffId = Object.entries(crosswalk?.staff || {}).find(([, row]) => row.mb === person.mbid)?.[0];
+    if (!staffId) return;
+    const [shard, index] = await Promise.all([json(`data/anime/people/${(Number(staffId) % 256).toString(16).padStart(2, "0")}.json`), json("data/anime/index.json")]);
+    const record = shard?.[staffId];
+    if (!record?.credits?.length || !index) return;
+    const field = Object.fromEntries(index.fields.map((name, i) => [name, i]));
+    const media = new Map(index.media.map((row) => [row[field.id], row]));
+    const byTitle = new Map();
+    for (const [mid, role] of record.credits) {
+      const row = media.get(mid);
+      if (!row) continue;
+      if (!byTitle.has(mid)) byTitle.set(mid, { row, roles: new Set() });
+      byTitle.get(mid).roles.add(role);
+    }
+    const rows = [...byTitle.values()].sort((a, b) => String(b.row[field.start] || "").localeCompare(String(a.row[field.start] || "")));
+    if (!rows.length) return;
+    const list = element("div", "music-card-row");
+    for (const { row, roles } of rows.slice(0, 18)) {
+      list.append(musicLabCard({ href: `#anime/title/${row[field.id]}`, image: row[field.cover], title: row[field.english] || row[field.romaji],
+        subtitle: [row[field.year], [...roles].slice(0, 2).join(", ")].filter(Boolean).join(" · ") }));
+    }
+    const links = element("div", "music-actions");
+    links.append(musicLabLink("Open in the anime hub", `#anime/person/${staffId}`, "music-text-link"));
+    body.append(element("p", "music-meta", `${rows.length} anime credits on AniList (linked through Wikidata).`), list, links);
+    panel.hidden = false;
+  })();
+  return panel;
+}
+
 function createMusicLabProfile(route, snapshot) {
   const id = route.id;
   const tracked = musicLabResolvePerson(id, snapshot);
@@ -836,7 +878,7 @@ function createMusicLabProfile(route, snapshot) {
   if (tab === "overview") {
     const about = musicLabPanel("About", "music-about-title");
     about.append(musicLabBio(person));
-    wrap.append(about, musicLabKpopWork(person), musicLabProfileOverview(person, snapshot));
+    wrap.append(about, musicLabKpopWork(person), musicLabAnimeWork(person), musicLabProfileOverview(person, snapshot));
     const corrections = musicLabCorrectionsFor(person);
     if (corrections.length) wrap.append(createMusicLabCorrectionList(corrections, "Your additions naming this person", false));
     if (person.live) wrap.append(createMusicLabCollaborators(person));
