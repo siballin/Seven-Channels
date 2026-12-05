@@ -18,6 +18,7 @@ jobs:
         env:
           TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
           TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
+          PROBE2: "1"
         run: python scripts/probe_games_sources.py
       - name: Commit fixtures
         run: |

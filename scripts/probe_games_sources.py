@@ -86,7 +86,29 @@ def others():
     save("speedrun", get("https://www.speedrun.com/api/v1/games?name=celeste&embed=categories"))
 
 
-for fn in (igdb, pcgw, wikidata, others):
+def probe2():
+    base = "https://www.pcgamingwiki.com/w/api.php"
+    out = {
+        "parse": get(f"{base}?{urlencode({'action': 'parse', 'page': 'Cyberpunk 2077', 'prop': 'wikitext', 'format': 'json', 'formatversion': 2})}"),
+        "cargoexport": get(f"https://www.pcgamingwiki.com/w/index.php?{urlencode({'title': 'Special:CargoExport', 'tables': 'Video', 'fields': '_pageName,Upscaling,HDR', 'where': '_pageName="Cyberpunk 2077"', 'format': 'json'})}"),
+        "appid": get("https://www.pcgamingwiki.com/api/appid.php?appid=1091500"),
+    }
+    if isinstance(out["parse"].get("parse"), dict):
+        out["parse"]["parse"]["wikitext"] = out["parse"]["parse"].get("wikitext", "")[:60000]
+    save("pcgw-probe2", out)
+    sparql = "https://query.wikidata.org/sparql"
+    queries = {
+        "pcgw": "SELECT (COUNT(?i) AS ?n) WHERE { ?i wdt:P5794 ?s ; wdt:P6337 ?p }",
+        "pcgwSample": "SELECT ?slug ?p WHERE { ?i wdt:P5794 ?slug ; wdt:P6337 ?p } LIMIT 5",
+        "consoles": "SELECT ?c ?cLabel ?date ?gen ?genLabel WHERE { ?c wdt:P31/wdt:P279* wd:Q8076 . OPTIONAL { ?c wdt:P571 ?d1 } OPTIONAL { ?c wdt:P577 ?d2 } BIND(COALESCE(?d2, ?d1) AS ?date) OPTIONAL { ?c wdt:P2184 ?gen } FILTER(BOUND(?date)) SERVICE wikibase:label { bd:serviceParam wikibase:language \"en\". } } LIMIT 30",
+        "soundtrack": "SELECT ?slug ?st ?rg WHERE { ?i wdt:P5794 ?slug ; wdt:P406 ?st . OPTIONAL { ?st wdt:P436 ?rg } } LIMIT 10",
+        "adaptations": "SELECT ?work ?workLabel ?slug ?tmdb ?anilist WHERE { ?g wdt:P5794 ?slug . ?work wdt:P144 ?g . OPTIONAL { ?work wdt:P4947 ?tmdb } OPTIONAL { ?work wdt:P8729 ?anilist } SERVICE wikibase:label { bd:serviceParam wikibase:language \"en\". } } LIMIT 10",
+        "company": "SELECT ?c ?igdb ?inception ?hqLabel ?parentLabel WHERE { ?c wdt:P9073 ?igdb . OPTIONAL { ?c wdt:P571 ?inception } OPTIONAL { ?c wdt:P159 ?hq } OPTIONAL { ?c wdt:P749 ?parent } SERVICE wikibase:label { bd:serviceParam wikibase:language \"en\". } } LIMIT 5",
+    }
+    save("wikidata2", {k: get(f"{sparql}?{urlencode({'query': v, 'format': 'json'})}", {"Accept": "application/sparql-results+json"}) for k, v in queries.items()})
+
+
+for fn in ((probe2,) if os.environ.get("PROBE2") else (igdb, pcgw, wikidata, others)):
     try:
         fn()
     except Exception as error:  # noqa: BLE001
