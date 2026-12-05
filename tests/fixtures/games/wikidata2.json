@@ -1,0 +1,909 @@
+{
+ "pcgw": {
+  "error": "The read operation timed out"
+ },
+ "pcgwSample": {
+  "head": {
+   "vars": [
+    "slug",
+    "p"
+   ]
+  },
+  "results": {
+   "bindings": [
+    {
+     "p": {
+      "type": "literal",
+      "value": "Minecraft"
+     },
+     "slug": {
+      "type": "literal",
+      "value": "minecraft-java-edition"
+     }
+    },
+    {
+     "p": {
+      "type": "literal",
+      "value": "Marathon"
+     },
+     "slug": {
+      "type": "literal",
+      "value": "marathon"
+     }
+    },
+    {
+     "p": {
+      "type": "literal",
+      "value": "Albion"
+     },
+     "slug": {
+      "type": "literal",
+      "value": "albion"
+     }
+    },
+    {
+     "p": {
+      "type": "literal",
+      "value": "Prey"
+     },
+     "slug": {
+      "type": "literal",
+      "value": "prey"
+     }
+    },
+    {
+     "p": {
+      "type": "literal",
+      "value": "Inversion"
+     },
+     "slug": {
+      "type": "literal",
+      "value": "inversion"
+     }
+    }
+   ]
+  }
+ },
+ "consoles": {
+  "head": {
+   "vars": [
+    "c",
+    "cLabel",
+    "date",
+    "gen",
+    "genLabel"
+   ]
+  },
+  "results": {
+   "bindings": [
+    {
+     "c": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q125622169"
+     },
+     "date": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "type": "literal",
+      "value": "2003-01-01T00:00:00Z"
+     },
+     "cLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Sonic Speedway"
+     }
+    },
+    {
+     "c": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q5358299"
+     },
+     "date": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "type": "literal",
+      "value": "1978-01-01T00:00:00Z"
+     },
+     "cLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Electronic Quarterback"
+     }
+    },
+    {
+     "c": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q16960041"
+     },
+     "date": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "type": "literal",
+      "value": "2006-01-01T00:00:00Z"
+     },
+     "cLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Designer's World"
+     }
+    },
+    {
+     "c": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q28456260"
+     },
+     "date": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "type": "literal",
+      "value": "2015-04-01T00:00:00Z"
+     },
+     "cLabel": {
+      "type": "literal",
+      "value": "Q28456260"
+     }
+    },
+    {
+     "c": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q50809396"
+     },
+     "date": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "type": "literal",
+      "value": "1980-01-01T00:00:00Z"
+     },
+     "cLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Casio MG-770"
+     }
+    },
+    {
+     "c": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q51167371"
+     },
+     "date": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "type": "literal",
+      "value": "1982-01-01T00:00:00Z"
+     },
+     "cLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Casio BB-9 Baseball Game"
+     }
+    },
+    {
+     "c": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q51167422"
+     },
+     "date": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "type": "literal",
+      "value": "1981-01-01T00:00:00Z"
+     },
+     "cLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Casio MG-777"
+     }
+    },
+    {
+     "c": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q51167431"
+     },
+     "date": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "type": "literal",
+      "value": "1982-01-01T00:00:00Z"
+     },
+     "cLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Casio MG-888"
+     }
+    },
+    {
+     "c": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q51167449"
+     },
+     "date": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "type": "literal",
+      "value": "1982-01-01T00:00:00Z"
+     },
+     "cLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Casio CG-10"
+     }
+    },
+    {
+     "c": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q51167470"
+     },
+     "date": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "type": "literal",
+      "value": "1982-01-01T00:00:00Z"
+     },
+     "cLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Sharp WN-101"
+     }
+    },
+    {
+     "c": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q51167476"
+     },
+     "date": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "type": "literal",
+      "value": "1982-01-01T00:00:00Z"
+     },
+     "cLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Sharp WN-103"
+     }
+    },
+    {
+     "c": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q51167481"
+     },
+     "date": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "type": "literal",
+      "value": "1982-01-01T00:00:00Z"
+     },
+     "cLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Sharp WN-104"
+     }
+    },
+    {
+     "c": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q51167484"
+     },
+     "date": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "type": "literal",
+      "value": "1982-01-01T00:00:00Z"
+     },
+     "cLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Sharp WN-105"
+     }
+    },
+    {
+     "c": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q51167487"
+     },
+     "date": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "type": "literal",
+      "value": "1982-01-01T00:00:00Z"
+     },
+     "cLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Sharp WN-106"
+     }
+    },
+    {
+     "c": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q51167508"
+     },
+     "date": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "type": "literal",
+      "value": "1993-01-01T00:00:00Z"
+     },
+     "cLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Casio WN-104"
+     }
+    },
+    {
+     "c": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q51167516"
+     },
+     "date": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "type": "literal",
+      "value": "1993-01-01T00:00:00Z"
+     },
+     "cLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Casio AG-100"
+     }
+    },
+    {
+     "c": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q56473777"
+     },
+     "date": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "type": "literal",
+      "value": "2016-09-06T00:00:00Z"
+     },
+     "cLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "TIC-80"
+     }
+    },
+    {
+     "c": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q97498039"
+     },
+     "date": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "type": "literal",
+      "value": "1991-01-01T00:00:00Z"
+     },
+     "cLabel": {
+      "type": "literal",
+      "value": "Q97498039"
+     }
+    },
+    {
+     "c": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q97498047"
+     },
+     "date": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "type": "literal",
+      "value": "1997-01-01T00:00:00Z"
+     },
+     "cLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Ninja Turtles: The Next Mutation"
+     }
+    },
+    {
+     "c": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q97498100"
+     },
+     "date": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "type": "literal",
+      "value": "1989-01-01T00:00:00Z"
+     },
+     "cLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Teenage Mutant Ninja Turtles"
+     }
+    },
+    {
+     "c": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q97498121"
+     },
+     "date": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "type": "literal",
+      "value": "1991-01-01T00:00:00Z"
+     },
+     "cLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Teenage Mutant Ninja Turtles 3: Shredder's Last Stand"
+     }
+    },
+    {
+     "c": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q97498533"
+     },
+     "date": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "type": "literal",
+      "value": "1992-01-01T00:00:00Z"
+     },
+     "cLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Teenage Mutant Ninja Turtles: Four for Four"
+     }
+    },
+    {
+     "c": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q97498608"
+     },
+     "date": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "type": "literal",
+      "value": "1991-01-01T00:00:00Z"
+     },
+     "cLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Teenage Mutant Hero Turtles"
+     }
+    },
+    {
+     "c": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q97500206"
+     },
+     "date": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "type": "literal",
+      "value": "2006-01-01T00:00:00Z"
+     },
+     "cLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Teenage Mutant Ninja Turtles: The Way of the Warrior"
+     }
+    },
+    {
+     "c": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q125224591"
+     },
+     "date": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "type": "literal",
+      "value": "1982-01-01T00:00:00Z"
+     },
+     "cLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Masters of the Universe"
+     }
+    },
+    {
+     "c": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q131448075"
+     },
+     "date": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "type": "literal",
+      "value": "2022-01-13T00:00:00Z"
+     },
+     "cLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "MicroW8"
+     }
+    },
+    {
+     "c": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q140668649"
+     },
+     "date": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "type": "literal",
+      "value": "2014-01-01T00:00:00Z"
+     },
+     "cLabel": {
+      "type": "literal",
+      "value": "Q140668649"
+     }
+    },
+    {
+     "c": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q140935205"
+     },
+     "date": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+      "type": "literal",
+      "value": "1984-08-20T00:00:00Z"
+     },
+     "cLabel": {
+      "type": "literal",
+      "value": "Q140935205"
+     }
+    }
+   ]
+  }
+ },
+ "soundtrack": {
+  "head": {
+   "vars": [
+    "slug",
+    "st",
+    "rg"
+   ]
+  },
+  "results": {
+   "bindings": [
+    {
+     "st": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q2714247"
+     },
+     "slug": {
+      "type": "literal",
+      "value": "resident-evil-directors-cut"
+     },
+     "rg": {
+      "type": "literal",
+      "value": "22dfecf8-ac1c-330a-a44f-be70c683171e"
+     }
+    },
+    {
+     "st": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q3072350"
+     },
+     "slug": {
+      "type": "literal",
+      "value": "final-fantasy-iii--1"
+     },
+     "rg": {
+      "type": "literal",
+      "value": "acba18c7-5f94-39d2-a19a-a23b03862bee"
+     }
+    },
+    {
+     "st": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q1097032"
+     },
+     "slug": {
+      "type": "literal",
+      "value": "infamous"
+     },
+     "rg": {
+      "type": "literal",
+      "value": "b5d23b60-08cf-4a36-a8ea-6465cf6e7608"
+     }
+    },
+    {
+     "st": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q1412827"
+     },
+     "slug": {
+      "type": "literal",
+      "value": "the-longest-journey"
+     },
+     "rg": {
+      "type": "literal",
+      "value": "93e4bd50-c5ee-38e7-819d-29ef30b49539"
+     }
+    },
+    {
+     "st": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q1523255"
+     },
+     "slug": {
+      "type": "literal",
+      "value": "minecraft-java-edition"
+     },
+     "rg": {
+      "type": "literal",
+      "value": "7f4856cd-f078-4c0d-aef7-48474d8fa890"
+     }
+    },
+    {
+     "st": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q3283018"
+     },
+     "slug": {
+      "type": "literal",
+      "value": "sonic-adventure"
+     },
+     "rg": {
+      "type": "literal",
+      "value": "4e4f0986-a9c3-3c75-a9a7-0d995d28bce7"
+     }
+    },
+    {
+     "st": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q3283031"
+     },
+     "slug": {
+      "type": "literal",
+      "value": "shadow-the-hedgehog"
+     },
+     "rg": {
+      "type": "literal",
+      "value": "8fb8f6c3-c3ee-3487-88a4-2c55de0d5dee"
+     }
+    },
+    {
+     "st": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q3283292"
+     },
+     "slug": {
+      "type": "literal",
+      "value": "metal-gear-solid-4-guns-of-the-patriots"
+     },
+     "rg": {
+      "type": "literal",
+      "value": "613dcb55-9e96-3021-ac1a-105bdc9de41a"
+     }
+    },
+    {
+     "st": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q3283365"
+     },
+     "slug": {
+      "type": "literal",
+      "value": "sonic-the-hedgehog-473de878-5a9f-402e-a282-86a7460fc1d2"
+     },
+     "rg": {
+      "type": "literal",
+      "value": "86e928ca-d5af-3bf7-8e52-4b1d96ece367"
+     }
+    },
+    {
+     "st": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q3283386"
+     },
+     "slug": {
+      "type": "literal",
+      "value": "sonic-the-hedgehog-473de878-5a9f-402e-a282-86a7460fc1d2"
+     },
+     "rg": {
+      "type": "literal",
+      "value": "8ea82bce-31db-348c-a25f-ffe5adece736"
+     }
+    }
+   ]
+  }
+ },
+ "adaptations": {
+  "head": {
+   "vars": [
+    "work",
+    "workLabel",
+    "slug",
+    "tmdb",
+    "anilist"
+   ]
+  },
+  "results": {
+   "bindings": [
+    {
+     "work": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q979472"
+     },
+     "slug": {
+      "type": "literal",
+      "value": "the-secret-of-monkey-island"
+     },
+     "workLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "The Secret of Monkey Island: Special Edition"
+     }
+    },
+    {
+     "work": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q1093914"
+     },
+     "slug": {
+      "type": "literal",
+      "value": "pac-man--12"
+     },
+     "workLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Lock 'n' Chase"
+     }
+    },
+    {
+     "work": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q1093914"
+     },
+     "slug": {
+      "type": "literal",
+      "value": "pac-man--13"
+     },
+     "workLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Lock 'n' Chase"
+     }
+    },
+    {
+     "work": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q1093914"
+     },
+     "slug": {
+      "type": "literal",
+      "value": "pac-man--14"
+     },
+     "workLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Lock 'n' Chase"
+     }
+    },
+    {
+     "work": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q1093914"
+     },
+     "slug": {
+      "type": "literal",
+      "value": "pac-man--16"
+     },
+     "workLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Lock 'n' Chase"
+     }
+    },
+    {
+     "work": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q1093914"
+     },
+     "slug": {
+      "type": "literal",
+      "value": "pac-man--18"
+     },
+     "workLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Lock 'n' Chase"
+     }
+    },
+    {
+     "work": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q1093914"
+     },
+     "slug": {
+      "type": "literal",
+      "value": "pac-man--23"
+     },
+     "workLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Lock 'n' Chase"
+     }
+    },
+    {
+     "work": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q1093914"
+     },
+     "slug": {
+      "type": "literal",
+      "value": "pac-man--5"
+     },
+     "workLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Lock 'n' Chase"
+     }
+    },
+    {
+     "work": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q1414826"
+     },
+     "slug": {
+      "type": "literal",
+      "value": "starcraft"
+     },
+     "workLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "StarCraft: Liberty's Crusade"
+     }
+    },
+    {
+     "work": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q4050029"
+     },
+     "slug": {
+      "type": "literal",
+      "value": "starcraft"
+     },
+     "workLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "StarCraft: The Board Game"
+     }
+    }
+   ]
+  }
+ },
+ "company": {
+  "head": {
+   "vars": [
+    "c",
+    "igdb",
+    "inception",
+    "hqLabel",
+    "parentLabel"
+   ]
+  },
+  "results": {
+   "bindings": [
+    {
+     "c": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/P227"
+     },
+     "igdb": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q36578"
+     }
+    },
+    {
+     "c": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/P345"
+     },
+     "igdb": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q37312"
+     }
+    },
+    {
+     "c": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/P402"
+     },
+     "igdb": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q936"
+     }
+    },
+    {
+     "c": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/P434"
+     },
+     "igdb": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q14005"
+     }
+    },
+    {
+     "c": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/P435"
+     },
+     "igdb": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q14005"
+     }
+    }
+   ]
+  }
+ }
+}
