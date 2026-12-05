@@ -166,6 +166,7 @@ async function notifyCheck({ force = false } = {}) {
       alerts.today.push(...races.map((race) => ({ key: `race:${race.label}:${race.title}:${today}`, title: `Race day: ${race.label} ${race.title}`,
         body: [race.note, race.time ? `Starts ${notifyTime(race.time)}` : ""].filter(Boolean).join(" · "), href: race.href })));
     }
+    if (state.types.today && typeof animeAiringAlerts === "function") alerts.today.push(...await animeAiringAlerts(today).catch(() => []));
     if (state.types.games && typeof gamesShowcaseAlerts === "function") alerts.games.push(...await gamesShowcaseAlerts(today));
     if (state.types.games && typeof gamesEsportsAlerts === "function") alerts.games.push(...await gamesEsportsAlerts(today));
     const list = [...(state.types.today ? alerts.today : []), ...(state.types.kpop ? alerts.kpop : []), ...(state.types.games ? alerts.games : [])];

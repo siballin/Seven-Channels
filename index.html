@@ -4232,6 +4232,7 @@
   <script src="prop-data.js"></script>
   <script src="ufc-state.js"></script>
   <script src="kpop-state.js"></script>
+  <script src="anime-state.js"></script>
   <script src="movies-data.js"></script>
   <script src="sports-leagues.js"></script>
   <script src="league-hub.js"></script>
@@ -8209,7 +8210,8 @@
         propResearch: propGetState(),
         movieLibrary: movieLibGet(),
         ufc: ufcGetState(),
-        kpop: kpopGetState()
+        kpop: kpopGetState(),
+        anime: animeGetState()
       };
       try {
         localStorage.setItem(`${syncBackupPrefix}${userId}`, JSON.stringify(state));
@@ -8250,7 +8252,8 @@
         (value.propResearch === undefined || propValidState(value.propResearch)) &&
         (value.movieLibrary === undefined || movieLibValidState(value.movieLibrary)) &&
         (value.ufc === undefined || ufcValidState(value.ufc)) &&
-        (value.kpop === undefined || kpopValidState(value.kpop));
+        (value.kpop === undefined || kpopValidState(value.kpop)) &&
+        (value.anime === undefined || animeValidState(value.anime));
     }
 
     function mergeAccountState(localState, remoteState) {
@@ -8288,7 +8291,8 @@
         propResearch: propMergeState(localState?.propResearch, remoteState?.propResearch),
         movieLibrary: movieLibMerge(localState?.movieLibrary, remoteState?.movieLibrary),
         ufc: ufcMergeState(localState?.ufc, remoteState?.ufc),
-        kpop: kpopMergeState(localState?.kpop, remoteState?.kpop)
+        kpop: kpopMergeState(localState?.kpop, remoteState?.kpop),
+        anime: animeMergeState(localState?.anime, remoteState?.anime)
       };
     }
 
@@ -8309,7 +8313,8 @@
         propResearch: propGetState(),
         movieLibrary: movieLibGet(),
         ufc: ufcGetState(),
-        kpop: kpopGetState()
+        kpop: kpopGetState(),
+        anime: animeGetState()
       };
     }
 
@@ -8333,6 +8338,7 @@
       if (state.movieLibrary) movieLibReplace(state.movieLibrary);
       if (state.ufc) ufcReplaceState(state.ufc);
       if (state.kpop) kpopReplaceState(state.kpop);
+      if (state.anime) animeReplaceState(state.anime);
       Object.assign(appearance, loadAppearanceFromValue(state.appearance));
       try {
         localStorage.setItem(storageKey, JSON.stringify(entries));
@@ -8406,6 +8412,8 @@
           if (JSON.stringify(mergedUfc) !== JSON.stringify(ufcGetState())) ufcReplaceState(mergedUfc);
           const mergedKpop = kpopMergeState(kpopGetState(), remoteBeforeWrite?.kpop);
           if (JSON.stringify(mergedKpop) !== JSON.stringify(kpopGetState())) kpopReplaceState(mergedKpop);
+          const mergedAnime = animeMergeState(animeGetState(), remoteBeforeWrite?.anime);
+          if (JSON.stringify(mergedAnime) !== JSON.stringify(animeGetState())) animeReplaceState(mergedAnime);
           const mergedCreator = creatorMergeState(creatorGetState(), remoteBeforeWrite?.creator);
           if (JSON.stringify(mergedCreator) !== JSON.stringify(creatorGetState())) {
             creatorReplaceState(mergedCreator);
@@ -8753,6 +8761,7 @@
       if (/^games\/(releases|discover|top|esports|game\/\d+)$/.test(route)) return "games";
       if (/^music\/.+/.test(route)) return "music";
       if (/^kpop\/.+/.test(route)) return "kpop";
+      if (/^anime\/.+/.test(route)) return "anime";
       if (/^sports\/players(\/(\d+|records|compare(\/[\d,]*)?))?$/.test(route)) return "sports";
       if (/^sports\/(nfl|mlb|nhl|cfb|cbb|epl|laliga|mls)\/(teams\/\d+|players(\/\d+)?)$/.test(route)) return "sports";
       if (/^betting\/(overview|props|matchups|odds|slate|watchlist|import|bets|performance)(\?.*)?$/.test(route)) return "betting";
@@ -13287,6 +13296,8 @@
       wrapped: ["year-in-review.js"],
       idols: ["idols.js"],
       kpop: ["music-core.js", "idols.js", "kpop-hub.js", "kpop-artists.js", "kpop-music.js", "kpop-credits.js", "kpop-charts.js", "kpop-release.js", "kpop-history.js", "kpop-media.js", "kpop-personal.js"],
+      anime: ["movies-db.js", "music-core.js", "anime-data.js", "anime-hub.js", "anime-db.js", "anime-discover.js", "anime-season.js", "anime-people.js", "anime-music.js",
+        "anime-franchise.js", "anime-personal.js", "anime-media.js"],
       nbaPlayers: ["nba-players.js"],
       ufc: ["ufc-data.js", "ufc-hub.js", "ufc-fighters.js", "ufc-analyzer.js", "ufc-lab.js", "ufc-personal.js"],
       betting: ["prop-research.js", "bet-charts.js", "betting-dashboard.js", "bet-props.js", "bet-matchups.js", "bet-portfolio.js", "bet-odds.js"],
@@ -13341,6 +13352,7 @@
     let lastMoviesRoute = "";
 
     let lastKpopRoute = null;
+    let lastAnimeRoute = null;
     let lastBettingSection = "";
 
     function renderChannel(channel, page = null) {
@@ -14063,6 +14075,15 @@
         view.replaceChildren(heading, description, withChannelNews("kpop", [dashboard]));
       } else if (channel.id === "sports" && scoreboard) {
         view.replaceChildren(heading, description, withChannelNews("sports", [createSportsHub(scoreboard, planner, resources)]));
+      } else if (channel.id === "anime") {
+        // Anime hub (anime-*.js, loaded by the lazyScripts check above). The classic list form, live media panel, Reddit and
+        // resources are handed in and live under My Library → Classic list; the entries themselves are shared with the hub.
+        const animeRoute = location.hash.slice(1).replace(/^anime\/?/, "");
+        if (animeRoute.split("?")[0] !== lastAnimeRoute) window.scrollTo({ top: 0 });
+        lastAnimeRoute = animeRoute.split("?")[0];
+        view.replaceChildren(heading, description, createAnimeHub(animeRoute, {
+          planner, resources, mediaHub: () => createMediaHub(channel.id, entries), reddit: () => createRedditWidget(channel.id), news: () => createChannelNews(channel.id),
+        }));
       } else if (channel.id === "movies") {
         // Movies: Discover, Movies, People, Diary, Watchlist (the original list), Lists and Statistics (movies-db.js).
         if (needsLazy("moviesDb", heading, description)) return;
@@ -14174,6 +14195,7 @@
     creatorOnChange = scheduleCloudSync;
     ufcOnChange = scheduleCloudSync;
     kpopOnChange = scheduleCloudSync;
+    animeOnChange = scheduleCloudSync;
     liveOnChange = scheduleCloudSync;
     idolEditsOnChange = scheduleCloudSync;
     propOnChange = scheduleCloudSync;
