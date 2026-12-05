@@ -14,8 +14,9 @@ jobs:
       - name: Fetch samples
         shell: python
         run: |
-          import json, time, urllib.request, urllib.parse
+          import json, os, time, urllib.error, urllib.request, urllib.parse
           out = "tests/fixtures/anime"
+          os.makedirs(out, exist_ok=True)
           UA = {"User-Agent": "SevenChannels/1.0 (personal site; https://github.com/siballin/Seven-Channels)"}
           def gql(name, query, variables):
               req = urllib.request.Request("https://graphql.anilist.co", data=json.dumps({"query": query, "variables": variables}).encode(),
