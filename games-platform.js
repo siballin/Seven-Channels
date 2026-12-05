@@ -484,9 +484,11 @@ async function gmSearch(query, { types = null, limit = 30 } = {}) {
   const out = [];
   const index = await gdIndex();
   if (want("game")) {
+    const facets = await gdFacets().catch(() => null);
     for (const g of index.games) {
-      const score = gmMatch(query, g.name);
-      if (score) out.push({ kind: "game", id: g.id, name: g.name, score: score + (g.pop ? Math.max(0, 20 - Math.log2(g.pop)) : 0) + (g.type ? -5 : 0), item: g });
+      let score = gmMatch(query, g.name), via = "";
+      for (const alt of facets?.map.get(g.id)?.alt || []) { const s = gmMatch(query, alt); if (s > score) { score = s; via = alt; } }
+      if (score) out.push({ kind: "game", id: g.id, name: g.name, via, score: score + (g.pop ? Math.max(0, 20 - Math.log2(g.pop)) : 0) + (g.type ? -5 : 0), item: g });
     }
   }
   const [companies, franchises, engines, people] = await Promise.all([
@@ -577,7 +579,7 @@ function gmSearchBox() {
       const text = element("span", "gm-search-text");
       const sub = hit.kind === "game" ? gmSub(hit.item) : hit.kind === "company" ? `${(hit.item.developed || []).length} developed · ${(hit.item.published || []).length} published`
         : hit.kind === "franchise" ? `${hit.item.games.length} games` : hit.kind === "engine" ? `${(hit.item.games || []).length} games` : Object.keys(hit.item.roles).join(", ");
-      text.append(element("strong", "", hit.name), element("small", "", sub));
+      text.append(element("strong", "", hit.name), element("small", "", [hit.via ? `also “${hit.via}”` : "", sub].filter(Boolean).join(" · ")));
       li.append(thumb, text);
       const href = gmSearchHref(hit);
       li.addEventListener("mousedown", (e) => { e.preventDefault(); go(href, hit.name); });

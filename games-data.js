@@ -456,9 +456,9 @@ function gdFacets() {
   gdFacetsPromise ||= gdLoad("data/games-catalog/facets.json").then((d) => {
     const f = d.facets;
     const map = new Map();
-    for (const [id, g, t, p, m, engines, developers, publishers, critic, rating, ttb, k] of f.rows) {
+    for (const [id, g, t, p, m, engines, developers, publishers, critic, rating, ttb, k, alt] of f.rows) {
       map.set(id, { genres: g.map((i) => f.genres[i]), themes: t.map((i) => f.themes[i]), perspectives: p.map((i) => f.perspectives[i]), modes: m.map((i) => f.modes[i]),
-        engines, developers, publishers, critic, rating, ttb, keywords: k.map((i) => f.keywords[i]) });
+        engines, developers, publishers, critic, rating, ttb, keywords: k.map((i) => f.keywords[i]), alt: alt || [] });
     }
     return { map, genres: f.genres, themes: f.themes, perspectives: f.perspectives, modes: f.modes };
   });

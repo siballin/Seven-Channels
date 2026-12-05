@@ -16,7 +16,7 @@ Output (data/games-catalog/):
 - events.json: IGDB's showcase and event calendar (past year and upcoming).
 - platforms.json: platforms with generation, family, first release date and catalog counts (for History).
 - facets.json: compact per-game filter data (genres, themes, perspectives, modes, engines, developers, publishers,
-  scores, time to beat, keywords) for filtering the whole catalog.
+  scores, time to beat, keywords, up to three alternative titles) for filtering and alias search.
 - popularity.json: IGDB popularity lists (visits, want to play, playing, Steam 24h peak, most wishlisted upcoming).
 
 Games are included when people have rated or anticipated them (enough ratings, critic reviews or
@@ -465,7 +465,7 @@ def facets(shards):
             rows.append([int(gid), code("genres", d.get("genres", [])), code("themes", d.get("themes", [])), code("perspectives", d.get("perspectives", [])),
                          code("modes", d.get("modes", [])), [e[0] for e in d.get("engines", [])], [c[0] for c in d.get("companies", []) if "d" in c[2]],
                          [c[0] for c in d.get("companies", []) if "p" in c[2]], d.get("criticScore"), d.get("rating"), (d.get("timeToBeat") or {}).get("main"),
-                         code("keywords", d.get("keywords", [])[:8])])
+                         code("keywords", d.get("keywords", [])[:8]), [a for a in d.get("alt", []) if len(a) <= 60][:3]])
     rows.sort()
     return {key: list(values) for key, values in dicts.items()} | {"rows": rows}
 
