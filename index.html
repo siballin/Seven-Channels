@@ -7069,7 +7069,10 @@
         next.tab.focus();
         next.tab.click();
       });
-      tablist.append(...entries.map((entry) => entry.tab));
+      // UFC has its own hub rather than a team scoreboard: a link placed right after the NHL tab (not part of the tab cycle).
+      const ufcLink = element("a", "secondary sports-score-tab sports-ufc-tab", "UFC");
+      ufcLink.href = "#sports/ufc";
+      tablist.append(...entries.flatMap((entry) => entry.league.id === "nhl" ? [entry.tab, ufcLink] : [entry.tab]));
       tabs.append(tablist, leadersLink);
       panels.append(...entries.map((entry) => entry.panel));
       wrapper.append(tabs, panels);

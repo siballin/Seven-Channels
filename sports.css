@@ -50,6 +50,8 @@ main.wrap:has(.sports-home) { width: min(1680px, 100%); }
 .sports-home .sports-score-tab { flex: none; min-height: 34px; padding: 6px 14px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: 700 .82rem var(--sh-body); }
 .sports-home .sports-score-tab[aria-selected="true"] { background: var(--tile-strong, var(--ink)); color: var(--tile-strong-ink, var(--surface)); }
 .sports-home .sports-score-tab:hover { color: var(--ink); filter: none; }
+.sports-home .sports-ufc-tab { display: inline-flex; align-items: center; text-decoration: none; }
+.sports-home .sports-ufc-tab:hover { color: #d20a0a; }
 .sports-home .sports-leaders-link { font-weight: 800; font-size: .82rem; }
 
 /* Scoreboard strip and game center inside the games cell. */
