@@ -1,0 +1,647 @@
+{
+ "count": {
+  "head": {
+   "vars": [
+    "n"
+   ]
+  },
+  "results": {
+   "bindings": [
+    {
+     "n": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "157897"
+     }
+    }
+   ]
+  }
+ },
+ "games": {
+  "head": {
+   "vars": [
+    "item",
+    "slug",
+    "steam"
+   ]
+  },
+  "results": {
+   "bindings": [
+    {
+     "item": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q652481"
+     },
+     "slug": {
+      "type": "literal",
+      "value": "twisted-metal-head-on"
+     }
+    },
+    {
+     "item": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q733561"
+     },
+     "slug": {
+      "type": "literal",
+      "value": "bulletstorm"
+     },
+     "steam": {
+      "type": "literal",
+      "value": "99810"
+     }
+    },
+    {
+     "item": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q1895346"
+     },
+     "slug": {
+      "type": "literal",
+      "value": "gauntlet-iii-the-final-quest"
+     }
+    },
+    {
+     "item": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q2295559"
+     },
+     "slug": {
+      "type": "literal",
+      "value": "ogre-battle-64-person-of-lordly-caliber"
+     }
+    },
+    {
+     "item": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q3237739"
+     },
+     "slug": {
+      "type": "literal",
+      "value": "liberation-day"
+     }
+    },
+    {
+     "item": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q3324551"
+     },
+     "slug": {
+      "type": "literal",
+      "value": "mortal-kombat-advance"
+     }
+    },
+    {
+     "item": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q3570501"
+     },
+     "slug": {
+      "type": "literal",
+      "value": "x"
+     }
+    },
+    {
+     "item": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q3772920"
+     },
+     "slug": {
+      "type": "literal",
+      "value": "goldeneye-007-reloaded"
+     }
+    },
+    {
+     "item": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q5174050"
+     },
+     "slug": {
+      "type": "literal",
+      "value": "cosmic-chasm"
+     }
+    },
+    {
+     "item": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q5977547"
+     },
+     "slug": {
+      "type": "literal",
+      "value": "phantom-breaker"
+     }
+    },
+    {
+     "item": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q6314922"
+     },
+     "slug": {
+      "type": "literal",
+      "value": "jurassic-park-iii-island-attack"
+     }
+    },
+    {
+     "item": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q7240374"
+     },
+     "slug": {
+      "type": "literal",
+      "value": "premiere"
+     }
+    },
+    {
+     "item": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q7805029"
+     },
+     "slug": {
+      "type": "literal",
+      "value": "time-leap"
+     }
+    },
+    {
+     "item": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q7853329"
+     },
+     "slug": {
+      "type": "literal",
+      "value": "tunnels-and-trolls-crusaders-of-khazan"
+     }
+    },
+    {
+     "item": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q7993492"
+     },
+     "slug": {
+      "type": "literal",
+      "value": "where-the-wild-things-are"
+     }
+    },
+    {
+     "item": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q9196725"
+     },
+     "slug": {
+      "type": "literal",
+      "value": "crimson-gem-saga"
+     }
+    },
+    {
+     "item": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q11332052"
+     },
+     "slug": {
+      "type": "literal",
+      "value": "super-team-games"
+     }
+    },
+    {
+     "item": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q11356797"
+     },
+     "slug": {
+      "type": "literal",
+      "value": "the-fifth-disciple"
+     },
+     "steam": {
+      "type": "literal",
+      "value": "3487390"
+     }
+    },
+    {
+     "item": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q11418465"
+     },
+     "slug": {
+      "type": "literal",
+      "value": "kokuga"
+     }
+    },
+    {
+     "item": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q13515776"
+     },
+     "slug": {
+      "type": "literal",
+      "value": "wheres-my-perry"
+     }
+    }
+   ]
+  }
+ },
+ "composers": {
+  "head": {
+   "vars": [
+    "slug",
+    "p",
+    "pLabel",
+    "mb"
+   ]
+  },
+  "results": {
+   "bindings": [
+    {
+     "slug": {
+      "type": "literal",
+      "value": "destiny"
+     },
+     "p": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q2599"
+     },
+     "mb": {
+      "type": "literal",
+      "value": "ba550d0e-adac-4864-b88b-407cab5e76af"
+     },
+     "pLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Paul McCartney"
+     }
+    },
+    {
+     "slug": {
+      "type": "literal",
+      "value": "transformers-the-game"
+     },
+     "p": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q18920"
+     },
+     "mb": {
+      "type": "literal",
+      "value": "c8dbc2ee-66f2-4fe6-8d7c-8b958bc97d99"
+     },
+     "pLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Steve Jablonsky"
+     }
+    },
+    {
+     "slug": {
+      "type": "literal",
+      "value": "medal-of-honor"
+     },
+     "p": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q57577"
+     },
+     "mb": {
+      "type": "literal",
+      "value": "f089f636-6b85-4e0e-a192-0d30ed2b44d1"
+     },
+     "pLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Ramin Djawadi"
+     }
+    },
+    {
+     "slug": {
+      "type": "literal",
+      "value": "grand-theft-auto-v"
+     },
+     "p": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q153616"
+     },
+     "mb": {
+      "type": "literal",
+      "value": "23d8426c-18c7-46e6-a51d-7395bd43c641"
+     },
+     "pLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Tangerine Dream"
+     }
+    },
+    {
+     "slug": {
+      "type": "literal",
+      "value": "need-for-speed-prostreet"
+     },
+     "p": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q266429"
+     },
+     "mb": {
+      "type": "literal",
+      "value": "eb3f70ce-f226-428f-8d7f-046c8dbfd98f"
+     },
+     "pLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Junkie XL"
+     }
+    },
+    {
+     "slug": {
+      "type": "literal",
+      "value": "need-for-speed-prostreet"
+     },
+     "p": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q266429"
+     },
+     "mb": {
+      "type": "literal",
+      "value": "564b01aa-0ef7-4733-ae44-26fa60ec8e42"
+     },
+     "pLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Junkie XL"
+     }
+    },
+    {
+     "slug": {
+      "type": "literal",
+      "value": "need-for-speed-prostreet"
+     },
+     "p": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q266429"
+     },
+     "mb": {
+      "type": "literal",
+      "value": "8894ff02-c790-42c1-884c-661537293093"
+     },
+     "pLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Junkie XL"
+     }
+    },
+    {
+     "slug": {
+      "type": "literal",
+      "value": "call-of-duty-4-modern-warfare"
+     },
+     "p": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q314623"
+     },
+     "mb": {
+      "type": "literal",
+      "value": "8974da95-e631-45aa-8fd7-aa0c2795f997"
+     },
+     "pLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Harry Gregson-Williams"
+     }
+    },
+    {
+     "slug": {
+      "type": "literal",
+      "value": "warhammer-vermintide-2"
+     },
+     "p": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q316449"
+     },
+     "mb": {
+      "type": "literal",
+      "value": "5156bb2c-45d7-4660-8234-4d84452c93e1"
+     },
+     "pLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Jesper Kyd"
+     }
+    },
+    {
+     "slug": {
+      "type": "literal",
+      "value": "dark-fusion"
+     },
+     "p": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q326251"
+     },
+     "mb": {
+      "type": "literal",
+      "value": "017495e8-ceb1-4ce3-a025-af24ff73871f"
+     },
+     "pLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Ben Daglish"
+     }
+    },
+    {
+     "slug": {
+      "type": "literal",
+      "value": "firelord"
+     },
+     "p": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q326251"
+     },
+     "mb": {
+      "type": "literal",
+      "value": "017495e8-ceb1-4ce3-a025-af24ff73871f"
+     },
+     "pLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Ben Daglish"
+     }
+    },
+    {
+     "slug": {
+      "type": "literal",
+      "value": "mytheon"
+     },
+     "p": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q356792"
+     },
+     "mb": {
+      "type": "literal",
+      "value": "4f3d90f0-4ea5-489f-a7d5-4c9496949db4"
+     },
+     "pLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Frank Klepacki"
+     }
+    },
+    {
+     "slug": {
+      "type": "literal",
+      "value": "universe-at-war-earth-assault"
+     },
+     "p": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q356792"
+     },
+     "mb": {
+      "type": "literal",
+      "value": "4f3d90f0-4ea5-489f-a7d5-4c9496949db4"
+     },
+     "pLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Frank Klepacki"
+     }
+    },
+    {
+     "slug": {
+      "type": "literal",
+      "value": "grand-theft-auto-v"
+     },
+     "p": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q522680"
+     },
+     "mb": {
+      "type": "literal",
+      "value": "f7cee9ef-7616-4071-85ea-9753799d32a5"
+     },
+     "pLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Oh No"
+     }
+    },
+    {
+     "slug": {
+      "type": "literal",
+      "value": "captain-zapp"
+     },
+     "p": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q599443"
+     },
+     "mb": {
+      "type": "literal",
+      "value": "dff554f2-1da0-46d5-81ad-e6382e3ac444"
+     },
+     "pLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Rob Hubbard"
+     }
+    },
+    {
+     "slug": {
+      "type": "literal",
+      "value": "hunter-patrol"
+     },
+     "p": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q599443"
+     },
+     "mb": {
+      "type": "literal",
+      "value": "dff554f2-1da0-46d5-81ad-e6382e3ac444"
+     },
+     "pLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Rob Hubbard"
+     }
+    },
+    {
+     "slug": {
+      "type": "literal",
+      "value": "max-payne-3"
+     },
+     "p": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q656287"
+     },
+     "mb": {
+      "type": "literal",
+      "value": "6805e4d5-f550-40fe-b731-05dc8229e74b"
+     },
+     "pLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Health"
+     }
+    },
+    {
+     "slug": {
+      "type": "literal",
+      "value": "grand-theft-auto-v"
+     },
+     "p": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q704757"
+     },
+     "mb": {
+      "type": "literal",
+      "value": "03f3deb7-0419-4bf9-a1e7-511946385717"
+     },
+     "pLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "The Alchemist"
+     }
+    },
+    {
+     "slug": {
+      "type": "literal",
+      "value": "grand-theft-auto-v"
+     },
+     "p": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q704757"
+     },
+     "mb": {
+      "type": "literal",
+      "value": "417322e3-6852-4f3b-8904-9bb6d9b34bfb"
+     },
+     "pLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "The Alchemist"
+     }
+    },
+    {
+     "slug": {
+      "type": "literal",
+      "value": "super-troll-islands"
+     },
+     "p": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q720281"
+     },
+     "mb": {
+      "type": "literal",
+      "value": "01abd66c-23ea-4e16-95e6-bebe8e2888c7"
+     },
+     "pLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Richard Joseph"
+     }
+    }
+   ]
+  }
+ },
+ "consoles": {
+  "head": {
+   "vars": [
+    "c",
+    "cLabel",
+    "date"
+   ]
+  },
+  "results": {
+   "bindings": []
+  }
+ }
+}

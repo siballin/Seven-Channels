@@ -1,0 +1,101 @@
+[
+ {
+  "id": 1216,
+  "name": "ZNT Horizon 2026",
+  "description": "Watch more than 140 titles from 15 different countries across LATAM and SEA, hosted by Bex, South East Asia Game Aesthetic and Venezuela Juega!",
+  "event_logo": {
+   "id": 1573,
+   "image_id": "el17p"
+  },
+  "start_time": 1797526800,
+  "end_time": 1797534000,
+  "event_networks": [
+   {
+    "id": 162614,
+    "url": "https://www.youtube.com/c/ZNTProductions"
+   },
+   {
+    "id": 162615,
+    "url": "https://x.com/ZNTProd"
+   }
+  ]
+ },
+ {
+  "id": 1208,
+  "name": "The Game Awards 2026",
+  "description": "Live from Peacock Theater in Los Angeles, join Geoff Keighley and the video game industry for a celebration of the year's best -- and a look at what's next.",
+  "event_logo": {
+   "id": 1565,
+   "image_id": "el17h"
+  },
+  "start_time": 1796949000,
+  "end_time": 1796961600,
+  "event_networks": [
+   {
+    "id": 162588,
+    "url": "https://twitch.tv/thegameawards"
+   },
+   {
+    "id": 162589,
+    "url": "https://www.thegameawards.com/"
+   },
+   {
+    "id": 162590,
+    "url": "https://www.youtube.com/@thegameawards"
+   },
+   {
+    "id": 162591,
+    "url": "https://x.com/thegameawards"
+   }
+  ]
+ },
+ {
+  "id": 1220,
+  "name": "The UploadVR Showcase: Winter 2026",
+  "event_logo": {
+   "id": 1577,
+   "image_id": "el17t"
+  },
+  "start_time": 1796907600,
+  "end_time": 1796911231
+ },
+ {
+  "id": 1213,
+  "name": "Women-Led Games Showcase: The Game Awards Edition 2026",
+  "description": "Join us on Dec 9, 4PM PT | 7PM ET for the Women-Led Games Showcase: The Game Awards Edition 2026, with 5 world premieres and more than 35+ titles.",
+  "event_logo": {
+   "id": 1570,
+   "image_id": "el17m"
+  },
+  "start_time": 1796860800,
+  "end_time": 1796864400,
+  "event_networks": [
+   {
+    "id": 162603,
+    "url": "https://www.twitch.tv/womenledgames"
+   },
+   {
+    "id": 162604,
+    "url": "https://www.womenledgames.com/"
+   },
+   {
+    "id": 162605,
+    "url": "https://www.youtube.com/@Women-LedGames"
+   },
+   {
+    "id": 162606,
+    "url": "https://x.com/womenledgames"
+   }
+  ]
+ },
+ {
+  "id": 1219,
+  "name": "Day of the Devs: The Game Awards 2026 Edition",
+  "event_logo": {
+   "id": 1576,
+   "image_id": "el17s"
+  },
+  "start_time": 1796839242,
+  "end_time": 1796842815
+ }
+]

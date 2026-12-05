@@ -1,0 +1,37 @@
+[
+ {
+  "id": 3884722,
+  "game_id": 52189,
+  "popularity_type": 1,
+  "value": 0.014598540145985,
+  "calculated_at": 1796429709
+ },
+ {
+  "id": 4747704,
+  "game_id": 316718,
+  "popularity_type": 1,
+  "value": 0.006418676769598,
+  "calculated_at": 1796429709
+ },
+ {
+  "id": 3904839,
+  "game_id": 305152,
+  "popularity_type": 1,
+  "value": 0.005184090809356,
+  "calculated_at": 1796429709
+ },
+ {
+  "id": 6534158,
+  "game_id": 380977,
+  "popularity_type": 1,
+  "value": 0.005169463013618,
+  "calculated_at": 1796429709
+ },
+ {
+  "id": 5849218,
+  "game_id": 19135,
+  "popularity_type": 1,
+  "value": 0.003750566827085,
+  "calculated_at": 1796429709
+ }
+]
