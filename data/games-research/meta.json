@@ -1,0 +1,38 @@
+{
+ "generatedAt": "2026-12-06T00:09:14+00:00",
+ "coverage": {
+  "crosswalkGames": 0,
+  "people": 0,
+  "tech": 0,
+  "playerApps": 214,
+  "patchApps": 158,
+  "priceGames": 0
+ },
+ "kept": [],
+ "run": {
+  "wikidata": 9,
+  "players": 214,
+  "playerErrors": 9,
+  "patches": 158,
+  "newsErrors": 6
+ },
+ "sources": [
+  {
+   "name": "Wikidata",
+   "license": "CC0"
+  },
+  {
+   "name": "PCGamingWiki",
+   "license": "CC BY-NC-SA 3.0",
+   "url": "https://www.pcgamingwiki.com/"
+  },
+  {
+   "name": "Steam Web API",
+   "url": "https://steamcommunity.com/dev"
+  },
+  {
+   "name": "CheapShark",
+   "url": "https://www.cheapshark.com/"
+  }
+ ]
+}
