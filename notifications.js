@@ -168,6 +168,7 @@ async function notifyCheck({ force = false } = {}) {
     }
     if (state.types.today && typeof animeAiringAlerts === "function") alerts.today.push(...await animeAiringAlerts(today).catch(() => []));
     if (state.types.games && typeof gamesShowcaseAlerts === "function") alerts.games.push(...await gamesShowcaseAlerts(today));
+    if (state.types.games && typeof gamesPatchAlerts === "function") alerts.games.push(...await gamesPatchAlerts(today).catch(() => []));
     if (state.types.games && typeof gamesEsportsAlerts === "function") alerts.games.push(...await gamesEsportsAlerts(today));
     const list = [...(state.types.today ? alerts.today : []), ...(state.types.kpop ? alerts.kpop : []), ...(state.types.games ? alerts.games : [])];
     if (state.types.deals && typeof gamesPriceAlertCheck === "function") list.push(...await gamesPriceAlertCheck().catch(() => []));

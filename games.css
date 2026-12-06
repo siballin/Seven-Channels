@@ -530,3 +530,6 @@ main.wrap:has(.gm-hub) { width: min(1760px, 100%); }
 @media (prefers-reduced-motion: reduce) {
   .gm-hub *, .gm-hub *::before, .gm-hub *::after { animation: none !important; transition: none !important; }
 }
+/* Selects size to their content except inside form grids and filters. */
+:root .gm-hub.gm-hub .gm-select { width: auto; max-width: 100%; }
+:root .gm-hub.gm-hub :is(.gm-form-grid, .gm-filter) .gm-select, :root .gm-hub.gm-hub .gm-form-grid .gm-input { width: 100%; }

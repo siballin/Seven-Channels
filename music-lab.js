@@ -777,6 +777,37 @@ function musicLabAnimeWork(person) {
   return panel;
 }
 
+/** Video game credits from the games hub's Wikidata crosswalk, matched by MusicBrainz id only (hidden otherwise). */
+function musicLabGameWork(person) {
+  const panel = musicLabPanel("Video game work", "music-games-title");
+  const body = element("div", "music-kpop-work");
+  panel.append(body);
+  panel.hidden = true;
+  if (!/^[0-9a-f-]{36}$/.test(person.mbid || "")) return panel;
+  const json = (path) => fetch(new URL(path, location.href)).then((response) => (response.ok ? response.json() : null)).catch(() => null);
+  (async () => {
+    const people = await json("data/games-research/people.json");
+    const match = Object.entries(people?.people || {}).find(([, p]) => p.mb === person.mbid);
+    if (!match) return;
+    const [qid, record] = match;
+    const index = await json("data/games-catalog/index.json");
+    const rows = new Map((index?.games || []).map((row) => [row[0], row]));
+    const credits = [];
+    for (const [role, ids] of Object.entries(record.roles || {})) for (const id of ids) if (rows.has(id)) credits.push([rows.get(id), role]);
+    if (!credits.length) return;
+    credits.sort((a, b) => (b[0][2] || 0) - (a[0][2] || 0));
+    const list = element("div", "music-card-row");
+    for (const [[id, name, year, cover], role] of credits.slice(0, 18)) {
+      list.append(musicLabCard({ href: `#games/game/${id}/soundtrack`, image: cover ? `https://images.igdb.com/igdb/image/upload/t_cover_big/${cover}.jpg` : "", title: name, subtitle: [year, role].filter(Boolean).join(" · ") }));
+    }
+    const links = element("div", "music-actions");
+    links.append(musicLabLink("Open in Video Games", `#games/person/${qid}`, "music-text-link"));
+    body.append(element("p", "music-meta", `${credits.length} game credits on Wikidata.`), list, links);
+    panel.hidden = false;
+  })();
+  return panel;
+}
+
 function createMusicLabProfile(route, snapshot) {
   const id = route.id;
   const tracked = musicLabResolvePerson(id, snapshot);
@@ -878,7 +909,7 @@ function createMusicLabProfile(route, snapshot) {
   if (tab === "overview") {
     const about = musicLabPanel("About", "music-about-title");
     about.append(musicLabBio(person));
-    wrap.append(about, musicLabKpopWork(person), musicLabAnimeWork(person), musicLabProfileOverview(person, snapshot));
+    wrap.append(about, musicLabKpopWork(person), musicLabAnimeWork(person), musicLabGameWork(person), musicLabProfileOverview(person, snapshot));
     const corrections = musicLabCorrectionsFor(person);
     if (corrections.length) wrap.append(createMusicLabCorrectionList(corrections, "Your additions naming this person", false));
     if (person.live) wrap.append(createMusicLabCollaborators(person));

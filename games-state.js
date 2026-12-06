@@ -107,6 +107,25 @@ function gamesLibHas(collection, id) {
   return gamesLibGetState()[collection].some((item) => item.id === id);
 }
 
+/** Notification alerts for official patch notes posted today for Steam games you're playing (data/games-research/patches.json). */
+async function gamesPatchAlerts(today) {
+  const playing = new Map();
+  for (const entry of (typeof entries !== "undefined" ? entries : [])) {
+    if (entry.channel !== "games" || !Number.isInteger(entry.steamAppId)) continue;
+    const status = entry.gameStatus || (entry.status === "now" ? "playing" : "");
+    if (status === "playing" || status === "replaying") playing.set(String(entry.steamAppId), entry);
+  }
+  if (!playing.size) return [];
+  const response = await fetch(new URL("data/games-research/patches.json", location.href));
+  if (!response.ok) return [];
+  const apps = (await response.json()).apps || {};
+  const out = [];
+  for (const [appid, entry] of playing) for (const p of apps[appid] || []) if (p.date === today) {
+    out.push({ key: `patch:${appid}:${p.date}:${p.version || p.title}`, title: `${entry.title}: ${p.version ? `update ${p.version}` : "new update"}`, body: p.title, href: entry.game?.id ? `#games/game/${entry.game.id}` : "#games/news/patches" });
+  }
+  return out;
+}
+
 if (typeof module !== "undefined" && module.exports) {
   module.exports = { gamesLibCollections, gamesLibEmptyState, gamesLibNormalizeState, gamesLibMergeState, gamesLibValidState };
 }

@@ -341,7 +341,15 @@ function anTitleOverview(m, ctx) {
     if (!row) return;
     if (row.tmdbMovie) list.append(anLink(`#movies/movie/${row.tmdbMovie}`, "In Movies", "an-link-pill is-internal"));
     if (row.tmdbTv) list.append(anLink(`#movies/show/${row.tmdbTv}`, "TV record in Movies", "an-link-pill is-internal"));
-    if (row.igdb) list.append(anLink(`#games/game/${row.igdb}`, "Game in Games", "an-link-pill is-internal"));
+    // Wikidata stores IGDB's slug; the games research crosswalk maps slugs to catalog ids (games adapted from this anime
+    // also come from that crosswalk, through Wikidata's "based on" links).
+    fetch(new URL("data/games-research/crosswalk.json", location.href)).then((r) => (r.ok ? r.json() : null)).then((games) => {
+      const id = row.igdb && games?.slugs?.[row.igdb];
+      if (id) list.append(anLink(`#games/game/${id}`, "Game in Games", "an-link-pill is-internal"));
+      for (const [gid, g] of Object.entries(games?.games || {})) {
+        for (const a of g.adaptations || []) if (String(a.anilist) === String(m.id) && String(gid) !== String(id)) list.append(anLink(`#games/game/${gid}`, a.dir === "to" ? "Game based on this" : "Game in Games", "an-link-pill is-internal"));
+      }
+    }).catch(() => {});
     if (row.qid) list.append(anExternal(`https://www.wikidata.org/wiki/${row.qid}`, "Wikidata", "an-link-pill"));
   }).catch(() => {});
   side.append(ext);
