@@ -31,6 +31,7 @@ import re
 from pathlib import Path
 import sys
 import time
+from urllib.error import HTTPError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
@@ -78,10 +79,18 @@ class Igdb:
         wait = self.last + REQUEST_GAP - time.monotonic()
         if wait > 0:
             time.sleep(wait)
-        self.last = time.monotonic()
         request = Request(f"{API}/{endpoint}", data=body.encode("utf-8"), headers=self.headers, method="POST")
-        with urlopen(request, timeout=90) as response:
-            return json.loads(response.read())
+        for attempt in range(4):
+            self.last = time.monotonic()
+            try:
+                with urlopen(request, timeout=120) as response:
+                    return json.loads(response.read())
+            except HTTPError as error:
+                # IGDB answers heavy queries with 429/5xx under load; back off and retry before giving up.
+                if error.code in (429, 500, 502, 503, 504) and attempt < 3:
+                    time.sleep(5 * (attempt + 1))
+                    continue
+                raise
 
 
 def fetch_games(igdb, fields=None):
@@ -94,13 +103,15 @@ def fetch_games(igdb, fields=None):
             print(f"Game catalog: extended fields failed ({error}); using the base fields", file=sys.stderr)
             return fetch_games(igdb, BASE_FIELDS)
     where = f"(total_rating_count >= 5 | aggregated_rating_count >= 2 | hypes >= 5) & game_type = {GAME_TYPES}"
+    # The extended field set expands many nested objects, so it's fetched in smaller pages (IGDB times out on 500).
+    page = PAGE if fields == BASE_FIELDS else 100
     games, offset = [], 0
     while True:
-        batch = igdb.query("games", f"fields {fields}; where {where}; sort id asc; limit {PAGE}; offset {offset};")
+        batch = igdb.query("games", f"fields {fields}; where {where}; sort id asc; limit {page}; offset {offset};")
         games += batch
-        if len(batch) < PAGE:
+        if len(batch) < page:
             return games
-        offset += PAGE
+        offset += page
 
 
 def fetch_by_ids(igdb, endpoint, fields, ids):
