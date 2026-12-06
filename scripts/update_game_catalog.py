@@ -62,6 +62,21 @@ EXTRA_FIELDS = (",slug,game_type,parent_game,dlcs,expansions,remakes,remasters,s
 POPULARITY_TYPES = {1: "visits", 2: "wantToPlay", 3: "playing", 5: "steamPeak24h", 10: "mostWishlistedUpcoming"}
 
 
+def utc_day(ts):
+    """A unix time as YYYY-MM-DD, or "" when IGDB sends an out-of-range value (e.g. a placeholder year 0)."""
+    try:
+        return datetime.fromtimestamp(ts, timezone.utc).strftime("%Y-%m-%d") if isinstance(ts, (int, float)) else ""
+    except (ValueError, OverflowError, OSError):
+        return ""
+
+
+def utc_iso(ts):
+    try:
+        return datetime.fromtimestamp(ts, timezone.utc).isoformat() if isinstance(ts, (int, float)) else ""
+    except (ValueError, OverflowError, OSError):
+        return ""
+
+
 def token(client_id, secret):
     query = urlencode({"client_id": client_id, "client_secret": secret, "grant_type": "client_credentials"})
     request = Request(f"https://id.twitch.tv/oauth2/token?{query}", data=b"", headers={"User-Agent": USER_AGENT}, method="POST")
@@ -309,7 +324,7 @@ def more(game):
     releases = []
     for r in sorted(game.get("release_dates") or [], key=lambda r: r.get("date") or 9e12):
         platform = (r.get("platform") or {}).get("abbreviation") or ""
-        day = datetime.fromtimestamp(r["date"], timezone.utc).strftime("%Y-%m-%d") if isinstance(r.get("date"), int) else ""
+        day = utc_day(r.get("date"))
         human = r.get("human") or ""
         row = [platform, day, human if human and not re.fullmatch(r"[A-Z][a-z]{2} \d{2}, \d{4}", human) else "", (r.get("release_region") or {}).get("region") or "", (r.get("status") or {}).get("name") or ""]
         if row not in releases:
@@ -356,7 +371,7 @@ def build(games, times, popularity=None):
         if not name:
             continue
         released = game.get("first_release_date")
-        date = datetime.fromtimestamp(released, timezone.utc).strftime("%Y-%m-%d") if isinstance(released, int) else ""
+        date = utc_day(released)
         cover = (game.get("cover") or {}).get("image_id", "")
         row = [game["id"], name, int(date[:4]) if date else None, cover]
         extra = more(game)
@@ -409,7 +424,7 @@ def related_outputs(index, shards, related):
         cid = c["id"]
         desc = re.sub(r"\s+", " ", c.get("description") or "").strip()
         companies[str(cid)] = {
-            "name": c.get("name", ""), "country": c.get("country"), "founded": datetime.fromtimestamp(c["start_date"], timezone.utc).strftime("%Y-%m-%d") if isinstance(c.get("start_date"), int) else "",
+            "name": c.get("name", ""), "country": c.get("country"), "founded": utc_day(c.get("start_date")),
             "parent": [c["parent"]["id"], c["parent"].get("name", "")] if isinstance((c.get("parent") or {}).get("id"), int) else None,
             "renamedTo": [c["changed_company_id"]["id"], c["changed_company_id"].get("name", "")] if isinstance((c.get("changed_company_id") or {}).get("id"), int) else None,
             "logo": (c.get("logo") or {}).get("image_id", ""), "status": (c.get("status") or {}).get("name", ""),
@@ -442,10 +457,10 @@ def related_outputs(index, shards, related):
     franchises = sorted(({**g, "games": sorted(g["games"], key=date_of)} for g in series.values() if len(g["games"]) >= 2), key=lambda g: -len(g["games"]))
     events = []
     for ev in related.get("events", []):
-        if not isinstance(ev.get("start_time"), int) or not ev.get("name"):
+        if not utc_iso(ev.get("start_time")) or not ev.get("name"):
             continue
-        events.append({"id": ev["id"], "name": ev["name"], "start": datetime.fromtimestamp(ev["start_time"], timezone.utc).isoformat(),
-                       "end": datetime.fromtimestamp(ev["end_time"], timezone.utc).isoformat() if isinstance(ev.get("end_time"), int) else "",
+        events.append({"id": ev["id"], "name": ev["name"], "start": utc_iso(ev["start_time"]),
+                       "end": utc_iso(ev.get("end_time")),
                        "about": (ev.get("description") or "")[:500], "stream": ev.get("live_stream_url") or "", "logo": (ev.get("event_logo") or {}).get("image_id", ""),
                        "links": [n["url"] for n in ev.get("event_networks") or [] if str(n.get("url", "")).startswith("https://")][:4],
                        "games": [g for g in ev.get("games") or [] if g in details][:60]})
@@ -457,7 +472,7 @@ def related_outputs(index, shards, related):
     for pl in related.get("platforms", []):
         if not pl.get("name"):
             continue
-        dates = sorted(datetime.fromtimestamp(r["date"], timezone.utc).strftime("%Y-%m-%d") for v in pl.get("versions") or [] for r in v.get("platform_version_release_dates") or [] if isinstance(r.get("date"), int))
+        dates = sorted(d for d in (utc_day(r.get("date")) for v in pl.get("versions") or [] for r in v.get("platform_version_release_dates") or []) if d)
         platforms.append({"id": pl["id"], "name": pl["name"], "abbr": pl.get("abbreviation") or "", "generation": pl.get("generation"), "family": (pl.get("platform_family") or {}).get("name", ""),
                           "type": (pl.get("platform_type") or {}).get("name", ""), "logo": (pl.get("platform_logo") or {}).get("image_id", ""), "released": dates[0] if dates else "",
                           "about": (pl.get("summary") or "")[:600], "games": counts.get(pl.get("abbreviation") or "", 0) + (counts.get(pl["name"], 0) if pl["name"] != pl.get("abbreviation") else 0)})
@@ -516,8 +531,12 @@ def main():
         print(f"Game catalog refresh failed; keeping the previous catalog: {error}", file=sys.stderr)
         return
     write(index, shards, now)
-    outputs = related_outputs(index, shards, related)
-    outputs["facets"] = facets(shards)
+    try:
+        outputs = related_outputs(index, shards, related)
+        outputs["facets"] = facets(shards)
+    except Exception as error:  # noqa: BLE001 - the catalog itself is already written
+        print(f"Game catalog extras failed: {error}", file=sys.stderr)
+        return
     write_related(outputs, now)
     print(f"Game catalog extras: {len(outputs['companies'])} companies, {len(outputs['engines'])} engines, {len(outputs['franchises'])} franchises, "
           f"{len(outputs['events'])} events, {len(outputs['platforms'])} platforms, popularity lists {sorted(outputs['popularity'])}")

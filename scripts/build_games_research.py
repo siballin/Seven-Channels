@@ -45,7 +45,7 @@ PCGW_REFRESH_DAYS = 30
 PCGW_PER_RUN = int(os.environ.get("GAMES_PCGW_PAGES", "450"))
 PLAYER_APPS = int(os.environ.get("GAMES_PLAYER_APPS", "1500"))
 NEWS_APPS = int(os.environ.get("GAMES_NEWS_APPS", "400"))
-PRICE_APPS = int(os.environ.get("GAMES_PRICE_APPS", "400"))
+PRICE_APPS = int(os.environ.get("GAMES_PRICE_APPS", "250"))
 HISTORY_DAYS = 730
 CREDIT_PROPS = {"composer": "P86", "director": "P57", "writer": "P58", "producer": "P162", "designer": "P287", "voice": "P725"}
 
@@ -443,7 +443,7 @@ def parse_news(items):
         text = re.sub(r"\s+", " ", text).strip()
         version = VERSION_RE.search(title)
         url = item.get("url") or ""
-        out.append({"title": title[:160], "date": datetime.fromtimestamp(item.get("date") or 0, timezone.utc).strftime("%Y-%m-%d"),
+        out.append({"title": title[:160], "date": (datetime.fromtimestamp(item["date"], timezone.utc).strftime("%Y-%m-%d") if isinstance(item.get("date"), int) and item["date"] > 0 else ""),
                     "url": url if url.startswith("https://") else "", "version": version.group(1) if version else "", "excerpt": text[:280]})
     return out[:8]
 
@@ -490,23 +490,28 @@ def fetch_prices(client, apps, by_steam, previous, log):
         key = str(appid)
         if key not in lookup:
             try:
-                found = client.get(f"https://www.cheapshark.com/api/1.0/games?steamAppID={appid}&limit=1", spacing=1.0, tries=2)
+                found = client.get(f"https://www.cheapshark.com/api/1.0/games?steamAppID={appid}&limit=1", spacing=2.5, tries=3)
                 lookup[key] = found[0]["gameID"] if found else ""
             except Budget:
                 break
-            except (HTTPError, URLError, TimeoutError, OSError, ValueError, KeyError, IndexError):
+            except (HTTPError, URLError, TimeoutError, OSError, ValueError, KeyError, IndexError) as error:
                 log["priceErrors"] += 1
+                log[f"priceError:{getattr(error, 'code', type(error).__name__)}"] += 1
+                if getattr(error, "code", None) == 429:
+                    time.sleep(30)
                 continue
     dump(CACHE / "cheapshark-ids.json", lookup)
+    log["cheapsharkIds"] = sum(1 for v in lookup.values() if v)
     ids = [(appid, lookup[str(appid)]) for appid in apps if lookup.get(str(appid))]
     for start in range(0, len(ids), 25):
         chunk = ids[start:start + 25]
         try:
-            data = client.get(f"https://www.cheapshark.com/api/1.0/games?ids={','.join(cid for _a, cid in chunk)}", spacing=1.0, tries=2)
+            data = client.get(f"https://www.cheapshark.com/api/1.0/games?ids={','.join(cid for _a, cid in chunk)}", spacing=2.5, tries=3)
         except Budget:
             break
-        except (HTTPError, URLError, TimeoutError, OSError, ValueError):
+        except (HTTPError, URLError, TimeoutError, OSError, ValueError) as error:
             log["priceErrors"] += 1
+            log[f"priceError:{getattr(error, 'code', type(error).__name__)}"] += 1
             continue
         for appid, cid in chunk:
             game = (data or {}).get(cid) or {}

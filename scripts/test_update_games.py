@@ -114,6 +114,15 @@ class GameCatalogTests(unittest.TestCase):
         self.assertTrue(any(1942 in c.get("developed", []) for c in out["companies"].values()))
         self.assertTrue(any(f["name"] == "The Witcher" for f in out["franchises"]) or not any(len(f["games"]) >= 2 for f in out["franchises"]))
 
+    def test_bad_company_dates_dont_crash(self):
+        # IGDB once sent a company founded in "year 0", which crashed the extras and lost companies/engines/facets.
+        index, shards = catalog.build([{"id": 5, "name": "A", "involved_companies": [{"company": {"id": 9, "name": "Old Co"}, "developer": True}]}], {})
+        out = catalog.related_outputs(index, shards, {"companies": [{"id": 9, "name": "Old Co", "start_date": -62198755200}], "engines": [],
+                                                      "events": [{"id": 1, "name": "Bad", "start_time": -99999999999}], "popularity": {}, "platforms": []})
+        self.assertEqual(out["companies"]["9"]["founded"], "")
+        self.assertEqual(out["companies"]["9"]["developed"], [5])
+        self.assertEqual(out["events"], [])
+
     def test_base_fields_fallback(self):
         class Fake:
             def __init__(self): self.calls = []
