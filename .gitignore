@@ -10,3 +10,5 @@ data/nba-props/cache/
 data/odds/
 data/movies/
 .cache/
+data/games-catalog/
+data/games-research/

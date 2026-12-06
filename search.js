@@ -63,8 +63,10 @@ function searchRemoteRecords() {
     fetch(new URL("data/music/index.json", location.href)).then((response) => response.ok ? response.json() : null),
     fetch(new URL("data/music/releases.json", location.href)).then((response) => response.ok ? response.json() : null),
     fetch(new URL("data/anime/index.json", location.href)).then((response) => response.ok ? response.json() : null),
-    fetch(new URL("data/anime/people.json", location.href)).then((response) => response.ok ? response.json() : null)
-  ]).then(([news, politics, musicLab, idols, nbaPlayers, ufc, musicCore, musicReleases, anime, animePeople]) => {
+    fetch(new URL("data/anime/people.json", location.href)).then((response) => response.ok ? response.json() : null),
+    fetch(new URL("data/games-catalog/index.json", location.href)).then((response) => response.ok ? response.json() : null),
+    fetch(new URL("data/games-catalog/companies.json", location.href)).then((response) => response.ok ? response.json() : null)
+  ]).then(([news, politics, musicLab, idols, nbaPlayers, ufc, musicCore, musicReleases, anime, animePeople, games, gameCompanies]) => {
     const records = [];
     const seen = new Set();
     const headline = (item, channelName) => {
@@ -145,6 +147,20 @@ function searchRemoteRecords() {
         if (!Number.isInteger(id) || !name || credits + voices < 3) continue;
         records.push({ group: "Anime people", title: name, detail: [native, (occupations || []).slice(0, 2).join(", ") || (voices ? "Voice actor" : "Staff")].filter(Boolean).join(" · "),
           href: `#anime/person/${id}`, external: false, text: searchFold([name, native, ...(alt || [])].filter(Boolean).join(" ")) });
+      }
+    }
+    if (games?.status === "fulfilled" && games.value) {
+      // The Video Games catalog (IGDB): main games, remakes and remasters among the 6,000 most visited, plus companies.
+      for (const [id, name, year, , type, pop] of games.value.games || []) {
+        if (!Number.isInteger(id) || !name || [1, 2].includes(type) || !(pop && pop <= 6000)) continue;
+        records.push({ group: "Video games", title: name, detail: year ? String(year) : "", href: `#games/game/${id}`, external: false, text: searchFold(name) });
+      }
+    }
+    if (gameCompanies?.status === "fulfilled" && gameCompanies.value) {
+      for (const [id, c] of Object.entries(gameCompanies.value.companies || {})) {
+        const count = (c.developed || []).length + (c.published || []).length;
+        if (!c.name || count < 5) continue;
+        records.push({ group: "Game companies", title: c.name, detail: `${(c.developed || []).length} developed · ${(c.published || []).length} published`, href: `#games/company/${id}`, external: false, text: searchFold(c.name) });
       }
     }
     if (ufc?.status === "fulfilled" && ufc.value) {

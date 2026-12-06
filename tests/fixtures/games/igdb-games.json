@@ -1,0 +1,10001 @@
+[
+ {
+  "id": 136,
+  "age_ratings": [
+   {
+    "id": 226766,
+    "organization": {
+     "id": 7,
+     "name": "ACB"
+    },
+    "rating_category": {
+     "id": 37,
+     "rating": "MA 15+"
+    }
+   },
+   {
+    "id": 61628,
+    "organization": {
+     "id": 1,
+     "name": "ESRB"
+    },
+    "rating_category": {
+     "id": 6,
+     "rating": "M"
+    }
+   },
+   {
+    "id": 79631,
+    "organization": {
+     "id": 2,
+     "name": "PEGI"
+    },
+    "rating_category": {
+     "id": 11,
+     "rating": "16"
+    }
+   },
+   {
+    "id": 79632,
+    "organization": {
+     "id": 3,
+     "name": "CERO"
+    },
+    "rating_category": {
+     "id": 15,
+     "rating": "C"
+    }
+   }
+  ],
+  "aggregated_rating": 80.0,
+  "aggregated_rating_count": 2,
+  "alternative_names": [
+   {
+    "id": 69683,
+    "comment": "Acronym",
+    "name": "DMC3"
+   },
+   {
+    "id": 84067,
+    "comment": "German title",
+    "name": "Devil May Cry 3: Dantes Erwachen"
+   },
+   {
+    "id": 95361,
+    "comment": "Chinese title - simplified",
+    "name": "鬼泣3：但丁觉醒"
+   },
+   {
+    "id": 95362,
+    "comment": "French title",
+    "name": "Devil May Cry 3 : L'Éveil de Dante"
+   }
+  ],
+  "artworks": [
+   {
+    "id": 2044,
+    "image_id": "rkha1tkq6pl7ifguv4od"
+   },
+   {
+    "id": 2043,
+    "image_id": "gly2tamp4bddhr5qqnhe"
+   },
+   {
+    "id": 2040,
+    "image_id": "fi0nbwfatjueetazy6tc"
+   },
+   {
+    "id": 2041,
+    "image_id": "btc6aufwywhhzj6cyx0q"
+   },
+   {
+    "id": 2039,
+    "image_id": "paqa7rfjxaizdhqvhkqh"
+   },
+   {
+    "id": 2038,
+    "image_id": "py6gsx1mlutfku9fwagf"
+   },
+   {
+    "id": 2042,
+    "image_id": "sto12vem9fj6icjlrjoz"
+   },
+   {
+    "id": 2036,
+    "image_id": "m8f5azdbyf6hg878qryv"
+   },
+   {
+    "id": 2037,
+    "image_id": "sctyek5wcqqesidvqraz"
+   }
+  ],
+  "cover": {
+   "id": 85782,
+   "image_id": "co1u6u"
+  },
+  "external_games": [
+   {
+    "id": 254247,
+    "uid": "822",
+    "external_game_source": {
+     "id": 14,
+     "name": "Twitch"
+    }
+   },
+   {
+    "id": 156185,
+    "uid": "890",
+    "external_game_source": {
+     "id": 3,
+     "name": "GiantBomb"
+    }
+   }
+  ],
+  "first_release_date": 1108598400,
+  "franchises": [
+   {
+    "id": 834,
+    "name": "Devil May Cry"
+   }
+  ],
+  "game_modes": [
+   {
+    "id": 1,
+    "name": "Single player"
+   }
+  ],
+  "genres": [
+   {
+    "id": 5,
+    "name": "Shooter"
+   },
+   {
+    "id": 25,
+    "name": "Hack and slash/Beat 'em up"
+   },
+   {
+    "id": 31,
+    "name": "Adventure"
+   }
+  ],
+  "involved_companies": [
+   {
+    "id": 403036,
+    "company": {
+     "id": 37,
+     "name": "Capcom"
+    },
+    "developer": false,
+    "porting": false,
+    "publisher": true,
+    "supporting": false
+   },
+   {
+    "id": 403037,
+    "company": {
+     "id": 660,
+     "name": "Capcom Production Studio 1"
+    },
+    "developer": true,
+    "porting": false,
+    "publisher": false,
+    "supporting": false
+   }
+  ],
+  "keywords": [
+   {
+    "id": 61,
+    "name": "martial arts"
+   },
+   {
+    "id": 129,
+    "name": "bloody"
+   },
+   {
+    "id": 380,
+    "name": "chess"
+   },
+   {
+    "id": 472,
+    "name": "prequel"
+   },
+   {
+    "id": 488,
+    "name": "guitar playing"
+   },
+   {
+    "id": 558,
+    "name": "death"
+   },
+   {
+    "id": 1158,
+    "name": "steam"
+   },
+   {
+    "id": 1289,
+    "name": "backtracking"
+   },
+   {
+    "id": 1898,
+    "name": "easter egg"
+   },
+   {
+    "id": 1986,
+    "name": "teleportation"
+   },
+   {
+    "id": 2155,
+    "name": "wall jump"
+   },
+   {
+    "id": 3035,
+    "name": "rituals"
+   },
+   {
+    "id": 3486,
+    "name": "boss fight"
+   },
+   {
+    "id": 3831,
+    "name": "explosion"
+   },
+   {
+    "id": 4134,
+    "name": "digital distribution"
+   },
+   {
+    "id": 4245,
+    "name": "playstation trophies"
+   },
+   {
+    "id": 4282,
+    "name": "60 fps on consoles"
+   },
+   {
+    "id": 4287,
+    "name": "voice acting"
+   },
+   {
+    "id": 4294,
+    "name": "game title announcer"
+   },
+   {
+    "id": 4351,
+    "name": "demon invasion"
+   },
+   {
+    "id": 4359,
+    "name": "polygonal 3d"
+   },
+   {
+    "id": 4397,
+    "name": "upgradeable weapons"
+   },
+   {
+    "id": 4541,
+    "name": "original soundtrack release"
+   },
+   {
+    "id": 4544,
+    "name": "unlockables"
+   },
+   {
+    "id": 4709,
+    "name": "save point"
+   },
+   {
+    "id": 4770,
+    "name": "ragdoll physics"
+   },
+   {
+    "id": 4974,
+    "name": "male antagonist"
+   },
+   {
+    "id": 4992,
+    "name": "infinite ammo"
+   },
+   {
+    "id": 5029,
+    "name": "difficulty level"
+   },
+   {
+    "id": 5105,
+    "name": "multi-phase boss"
+   },
+   {
+    "id": 5308,
+    "name": "rpg elements"
+   },
+   {
+    "id": 5323,
+    "name": "mercenary"
+   },
+   {
+    "id": 5533,
+    "name": "no hud"
+   },
+   {
+    "id": 5594,
+    "name": "recurring boss"
+   },
+   {
+    "id": 5612,
+    "name": "unlockable difficulty level"
+   },
+   {
+    "id": 5736,
+    "name": "game with chapters"
+   },
+   {
+    "id": 5803,
+    "name": "vore"
+   },
+   {
+    "id": 5897,
+    "name": "animation canceling"
+   },
+   {
+    "id": 5962,
+    "name": "speedrun"
+   },
+   {
+    "id": 5971,
+    "name": "valuable garbage"
+   },
+   {
+    "id": 6049,
+    "name": "kill streak"
+   },
+   {
+    "id": 6084,
+    "name": "not-so-bad guys"
+   },
+   {
+    "id": 6325,
+    "name": "book adaptation"
+   },
+   {
+    "id": 6463,
+    "name": "heterochromia"
+   },
+   {
+    "id": 6494,
+    "name": "button mashing"
+   },
+   {
+    "id": 6537,
+    "name": "in-game moves list"
+   },
+   {
+    "id": 6648,
+    "name": "new game plus"
+   },
+   {
+    "id": 6716,
+    "name": "dual wielding"
+   },
+   {
+    "id": 6745,
+    "name": "surprising character switches"
+   },
+   {
+    "id": 6813,
+    "name": "working for the enemy"
+   },
+   {
+    "id": 6852,
+    "name": "superpowers"
+   },
+   {
+    "id": 6870,
+    "name": "cutscene menu"
+   },
+   {
+    "id": 7075,
+    "name": "sibling rivalry"
+   },
+   {
+    "id": 7096,
+    "name": "satanism"
+   },
+   {
+    "id": 7163,
+    "name": "demon hunter"
+   },
+   {
+    "id": 7344,
+    "name": "acrobatics"
+   },
+   {
+    "id": 7345,
+    "name": "counter system"
+   },
+   {
+    "id": 7355,
+    "name": "anti-villain"
+   },
+   {
+    "id": 7357,
+    "name": "playable boss"
+   },
+   {
+    "id": 7387,
+    "name": "adapted to - anime"
+   },
+   {
+    "id": 7576,
+    "name": "behind the waterfall"
+   },
+   {
+    "id": 7665,
+    "name": "verticality"
+   },
+   {
+    "id": 9529,
+    "name": "greatest hits"
+   },
+   {
+    "id": 9533,
+    "name": "souls as currency"
+   },
+   {
+    "id": 10046,
+    "name": "fury"
+   },
+   {
+    "id": 10516,
+    "name": "jester"
+   },
+   {
+    "id": 11738,
+    "name": "super mode"
+   },
+   {
+    "id": 23933,
+    "name": "male protagonist"
+   }
+  ],
+  "name": "Devil May Cry 3: Dante's Awakening",
+  "platforms": [
+   {
+    "id": 9,
+    "abbreviation": "PS3",
+    "name": "PlayStation 3",
+    "platform_family": {
+     "id": 1,
+     "name": "PlayStation"
+    }
+   },
+   {
+    "id": 48,
+    "abbreviation": "PS4",
+    "name": "PlayStation 4",
+    "platform_family": {
+     "id": 1,
+     "name": "PlayStation"
+    }
+   },
+   {
+    "id": 6,
+    "abbreviation": "PC",
+    "name": "PC (Microsoft Windows)"
+   },
+   {
+    "id": 12,
+    "abbreviation": "X360",
+    "name": "Xbox 360",
+    "platform_family": {
+     "id": 2,
+     "name": "Xbox"
+    }
+   },
+   {
+    "id": 49,
+    "abbreviation": "XONE",
+    "name": "Xbox One",
+    "platform_family": {
+     "id": 2,
+     "name": "Xbox"
+    }
+   },
+   {
+    "id": 130,
+    "abbreviation": "Switch",
+    "name": "Nintendo Switch",
+    "platform_family": {
+     "id": 5,
+     "name": "Nintendo"
+    }
+   },
+   {
+    "id": 8,
+    "abbreviation": "PS2",
+    "name": "PlayStation 2",
+    "platform_family": {
+     "id": 1,
+     "name": "PlayStation"
+    }
+   }
+  ],
+  "player_perspectives": [
+   {
+    "id": 2,
+    "name": "Third person"
+   }
+  ],
+  "release_dates": [
+   {
+    "id": 372864,
+    "date": 1111622400,
+    "human": "Mar 24, 2005",
+    "platform": {
+     "id": 8,
+     "abbreviation": "PS2"
+    },
+    "date_format": {
+     "id": 0,
+     "format": "YYYYMMDD"
+    },
+    "release_region": {
+     "id": 1,
+     "region": "europe"
+    }
+   },
+   {
+    "id": 372863,
+    "date": 1109635200,
+    "human": "Mar 01, 2005",
+    "platform": {
+     "id": 8,
+     "abbreviation": "PS2"
+    },
+    "date_format": {
+     "id": 0,
+     "format": "YYYYMMDD"
+    },
+    "release_region": {
+     "id": 2,
+     "region": "north_america"
+    }
+   },
+   {
+    "id": 372862,
+    "date": 1108598400,
+    "human": "Feb 17, 2005",
+    "platform": {
+     "id": 8,
+     "abbreviation": "PS2"
+    },
+    "date_format": {
+     "id": 0,
+     "format": "YYYYMMDD"
+    },
+    "release_region": {
+     "id": 5,
+     "region": "japan"
+    }
+   }
+  ],
+  "screenshots": [
+   {
+    "id": 835112,
+    "image_id": "schwdk"
+   },
+   {
+    "id": 835110,
+    "image_id": "schwdi"
+   },
+   {
+    "id": 835111,
+    "image_id": "schwdj"
+   },
+   {
+    "id": 835113,
+    "image_id": "schwdl"
+   },
+   {
+    "id": 835114,
+    "image_id": "schwdm"
+   },
+   {
+    "id": 835115,
+    "image_id": "schwdn"
+   },
+   {
+    "id": 835116,
+    "image_id": "schwdo"
+   }
+  ],
+  "similar_games": [
+   112,
+   135,
+   549,
+   551,
+   5972,
+   573,
+   5845,
+   11757,
+   38,
+   8803
+  ],
+  "slug": "devil-may-cry-3-dante-s-awakening",
+  "storyline": "Set a decade before the events of the first Devil May Cry in an enchanted tower, Temen-ni-gru, the story centers on the dysfunctional relationship between Dante and his brother Vergil.",
+  "summary": "Devil May Cry 3: Dante's Awakening is a prequel to the first Devil May Cry. The game plays very differently from its predecessors, as it puts much more emphasis on style rather than simple demon slaying. As such, combat is much more intense and faster than before. An all-new Style system that allows you to select your fighting style has also been incorporated.",
+  "themes": [
+   {
+    "id": 1,
+    "name": "Action"
+   },
+   {
+    "id": 19,
+    "name": "Horror"
+   }
+  ],
+  "total_rating": 82.04317275209053,
+  "total_rating_count": 401,
+  "url": "https://www.igdb.com/games/devil-may-cry-3-dante-s-awakening",
+  "videos": [
+   {
+    "id": 71802,
+    "name": "Trailer",
+    "video_id": "4TqMnjAXShw"
+   }
+  ],
+  "websites": [
+   {
+    "id": 99832,
+    "url": "https://en.wikipedia.org/wiki/Devil_May_Cry_3:_Dante%27s_Awakening"
+   },
+   {
+    "id": 341221,
+    "url": "https://www.twitch.tv/directory/game/Devil%20May%20Cry%203:%20Dante's%20Awakening"
+   }
+  ],
+  "collections": [
+   {
+    "id": 17,
+    "name": "Devil May Cry"
+   }
+  ],
+  "game_type": 0
+ },
+ {
+  "id": 1020,
+  "age_ratings": [
+   {
+    "id": 47895,
+    "organization": {
+     "id": 7,
+     "name": "ACB"
+    },
+    "rating_category": {
+     "id": 38,
+     "rating": "R 18+"
+    }
+   },
+   {
+    "id": 47891,
+    "organization": {
+     "id": 3,
+     "name": "CERO"
+    },
+    "rating_category": {
+     "id": 17,
+     "rating": "Z"
+    }
+   },
+   {
+    "id": 111359,
+    "organization": {
+     "id": 2,
+     "name": "PEGI"
+    },
+    "rating_category": {
+     "id": 12,
+     "rating": "18"
+    }
+   },
+   {
+    "id": 213788,
+    "organization": {
+     "id": 1,
+     "name": "ESRB"
+    },
+    "rating_category": {
+     "id": 6,
+     "rating": "M"
+    }
+   },
+   {
+    "id": 47892,
+    "organization": {
+     "id": 4,
+     "name": "USK"
+    },
+    "rating_category": {
+     "id": 22,
+     "rating": "18"
+    }
+   },
+   {
+    "id": 47894,
+    "organization": {
+     "id": 6,
+     "name": "CLASS_IND"
+    },
+    "rating_category": {
+     "id": 33,
+     "rating": "18"
+    }
+   },
+   {
+    "id": 47893,
+    "organization": {
+     "id": 5,
+     "name": "GRAC"
+    },
+    "rating_category": {
+     "id": 26,
+     "rating": "19+"
+    }
+   }
+  ],
+  "aggregated_rating": 88.13793103448276,
+  "aggregated_rating_count": 27,
+  "alternative_names": [
+   {
+    "id": 30476,
+    "comment": "Chinese title",
+    "name": "俠盜獵車手 5"
+   },
+   {
+    "id": 168251,
+    "comment": "Alternative title",
+    "name": "Grand Theft Auto V Legacy"
+   },
+   {
+    "id": 89447,
+    "comment": "Acronym",
+    "name": "GTA 5"
+   },
+   {
+    "id": 89445,
+    "comment": "Acronym",
+    "name": "GTA V"
+   },
+   {
+    "id": 90133,
+    "comment": "Korean title - unofficial",
+    "name": "그랜드 테프트 오토 V "
+   },
+   {
+    "id": 103297,
+    "comment": "Alternative spelling",
+    "name": "Grand Theft Auto 5"
+   },
+   {
+    "id": 119282,
+    "comment": "Acronym",
+    "name": "GTAV"
+   },
+   {
+    "id": 119283,
+    "comment": "Acronym",
+    "name": "GTA5"
+   }
+  ],
+  "artworks": [
+   {
+    "id": 168666,
+    "image_id": "ar3m56"
+   },
+   {
+    "id": 312450,
+    "image_id": "ar6p36"
+   },
+   {
+    "id": 297117,
+    "image_id": "ar6d99"
+   },
+   {
+    "id": 297127,
+    "image_id": "ar6d9j"
+   },
+   {
+    "id": 297128,
+    "image_id": "ar6d9k"
+   },
+   {
+    "id": 297121,
+    "image_id": "ar6d9d"
+   },
+   {
+    "id": 297122,
+    "image_id": "ar6d9e"
+   },
+   {
+    "id": 297123,
+    "image_id": "ar6d9f"
+   },
+   {
+    "id": 297124,
+    "image_id": "ar6d9g"
+   },
+   {
+    "id": 297125,
+    "image_id": "ar6d9h"
+   },
+   {
+    "id": 297126,
+    "image_id": "ar6d9i"
+   },
+   {
+    "id": 297115,
+    "image_id": "ar6d97"
+   },
+   {
+    "id": 297112,
+    "image_id": "ar6d94"
+   },
+   {
+    "id": 297114,
+    "image_id": "ar6d96"
+   },
+   {
+    "id": 297120,
+    "image_id": "ar6d9c"
+   },
+   {
+    "id": 297119,
+    "image_id": "ar6d9b"
+   },
+   {
+    "id": 297113,
+    "image_id": "ar6d95"
+   },
+   {
+    "id": 297129,
+    "image_id": "ar6d9l"
+   },
+   {
+    "id": 297130,
+    "image_id": "ar6d9m"
+   },
+   {
+    "id": 298675,
+    "image_id": "ar6egj"
+   }
+  ],
+  "bundles": [
+   98077,
+   239064
+  ],
+  "cover": {
+   "id": 120937,
+   "image_id": "co2lbd"
+  },
+  "external_games": [
+   {
+    "id": 189339,
+    "uid": "UChoveWrDASwMxB5_iNot07A",
+    "external_game_source": {
+     "id": 10,
+     "name": "Youtube"
+    }
+   },
+   {
+    "id": 189925,
+    "uid": "UCT1tnevF8bn9Nwr6ZHA9Mag",
+    "external_game_source": {
+     "id": 10,
+     "name": "Youtube"
+    }
+   },
+   {
+    "id": 245105,
+    "uid": "32982",
+    "external_game_source": {
+     "id": 14,
+     "name": "Twitch"
+    }
+   },
+   {
+    "id": 123664,
+    "uid": "36765",
+    "external_game_source": {
+     "id": 3,
+     "name": "GiantBomb"
+    }
+   },
+   {
+    "id": 2118073,
+    "uid": "bd136eaa-528f-4f54-af01-92124e014a94",
+    "external_game_source": {
+     "id": 26,
+     "name": "Epic Games Store"
+    }
+   },
+   {
+    "id": 2171945,
+    "uid": "201930",
+    "external_game_source": {
+     "id": 36,
+     "name": "Playstation Store US"
+    }
+   },
+   {
+    "id": 210553,
+    "uid": "BPJ686W6S0NH",
+    "external_game_source": {
+     "id": 11,
+     "name": "Microsoft"
+    }
+   },
+   {
+    "id": 213597,
+    "uid": "xbox36066acd000-77fe-1000-9115-d802545408a7",
+    "external_game_source": {
+     "id": 11,
+     "name": "Microsoft"
+    }
+   },
+   {
+    "id": 11827,
+    "uid": "271590",
+    "external_game_source": {
+     "id": 1,
+     "name": "Steam"
+    }
+   },
+   {
+    "id": 2161127,
+    "uid": "66acd000-77fe-1000-9115-d802545408a7",
+    "external_game_source": {
+     "id": 31,
+     "name": "Xbox Marketplace"
+    }
+   },
+   {
+    "id": 3190405,
+    "uid": "B00B200UV6",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 3223097,
+    "uid": "B075VZBGDZ",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1928346,
+    "uid": "B00KVSQ848",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2416128,
+    "uid": "B09X1Y8NP6",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 3218948,
+    "uid": "B08C7Y24KL",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2436454,
+    "uid": "B09X5TQ66G",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1936210,
+    "uid": "B00A3OVMSW",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1936560,
+    "uid": "B006ISA47W",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1929044,
+    "uid": "B0050SXKU4",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1929516,
+    "uid": "B00G7LO6OC",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1928369,
+    "uid": "B00KVSQAGO",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1936733,
+    "uid": "B00KWBG038",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1936690,
+    "uid": "B00LAT8Z70",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1932585,
+    "uid": "B00KWAVLBK",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 3225774,
+    "uid": "B0GXB4BXDG",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2631633,
+    "uid": "B09WZLKY2J",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 3229833,
+    "uid": "B00KWUZPNK",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2635401,
+    "uid": "B09WZ6F8P5",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 3219918,
+    "uid": "B00L8XUEBI",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1928645,
+    "uid": "B0050SYILE",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2631631,
+    "uid": "B09WZLKY2J",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1928312,
+    "uid": "B00WY2G178",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1929848,
+    "uid": "B018TCAN7U",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1937066,
+    "uid": "B0071L2QNA",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 3222237,
+    "uid": "B073QW8QBG",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1929423,
+    "uid": "B00KL4AROO",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2416118,
+    "uid": "B09X1WRYNG",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2635395,
+    "uid": "B09WZ6F8P5",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2635398,
+    "uid": "B09WZ6F8P5",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1936116,
+    "uid": "B00L0WZN8G",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1865794,
+    "uid": "B00KW4UW4S",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1865693,
+    "uid": "B00KXX4UV4",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1936890,
+    "uid": "B007SV43IO",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1935747,
+    "uid": "B0151BRH0I",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1930050,
+    "uid": "B01NA6PWAW",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1928484,
+    "uid": "B078918FCH",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1936407,
+    "uid": "B00KW4UVSU",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1865443,
+    "uid": "B00KW2FKAQ",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1934605,
+    "uid": "B07K6LZR6G",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1934115,
+    "uid": "B0071L2QHG",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1932255,
+    "uid": "B00KL3W478",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1932997,
+    "uid": "B0151BRGPO",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1933180,
+    "uid": "B00B6ZBGVK",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1928851,
+    "uid": "B00KVXB5YQ",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1933656,
+    "uid": "B07BH4BLRP",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1938297,
+    "uid": "B0071L2QD0",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1937971,
+    "uid": "B00KW2FM5E",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1937473,
+    "uid": "B0062KICQ6",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1937403,
+    "uid": "B01G2M29Z8",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1937291,
+    "uid": "B00KXX4UYQ",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1937182,
+    "uid": "B00KXX4UWI",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1936881,
+    "uid": "B007SV41OA",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1936631,
+    "uid": "B00KWBFXLI",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1936553,
+    "uid": "B006IS6VKQ",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1936544,
+    "uid": "B00KWBFV7O",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1932096,
+    "uid": "B00KL3W626",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1935867,
+    "uid": "B0062KIC2A",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1935351,
+    "uid": "B00NOP3QF4",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   }
+  ],
+  "first_release_date": 1379376000,
+  "franchises": [
+   {
+    "id": 493,
+    "name": "Grand Theft Auto"
+   }
+  ],
+  "game_engines": [
+   {
+    "id": 26,
+    "name": "RAGE"
+   }
+  ],
+  "game_modes": [
+   {
+    "id": 1,
+    "name": "Single player"
+   },
+   {
+    "id": 2,
+    "name": "Multiplayer"
+   },
+   {
+    "id": 3,
+    "name": "Co-operative"
+   }
+  ],
+  "genres": [
+   {
+    "id": 5,
+    "name": "Shooter"
+   },
+   {
+    "id": 10,
+    "name": "Racing"
+   },
+   {
+    "id": 31,
+    "name": "Adventure"
+   }
+  ],
+  "involved_companies": [
+   {
+    "id": 20018,
+    "company": {
+     "id": 139,
+     "name": "Take-Two Interactive"
+    },
+    "developer": false,
+    "porting": false,
+    "publisher": true,
+    "supporting": false
+   },
+   {
+    "id": 18071,
+    "company": {
+     "id": 29,
+     "name": "Rockstar Games"
+    },
+    "developer": false,
+    "porting": false,
+    "publisher": true,
+    "supporting": false
+   },
+   {
+    "id": 18070,
+    "company": {
+     "id": 365,
+     "name": "Rockstar North"
+    },
+    "developer": true,
+    "porting": false,
+    "publisher": false,
+    "supporting": false
+   },
+   {
+    "id": 246057,
+    "company": {
+     "id": 306,
+     "name": "Rockstar Toronto"
+    },
+    "developer": false,
+    "porting": true,
+    "publisher": false,
+    "supporting": false
+   }
+  ],
+  "keywords": [
+   {
+    "id": 3,
+    "name": "aliens"
+   },
+   {
+    "id": 21,
+    "name": "helicopter"
+   },
+   {
+    "id": 22,
+    "name": "assassin"
+   },
+   {
+    "id": 25,
+    "name": "vehicular combat"
+   },
+   {
+    "id": 30,
+    "name": "golf"
+   },
+   {
+    "id": 57,
+    "name": "motorcycle"
+   },
+   {
+    "id": 64,
+    "name": "hunting"
+   },
+   {
+    "id": 72,
+    "name": "exploration"
+   },
+   {
+    "id": 109,
+    "name": "violence"
+   },
+   {
+    "id": 129,
+    "name": "bloody"
+   },
+   {
+    "id": 153,
+    "name": "animals"
+   },
+   {
+    "id": 155,
+    "name": "cars"
+   },
+   {
+    "id": 182,
+    "name": "character customization"
+   },
+   {
+    "id": 193,
+    "name": "training"
+   },
+   {
+    "id": 221,
+    "name": "murder"
+   },
+   {
+    "id": 222,
+    "name": "drugs"
+   },
+   {
+    "id": 243,
+    "name": "heist"
+   },
+   {
+    "id": 274,
+    "name": "minigames"
+   },
+   {
+    "id": 284,
+    "name": "organized crime"
+   },
+   {
+    "id": 311,
+    "name": "tennis"
+   },
+   {
+    "id": 394,
+    "name": "mascot"
+   },
+   {
+    "id": 403,
+    "name": "shark"
+   },
+   {
+    "id": 427,
+    "name": "police"
+   },
+   {
+    "id": 488,
+    "name": "guitar playing"
+   },
+   {
+    "id": 558,
+    "name": "death"
+   },
+   {
+    "id": 623,
+    "name": "horse"
+   },
+   {
+    "id": 642,
+    "name": "exercise"
+   },
+   {
+    "id": 661,
+    "name": "bmx"
+   },
+   {
+    "id": 703,
+    "name": "skydiving"
+   },
+   {
+    "id": 732,
+    "name": "ufo"
+   },
+   {
+    "id": 735,
+    "name": "street racing"
+   },
+   {
+    "id": 789,
+    "name": "doctor"
+   },
+   {
+    "id": 816,
+    "name": "pets"
+   },
+   {
+    "id": 839,
+    "name": "dolphin"
+   },
+   {
+    "id": 889,
+    "name": "gangs"
+   },
+   {
+    "id": 926,
+    "name": "deer"
+   },
+   {
+    "id": 977,
+    "name": "hand-to-hand combat"
+   },
+   {
+    "id": 1032,
+    "name": "insanity"
+   },
+   {
+    "id": 1033,
+    "name": "action-adventure"
+   },
+   {
+    "id": 1158,
+    "name": "steam"
+   },
+   {
+    "id": 1186,
+    "name": "multiple protagonists"
+   },
+   {
+    "id": 1188,
+    "name": "bromance"
+   },
+   {
+    "id": 1293,
+    "name": "achievements"
+   },
+   {
+    "id": 1299,
+    "name": "time limit"
+   },
+   {
+    "id": 1309,
+    "name": "bullet time"
+   },
+   {
+    "id": 1313,
+    "name": "multiple endings"
+   },
+   {
+    "id": 1333,
+    "name": "online"
+   },
+   {
+    "id": 1373,
+    "name": "hostages"
+   },
+   {
+    "id": 1379,
+    "name": "campaign"
+   },
+   {
+    "id": 1403,
+    "name": "building"
+   },
+   {
+    "id": 1440,
+    "name": "artificial intelligence"
+   },
+   {
+    "id": 1572,
+    "name": "scuba diving"
+   },
+   {
+    "id": 1669,
+    "name": "crime"
+   },
+   {
+    "id": 1678,
+    "name": "drifting"
+   },
+   {
+    "id": 1710,
+    "name": "snow"
+   },
+   {
+    "id": 1754,
+    "name": "dark humor"
+   },
+   {
+    "id": 1779,
+    "name": "torture"
+   },
+   {
+    "id": 1821,
+    "name": "tank"
+   },
+   {
+    "id": 1834,
+    "name": "camera"
+   },
+   {
+    "id": 1887,
+    "name": "racism"
+   },
+   {
+    "id": 1898,
+    "name": "easter egg"
+   },
+   {
+    "id": 1928,
+    "name": "capitalism"
+   },
+   {
+    "id": 1935,
+    "name": "dog"
+   },
+   {
+    "id": 1961,
+    "name": "nudity"
+   },
+   {
+    "id": 1971,
+    "name": "over the shoulder"
+   },
+   {
+    "id": 2002,
+    "name": "economy"
+   },
+   {
+    "id": 2069,
+    "name": "pizza"
+   },
+   {
+    "id": 2071,
+    "name": "sequel"
+   },
+   {
+    "id": 2141,
+    "name": "slow-motion"
+   },
+   {
+    "id": 2280,
+    "name": "climbing"
+   },
+   {
+    "id": 2324,
+    "name": "swimming"
+   },
+   {
+    "id": 2452,
+    "name": "day/night cycle"
+   },
+   {
+    "id": 2841,
+    "name": "airplane"
+   },
+   {
+    "id": 2949,
+    "name": "hip-hop"
+   },
+   {
+    "id": 3586,
+    "name": "sexual content"
+   },
+   {
+    "id": 3627,
+    "name": "vehicle combat"
+   },
+   {
+    "id": 3831,
+    "name": "explosion"
+   },
+   {
+    "id": 4134,
+    "name": "digital distribution"
+   },
+   {
+    "id": 4215,
+    "name": "challenges"
+   },
+   {
+    "id": 4272,
+    "name": "customizable characters"
+   },
+   {
+    "id": 4273,
+    "name": "customization"
+   },
+   {
+    "id": 4285,
+    "name": "world map"
+   },
+   {
+    "id": 4287,
+    "name": "voice acting"
+   },
+   {
+    "id": 4341,
+    "name": "cow"
+   },
+   {
+    "id": 4345,
+    "name": "bink video"
+   },
+   {
+    "id": 4353,
+    "name": "human"
+   },
+   {
+    "id": 4359,
+    "name": "polygonal 3d"
+   },
+   {
+    "id": 4360,
+    "name": "color customization"
+   },
+   {
+    "id": 4368,
+    "name": "mouse"
+   },
+   {
+    "id": 4388,
+    "name": "shopping"
+   },
+   {
+    "id": 4452,
+    "name": "licensed soundtrack"
+   },
+   {
+    "id": 4473,
+    "name": "photo mode"
+   },
+   {
+    "id": 4530,
+    "name": "lion"
+   },
+   {
+    "id": 4613,
+    "name": "non-player character"
+   },
+   {
+    "id": 4614,
+    "name": "extreme violence"
+   },
+   {
+    "id": 4622,
+    "name": "descendants of other characters"
+   },
+   {
+    "id": 4623,
+    "name": "fake in-game advertising"
+   },
+   {
+    "id": 4647,
+    "name": "vehicle customization"
+   },
+   {
+    "id": 4709,
+    "name": "save point"
+   },
+   {
+    "id": 4711,
+    "name": "sprinting mechanics"
+   },
+   {
+    "id": 4730,
+    "name": "sniping"
+   },
+   {
+    "id": 4777,
+    "name": "checkpoints"
+   },
+   {
+    "id": 4781,
+    "name": "falling damage"
+   },
+   {
+    "id": 4823,
+    "name": "character creation"
+   },
+   {
+    "id": 4852,
+    "name": "side quests"
+   },
+   {
+    "id": 4869,
+    "name": "downloadable content"
+   },
+   {
+    "id": 4884,
+    "name": "black market"
+   },
+   {
+    "id": 4885,
+    "name": "auto-aim"
+   },
+   {
+    "id": 4891,
+    "name": "melee"
+   },
+   {
+    "id": 4901,
+    "name": "kill feed"
+   },
+   {
+    "id": 4918,
+    "name": "real-time combat"
+   },
+   {
+    "id": 4927,
+    "name": "useable vehicles"
+   },
+   {
+    "id": 4956,
+    "name": "a.i. companion"
+   },
+   {
+    "id": 4961,
+    "name": "adultery"
+   },
+   {
+    "id": 4974,
+    "name": "male antagonist"
+   },
+   {
+    "id": 4984,
+    "name": "stat tracking"
+   },
+   {
+    "id": 4989,
+    "name": "in-game map editor"
+   },
+   {
+    "id": 4998,
+    "name": "betrayal"
+   },
+   {
+    "id": 5023,
+    "name": "animal companions"
+   },
+   {
+    "id": 5150,
+    "name": "wilhelm scream"
+   },
+   {
+    "id": 5181,
+    "name": "quicksaving"
+   },
+   {
+    "id": 5187,
+    "name": "conveniently obscured nudity"
+   },
+   {
+    "id": 5264,
+    "name": "vending machine interaction"
+   },
+   {
+    "id": 5287,
+    "name": "rock music"
+   },
+   {
+    "id": 5308,
+    "name": "rpg elements"
+   },
+   {
+    "id": 5323,
+    "name": "mercenary"
+   },
+   {
+    "id": 5377,
+    "name": "robbery"
+   },
+   {
+    "id": 5408,
+    "name": "video game characters that play video games"
+   },
+   {
+    "id": 5436,
+    "name": "cheat code"
+   },
+   {
+    "id": 5451,
+    "name": "cover system"
+   },
+   {
+    "id": 5453,
+    "name": "destructible environment"
+   },
+   {
+    "id": 5468,
+    "name": "banned"
+   },
+   {
+    "id": 5471,
+    "name": "law"
+   },
+   {
+    "id": 5474,
+    "name": "in-game radio"
+   },
+   {
+    "id": 5514,
+    "name": "addiction"
+   },
+   {
+    "id": 5517,
+    "name": "theft"
+   },
+   {
+    "id": 5542,
+    "name": "interactive environments"
+   },
+   {
+    "id": 5593,
+    "name": "anti-hero"
+   },
+   {
+    "id": 5599,
+    "name": "been here before"
+   },
+   {
+    "id": 5656,
+    "name": "facebook games"
+   },
+   {
+    "id": 5690,
+    "name": "banshee"
+   },
+   {
+    "id": 5730,
+    "name": "controversy"
+   },
+   {
+    "id": 5812,
+    "name": "surveillance camera"
+   },
+   {
+    "id": 5825,
+    "name": "submarine"
+   },
+   {
+    "id": 5850,
+    "name": "high definition graphics"
+   },
+   {
+    "id": 5896,
+    "name": "dynamic soundtrack"
+   },
+   {
+    "id": 5963,
+    "name": "plot twist"
+   },
+   {
+    "id": 5987,
+    "name": "team deathmatch"
+   },
+   {
+    "id": 5999,
+    "name": "stealth kill"
+   },
+   {
+    "id": 6036,
+    "name": "voice chat"
+   },
+   {
+    "id": 6066,
+    "name": "poverty"
+   },
+   {
+    "id": 6075,
+    "name": "banter during gameplay"
+   },
+   {
+    "id": 6134,
+    "name": "game console"
+   },
+   {
+    "id": 6169,
+    "name": "d.i.c.e. awards 2014"
+   },
+   {
+    "id": 6214,
+    "name": "day one patch"
+   },
+   {
+    "id": 6246,
+    "name": "weapon modification"
+   },
+   {
+    "id": 6248,
+    "name": "animal cruelty"
+   },
+   {
+    "id": 6273,
+    "name": "motorcycle helmet"
+   },
+   {
+    "id": 6326,
+    "name": "ambient music"
+   },
+   {
+    "id": 6368,
+    "name": "overweight character"
+   },
+   {
+    "id": 6391,
+    "name": "new protagonist in sequel"
+   },
+   {
+    "id": 6469,
+    "name": "fake tv show"
+   },
+   {
+    "id": 6539,
+    "name": "kidnapping"
+   },
+   {
+    "id": 6587,
+    "name": "companion app"
+   },
+   {
+    "id": 6642,
+    "name": "random encounter"
+   },
+   {
+    "id": 6736,
+    "name": "burning"
+   },
+   {
+    "id": 6747,
+    "name": "time stopping"
+   },
+   {
+    "id": 6832,
+    "name": "upgradeable vehicles"
+   },
+   {
+    "id": 7097,
+    "name": "censored version"
+   },
+   {
+    "id": 7107,
+    "name": "italian accent"
+   },
+   {
+    "id": 7185,
+    "name": "innocent people die"
+   },
+   {
+    "id": 7229,
+    "name": "game developers choice awards 2014"
+   },
+   {
+    "id": 7335,
+    "name": "anarchism"
+   },
+   {
+    "id": 7351,
+    "name": "sociopathy"
+   },
+   {
+    "id": 7353,
+    "name": "vigilante"
+   },
+   {
+    "id": 7464,
+    "name": "off-road racing"
+   },
+   {
+    "id": 7530,
+    "name": "phoenix"
+   },
+   {
+    "id": 7558,
+    "name": "on-the-fly character switching"
+   },
+   {
+    "id": 7693,
+    "name": "birthday acknowledgement"
+   },
+   {
+    "id": 8150,
+    "name": "sex work"
+   },
+   {
+    "id": 8157,
+    "name": "playstation home tie-in"
+   },
+   {
+    "id": 8172,
+    "name": "renovation"
+   },
+   {
+    "id": 8263,
+    "name": "car chase"
+   },
+   {
+    "id": 8272,
+    "name": "police chase"
+   },
+   {
+    "id": 8275,
+    "name": "shooting range"
+   },
+   {
+    "id": 8281,
+    "name": "sports cars"
+   },
+   {
+    "id": 8828,
+    "name": "notoriety system"
+   },
+   {
+    "id": 9066,
+    "name": "carjacking"
+   },
+   {
+    "id": 9174,
+    "name": "bounty hunting"
+   },
+   {
+    "id": 9328,
+    "name": "dark past"
+   },
+   {
+    "id": 9455,
+    "name": "blamed for real life murders"
+   },
+   {
+    "id": 9722,
+    "name": "tiered exploration"
+   },
+   {
+    "id": 10192,
+    "name": "arm wrestling"
+   },
+   {
+    "id": 11214,
+    "name": "yoga"
+   },
+   {
+    "id": 11635,
+    "name": "bully mode"
+   },
+   {
+    "id": 11643,
+    "name": "cheetah"
+   },
+   {
+    "id": 11680,
+    "name": "phantom"
+   },
+   {
+    "id": 11696,
+    "name": "rhino"
+   },
+   {
+    "id": 11704,
+    "name": "journey"
+   },
+   {
+    "id": 11712,
+    "name": "psg1"
+   },
+   {
+    "id": 12087,
+    "name": "the game awards 2017"
+   },
+   {
+    "id": 12556,
+    "name": "the game awards - nominee"
+   },
+   {
+    "id": 23856,
+    "name": "lgbtq+"
+   },
+   {
+    "id": 24168,
+    "name": "political"
+   },
+   {
+    "id": 38555,
+    "name": "you play as the villain"
+   },
+   {
+    "id": 39036,
+    "name": "the game awards - best ongoing game - nominee"
+   },
+   {
+    "id": 39709,
+    "name": "cloud gaming"
+   }
+  ],
+  "multiplayer_modes": [
+   {
+    "id": 1045,
+    "campaigncoop": false,
+    "dropin": true,
+    "game": 1020,
+    "lancoop": false,
+    "offlinecoop": false,
+    "offlinecoopmax": 0,
+    "offlinemax": 0,
+    "onlinecoop": true,
+    "onlinecoopmax": 16,
+    "onlinemax": 0,
+    "platform": 9,
+    "splitscreen": false,
+    "checksum": "7dc5cff3-8b3d-61fe-b315-03fccc00632b"
+   },
+   {
+    "id": 12794,
+    "campaigncoop": false,
+    "dropin": false,
+    "game": 1020,
+    "lancoop": false,
+    "offlinecoop": false,
+    "offlinecoopmax": 0,
+    "offlinemax": 0,
+    "onlinecoop": true,
+    "onlinecoopmax": 0,
+    "onlinemax": 30,
+    "platform": 49,
+    "splitscreen": false,
+    "checksum": "4b3583b4-75b7-2a95-0d36-e35cb142a057"
+   },
+   {
+    "id": 12795,
+    "campaigncoop": false,
+    "dropin": false,
+    "game": 1020,
+    "lancoop": false,
+    "offlinecoop": false,
+    "onlinecoop": true,
+    "platform": 6,
+    "splitscreen": false,
+    "checksum": "ec7d915e-7cdf-2f53-31cf-2348ccdf72b2"
+   }
+  ],
+  "name": "Grand Theft Auto V",
+  "platforms": [
+   {
+    "id": 169,
+    "abbreviation": "Series X|S",
+    "name": "Xbox Series X|S",
+    "platform_family": {
+     "id": 2,
+     "name": "Xbox"
+    }
+   },
+   {
+    "id": 9,
+    "abbreviation": "PS3",
+    "name": "PlayStation 3",
+    "platform_family": {
+     "id": 1,
+     "name": "PlayStation"
+    }
+   },
+   {
+    "id": 48,
+    "abbreviation": "PS4",
+    "name": "PlayStation 4",
+    "platform_family": {
+     "id": 1,
+     "name": "PlayStation"
+    }
+   },
+   {
+    "id": 6,
+    "abbreviation": "PC",
+    "name": "PC (Microsoft Windows)"
+   },
+   {
+    "id": 167,
+    "abbreviation": "PS5",
+    "name": "PlayStation 5",
+    "platform_family": {
+     "id": 1,
+     "name": "PlayStation"
+    }
+   },
+   {
+    "id": 12,
+    "abbreviation": "X360",
+    "name": "Xbox 360",
+    "platform_family": {
+     "id": 2,
+     "name": "Xbox"
+    }
+   },
+   {
+    "id": 49,
+    "abbreviation": "XONE",
+    "name": "Xbox One",
+    "platform_family": {
+     "id": 2,
+     "name": "Xbox"
+    }
+   }
+  ],
+  "player_perspectives": [
+   {
+    "id": 1,
+    "name": "First person"
+   },
+   {
+    "id": 2,
+    "name": "Third person"
+   }
+  ],
+  "release_dates": [
+   {
+    "id": 20291,
+    "date": 1416268800,
+    "human": "Nov 18, 2014",
+    "platform": {
+     "id": 48,
+     "abbreviation": "PS4"
+    },
+    "date_format": {
+     "id": 0,
+     "format": "YYYYMMDD"
+    },
+    "release_region": {
+     "id": 8,
+     "region": "worldwide"
+    }
+   },
+   {
+    "id": 403430,
+    "date": 1428883200,
+    "human": "Apr 13, 2015",
+    "platform": {
+     "id": 6,
+     "abbreviation": "PC"
+    },
+    "date_format": {
+     "id": 0,
+     "format": "YYYYMMDD"
+    },
+    "release_region": {
+     "id": 8,
+     "region": "worldwide"
+    }
+   },
+   {
+    "id": 20294,
+    "date": 1379376000,
+    "human": "Sep 17, 2013",
+    "platform": {
+     "id": 9,
+     "abbreviation": "PS3"
+    },
+    "date_format": {
+     "id": 0,
+     "format": "YYYYMMDD"
+    },
+    "release_region": {
+     "id": 8,
+     "region": "worldwide"
+    }
+   },
+   {
+    "id": 20293,
+    "date": 1379376000,
+    "human": "Sep 17, 2013",
+    "platform": {
+     "id": 12,
+     "abbreviation": "X360"
+    },
+    "date_format": {
+     "id": 0,
+     "format": "YYYYMMDD"
+    },
+    "release_region": {
+     "id": 8,
+     "region": "worldwide"
+    }
+   },
+   {
+    "id": 20290,
+    "date": 1416268800,
+    "human": "Nov 18, 2014",
+    "platform": {
+     "id": 49,
+     "abbreviation": "XONE"
+    },
+    "date_format": {
+     "id": 0,
+     "format": "YYYYMMDD"
+    },
+    "release_region": {
+     "id": 8,
+     "region": "worldwide"
+    }
+   },
+   {
+    "id": 934896,
+    "date": 1741996800,
+    "human": "Mar 15, 2025",
+    "platform": {
+     "id": 169,
+     "abbreviation": "Series X|S"
+    },
+    "status": {
+     "id": 36,
+     "name": "Next-Gen Optimization Patch Release"
+    },
+    "date_format": {
+     "id": 0,
+     "format": "YYYYMMDD"
+    },
+    "release_region": {
+     "id": 8,
+     "region": "worldwide"
+    }
+   },
+   {
+    "id": 934897,
+    "date": 1741996800,
+    "human": "Mar 15, 2025",
+    "platform": {
+     "id": 167,
+     "abbreviation": "PS5"
+    },
+    "status": {
+     "id": 36,
+     "name": "Next-Gen Optimization Patch Release"
+    },
+    "date_format": {
+     "id": 0,
+     "format": "YYYYMMDD"
+    },
+    "release_region": {
+     "id": 8,
+     "region": "worldwide"
+    }
+   }
+  ],
+  "screenshots": [
+   {
+    "id": 6913,
+    "image_id": "n3t2agwuxlqggp3kryf9"
+   },
+   {
+    "id": 1699381,
+    "image_id": "sc10f91"
+   },
+   {
+    "id": 1699382,
+    "image_id": "sc10f92"
+   },
+   {
+    "id": 1699383,
+    "image_id": "sc10f93"
+   },
+   {
+    "id": 1699384,
+    "image_id": "sc10f94"
+   },
+   {
+    "id": 1699385,
+    "image_id": "sc10f95"
+   },
+   {
+    "id": 1699386,
+    "image_id": "sc10f96"
+   },
+   {
+    "id": 1699387,
+    "image_id": "sc10f97"
+   },
+   {
+    "id": 1699388,
+    "image_id": "sc10f98"
+   },
+   {
+    "id": 1699389,
+    "image_id": "sc10f99"
+   },
+   {
+    "id": 1699392,
+    "image_id": "sc10f9c"
+   },
+   {
+    "id": 5673,
+    "image_id": "hjnzngnrtwr82jzmmkef"
+   },
+   {
+    "id": 5670,
+    "image_id": "o7q3ikzmkjxbftrd64ok"
+   },
+   {
+    "id": 5672,
+    "image_id": "eepecmqsq6uqxiaukar1"
+   },
+   {
+    "id": 5671,
+    "image_id": "vfdeo6kgu0o4cyzd0sng"
+   },
+   {
+    "id": 1699391,
+    "image_id": "sc10f9b"
+   },
+   {
+    "id": 5674,
+    "image_id": "glvmulyejlde31q8b70z"
+   },
+   {
+    "id": 1699390,
+    "image_id": "sc10f9a"
+   }
+  ],
+  "similar_games": [
+   40,
+   732,
+   733,
+   1981,
+   826,
+   731,
+   960,
+   529,
+   873,
+   1985
+  ],
+  "slug": "grand-theft-auto-v",
+  "standalone_expansions": [
+   134710
+  ],
+  "storyline": "Los Santos: a sprawling sun-soaked metropolis full of self-help gurus, starlets and fading celebrities, once the envy of the Western world, now struggling to stay afloat in an era of economic uncertainty and cheap reality TV.\n\nAmidst the turmoil, three very different criminals plot their own chances of survival and success: Franklin, a street hustler looking for real opportunities and serious money; Michael, a professional ex-con whose retirement is a lot less rosy than he hoped it would be; and Trevor, a violent maniac driven by the chance of a cheap high and the next big score. Running out of options, the crew risks everything in a series of daring",
+  "summary": "Grand Theft Auto V is a vast open world game set in Los Santos, a sprawling sun-soaked metropolis struggling to stay afloat in an era of economic uncertainty and cheap reality TV. The game blends storytelling and gameplay in new ways as players repeatedly jump in and out of the lives of the game’s three lead characters, playing all sides of the game’s interwoven story.",
+  "themes": [
+   {
+    "id": 1,
+    "name": "Action"
+   },
+   {
+    "id": 27,
+    "name": "Comedy"
+   },
+   {
+    "id": 33,
+    "name": "Sandbox"
+   },
+   {
+    "id": 38,
+    "name": "Open world"
+   }
+  ],
+  "total_rating": 88.8415146946662,
+  "total_rating_count": 6106,
+  "url": "https://www.igdb.com/games/grand-theft-auto-v",
+  "videos": [
+   {
+    "id": 3164,
+    "name": "Next-gen Launch Trailer",
+    "video_id": "PIF_fqFZEuk"
+   },
+   {
+    "id": 710,
+    "name": "Trailer",
+    "video_id": "QkkoHAzjnUs"
+   },
+   {
+    "id": 1420,
+    "name": "Gameplay video",
+    "video_id": "N-xHcvug3WI"
+   },
+   {
+    "id": 120376,
+    "name": "Trailer",
+    "video_id": "UWzV0AFXukI"
+   }
+  ],
+  "websites": [
+   {
+    "id": 41200,
+    "url": "https://www.facebook.com/grandtheftautoV"
+   },
+   {
+    "id": 799858,
+    "url": "https://www.xbox.com/en-us/games/store/grand-theft-auto-v-xbox-one/BPJ686W6S0NH"
+   },
+   {
+    "id": 913405,
+    "url": "https://www.twitch.tv/directory/category/grand-theft-auto-v"
+   },
+   {
+    "id": 913406,
+    "url": "https://x.com/RockstarGames"
+   },
+   {
+    "id": 913407,
+    "url": "https://www.youtube.com/@RockstarGames"
+   },
+   {
+    "id": 935671,
+    "url": "https://www.rockstargames.com/V/"
+   },
+   {
+    "id": 799859,
+    "url": "https://store.playstation.com/en-us/concept/201930"
+   },
+   {
+    "id": 826901,
+    "url": "https://discord.gg/rockstargames"
+   },
+   {
+    "id": 141326,
+    "url": "https://www.epicgames.com/store/en-US/product/grand-theft-auto-v/home"
+   },
+   {
+    "id": 41203,
+    "url": "https://www.instagram.com/rockstargames"
+   },
+   {
+    "id": 18733,
+    "url": "https://store.steampowered.com/app/271590"
+   },
+   {
+    "id": 657288,
+    "url": "https://www.reddit.com/r/GTAV/"
+   },
+   {
+    "id": 18732,
+    "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_V"
+   },
+   {
+    "id": 1068361,
+    "url": "https://gta.wiki/w/Grand_Theft_Auto_V"
+   }
+  ],
+  "language_supports": [
+   {
+    "id": 21178,
+    "language": {
+     "id": 7,
+     "name": "English"
+    },
+    "language_support_type": {
+     "id": 1,
+     "name": "Audio"
+    }
+   },
+   {
+    "id": 21176,
+    "language": {
+     "id": 7,
+     "name": "English"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 21180,
+    "language": {
+     "id": 7,
+     "name": "English"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 21184,
+    "language": {
+     "id": 12,
+     "name": "French"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 21182,
+    "language": {
+     "id": 12,
+     "name": "French"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 21186,
+    "language": {
+     "id": 15,
+     "name": "Italian"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 21192,
+    "language": {
+     "id": 27,
+     "name": "German"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 21194,
+    "language": {
+     "id": 9,
+     "name": "Spanish (Spain)"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 21188,
+    "language": {
+     "id": 15,
+     "name": "Italian"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 21190,
+    "language": {
+     "id": 27,
+     "name": "German"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 21195,
+    "language": {
+     "id": 9,
+     "name": "Spanish (Spain)"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 21196,
+    "language": {
+     "id": 17,
+     "name": "Korean"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 21197,
+    "language": {
+     "id": 17,
+     "name": "Korean"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 21198,
+    "language": {
+     "id": 19,
+     "name": "Polish"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 21199,
+    "language": {
+     "id": 19,
+     "name": "Polish"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 21201,
+    "language": {
+     "id": 21,
+     "name": "Portuguese (Brazil)"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 21200,
+    "language": {
+     "id": 21,
+     "name": "Portuguese (Brazil)"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 21203,
+    "language": {
+     "id": 22,
+     "name": "Russian"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 21202,
+    "language": {
+     "id": 22,
+     "name": "Russian"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 21207,
+    "language": {
+     "id": 3,
+     "name": "Chinese (Traditional)"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 21205,
+    "language": {
+     "id": 3,
+     "name": "Chinese (Traditional)"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 21209,
+    "language": {
+     "id": 16,
+     "name": "Japanese"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 21211,
+    "language": {
+     "id": 16,
+     "name": "Japanese"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 21214,
+    "language": {
+     "id": 2,
+     "name": "Chinese (Simplified)"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 21215,
+    "language": {
+     "id": 2,
+     "name": "Chinese (Simplified)"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 470382,
+    "language": {
+     "id": 10,
+     "name": "Spanish (Mexico)"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 722212,
+    "language": {
+     "id": 10,
+     "name": "Spanish (Mexico)"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   }
+  ],
+  "collections": [
+   {
+    "id": 847,
+    "name": "Grand Theft Auto"
+   }
+  ],
+  "game_type": 0
+ },
+ {
+  "id": 1942,
+  "age_ratings": [
+   {
+    "id": 222156,
+    "organization": {
+     "id": 7,
+     "name": "ACB"
+    },
+    "rating_category": {
+     "id": 38,
+     "rating": "R 18+"
+    }
+   },
+   {
+    "id": 32441,
+    "organization": {
+     "id": 2,
+     "name": "PEGI"
+    },
+    "rating_category": {
+     "id": 12,
+     "rating": "18"
+    }
+   },
+   {
+    "id": 67455,
+    "organization": {
+     "id": 3,
+     "name": "CERO"
+    },
+    "rating_category": {
+     "id": 17,
+     "rating": "Z"
+    }
+   },
+   {
+    "id": 78139,
+    "organization": {
+     "id": 6,
+     "name": "CLASS_IND"
+    },
+    "rating_category": {
+     "id": 32,
+     "rating": "16"
+    }
+   },
+   {
+    "id": 46963,
+    "organization": {
+     "id": 4,
+     "name": "USK"
+    },
+    "rating_category": {
+     "id": 22,
+     "rating": "18"
+    }
+   },
+   {
+    "id": 78138,
+    "organization": {
+     "id": 5,
+     "name": "GRAC"
+    },
+    "rating_category": {
+     "id": 26,
+     "rating": "19+"
+    }
+   },
+   {
+    "id": 187952,
+    "organization": {
+     "id": 1,
+     "name": "ESRB"
+    },
+    "rating_category": {
+     "id": 6,
+     "rating": "M"
+    }
+   }
+  ],
+  "aggregated_rating": 91.73076923076923,
+  "aggregated_rating_count": 26,
+  "alternative_names": [
+   {
+    "id": 173745,
+    "comment": "Alternative title",
+    "name": "Witcher III"
+   },
+   {
+    "id": 2427,
+    "comment": "Russian Title",
+    "name": "Ведьмак 3: Дикая охота"
+   },
+   {
+    "id": 2495,
+    "comment": "Polish title",
+    "name": "Wiedźmin 3: Dziki Gon"
+   },
+   {
+    "id": 71879,
+    "comment": "Chinese title - simplified",
+    "name": "巫师3：狂猎"
+   },
+   {
+    "id": 51941,
+    "comment": "Alternative spelling",
+    "name": "The Witcher III: Wild Hunt"
+   },
+   {
+    "id": 74560,
+    "comment": "Alternative title",
+    "name": "Witcher 3"
+   },
+   {
+    "id": 74561,
+    "comment": "Acronym",
+    "name": "TW3"
+   },
+   {
+    "id": 121895,
+    "comment": "Chinese title - traditional",
+    "name": "巫師3：狂獵"
+   },
+   {
+    "id": 179756,
+    "comment": "Windows Executable",
+    "name": "redprelauncher.exe"
+   },
+   {
+    "id": 256031,
+    "comment": "Czech title",
+    "name": "Zaklínač 3: Divoký hon"
+   },
+   {
+    "id": 276816,
+    "comment": "Alternative title",
+    "name": "Вещерът 3 - Дивият лов"
+   },
+   {
+    "id": 282455,
+    "comment": "Japanese title - stylized",
+    "name": "ウィッチャー３　ワイルドハント"
+   },
+   {
+    "id": 276919,
+    "comment": "Alternative title",
+    "name": "Вещерът 3: Дивият лов"
+   }
+  ],
+  "artworks": [
+   {
+    "id": 303975,
+    "image_id": "ar6ijr"
+   },
+   {
+    "id": 168458,
+    "image_id": "ar3lze"
+   },
+   {
+    "id": 168459,
+    "image_id": "ar3lzf"
+   },
+   {
+    "id": 168463,
+    "image_id": "ar3lzj"
+   },
+   {
+    "id": 168460,
+    "image_id": "ar3lzg"
+   },
+   {
+    "id": 168465,
+    "image_id": "ar3lzl"
+   },
+   {
+    "id": 168461,
+    "image_id": "ar3lzh"
+   },
+   {
+    "id": 168464,
+    "image_id": "ar3lzk"
+   },
+   {
+    "id": 168457,
+    "image_id": "ar3lzd"
+   },
+   {
+    "id": 168455,
+    "image_id": "ar3lzb"
+   },
+   {
+    "id": 168466,
+    "image_id": "ar3lzm"
+   },
+   {
+    "id": 168456,
+    "image_id": "ar3lzc"
+   },
+   {
+    "id": 168467,
+    "image_id": "ar3lzn"
+   },
+   {
+    "id": 168462,
+    "image_id": "ar3lzi"
+   },
+   {
+    "id": 168533,
+    "image_id": "ar3m1h"
+   },
+   {
+    "id": 168532,
+    "image_id": "ar3m1g"
+   }
+  ],
+  "bundles": [
+   22439,
+   119402,
+   141472
+  ],
+  "cover": {
+   "id": 480513,
+   "image_id": "coaarl"
+  },
+  "dlcs": [
+   157580,
+   226413,
+   170449,
+   170450,
+   170451
+  ],
+  "expansions": [
+   12503,
+   13166,
+   403150
+  ],
+  "external_games": [
+   {
+    "id": 78478,
+    "uid": "1207664663",
+    "external_game_source": {
+     "id": 5,
+     "name": "GOG"
+    }
+   },
+   {
+    "id": 2067884,
+    "uid": "1207664643",
+    "external_game_source": {
+     "id": 5,
+     "name": "GOG"
+    }
+   },
+   {
+    "id": 189745,
+    "uid": "UCprFOIVpCqQLUMsWBNwt0PQ",
+    "external_game_source": {
+     "id": 10,
+     "name": "Youtube"
+    }
+   },
+   {
+    "id": 246257,
+    "uid": "115977",
+    "external_game_source": {
+     "id": 14,
+     "name": "Twitch"
+    }
+   },
+   {
+    "id": 119254,
+    "uid": "41484",
+    "external_game_source": {
+     "id": 3,
+     "name": "GiantBomb"
+    }
+   },
+   {
+    "id": 2176359,
+    "uid": "204794",
+    "external_game_source": {
+     "id": 36,
+     "name": "Playstation Store US"
+    }
+   },
+   {
+    "id": 211029,
+    "uid": "BR765873CQJD",
+    "external_game_source": {
+     "id": 11,
+     "name": "Microsoft"
+    }
+   },
+   {
+    "id": 11306,
+    "uid": "292030",
+    "external_game_source": {
+     "id": 1,
+     "name": "Steam"
+    }
+   },
+   {
+    "id": 3223128,
+    "uid": "B078JDW2XH",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1928370,
+    "uid": "B07SH3D6HT",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1937739,
+    "uid": "B00KNZNVLM",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 3222322,
+    "uid": "B00R119Y44",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1931970,
+    "uid": "B00WTI3SGO",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1934807,
+    "uid": "B00WTI2HV6",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1935171,
+    "uid": "B00T3SPV36",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   }
+  ],
+  "first_release_date": 1431993600,
+  "franchises": [
+   {
+    "id": 452,
+    "name": "The Witcher"
+   }
+  ],
+  "game_engines": [
+   {
+    "id": 24,
+    "name": "REDengine"
+   }
+  ],
+  "game_modes": [
+   {
+    "id": 1,
+    "name": "Single player"
+   }
+  ],
+  "genres": [
+   {
+    "id": 12,
+    "name": "Role-playing (RPG)"
+   },
+   {
+    "id": 31,
+    "name": "Adventure"
+   }
+  ],
+  "hypes": 179,
+  "involved_companies": [
+   {
+    "id": 17436,
+    "company": {
+     "id": 50,
+     "name": "WB Games"
+    },
+    "developer": false,
+    "porting": false,
+    "publisher": true,
+    "supporting": false
+   },
+   {
+    "id": 17769,
+    "company": {
+     "id": 3119,
+     "name": "cdp.pl"
+    },
+    "developer": false,
+    "porting": false,
+    "publisher": true,
+    "supporting": false
+   },
+   {
+    "id": 17771,
+    "company": {
+     "id": 1217,
+     "name": "Spike Chunsoft"
+    },
+    "developer": false,
+    "porting": false,
+    "publisher": true,
+    "supporting": false
+   },
+   {
+    "id": 17768,
+    "company": {
+     "id": 248,
+     "name": "Bandai Namco Entertainment"
+    },
+    "developer": false,
+    "porting": false,
+    "publisher": true,
+    "supporting": false
+   },
+   {
+    "id": 64293,
+    "company": {
+     "id": 5696,
+     "name": "D3T Limited"
+    },
+    "developer": false,
+    "porting": false,
+    "publisher": false,
+    "supporting": true
+   },
+   {
+    "id": 196544,
+    "company": {
+     "id": 946,
+     "name": "Saber Interactive"
+    },
+    "developer": false,
+    "porting": true,
+    "publisher": false,
+    "supporting": false
+   },
+   {
+    "id": 418547,
+    "company": {
+     "id": 908,
+     "name": "CD Projekt RED"
+    },
+    "developer": true,
+    "porting": false,
+    "publisher": false,
+    "supporting": false
+   }
+  ],
+  "keywords": [
+   {
+    "id": 98,
+    "name": "monsters"
+   },
+   {
+    "id": 129,
+    "name": "bloody"
+   },
+   {
+    "id": 138,
+    "name": "underwater"
+   },
+   {
+    "id": 151,
+    "name": "medieval"
+   },
+   {
+    "id": 226,
+    "name": "magic"
+   },
+   {
+    "id": 227,
+    "name": "sword"
+   },
+   {
+    "id": 482,
+    "name": "collectible card game"
+   },
+   {
+    "id": 537,
+    "name": "dark fantasy"
+   },
+   {
+    "id": 592,
+    "name": "elves"
+   },
+   {
+    "id": 623,
+    "name": "horse"
+   },
+   {
+    "id": 705,
+    "name": "swordplay"
+   },
+   {
+    "id": 770,
+    "name": "chicken"
+   },
+   {
+    "id": 823,
+    "name": "horse racing"
+   },
+   {
+    "id": 1033,
+    "name": "action-adventure"
+   },
+   {
+    "id": 1180,
+    "name": "witches"
+   },
+   {
+    "id": 1181,
+    "name": "fairy"
+   },
+   {
+    "id": 1293,
+    "name": "achievements"
+   },
+   {
+    "id": 1381,
+    "name": "princess"
+   },
+   {
+    "id": 1494,
+    "name": "steam trading cards"
+   },
+   {
+    "id": 1538,
+    "name": "based on - book"
+   },
+   {
+    "id": 2066,
+    "name": "dwarves"
+   },
+   {
+    "id": 2071,
+    "name": "sequel"
+   },
+   {
+    "id": 2242,
+    "name": "good vs evil"
+   },
+   {
+    "id": 2324,
+    "name": "swimming"
+   },
+   {
+    "id": 2452,
+    "name": "day/night cycle"
+   },
+   {
+    "id": 2668,
+    "name": "alchemy"
+   },
+   {
+    "id": 3433,
+    "name": "horse riding"
+   },
+   {
+    "id": 4004,
+    "name": "steam achievements"
+   },
+   {
+    "id": 4135,
+    "name": "xbox controller support for pc"
+   },
+   {
+    "id": 4150,
+    "name": "steam cloud"
+   },
+   {
+    "id": 4214,
+    "name": "card based combat"
+   },
+   {
+    "id": 4275,
+    "name": "steam workshop"
+   },
+   {
+    "id": 4276,
+    "name": "dualshock 4 support for pc"
+   },
+   {
+    "id": 4287,
+    "name": "voice acting"
+   },
+   {
+    "id": 4347,
+    "name": "language selection"
+   },
+   {
+    "id": 4352,
+    "name": "mind control"
+   },
+   {
+    "id": 4353,
+    "name": "human"
+   },
+   {
+    "id": 4357,
+    "name": "xbox one x enhanced"
+   },
+   {
+    "id": 4520,
+    "name": "ea app"
+   },
+   {
+    "id": 4615,
+    "name": "profanity"
+   },
+   {
+    "id": 4637,
+    "name": "corpse"
+   },
+   {
+    "id": 4674,
+    "name": "card collection"
+   },
+   {
+    "id": 4843,
+    "name": "saving the world"
+   },
+   {
+    "id": 4852,
+    "name": "side quests"
+   },
+   {
+    "id": 4869,
+    "name": "downloadable content"
+   },
+   {
+    "id": 4878,
+    "name": "questing"
+   },
+   {
+    "id": 4940,
+    "name": "underwater gameplay"
+   },
+   {
+    "id": 5029,
+    "name": "difficulty level"
+   },
+   {
+    "id": 5150,
+    "name": "wilhelm scream"
+   },
+   {
+    "id": 5318,
+    "name": "d.i.c.e. awards 2016"
+   },
+   {
+    "id": 5422,
+    "name": "bread"
+   },
+   {
+    "id": 5460,
+    "name": "game developers choice awards 2016"
+   },
+   {
+    "id": 6214,
+    "name": "day one patch"
+   },
+   {
+    "id": 6653,
+    "name": "fire manipulation"
+   },
+   {
+    "id": 6657,
+    "name": "blacksmith"
+   },
+   {
+    "id": 6681,
+    "name": "gnome"
+   },
+   {
+    "id": 7097,
+    "name": "censored version"
+   },
+   {
+    "id": 7379,
+    "name": "goose"
+   },
+   {
+    "id": 7416,
+    "name": "creature compendium"
+   },
+   {
+    "id": 8149,
+    "name": "sea monster"
+   },
+   {
+    "id": 8196,
+    "name": "slip cover packaging"
+   },
+   {
+    "id": 11459,
+    "name": "witch hunter"
+   },
+   {
+    "id": 11478,
+    "name": "remote play"
+   },
+   {
+    "id": 15076,
+    "name": "the game awards 2014"
+   },
+   {
+    "id": 16826,
+    "name": "4k ultra hd"
+   },
+   {
+    "id": 18712,
+    "name": "sword fight"
+   },
+   {
+    "id": 23933,
+    "name": "male protagonist"
+   },
+   {
+    "id": 25688,
+    "name": "collecting card game - ccg"
+   },
+   {
+    "id": 32294,
+    "name": "monster hunter"
+   },
+   {
+    "id": 39009,
+    "name": "the game awards - best art direction - nominee"
+   },
+   {
+    "id": 39034,
+    "name": "the game awards - best narrative - nominee"
+   },
+   {
+    "id": 39038,
+    "name": "the game awards - best performance - nominee"
+   },
+   {
+    "id": 39046,
+    "name": "the game awards - game of the year - winner"
+   },
+   {
+    "id": 39050,
+    "name": "the game awards - world premiere"
+   },
+   {
+    "id": 39709,
+    "name": "cloud gaming"
+   },
+   {
+    "id": 41594,
+    "name": "cards"
+   },
+   {
+    "id": 42128,
+    "name": "card battler"
+   },
+   {
+    "id": 42663,
+    "name": "monster"
+   },
+   {
+    "id": 44629,
+    "name": "steam families"
+   },
+   {
+    "id": 47799,
+    "name": "sword sorcery"
+   },
+   {
+    "id": 48097,
+    "name": "dynamic weather"
+   },
+   {
+    "id": 49308,
+    "name": "previously on - xbox gamepass"
+   }
+  ],
+  "name": "The Witcher 3: Wild Hunt",
+  "platforms": [
+   {
+    "id": 169,
+    "abbreviation": "Series X|S",
+    "name": "Xbox Series X|S",
+    "platform_family": {
+     "id": 2,
+     "name": "Xbox"
+    }
+   },
+   {
+    "id": 48,
+    "abbreviation": "PS4",
+    "name": "PlayStation 4",
+    "platform_family": {
+     "id": 1,
+     "name": "PlayStation"
+    }
+   },
+   {
+    "id": 508,
+    "abbreviation": "Switch 2",
+    "name": "Nintendo Switch 2",
+    "platform_family": {
+     "id": 5,
+     "name": "Nintendo"
+    }
+   },
+   {
+    "id": 6,
+    "abbreviation": "PC",
+    "name": "PC (Microsoft Windows)"
+   },
+   {
+    "id": 167,
+    "abbreviation": "PS5",
+    "name": "PlayStation 5",
+    "platform_family": {
+     "id": 1,
+     "name": "PlayStation"
+    }
+   },
+   {
+    "id": 49,
+    "abbreviation": "XONE",
+    "name": "Xbox One",
+    "platform_family": {
+     "id": 2,
+     "name": "Xbox"
+    }
+   },
+   {
+    "id": 130,
+    "abbreviation": "Switch",
+    "name": "Nintendo Switch",
+    "platform_family": {
+     "id": 5,
+     "name": "Nintendo"
+    }
+   }
+  ],
+  "player_perspectives": [
+   {
+    "id": 2,
+    "name": "Third person"
+   }
+  ],
+  "release_dates": [
+   {
+    "id": 974208,
+    "date": 1431993600,
+    "human": "May 19, 2015",
+    "platform": {
+     "id": 48,
+     "abbreviation": "PS4"
+    },
+    "status": {
+     "id": 6,
+     "name": "Full Release"
+    },
+    "date_format": {
+     "id": 0,
+     "format": "YYYYMMDD"
+    },
+    "release_region": {
+     "id": 8,
+     "region": "worldwide"
+    }
+   },
+   {
+    "id": 974209,
+    "date": 1670976000,
+    "human": "Dec 14, 2022",
+    "platform": {
+     "id": 167,
+     "abbreviation": "PS5"
+    },
+    "status": {
+     "id": 6,
+     "name": "Full Release"
+    },
+    "date_format": {
+     "id": 0,
+     "format": "YYYYMMDD"
+    },
+    "release_region": {
+     "id": 8,
+     "region": "worldwide"
+    }
+   },
+   {
+    "id": 974210,
+    "date": 1431993600,
+    "human": "May 19, 2015",
+    "platform": {
+     "id": 49,
+     "abbreviation": "XONE"
+    },
+    "status": {
+     "id": 6,
+     "name": "Full Release"
+    },
+    "date_format": {
+     "id": 0,
+     "format": "YYYYMMDD"
+    },
+    "release_region": {
+     "id": 8,
+     "region": "worldwide"
+    }
+   },
+   {
+    "id": 974211,
+    "date": 1670976000,
+    "human": "Dec 14, 2022",
+    "platform": {
+     "id": 169,
+     "abbreviation": "Series X|S"
+    },
+    "status": {
+     "id": 6,
+     "name": "Full Release"
+    },
+    "date_format": {
+     "id": 0,
+     "format": "YYYYMMDD"
+    },
+    "release_region": {
+     "id": 8,
+     "region": "worldwide"
+    }
+   },
+   {
+    "id": 974206,
+    "date": 1611792000,
+    "human": "Jan 28, 2021",
+    "platform": {
+     "id": 130,
+     "abbreviation": "Switch"
+    },
+    "status": {
+     "id": 6,
+     "name": "Full Release"
+    },
+    "date_format": {
+     "id": 0,
+     "format": "YYYYMMDD"
+    },
+    "release_region": {
+     "id": 8,
+     "region": "worldwide"
+    }
+   },
+   {
+    "id": 974207,
+    "date": 1431993600,
+    "human": "May 19, 2015",
+    "platform": {
+     "id": 6,
+     "abbreviation": "PC"
+    },
+    "status": {
+     "id": 6,
+     "name": "Full Release"
+    },
+    "date_format": {
+     "id": 0,
+     "format": "YYYYMMDD"
+    },
+    "release_region": {
+     "id": 8,
+     "region": "worldwide"
+    }
+   }
+  ],
+  "screenshots": [
+   {
+    "id": 1377966,
+    "image_id": "sctj8u"
+   },
+   {
+    "id": 21107,
+    "image_id": "farvemmmxav0bgt6wx7t"
+   },
+   {
+    "id": 9743,
+    "image_id": "em1y2ugcwy2myuhvb9db"
+   },
+   {
+    "id": 9744,
+    "image_id": "usxccsncekxg0wd1v6ee"
+   },
+   {
+    "id": 853179,
+    "image_id": "sciabf"
+   },
+   {
+    "id": 1377965,
+    "image_id": "sctj8t"
+   },
+   {
+    "id": 853177,
+    "image_id": "sciabd"
+   },
+   {
+    "id": 853181,
+    "image_id": "sciabh"
+   },
+   {
+    "id": 853178,
+    "image_id": "sciabe"
+   },
+   {
+    "id": 9745,
+    "image_id": "z5t0yuhyiiui1ickwhgj"
+   },
+   {
+    "id": 9742,
+    "image_id": "mnljdjtrh44x4snmierh"
+   },
+   {
+    "id": 853180,
+    "image_id": "sciabg"
+   }
+  ],
+  "similar_games": [
+   119133,
+   27421,
+   1887,
+   3025,
+   9112,
+   6142,
+   5503,
+   25076,
+   27384,
+   7346
+  ],
+  "slug": "the-witcher-3-wild-hunt",
+  "storyline": "The Witcher 3: Wild Hunt concludes the story of the witcher Geralt of Rivia, the series' protagonist, whose story to date has been covered in the previous installments. Geralt's new mission comes in dark times as the mysterious and otherworldly army known as the Wild Hunt invades the Northern Kingdoms, leaving only blood soaked earth and fiery ruin in its wake; and it seems the Witcher is the key to stopping their cataclysmic rampage.",
+  "summary": "The Witcher 3: Wild Hunt is an open-world action role-playing game developed by CD Projekt Red.\n\nSet in a dark fantasy world, the game follows Geralt of Rivia, a monster hunter searching for his adopted daughter, Ciri, while navigating political conflicts and supernatural threats. Gameplay features exploration, combat, character progression, and branching narratives shaped by player choices. Widely acclaimed for its writing, world-building, and depth, it is considered one of the most influential RPGs of its generation.",
+  "themes": [
+   {
+    "id": 1,
+    "name": "Action"
+   },
+   {
+    "id": 17,
+    "name": "Fantasy"
+   },
+   {
+    "id": 38,
+    "name": "Open world"
+   }
+  ],
+  "total_rating": 92.74995321138928,
+  "total_rating_count": 5595,
+  "url": "https://www.igdb.com/games/the-witcher-3-wild-hunt",
+  "videos": [
+   {
+    "id": 9648,
+    "name": "Developer Diary: Creating the Sound",
+    "video_id": "yowv6_rspoM"
+   },
+   {
+    "id": 5993,
+    "name": "TV Spot",
+    "video_id": "xQGam9OHSUo"
+   },
+   {
+    "id": 5990,
+    "name": "Opening Cinematic: The Trail",
+    "video_id": "QrwGXAcE6ZA"
+   },
+   {
+    "id": 5992,
+    "name": "Recap",
+    "video_id": "bcEAsOC_8L0"
+   },
+   {
+    "id": 5987,
+    "name": "The Begining trailer",
+    "video_id": "5nLipy-Z4yo"
+   },
+   {
+    "id": 5995,
+    "name": "A Night to Remember Trailer",
+    "video_id": "8ZLfJjlZKvc"
+   },
+   {
+    "id": 5994,
+    "name": "Rage & Steel Trailer",
+    "video_id": "p14dHAwLOmo"
+   },
+   {
+    "id": 5991,
+    "name": "Elder Blood Trailer",
+    "video_id": "6f8TbvsZ5Mk"
+   },
+   {
+    "id": 5989,
+    "name": "Downwarren Gameplay Video",
+    "video_id": "_IBAovRNCuA"
+   },
+   {
+    "id": 5988,
+    "name": "Killing Monsters Cinematic Trailer",
+    "video_id": "FP7no968jVU"
+   },
+   {
+    "id": 5996,
+    "name": "Debut Gameplay Trailer",
+    "video_id": "sb81f-ejNSI"
+   },
+   {
+    "id": 150458,
+    "name": "Trailer",
+    "video_id": "TWOkT7l0yWQ"
+   },
+   {
+    "id": 15748,
+    "name": "10th Anniversary Video",
+    "video_id": "ZpiczsigQto"
+   },
+   {
+    "id": 120257,
+    "name": "Gameplay Demo",
+    "video_id": "gRmKKjQu9Tw"
+   },
+   {
+    "id": 141704,
+    "name": "VGX 2013 Trailer",
+    "video_id": "MqQ3LeBgGDM"
+   },
+   {
+    "id": 141210,
+    "name": "Cinematic Trailer",
+    "video_id": "c0i88t0Kacs"
+   },
+   {
+    "id": 141211,
+    "name": "Launch Trailer",
+    "video_id": "1-l29HlKkXU"
+   }
+  ],
+  "websites": [
+   {
+    "id": 19103,
+    "url": "https://www.facebook.com/CDPROJEKTRED"
+   },
+   {
+    "id": 141346,
+    "url": "https://www.epicgames.com/store/en-US/product/the-witcher-3-wild-hunt/home"
+   },
+   {
+    "id": 793706,
+    "url": "https://www.xbox.com/en-us/games/store/the-witcher-3-wild-hunt/BR765873CQJD"
+   },
+   {
+    "id": 793707,
+    "url": "https://store.playstation.com/en-us/concept/204794"
+   },
+   {
+    "id": 793708,
+    "url": "https://www.nintendo.com/games/detail/the-witcher-3-wild-hunt-switch/"
+   },
+   {
+    "id": 19102,
+    "url": "https://en.wikipedia.org/wiki/The_Witcher_3:_Wild_Hunt"
+   },
+   {
+    "id": 19107,
+    "url": "https://store.steampowered.com/app/292030"
+   },
+   {
+    "id": 66471,
+    "url": "http://www.thewitcher.com"
+   },
+   {
+    "id": 119948,
+    "url": "https://www.gog.com/game/the_witcher_3_wild_hunt"
+   },
+   {
+    "id": 19101,
+    "url": "http://witcher.wikia.com/wiki/The_Witcher_3:_Wild_Hunt"
+   },
+   {
+    "id": 19104,
+    "url": "https://twitter.com/witchergame"
+   },
+   {
+    "id": 78076,
+    "url": "https://www.reddit.com/r/witcher"
+   },
+   {
+    "id": 19105,
+    "url": "https://www.instagram.com/cdpred"
+   },
+   {
+    "id": 19106,
+    "url": "https://www.youtube.com/user/WitcherGame"
+   },
+   {
+    "id": 512145,
+    "url": "https://www.twitch.tv/directory/game/The%20Witcher%203:%20Wild%20Hunt"
+   },
+   {
+    "id": 670803,
+    "url": "https://discord.gg/thewitcher"
+   }
+  ],
+  "remasters": [
+   415005
+  ],
+  "language_supports": [
+   {
+    "id": 30,
+    "language": {
+     "id": 19,
+     "name": "Polish"
+    },
+    "language_support_type": {
+     "id": 1,
+     "name": "Audio"
+    }
+   },
+   {
+    "id": 52,
+    "language": {
+     "id": 27,
+     "name": "German"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 25,
+    "language": {
+     "id": 7,
+     "name": "English"
+    },
+    "language_support_type": {
+     "id": 1,
+     "name": "Audio"
+    }
+   },
+   {
+    "id": 27,
+    "language": {
+     "id": 12,
+     "name": "French"
+    },
+    "language_support_type": {
+     "id": 1,
+     "name": "Audio"
+    }
+   },
+   {
+    "id": 107,
+    "language": {
+     "id": 7,
+     "name": "English"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 108,
+    "language": {
+     "id": 12,
+     "name": "French"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 109,
+    "language": {
+     "id": 15,
+     "name": "Italian"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 110,
+    "language": {
+     "id": 27,
+     "name": "German"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 111,
+    "language": {
+     "id": 9,
+     "name": "Spanish (Spain)"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 112,
+    "language": {
+     "id": 1,
+     "name": "Arabic"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 113,
+    "language": {
+     "id": 4,
+     "name": "Czech"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 114,
+    "language": {
+     "id": 14,
+     "name": "Hungarian"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 115,
+    "language": {
+     "id": 16,
+     "name": "Japanese"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 116,
+    "language": {
+     "id": 17,
+     "name": "Korean"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 117,
+    "language": {
+     "id": 19,
+     "name": "Polish"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 118,
+    "language": {
+     "id": 21,
+     "name": "Portuguese (Brazil)"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 119,
+    "language": {
+     "id": 22,
+     "name": "Russian"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 120,
+    "language": {
+     "id": 3,
+     "name": "Chinese (Traditional)"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 121,
+    "language": {
+     "id": 2,
+     "name": "Chinese (Simplified)"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 122,
+    "language": {
+     "id": 24,
+     "name": "Turkish"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 32,
+    "language": {
+     "id": 22,
+     "name": "Russian"
+    },
+    "language_support_type": {
+     "id": 1,
+     "name": "Audio"
+    }
+   },
+   {
+    "id": 33,
+    "language": {
+     "id": 7,
+     "name": "English"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 34,
+    "language": {
+     "id": 9,
+     "name": "Spanish (Spain)"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 36,
+    "language": {
+     "id": 15,
+     "name": "Italian"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 35,
+    "language": {
+     "id": 12,
+     "name": "French"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 37,
+    "language": {
+     "id": 14,
+     "name": "Hungarian"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 38,
+    "language": {
+     "id": 19,
+     "name": "Polish"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 39,
+    "language": {
+     "id": 4,
+     "name": "Czech"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 40,
+    "language": {
+     "id": 22,
+     "name": "Russian"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 41,
+    "language": {
+     "id": 3,
+     "name": "Chinese (Traditional)"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 42,
+    "language": {
+     "id": 21,
+     "name": "Portuguese (Brazil)"
+    },
+    "language_support_type": {
+     "id": 1,
+     "name": "Audio"
+    }
+   },
+   {
+    "id": 43,
+    "language": {
+     "id": 16,
+     "name": "Japanese"
+    },
+    "language_support_type": {
+     "id": 1,
+     "name": "Audio"
+    }
+   },
+   {
+    "id": 44,
+    "language": {
+     "id": 10,
+     "name": "Spanish (Mexico)"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 45,
+    "language": {
+     "id": 21,
+     "name": "Portuguese (Brazil)"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 46,
+    "language": {
+     "id": 24,
+     "name": "Turkish"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 47,
+    "language": {
+     "id": 1,
+     "name": "Arabic"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 48,
+    "language": {
+     "id": 2,
+     "name": "Chinese (Simplified)"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 49,
+    "language": {
+     "id": 16,
+     "name": "Japanese"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 50,
+    "language": {
+     "id": 17,
+     "name": "Korean"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 51,
+    "language": {
+     "id": 27,
+     "name": "German"
+    },
+    "language_support_type": {
+     "id": 1,
+     "name": "Audio"
+    }
+   },
+   {
+    "id": 157788,
+    "language": {
+     "id": 8,
+     "name": "English (UK)"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 157790,
+    "language": {
+     "id": 8,
+     "name": "English (UK)"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 157789,
+    "language": {
+     "id": 8,
+     "name": "English (UK)"
+    },
+    "language_support_type": {
+     "id": 1,
+     "name": "Audio"
+    }
+   },
+   {
+    "id": 157793,
+    "language": {
+     "id": 10,
+     "name": "Spanish (Mexico)"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 809055,
+    "language": {
+     "id": 2,
+     "name": "Chinese (Simplified)"
+    },
+    "language_support_type": {
+     "id": 1,
+     "name": "Audio"
+    }
+   },
+   {
+    "id": 1236427,
+    "language": {
+     "id": 17,
+     "name": "Korean"
+    },
+    "language_support_type": {
+     "id": 1,
+     "name": "Audio"
+    }
+   },
+   {
+    "id": 1785321,
+    "language": {
+     "id": 28,
+     "name": "Ukrainian"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 1785322,
+    "language": {
+     "id": 28,
+     "name": "Ukrainian"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   }
+  ],
+  "collections": [
+   {
+    "id": 62,
+    "name": "The Witcher"
+   }
+  ],
+  "game_type": 0
+ },
+ {
+  "id": 7346,
+  "age_ratings": [
+   {
+    "id": 226927,
+    "organization": {
+     "id": 7,
+     "name": "ACB"
+    },
+    "rating_category": {
+     "id": 36,
+     "rating": "M"
+    }
+   },
+   {
+    "id": 32771,
+    "organization": {
+     "id": 2,
+     "name": "PEGI"
+    },
+    "rating_category": {
+     "id": 10,
+     "rating": "12"
+    }
+   },
+   {
+    "id": 47171,
+    "organization": {
+     "id": 6,
+     "name": "CLASS_IND"
+    },
+    "rating_category": {
+     "id": 29,
+     "rating": "10"
+    }
+   },
+   {
+    "id": 91197,
+    "organization": {
+     "id": 5,
+     "name": "GRAC"
+    },
+    "rating_category": {
+     "id": 24,
+     "rating": "12+"
+    }
+   },
+   {
+    "id": 97621,
+    "organization": {
+     "id": 3,
+     "name": "CERO"
+    },
+    "rating_category": {
+     "id": 14,
+     "rating": "B"
+    }
+   },
+   {
+    "id": 189068,
+    "organization": {
+     "id": 1,
+     "name": "ESRB"
+    },
+    "rating_category": {
+     "id": 4,
+     "rating": "E10+"
+    }
+   },
+   {
+    "id": 62638,
+    "organization": {
+     "id": 4,
+     "name": "USK"
+    },
+    "rating_category": {
+     "id": 20,
+     "rating": "12"
+    }
+   }
+  ],
+  "aggregated_rating": 97.5925925925926,
+  "aggregated_rating_count": 27,
+  "alternative_names": [
+   {
+    "id": 24387,
+    "comment": "Acronym",
+    "name": "TLoZ BotW"
+   },
+   {
+    "id": 51798,
+    "comment": "Acronym",
+    "name": "BotW"
+   },
+   {
+    "id": 111231,
+    "comment": "Abbreviation",
+    "name": "Breath of the Wild"
+   },
+   {
+    "id": 132653,
+    "comment": "Chinese title - traditional",
+    "name": "薩爾達傳說：曠野之息"
+   },
+   {
+    "id": 137950,
+    "comment": "Korean title - abbreviation",
+    "name": "젤다 야숨"
+   },
+   {
+    "id": 175703,
+    "comment": "Chinese title - simplified",
+    "name": "塞尔达传说 旷野之息"
+   }
+  ],
+  "artworks": [
+   {
+    "id": 3477,
+    "image_id": "ak6iozckwj322sjmxqd4"
+   },
+   {
+    "id": 172454,
+    "image_id": "ar3p2e"
+   },
+   {
+    "id": 172453,
+    "image_id": "ar3p2d"
+   },
+   {
+    "id": 172452,
+    "image_id": "ar3p2c"
+   },
+   {
+    "id": 3472,
+    "image_id": "k1ufoamwo9mdzy9ooztf"
+   },
+   {
+    "id": 3469,
+    "image_id": "ll6ilc4n3v6gfbyyx2ke"
+   },
+   {
+    "id": 3478,
+    "image_id": "mde1inns4fkt8od3mj1v"
+   },
+   {
+    "id": 6227,
+    "image_id": "ar4sz"
+   },
+   {
+    "id": 3473,
+    "image_id": "ughxzpluismu7k95wqt9"
+   },
+   {
+    "id": 3471,
+    "image_id": "suaatem3vuyfxs3qxfwk"
+   },
+   {
+    "id": 3470,
+    "image_id": "fgubhnuapjmdbxwqxhsq"
+   },
+   {
+    "id": 3476,
+    "image_id": "qga6lt8evrh5c82lwcmp"
+   },
+   {
+    "id": 6229,
+    "image_id": "ar4t1"
+   }
+  ],
+  "bundles": [
+   237895
+  ],
+  "cover": {
+   "id": 172453,
+   "image_id": "co3p2d"
+  },
+  "dlcs": [
+   41825,
+   41826
+  ],
+  "external_games": [
+   {
+    "id": 189477,
+    "uid": "UCkJYMMysqaLjH1Xn50uDleQ",
+    "external_game_source": {
+     "id": 10,
+     "name": "Youtube"
+    }
+   },
+   {
+    "id": 250912,
+    "uid": "110758",
+    "external_game_source": {
+     "id": 14,
+     "name": "Twitch"
+    }
+   },
+   {
+    "id": 119375,
+    "uid": "41355",
+    "external_game_source": {
+     "id": 3,
+     "name": "GiantBomb"
+    }
+   },
+   {
+    "id": 1931548,
+    "uid": "B084329DMK",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1931125,
+    "uid": "B07V6X1W5R",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1931396,
+    "uid": "B01MZBJ3N0",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1932469,
+    "uid": "B01MY9UTEA",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 3222223,
+    "uid": "B07DZH8D2R",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1937711,
+    "uid": "B00KX8DQIM",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1865904,
+    "uid": "B07JXKVJSC",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1928313,
+    "uid": "B01MS6MO77",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1865659,
+    "uid": "B01N7QUSQ3",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1865856,
+    "uid": "B01N12HJHQ",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1865752,
+    "uid": "B01MZ977QM",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1934231,
+    "uid": "B06WW6168L",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1932898,
+    "uid": "B00KL32AJA",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1932118,
+    "uid": "B07GVX4TFH",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1931363,
+    "uid": "B078KRT4XT",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1930805,
+    "uid": "B0774PZ6YG",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1929066,
+    "uid": "B00LCHZRIK",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1928741,
+    "uid": "B078JXVGS7",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1928447,
+    "uid": "B06WLLHXC9",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1936680,
+    "uid": "B06XWL72KM",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1936310,
+    "uid": "B00KX9TVRG",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1937428,
+    "uid": "B06WLJ24VT",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 3190449,
+    "uid": "B07TQ3B76Q",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1865474,
+    "uid": "B01N1083WZ",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1865566,
+    "uid": "B01MUAFFPA",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1865369,
+    "uid": "B01MT8ERQW",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   }
+  ],
+  "first_release_date": 1488499200,
+  "franchises": [
+   {
+    "id": 596,
+    "name": "The Legend of Zelda"
+   }
+  ],
+  "game_engines": [
+   {
+    "id": 52,
+    "name": "In-house engine"
+   },
+   {
+    "id": 17,
+    "name": "Havok Physics"
+   }
+  ],
+  "game_modes": [
+   {
+    "id": 1,
+    "name": "Single player"
+   }
+  ],
+  "genres": [
+   {
+    "id": 9,
+    "name": "Puzzle"
+   },
+   {
+    "id": 31,
+    "name": "Adventure"
+   }
+  ],
+  "hypes": 142,
+  "involved_companies": [
+   {
+    "id": 200269,
+    "company": {
+     "id": 1119,
+     "name": "Monolith Soft"
+    },
+    "developer": false,
+    "porting": false,
+    "publisher": false,
+    "supporting": true
+   },
+   {
+    "id": 200267,
+    "company": {
+     "id": 70,
+     "name": "Nintendo"
+    },
+    "developer": false,
+    "porting": false,
+    "publisher": true,
+    "supporting": false
+   },
+   {
+    "id": 200268,
+    "company": {
+     "id": 45209,
+     "name": "Nintendo EPD Production Group No. 3"
+    },
+    "developer": true,
+    "porting": false,
+    "publisher": false,
+    "supporting": false
+   }
+  ],
+  "keywords": [
+   {
+    "id": 64,
+    "name": "hunting"
+   },
+   {
+    "id": 69,
+    "name": "post-apocalyptic"
+   },
+   {
+    "id": 510,
+    "name": "crafting"
+   },
+   {
+    "id": 701,
+    "name": "archery"
+   },
+   {
+    "id": 758,
+    "name": "cooking"
+   },
+   {
+    "id": 1033,
+    "name": "action-adventure"
+   },
+   {
+    "id": 1181,
+    "name": "fairy"
+   },
+   {
+    "id": 1309,
+    "name": "bullet time"
+   },
+   {
+    "id": 1381,
+    "name": "princess"
+   },
+   {
+    "id": 1524,
+    "name": "explorable world"
+   },
+   {
+    "id": 1632,
+    "name": "sailing"
+   },
+   {
+    "id": 1710,
+    "name": "snow"
+   },
+   {
+    "id": 2141,
+    "name": "slow-motion"
+   },
+   {
+    "id": 2177,
+    "name": "mining"
+   },
+   {
+    "id": 2209,
+    "name": "zelda"
+   },
+   {
+    "id": 2229,
+    "name": "amiibo"
+   },
+   {
+    "id": 2242,
+    "name": "good vs evil"
+   },
+   {
+    "id": 2280,
+    "name": "climbing"
+   },
+   {
+    "id": 2324,
+    "name": "swimming"
+   },
+   {
+    "id": 2451,
+    "name": "physics puzzles"
+   },
+   {
+    "id": 2452,
+    "name": "day/night cycle"
+   },
+   {
+    "id": 2472,
+    "name": "sword & sorcery"
+   },
+   {
+    "id": 2823,
+    "name": "link"
+   },
+   {
+    "id": 3433,
+    "name": "horse riding"
+   },
+   {
+    "id": 4179,
+    "name": "throwing weapons"
+   },
+   {
+    "id": 4221,
+    "name": "game critics awards"
+   },
+   {
+    "id": 4266,
+    "name": "alternate costumes"
+   },
+   {
+    "id": 4285,
+    "name": "world map"
+   },
+   {
+    "id": 4359,
+    "name": "polygonal 3d"
+   },
+   {
+    "id": 4392,
+    "name": "bow and arrow"
+   },
+   {
+    "id": 4397,
+    "name": "upgradeable weapons"
+   },
+   {
+    "id": 4399,
+    "name": "loot gathering"
+   },
+   {
+    "id": 4438,
+    "name": "motion control"
+   },
+   {
+    "id": 4466,
+    "name": "pax south 2017"
+   },
+   {
+    "id": 4523,
+    "name": "launch titles"
+   },
+   {
+    "id": 4578,
+    "name": "motion blur"
+   },
+   {
+    "id": 4717,
+    "name": "off-tv play"
+   },
+   {
+    "id": 4767,
+    "name": "resource gathering"
+   },
+   {
+    "id": 4843,
+    "name": "saving the world"
+   },
+   {
+    "id": 4852,
+    "name": "side quests"
+   },
+   {
+    "id": 4918,
+    "name": "real-time combat"
+   },
+   {
+    "id": 4928,
+    "name": "environmental puzzles"
+   },
+   {
+    "id": 4931,
+    "name": "wii u pro controller support"
+   },
+   {
+    "id": 5000,
+    "name": "shielded enemies"
+   },
+   {
+    "id": 5023,
+    "name": "animal companions"
+   },
+   {
+    "id": 5308,
+    "name": "rpg elements"
+   },
+   {
+    "id": 5323,
+    "name": "mercenary"
+   },
+   {
+    "id": 5651,
+    "name": "physics manipulation"
+   },
+   {
+    "id": 5896,
+    "name": "dynamic soundtrack"
+   },
+   {
+    "id": 6213,
+    "name": "tower reveals map"
+   },
+   {
+    "id": 6221,
+    "name": "androgyny"
+   },
+   {
+    "id": 6653,
+    "name": "fire manipulation"
+   },
+   {
+    "id": 6795,
+    "name": "snowboarding"
+   },
+   {
+    "id": 6870,
+    "name": "cutscene menu"
+   },
+   {
+    "id": 7080,
+    "name": "fast traveling"
+   },
+   {
+    "id": 7416,
+    "name": "creature compendium"
+   },
+   {
+    "id": 7423,
+    "name": "status effects"
+   },
+   {
+    "id": 7612,
+    "name": "two-handed weapons"
+   },
+   {
+    "id": 8969,
+    "name": "environment as weapons"
+   },
+   {
+    "id": 9604,
+    "name": "horse archery"
+   },
+   {
+    "id": 9605,
+    "name": "cold open"
+   },
+   {
+    "id": 12083,
+    "name": "the game awards - best score or music - nominee"
+   },
+   {
+    "id": 12087,
+    "name": "the game awards 2017"
+   },
+   {
+    "id": 12556,
+    "name": "the game awards - nominee"
+   },
+   {
+    "id": 14051,
+    "name": "the game awards 2016"
+   },
+   {
+    "id": 15076,
+    "name": "the game awards 2014"
+   },
+   {
+    "id": 23933,
+    "name": "male protagonist"
+   },
+   {
+    "id": 39007,
+    "name": "the game awards - best action-adventure game - nominee"
+   },
+   {
+    "id": 39008,
+    "name": "the game awards - best action-adventure game - winner"
+   },
+   {
+    "id": 39009,
+    "name": "the game awards - best art direction - nominee"
+   },
+   {
+    "id": 39011,
+    "name": "the game awards - best audio design - nominee"
+   },
+   {
+    "id": 39023,
+    "name": "the game awards - most anticipated game - nominee"
+   },
+   {
+    "id": 39024,
+    "name": "the game awards - best game direction - nominee"
+   },
+   {
+    "id": 39025,
+    "name": "the game awards - best game direction - winner"
+   },
+   {
+    "id": 39046,
+    "name": "the game awards - game of the year - winner"
+   },
+   {
+    "id": 39049,
+    "name": "the game awards - game of the year - nominee"
+   },
+   {
+    "id": 39050,
+    "name": "the game awards - world premiere"
+   },
+   {
+    "id": 42064,
+    "name": "bees"
+   }
+  ],
+  "name": "The Legend of Zelda: Breath of the Wild",
+  "platforms": [
+   {
+    "id": 41,
+    "abbreviation": "WiiU",
+    "name": "Wii U",
+    "platform_family": {
+     "id": 5,
+     "name": "Nintendo"
+    }
+   },
+   {
+    "id": 130,
+    "abbreviation": "Switch",
+    "name": "Nintendo Switch",
+    "platform_family": {
+     "id": 5,
+     "name": "Nintendo"
+    }
+   }
+  ],
+  "player_perspectives": [
+   {
+    "id": 2,
+    "name": "Third person"
+   }
+  ],
+  "release_dates": [
+   {
+    "id": 477499,
+    "date": 1488499200,
+    "human": "Mar 03, 2017",
+    "platform": {
+     "id": 41,
+     "abbreviation": "WiiU"
+    },
+    "status": {
+     "id": 6,
+     "name": "Full Release"
+    },
+    "date_format": {
+     "id": 0,
+     "format": "YYYYMMDD"
+    },
+    "release_region": {
+     "id": 8,
+     "region": "worldwide"
+    }
+   },
+   {
+    "id": 692491,
+    "date": 1666656000,
+    "human": "Oct 25, 2022",
+    "platform": {
+     "id": 130,
+     "abbreviation": "Switch"
+    },
+    "status": {
+     "id": 6,
+     "name": "Full Release"
+    },
+    "date_format": {
+     "id": 0,
+     "format": "YYYYMMDD"
+    },
+    "release_region": {
+     "id": 10,
+     "region": "brazil"
+    }
+   },
+   {
+    "id": 477498,
+    "date": 1488499200,
+    "human": "Mar 03, 2017",
+    "platform": {
+     "id": 130,
+     "abbreviation": "Switch"
+    },
+    "status": {
+     "id": 6,
+     "name": "Full Release"
+    },
+    "date_format": {
+     "id": 0,
+     "format": "YYYYMMDD"
+    },
+    "release_region": {
+     "id": 8,
+     "region": "worldwide"
+    }
+   }
+  ],
+  "screenshots": [
+   {
+    "id": 957969,
+    "image_id": "sckj69"
+   },
+   {
+    "id": 957970,
+    "image_id": "sckj6a"
+   },
+   {
+    "id": 957973,
+    "image_id": "sckj6d"
+   },
+   {
+    "id": 957975,
+    "image_id": "sckj6f"
+   },
+   {
+    "id": 957977,
+    "image_id": "sckj6h"
+   },
+   {
+    "id": 957971,
+    "image_id": "sckj6b"
+   },
+   {
+    "id": 957972,
+    "image_id": "sckj6c"
+   },
+   {
+    "id": 957974,
+    "image_id": "sckj6e"
+   },
+   {
+    "id": 957976,
+    "image_id": "sckj6g"
+   }
+  ],
+  "similar_games": [
+   119388,
+   1036,
+   2909,
+   11156,
+   26758,
+   19560,
+   19564,
+   112874,
+   1942,
+   534
+  ],
+  "slug": "the-legend-of-zelda-breath-of-the-wild",
+  "storyline": "Link is awakened in a room by a voice calling him and learns that he has been asleep for 100 years after failing to stop a monster called Calamity Ganon. Although the monster is being held in Hyrule Castle by Princess Zelda, Calamity Ganon's power continues to grow and if not stopped he will eventually break free with enough power to destroy the entire world. Link embarks on his quest to defeat Calamity Ganon and save Hyrule and Zelda.",
+  "summary": "The Legend of Zelda: Breath of the Wild is the first 3D open-world game in the Zelda series. Link can travel anywhere and be equipped with weapons and armor found throughout the world to grant him various bonuses. Unlike many games in the series, Breath of the Wild does not impose a specific order in which quests or dungeons must be completed. While the game still has environmental obstacles such as weather effects, inhospitable lands, or powerful enemies, many of them can be overcome using the right method. A lot of critics ranked Breath of the Wild as one of the best video games of all time.",
+  "themes": [
+   {
+    "id": 1,
+    "name": "Action"
+   },
+   {
+    "id": 17,
+    "name": "Fantasy"
+   },
+   {
+    "id": 18,
+    "name": "Science fiction"
+   },
+   {
+    "id": 33,
+    "name": "Sandbox"
+   },
+   {
+    "id": 38,
+    "name": "Open world"
+   }
+  ],
+  "total_rating": 95.04132906190573,
+  "total_rating_count": 3059,
+  "url": "https://www.igdb.com/games/the-legend-of-zelda-breath-of-the-wild",
+  "videos": [
+   {
+    "id": 11648,
+    "name": "Trailer",
+    "video_id": "zw47_q9wbBE"
+   },
+   {
+    "id": 2613,
+    "name": "Trailer",
+    "video_id": "Z6BeAtdoELY"
+   },
+   {
+    "id": 8544,
+    "name": "Trailer",
+    "video_id": "1rPxiXXxftE"
+   },
+   {
+    "id": 11112,
+    "name": "Trailer",
+    "video_id": "vDFZIUdo764"
+   },
+   {
+    "id": 45597,
+    "name": "Gameplay Video",
+    "video_id": "Ze05xdORvYs"
+   },
+   {
+    "id": 45596,
+    "name": "Game Intro",
+    "video_id": "WXnHc8BkZO4"
+   },
+   {
+    "id": 142236,
+    "name": "TGA 2014 Gameplay Video",
+    "video_id": "ypR03D1nISA"
+   },
+   {
+    "id": 143050,
+    "name": "TGA 2016 Gameplay Video",
+    "video_id": "b86D9cZPOw0"
+   }
+  ],
+  "websites": [
+   {
+    "id": 169669,
+    "url": "https://twitter.com/NintendoAmerica"
+   },
+   {
+    "id": 806934,
+    "url": "https://www.nintendo.com/games/detail/the-legend-of-zelda-breath-of-the-wild-switch/"
+   },
+   {
+    "id": 12646,
+    "url": "https://en.wikipedia.org/wiki/The_Legend_of_Zelda:_Breath_of_the_Wild"
+   },
+   {
+    "id": 12644,
+    "url": "http://www.zelda.com/breath-of-the-wild/"
+   },
+   {
+    "id": 169668,
+    "url": "https://www.facebook.com/Nintendo"
+   },
+   {
+    "id": 169670,
+    "url": "https://www.instagram.com/nintendo"
+   },
+   {
+    "id": 169667,
+    "url": "https://www.youtube.com/nintendo"
+   },
+   {
+    "id": 513195,
+    "url": "https://www.twitch.tv/directory/game/The%20Legend%20of%20Zelda:%20Breath%20of%20the%20Wild"
+   },
+   {
+    "id": 65034,
+    "url": "https://www.reddit.com/r/Breath_of_the_Wild"
+   },
+   {
+    "id": 597191,
+    "url": "https://zeldawiki.wiki/wiki/The_Legend_of_Zelda:_Breath_of_the_Wild"
+   }
+  ],
+  "language_supports": [
+   {
+    "id": 515839,
+    "language": {
+     "id": 16,
+     "name": "Japanese"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 493812,
+    "language": {
+     "id": 7,
+     "name": "English"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 493813,
+    "language": {
+     "id": 12,
+     "name": "French"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 493815,
+    "language": {
+     "id": 27,
+     "name": "German"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 493817,
+    "language": {
+     "id": 15,
+     "name": "Italian"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 493821,
+    "language": {
+     "id": 22,
+     "name": "Russian"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 493822,
+    "language": {
+     "id": 9,
+     "name": "Spanish (Spain)"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 493811,
+    "language": {
+     "id": 6,
+     "name": "Dutch"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 697459,
+    "language": {
+     "id": 7,
+     "name": "English"
+    },
+    "language_support_type": {
+     "id": 1,
+     "name": "Audio"
+    }
+   },
+   {
+    "id": 697460,
+    "language": {
+     "id": 7,
+     "name": "English"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 697461,
+    "language": {
+     "id": 16,
+     "name": "Japanese"
+    },
+    "language_support_type": {
+     "id": 1,
+     "name": "Audio"
+    }
+   },
+   {
+    "id": 1010663,
+    "language": {
+     "id": 2,
+     "name": "Chinese (Simplified)"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 1010664,
+    "language": {
+     "id": 3,
+     "name": "Chinese (Traditional)"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 1010665,
+    "language": {
+     "id": 2,
+     "name": "Chinese (Simplified)"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 1010666,
+    "language": {
+     "id": 3,
+     "name": "Chinese (Traditional)"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 1010667,
+    "language": {
+     "id": 16,
+     "name": "Japanese"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 1010668,
+    "language": {
+     "id": 12,
+     "name": "French"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 1010669,
+    "language": {
+     "id": 15,
+     "name": "Italian"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 1010670,
+    "language": {
+     "id": 6,
+     "name": "Dutch"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 1010671,
+    "language": {
+     "id": 22,
+     "name": "Russian"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 1010672,
+    "language": {
+     "id": 27,
+     "name": "German"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 1010673,
+    "language": {
+     "id": 9,
+     "name": "Spanish (Spain)"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 1265422,
+    "language": {
+     "id": 21,
+     "name": "Portuguese (Brazil)"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 1265423,
+    "language": {
+     "id": 21,
+     "name": "Portuguese (Brazil)"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 1535317,
+    "language": {
+     "id": 10,
+     "name": "Spanish (Mexico)"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 1535318,
+    "language": {
+     "id": 8,
+     "name": "English (UK)"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 1535319,
+    "language": {
+     "id": 17,
+     "name": "Korean"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 1535320,
+    "language": {
+     "id": 12,
+     "name": "French"
+    },
+    "language_support_type": {
+     "id": 1,
+     "name": "Audio"
+    }
+   },
+   {
+    "id": 1535321,
+    "language": {
+     "id": 27,
+     "name": "German"
+    },
+    "language_support_type": {
+     "id": 1,
+     "name": "Audio"
+    }
+   },
+   {
+    "id": 1535322,
+    "language": {
+     "id": 9,
+     "name": "Spanish (Spain)"
+    },
+    "language_support_type": {
+     "id": 1,
+     "name": "Audio"
+    }
+   },
+   {
+    "id": 1535323,
+    "language": {
+     "id": 15,
+     "name": "Italian"
+    },
+    "language_support_type": {
+     "id": 1,
+     "name": "Audio"
+    }
+   },
+   {
+    "id": 1535324,
+    "language": {
+     "id": 22,
+     "name": "Russian"
+    },
+    "language_support_type": {
+     "id": 1,
+     "name": "Audio"
+    }
+   },
+   {
+    "id": 1535325,
+    "language": {
+     "id": 10,
+     "name": "Spanish (Mexico)"
+    },
+    "language_support_type": {
+     "id": 1,
+     "name": "Audio"
+    }
+   }
+  ],
+  "collections": [
+   {
+    "id": 106,
+    "name": "The Legend of Zelda"
+   },
+   {
+    "id": 8988,
+    "name": "The Legend of Zelda: Breath of the Wild"
+   }
+  ],
+  "game_type": 0
+ },
+ {
+  "id": 26226,
+  "age_ratings": [
+   {
+    "id": 34568,
+    "organization": {
+     "id": 2,
+     "name": "PEGI"
+    },
+    "rating_category": {
+     "id": 9,
+     "rating": "7"
+    }
+   },
+   {
+    "id": 129309,
+    "organization": {
+     "id": 5,
+     "name": "GRAC"
+    },
+    "rating_category": {
+     "id": 25,
+     "rating": "15+"
+    }
+   },
+   {
+    "id": 96521,
+    "organization": {
+     "id": 6,
+     "name": "CLASS_IND"
+    },
+    "rating_category": {
+     "id": 28,
+     "rating": "L"
+    }
+   },
+   {
+    "id": 68800,
+    "organization": {
+     "id": 3,
+     "name": "CERO"
+    },
+    "rating_category": {
+     "id": 13,
+     "rating": "A"
+    }
+   },
+   {
+    "id": 189813,
+    "organization": {
+     "id": 1,
+     "name": "ESRB"
+    },
+    "rating_category": {
+     "id": 4,
+     "rating": "E10+"
+    }
+   },
+   {
+    "id": 177613,
+    "organization": {
+     "id": 4,
+     "name": "USK"
+    },
+    "rating_category": {
+     "id": 20,
+     "rating": "12"
+    }
+   },
+   {
+    "id": 249189,
+    "organization": {
+     "id": 7,
+     "name": "ACB"
+    },
+    "rating_category": {
+     "id": 35,
+     "rating": "PG"
+    }
+   }
+  ],
+  "aggregated_rating": 91.3,
+  "aggregated_rating_count": 10,
+  "alternative_names": [
+   {
+    "id": 154591,
+    "comment": "Chinese title - simplified",
+    "name": "蔚蓝"
+   },
+   {
+    "id": 181556,
+    "comment": "Windows Executable",
+    "name": "Celeste.exe"
+   }
+  ],
+  "artworks": [
+   {
+    "id": 313501,
+    "image_id": "ar6pwd"
+   },
+   {
+    "id": 313502,
+    "image_id": "ar6pwe"
+   },
+   {
+    "id": 301035,
+    "image_id": "ar6ga3"
+   },
+   {
+    "id": 301041,
+    "image_id": "ar6ga9"
+   },
+   {
+    "id": 324271,
+    "image_id": "ar6y7j"
+   },
+   {
+    "id": 236016,
+    "image_id": "ar5240"
+   }
+  ],
+  "cover": {
+   "id": 525365,
+   "image_id": "cob9dh"
+  },
+  "external_games": [
+   {
+    "id": 252144,
+    "uid": "492535",
+    "external_game_source": {
+     "id": 14,
+     "name": "Twitch"
+    }
+   },
+   {
+    "id": 103381,
+    "uid": "58634",
+    "external_game_source": {
+     "id": 3,
+     "name": "GiantBomb"
+    }
+   },
+   {
+    "id": 2158381,
+    "uid": "216996",
+    "external_game_source": {
+     "id": 30,
+     "name": "Itchio"
+    }
+   },
+   {
+    "id": 2627282,
+    "uid": "544c18ccadf8466691d8f2a335721b14",
+    "external_game_source": {
+     "id": 26,
+     "name": "Epic Games Store"
+    }
+   },
+   {
+    "id": 2564895,
+    "uid": "49e49e24-9dec-43e3-8968-fd8b92688293",
+    "external_game_source": {
+     "id": 26,
+     "name": "Epic Games Store"
+    }
+   },
+   {
+    "id": 2728031,
+    "uid": "BWMQL2RPWBHB",
+    "external_game_source": {
+     "id": 54,
+     "name": "Xbox Game Pass Ultimate Cloud"
+    }
+   },
+   {
+    "id": 2225067,
+    "uid": "231477",
+    "external_game_source": {
+     "id": 36,
+     "name": "Playstation Store US"
+    }
+   },
+   {
+    "id": 307120,
+    "uid": "BWMQL2RPWBHB",
+    "external_game_source": {
+     "id": 11,
+     "name": "Microsoft"
+    }
+   },
+   {
+    "id": 3888,
+    "uid": "504230",
+    "external_game_source": {
+     "id": 1,
+     "name": "Steam"
+    }
+   },
+   {
+    "id": 2682358,
+    "uid": "B0BTDHSDRN",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2747854,
+    "uid": "B0BTDHSDRN",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2656664,
+    "uid": "B0BT4P2R5T",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2682084,
+    "uid": "B0BT1ZMFVF",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2656745,
+    "uid": "B0BT1ZQBMG",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2682066,
+    "uid": "B0BTDK4K3J",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2747852,
+    "uid": "B0BTDHSDRN",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2682278,
+    "uid": "B0BT4P6S6N",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2682192,
+    "uid": "B0BT4MRY9K",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2682143,
+    "uid": "B0BT1ZXDWW",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2718993,
+    "uid": "B0BTDHSDRN",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2656722,
+    "uid": "B0BT1Z9R1T",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2719041,
+    "uid": "B0BTDK4K3J",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2656754,
+    "uid": "B0BT4QQ2JG",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1928423,
+    "uid": "B079Z1LPSP",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1931771,
+    "uid": "B07Z9Q6Q25",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1931014,
+    "uid": "B08346Q9QV",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1935497,
+    "uid": "B08346VD7L",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   }
+  ],
+  "first_release_date": 1516838400,
+  "game_engines": [
+   {
+    "id": 595,
+    "name": "FNA"
+   },
+   {
+    "id": 104,
+    "name": "MonoGame"
+   },
+   {
+    "id": 271,
+    "name": "XNA Game Studio"
+   },
+   {
+    "id": 883,
+    "name": "Aseprite"
+   }
+  ],
+  "game_modes": [
+   {
+    "id": 1,
+    "name": "Single player"
+   }
+  ],
+  "genres": [
+   {
+    "id": 8,
+    "name": "Platform"
+   },
+   {
+    "id": 31,
+    "name": "Adventure"
+   },
+   {
+    "id": 32,
+    "name": "Indie"
+   }
+  ],
+  "hypes": 2,
+  "involved_companies": [
+   {
+    "id": 193388,
+    "company": {
+     "id": 33387,
+     "name": "Extremely OK Games"
+    },
+    "developer": true,
+    "porting": false,
+    "publisher": false,
+    "supporting": false
+   },
+   {
+    "id": 193389,
+    "company": {
+     "id": 5542,
+     "name": "Maddy Makes Games"
+    },
+    "developer": false,
+    "porting": false,
+    "publisher": true,
+    "supporting": false
+   },
+   {
+    "id": 246595,
+    "company": {
+     "id": 4834,
+     "name": "Sickhead Games"
+    },
+    "developer": false,
+    "porting": true,
+    "publisher": false,
+    "supporting": false
+   }
+  ],
+  "keywords": [
+   {
+    "id": 72,
+    "name": "exploration"
+   },
+   {
+    "id": 126,
+    "name": "retro"
+   },
+   {
+    "id": 158,
+    "name": "psychological exploration"
+   },
+   {
+    "id": 288,
+    "name": "2d"
+   },
+   {
+    "id": 744,
+    "name": "rock climbing"
+   },
+   {
+    "id": 905,
+    "name": "difficult"
+   },
+   {
+    "id": 962,
+    "name": "female protagonist"
+   },
+   {
+    "id": 1059,
+    "name": "side-scrolling"
+   },
+   {
+    "id": 1387,
+    "name": "cute"
+   },
+   {
+    "id": 1697,
+    "name": "atmospheric"
+   },
+   {
+    "id": 1705,
+    "name": "pixel art"
+   },
+   {
+    "id": 1710,
+    "name": "snow"
+   },
+   {
+    "id": 1780,
+    "name": "pixel graphics"
+   },
+   {
+    "id": 1912,
+    "name": "anxiety"
+   },
+   {
+    "id": 2093,
+    "name": "transgender"
+   },
+   {
+    "id": 2426,
+    "name": "story rich"
+   },
+   {
+    "id": 3403,
+    "name": "great soundtrack"
+   },
+   {
+    "id": 3749,
+    "name": "mental health"
+   },
+   {
+    "id": 4134,
+    "name": "digital distribution"
+   },
+   {
+    "id": 4154,
+    "name": "pax west 2017"
+   },
+   {
+    "id": 4527,
+    "name": "puzzle platformer"
+   },
+   {
+    "id": 5411,
+    "name": "depression"
+   },
+   {
+    "id": 12083,
+    "name": "the game awards - best score or music - nominee"
+   },
+   {
+    "id": 23856,
+    "name": "lgbtq+"
+   },
+   {
+    "id": 24875,
+    "name": "conversation"
+   },
+   {
+    "id": 25831,
+    "name": "precision platforming"
+   },
+   {
+    "id": 39029,
+    "name": "the game awards - best independent game - winner"
+   },
+   {
+    "id": 39049,
+    "name": "the game awards - game of the year - nominee"
+   },
+   {
+    "id": 45142,
+    "name": "sidescroller"
+   },
+   {
+    "id": 46884,
+    "name": "lgbtq"
+   },
+   {
+    "id": 47174,
+    "name": "transgender protagonist"
+   },
+   {
+    "id": 49437,
+    "name": "previously on - stadia pro"
+   },
+   {
+    "id": 54748,
+    "name": "precision platformer"
+   }
+  ],
+  "multiplayer_modes": [
+   {
+    "id": 21311,
+    "campaigncoop": false,
+    "dropin": false,
+    "game": 26226,
+    "lancoop": false,
+    "offlinecoop": false,
+    "onlinecoop": false,
+    "splitscreen": false,
+    "checksum": "f717b42c-f010-6612-453a-aec2d001421a"
+   }
+  ],
+  "name": "Celeste",
+  "platforms": [
+   {
+    "id": 170,
+    "abbreviation": "Stadia",
+    "name": "Google Stadia",
+    "platform_family": {
+     "id": 4,
+     "name": "Linux"
+    }
+   },
+   {
+    "id": 48,
+    "abbreviation": "PS4",
+    "name": "PlayStation 4",
+    "platform_family": {
+     "id": 1,
+     "name": "PlayStation"
+    }
+   },
+   {
+    "id": 3,
+    "abbreviation": "Linux",
+    "name": "Linux",
+    "platform_family": {
+     "id": 4,
+     "name": "Linux"
+    }
+   },
+   {
+    "id": 6,
+    "abbreviation": "PC",
+    "name": "PC (Microsoft Windows)"
+   },
+   {
+    "id": 14,
+    "abbreviation": "Mac",
+    "name": "Mac"
+   },
+   {
+    "id": 49,
+    "abbreviation": "XONE",
+    "name": "Xbox One",
+    "platform_family": {
+     "id": 2,
+     "name": "Xbox"
+    }
+   },
+   {
+    "id": 130,
+    "abbreviation": "Switch",
+    "name": "Nintendo Switch",
+    "platform_family": {
+     "id": 5,
+     "name": "Nintendo"
+    }
+   }
+  ],
+  "player_perspectives": [
+   {
+    "id": 4,
+    "name": "Side view"
+   }
+  ],
+  "release_dates": [
+   {
+    "id": 954939,
+    "date": 1516838400,
+    "human": "Jan 25, 2018",
+    "platform": {
+     "id": 49,
+     "abbreviation": "XONE"
+    },
+    "status": {
+     "id": 6,
+     "name": "Full Release"
+    },
+    "date_format": {
+     "id": 0,
+     "format": "YYYYMMDD"
+    },
+    "release_region": {
+     "id": 8,
+     "region": "worldwide"
+    }
+   },
+   {
+    "id": 954933,
+    "date": 1595894400,
+    "human": "Jul 28, 2020",
+    "platform": {
+     "id": 170,
+     "abbreviation": "Stadia"
+    },
+    "status": {
+     "id": 6,
+     "name": "Full Release"
+    },
+    "date_format": {
+     "id": 0,
+     "format": "YYYYMMDD"
+    },
+    "release_region": {
+     "id": 8,
+     "region": "worldwide"
+    }
+   },
+   {
+    "id": 954934,
+    "date": 1516838400,
+    "human": "Jan 25, 2018",
+    "platform": {
+     "id": 3,
+     "abbreviation": "Linux"
+    },
+    "status": {
+     "id": 6,
+     "name": "Full Release"
+    },
+    "date_format": {
+     "id": 0,
+     "format": "YYYYMMDD"
+    },
+    "release_region": {
+     "id": 8,
+     "region": "worldwide"
+    }
+   },
+   {
+    "id": 954935,
+    "date": 1516838400,
+    "human": "Jan 25, 2018",
+    "platform": {
+     "id": 14,
+     "abbreviation": "Mac"
+    },
+    "status": {
+     "id": 6,
+     "name": "Full Release"
+    },
+    "date_format": {
+     "id": 0,
+     "format": "YYYYMMDD"
+    },
+    "release_region": {
+     "id": 8,
+     "region": "worldwide"
+    }
+   },
+   {
+    "id": 954936,
+    "date": 1516838400,
+    "human": "Jan 25, 2018",
+    "platform": {
+     "id": 130,
+     "abbreviation": "Switch"
+    },
+    "status": {
+     "id": 6,
+     "name": "Full Release"
+    },
+    "date_format": {
+     "id": 0,
+     "format": "YYYYMMDD"
+    },
+    "release_region": {
+     "id": 8,
+     "region": "worldwide"
+    }
+   },
+   {
+    "id": 954937,
+    "date": 1516838400,
+    "human": "Jan 25, 2018",
+    "platform": {
+     "id": 6,
+     "abbreviation": "PC"
+    },
+    "status": {
+     "id": 6,
+     "name": "Full Release"
+    },
+    "date_format": {
+     "id": 0,
+     "format": "YYYYMMDD"
+    },
+    "release_region": {
+     "id": 8,
+     "region": "worldwide"
+    }
+   },
+   {
+    "id": 954938,
+    "date": 1516838400,
+    "human": "Jan 25, 2018",
+    "platform": {
+     "id": 48,
+     "abbreviation": "PS4"
+    },
+    "status": {
+     "id": 6,
+     "name": "Full Release"
+    },
+    "date_format": {
+     "id": 0,
+     "format": "YYYYMMDD"
+    },
+    "release_region": {
+     "id": 8,
+     "region": "worldwide"
+    }
+   }
+  ],
+  "screenshots": [
+   {
+    "id": 154655,
+    "image_id": "loakfrjghok9fxnh59lt"
+   },
+   {
+    "id": 154653,
+    "image_id": "kzx2bmkvwre0ndfgvvho"
+   },
+   {
+    "id": 51200,
+    "image_id": "hisxvydbpgrg9thupnlg"
+   },
+   {
+    "id": 154659,
+    "image_id": "pr8fjt1cpd5wcwbkgd2r"
+   },
+   {
+    "id": 923731,
+    "image_id": "scjsr7"
+   },
+   {
+    "id": 923734,
+    "image_id": "scjsra"
+   },
+   {
+    "id": 154658,
+    "image_id": "vqkql8qivpvzyzj2ciy3"
+   },
+   {
+    "id": 923733,
+    "image_id": "scjsr9"
+   },
+   {
+    "id": 923737,
+    "image_id": "scjsrd"
+   },
+   {
+    "id": 51197,
+    "image_id": "fwjvpiu2ircdq5afkm1o"
+   },
+   {
+    "id": 154654,
+    "image_id": "fkbchtayhzmfnljfusel"
+   },
+   {
+    "id": 923738,
+    "image_id": "scjsre"
+   },
+   {
+    "id": 51198,
+    "image_id": "e9lk3alqutkrciksfque"
+   },
+   {
+    "id": 51201,
+    "image_id": "vahss8soe3tginavzmzp"
+   },
+   {
+    "id": 154656,
+    "image_id": "zr67hixr4lsfbtg9rlwk"
+   },
+   {
+    "id": 923732,
+    "image_id": "scjsr8"
+   },
+   {
+    "id": 154657,
+    "image_id": "rougracf4aao1ebhxxy9"
+   },
+   {
+    "id": 923735,
+    "image_id": "scjsrb"
+   },
+   {
+    "id": 923736,
+    "image_id": "scjsrc"
+   },
+   {
+    "id": 1581097,
+    "image_id": "scxvzd"
+   }
+  ],
+  "similar_games": [
+   18182,
+   117023,
+   18927,
+   29032,
+   191435,
+   141490,
+   3222,
+   115289,
+   90055,
+   22917
+  ],
+  "slug": "celeste",
+  "storyline": "Set on a fictional version of Mount Celeste, it follows a young woman named Madeline who attempts to climb the mountain, and must face her inner demons in her quest to reach the summit.",
+  "summary": "Help Madeline survive her inner demons on her journey to the top of Celeste Mountain, in this super-tight platformer from the creators of TowerFall. Brave hundreds of hand-crafted challenges, uncover devious secrets, and piece together the mystery of the mountain.",
+  "themes": [
+   {
+    "id": 1,
+    "name": "Action"
+   },
+   {
+    "id": 17,
+    "name": "Fantasy"
+   }
+  ],
+  "total_rating": 89.00520585188667,
+  "total_rating_count": 1502,
+  "url": "https://www.igdb.com/games/celeste",
+  "videos": [
+   {
+    "id": 11172,
+    "name": "Gameplay video",
+    "video_id": "7XKSMt7NW6Q"
+   },
+   {
+    "id": 12405,
+    "name": "Trailer",
+    "video_id": "I2sxnLe_yTk"
+   },
+   {
+    "id": 18256,
+    "name": "Launch Trailer",
+    "video_id": "FqBj2IGg6Uw"
+   },
+   {
+    "id": 17032,
+    "name": "Trailer",
+    "video_id": "37njFGz8efs"
+   }
+  ],
+  "websites": [
+   {
+    "id": 323382,
+    "url": "http://www.celestegame.com/"
+   },
+   {
+    "id": 702609,
+    "url": "https://www.reddit.com/r/celestegame/"
+   },
+   {
+    "id": 45842,
+    "url": "https://store.steampowered.com/app/504230"
+   },
+   {
+    "id": 816074,
+    "url": "https://store.playstation.com/en-us/concept/231477"
+   },
+   {
+    "id": 816075,
+    "url": "https://www.nintendo.com/games/detail/celeste-switch/"
+   },
+   {
+    "id": 816073,
+    "url": "https://www.xbox.com/en-us/games/store/celeste/BWMQL2RPWBHB"
+   },
+   {
+    "id": 72580,
+    "url": "https://twitter.com/celeste_game"
+   },
+   {
+    "id": 113244,
+    "url": "https://mattmakesgames.itch.io/celeste"
+   },
+   {
+    "id": 122220,
+    "url": "https://www.epicgames.com/store/product/celeste"
+   },
+   {
+    "id": 339182,
+    "url": "https://www.twitch.tv/directory/game/Celeste"
+   },
+   {
+    "id": 547029,
+    "url": "https://www.youtube.com/@MattThorson"
+   },
+   {
+    "id": 72579,
+    "url": "https://en.wikipedia.org/wiki/Celeste_(video_game)"
+   },
+   {
+    "id": 597722,
+    "url": "https://celeste.ink/wiki/Celeste"
+   },
+   {
+    "id": 702608,
+    "url": "https://discord.gg/celeste"
+   }
+  ],
+  "language_supports": [
+   {
+    "id": 117210,
+    "language": {
+     "id": 15,
+     "name": "Italian"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 117220,
+    "language": {
+     "id": 16,
+     "name": "Japanese"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 117207,
+    "language": {
+     "id": 15,
+     "name": "Italian"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 117212,
+    "language": {
+     "id": 27,
+     "name": "German"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 117218,
+    "language": {
+     "id": 9,
+     "name": "Spanish (Spain)"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 117226,
+    "language": {
+     "id": 21,
+     "name": "Portuguese (Brazil)"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 117222,
+    "language": {
+     "id": 16,
+     "name": "Japanese"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 117205,
+    "language": {
+     "id": 12,
+     "name": "French"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 117214,
+    "language": {
+     "id": 27,
+     "name": "German"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 117216,
+    "language": {
+     "id": 9,
+     "name": "Spanish (Spain)"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 117224,
+    "language": {
+     "id": 21,
+     "name": "Portuguese (Brazil)"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 117228,
+    "language": {
+     "id": 22,
+     "name": "Russian"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 117230,
+    "language": {
+     "id": 22,
+     "name": "Russian"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 117232,
+    "language": {
+     "id": 2,
+     "name": "Chinese (Simplified)"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 117234,
+    "language": {
+     "id": 2,
+     "name": "Chinese (Simplified)"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 117201,
+    "language": {
+     "id": 7,
+     "name": "English"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 117202,
+    "language": {
+     "id": 7,
+     "name": "English"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 117203,
+    "language": {
+     "id": 12,
+     "name": "French"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 156647,
+    "language": {
+     "id": 10,
+     "name": "Spanish (Mexico)"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 156648,
+    "language": {
+     "id": 10,
+     "name": "Spanish (Mexico)"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 156655,
+    "language": {
+     "id": 17,
+     "name": "Korean"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 156656,
+    "language": {
+     "id": 17,
+     "name": "Korean"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 488783,
+    "language": {
+     "id": 20,
+     "name": "Portuguese (Portugal)"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   }
+  ],
+  "collections": [
+   {
+    "id": 3109,
+    "name": "Celeste"
+   }
+  ],
+  "game_type": 0
+ },
+ {
+  "id": 26472,
+  "aggregated_rating": 89.125,
+  "aggregated_rating_count": 8,
+  "alternative_names": [
+   {
+    "id": 71874,
+    "comment": "Chinese title - simplified",
+    "name": "极乐迪斯科"
+   },
+   {
+    "id": 156154,
+    "comment": "Working title",
+    "name": "No Truce with the Furies"
+   },
+   {
+    "id": 180919,
+    "comment": "Windows Executable",
+    "name": "disco.exe"
+   }
+  ],
+  "artworks": [
+   {
+    "id": 219499,
+    "image_id": "ar4pd7"
+   },
+   {
+    "id": 5986,
+    "image_id": "ar4ma"
+   },
+   {
+    "id": 5981,
+    "image_id": "ar4m5"
+   },
+   {
+    "id": 5984,
+    "image_id": "ar4m8"
+   },
+   {
+    "id": 5985,
+    "image_id": "ar4m9"
+   },
+   {
+    "id": 5983,
+    "image_id": "ar4m7"
+   },
+   {
+    "id": 5982,
+    "image_id": "ar4m6"
+   },
+   {
+    "id": 231764,
+    "image_id": "ar4ytw"
+   }
+  ],
+  "cover": {
+   "id": 83503,
+   "image_id": "co1sfj"
+  },
+  "external_games": [
+   {
+    "id": 2520282,
+    "uid": "1497779763",
+    "external_game_source": {
+     "id": 5,
+     "name": "GOG"
+    }
+   },
+   {
+    "id": 1709448,
+    "uid": "504508",
+    "external_game_source": {
+     "id": 14,
+     "name": "Twitch"
+    }
+   },
+   {
+    "id": 107131,
+    "uid": "54174",
+    "external_game_source": {
+     "id": 3,
+     "name": "GiantBomb"
+    }
+   },
+   {
+    "id": 2626645,
+    "uid": "1112adb4b6af47238cbc563ae2b1c6ab",
+    "external_game_source": {
+     "id": 26,
+     "name": "Epic Games Store"
+    }
+   },
+   {
+    "id": 15899,
+    "uid": "632470",
+    "external_game_source": {
+     "id": 1,
+     "name": "Steam"
+    }
+   }
+  ],
+  "first_release_date": 1571097600,
+  "game_engines": [
+   {
+    "id": 13,
+    "name": "Unity"
+   }
+  ],
+  "game_modes": [
+   {
+    "id": 1,
+    "name": "Single player"
+   }
+  ],
+  "genres": [
+   {
+    "id": 12,
+    "name": "Role-playing (RPG)"
+   },
+   {
+    "id": 31,
+    "name": "Adventure"
+   },
+   {
+    "id": 32,
+    "name": "Indie"
+   }
+  ],
+  "hypes": 12,
+  "involved_companies": [
+   {
+    "id": 288629,
+    "company": {
+     "id": 15094,
+     "name": "ZA/UM"
+    },
+    "developer": true,
+    "porting": false,
+    "publisher": true,
+    "supporting": false
+   },
+   {
+    "id": 284302,
+    "company": {
+     "id": 20202,
+     "name": "The Knights of Unity"
+    },
+    "developer": false,
+    "porting": false,
+    "publisher": false,
+    "supporting": true
+   }
+  ],
+  "keywords": [
+   {
+    "id": 158,
+    "name": "psychological exploration"
+   },
+   {
+    "id": 214,
+    "name": "politics"
+   },
+   {
+    "id": 215,
+    "name": "detective"
+   },
+   {
+    "id": 222,
+    "name": "drugs"
+   },
+   {
+    "id": 427,
+    "name": "police"
+   },
+   {
+    "id": 591,
+    "name": "self-discovery"
+   },
+   {
+    "id": 605,
+    "name": "alternate history"
+   },
+   {
+    "id": 1107,
+    "name": "war"
+   },
+   {
+    "id": 1313,
+    "name": "multiple endings"
+   },
+   {
+    "id": 1438,
+    "name": "murder mystery"
+   },
+   {
+    "id": 1467,
+    "name": "psychedelic"
+   },
+   {
+    "id": 1523,
+    "name": "dialogue trees"
+   },
+   {
+    "id": 1539,
+    "name": "satire"
+   },
+   {
+    "id": 1669,
+    "name": "crime"
+   },
+   {
+    "id": 1754,
+    "name": "dark humor"
+   },
+   {
+    "id": 1881,
+    "name": "amnesia"
+   },
+   {
+    "id": 1914,
+    "name": "choice and consequence"
+   },
+   {
+    "id": 2033,
+    "name": "social issues"
+   },
+   {
+    "id": 2426,
+    "name": "story rich"
+   },
+   {
+    "id": 2795,
+    "name": "based on novel"
+   },
+   {
+    "id": 2850,
+    "name": "psychology"
+   },
+   {
+    "id": 4101,
+    "name": "text-heavy"
+   },
+   {
+    "id": 4850,
+    "name": "moral decisions"
+   },
+   {
+    "id": 5389,
+    "name": "based on - tabletop rpg"
+   },
+   {
+    "id": 5411,
+    "name": "depression"
+   },
+   {
+    "id": 7113,
+    "name": "fascism"
+   },
+   {
+    "id": 7351,
+    "name": "sociopathy"
+   },
+   {
+    "id": 19627,
+    "name": "revolution"
+   },
+   {
+    "id": 24168,
+    "name": "political"
+   },
+   {
+    "id": 24420,
+    "name": "psychological trauma"
+   },
+   {
+    "id": 25496,
+    "name": "philosophical"
+   },
+   {
+    "id": 25527,
+    "name": "meaningful choices"
+   },
+   {
+    "id": 43016,
+    "name": "socialism"
+   },
+   {
+    "id": 44009,
+    "name": "character relationships"
+   },
+   {
+    "id": 44013,
+    "name": "social commentary"
+   },
+   {
+    "id": 44014,
+    "name": "ideology"
+   },
+   {
+    "id": 44015,
+    "name": "literary"
+   },
+   {
+    "id": 44016,
+    "name": "expressionist"
+   },
+   {
+    "id": 44017,
+    "name": "literary reference"
+   },
+   {
+    "id": 44018,
+    "name": "police procedural"
+   },
+   {
+    "id": 44019,
+    "name": "labor unions"
+   },
+   {
+    "id": 44197,
+    "name": "multiple-choice interactive fiction"
+   }
+  ],
+  "name": "Disco Elysium",
+  "platforms": [
+   {
+    "id": 6,
+    "abbreviation": "PC",
+    "name": "PC (Microsoft Windows)"
+   },
+   {
+    "id": 14,
+    "abbreviation": "Mac",
+    "name": "Mac"
+   }
+  ],
+  "player_perspectives": [
+   {
+    "id": 3,
+    "name": "Bird view / Isometric"
+   },
+   {
+    "id": 5,
+    "name": "Text"
+   }
+  ],
+  "release_dates": [
+   {
+    "id": 626730,
+    "date": 1571097600,
+    "human": "Oct 15, 2019",
+    "platform": {
+     "id": 6,
+     "abbreviation": "PC"
+    },
+    "status": {
+     "id": 6,
+     "name": "Full Release"
+    },
+    "date_format": {
+     "id": 0,
+     "format": "YYYYMMDD"
+    },
+    "release_region": {
+     "id": 8,
+     "region": "worldwide"
+    }
+   },
+   {
+    "id": 635922,
+    "date": 1587945600,
+    "human": "Apr 27, 2020",
+    "platform": {
+     "id": 14,
+     "abbreviation": "Mac"
+    },
+    "status": {
+     "id": 6,
+     "name": "Full Release"
+    },
+    "date_format": {
+     "id": 0,
+     "format": "YYYYMMDD"
+    },
+    "release_region": {
+     "id": 8,
+     "region": "worldwide"
+    }
+   }
+  ],
+  "screenshots": [
+   {
+    "id": 63482,
+    "image_id": "vqxtn7qqv5qns9pneqzm"
+   },
+   {
+    "id": 63480,
+    "image_id": "jgfwlctsfh8yljnjdeab"
+   },
+   {
+    "id": 63484,
+    "image_id": "qfml0sjrmeiv5gf6tgg1"
+   },
+   {
+    "id": 63483,
+    "image_id": "i53pbmgl9oga7zmqchqw"
+   },
+   {
+    "id": 63481,
+    "image_id": "ftni2bw4ygi0eyaqo2hv"
+   }
+  ],
+  "similar_games": [
+   152379,
+   11423,
+   26789,
+   279614,
+   192731,
+   166722,
+   46999,
+   90714,
+   103320,
+   159536
+  ],
+  "slug": "disco-elysium",
+  "storyline": "In the impoverished district of Martinaise within the city of Revachol, a detective wakes up in a trashed hostel room with no memory of who he is. A severe hangover and what appears to be drug-induced amnesia have erased his identity entirely. He is met by Lieutenant Kim Kitsuragi, who informs him they have been assigned to investigate the death of a man found hanged in an empty lot behind the hostel. The victim's identity is unclear, and the scene suggests he was lynched by a group.\n\nAs the amnesiac detective and his partner explore the district, following leads and helping residents, the detective gradually learns he is Harrier \"\"Harry\"\" Du Bois, a decorated officer of the Revachol Citizens Militia. Something broke in him years ago, triggering a catastrophic spiral that culminated in a three-day drinking binge around Martinaise just before the case began. Now he must piece together both the murder and himself, navigating the political tensions of a city still under foreign occupation decades after a failed communist revolution, while the union dockworkers' strike and a squad of rogue mercenaries threaten to engulf Martinaise in violence.",
+  "summary": "Disco Elysium is a role-playing game developed and published by ZA/UM. It is set in the fictional city of Revachol, where players assume the role of an amnesic detective investigating a murder. The game emphasizes dialogue and skill-based choices, with character attributes represented by internal voices that influence decisions and interactions. Its narrative explores themes of politics, philosophy, and personal identity, and it is known for its unconventional gameplay and deep storytelling.",
+  "themes": [
+   {
+    "id": 20,
+    "name": "Thriller"
+   },
+   {
+    "id": 31,
+    "name": "Drama"
+   },
+   {
+    "id": 43,
+    "name": "Mystery"
+   }
+  ],
+  "total_rating": 90.86562548588668,
+  "total_rating_count": 1238,
+  "url": "https://www.igdb.com/games/disco-elysium",
+  "videos": [
+   {
+    "id": 37260,
+    "name": "Trailer",
+    "video_id": "SEJOJ4AUBic"
+   },
+   {
+    "id": 18644,
+    "name": "Trailer",
+    "video_id": "7IbHeFaOpJw"
+   }
+  ],
+  "websites": [
+   {
+    "id": 95441,
+    "url": "https://www.instagram.com/zaumstudio"
+   },
+   {
+    "id": 143290,
+    "url": "https://www.epicgames.com/store/product/disco-elysium"
+   },
+   {
+    "id": 123606,
+    "url": "https://discoelysium.gamepedia.com/Disco_Elysium_Wiki"
+   },
+   {
+    "id": 741199,
+    "url": "https://www.youtube.com/channel/UCj14g6rLgQtyXpoop2JKU7w"
+   },
+   {
+    "id": 123607,
+    "url": "https://en.wikipedia.org/wiki/Disco_Elysium"
+   },
+   {
+    "id": 39755,
+    "url": "https://store.steampowered.com/app/632470"
+   },
+   {
+    "id": 39756,
+    "url": "http://www.zaumstudio.com"
+   },
+   {
+    "id": 123608,
+    "url": "https://www.reddit.com/r/DiscoElysium"
+   },
+   {
+    "id": 121260,
+    "url": "https://www.gog.com/game/disco_elysium"
+   },
+   {
+    "id": 164393,
+    "url": "https://discord.gg/discoelysium"
+   },
+   {
+    "id": 95439,
+    "url": "https://www.facebook.com/zaumstudio"
+   },
+   {
+    "id": 352316,
+    "url": "https://www.twitch.tv/directory/game/Disco%20Elysium"
+   },
+   {
+    "id": 95440,
+    "url": "https://twitter.com/studioZAUM"
+   }
+  ],
+  "language_supports": [
+   {
+    "id": 21876,
+    "language": {
+     "id": 7,
+     "name": "English"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 21878,
+    "language": {
+     "id": 7,
+     "name": "English"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 21877,
+    "language": {
+     "id": 7,
+     "name": "English"
+    },
+    "language_support_type": {
+     "id": 1,
+     "name": "Audio"
+    }
+   },
+   {
+    "id": 21879,
+    "language": {
+     "id": 2,
+     "name": "Chinese (Simplified)"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 21880,
+    "language": {
+     "id": 2,
+     "name": "Chinese (Simplified)"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 21881,
+    "language": {
+     "id": 9,
+     "name": "Spanish (Spain)"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 21882,
+    "language": {
+     "id": 9,
+     "name": "Spanish (Spain)"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 21883,
+    "language": {
+     "id": 17,
+     "name": "Korean"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 21884,
+    "language": {
+     "id": 17,
+     "name": "Korean"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 21885,
+    "language": {
+     "id": 21,
+     "name": "Portuguese (Brazil)"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 21886,
+    "language": {
+     "id": 21,
+     "name": "Portuguese (Brazil)"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 21887,
+    "language": {
+     "id": 12,
+     "name": "French"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 21888,
+    "language": {
+     "id": 12,
+     "name": "French"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 21889,
+    "language": {
+     "id": 27,
+     "name": "German"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 21890,
+    "language": {
+     "id": 27,
+     "name": "German"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 21892,
+    "language": {
+     "id": 3,
+     "name": "Chinese (Traditional)"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 21891,
+    "language": {
+     "id": 3,
+     "name": "Chinese (Traditional)"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 21893,
+    "language": {
+     "id": 22,
+     "name": "Russian"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 21894,
+    "language": {
+     "id": 22,
+     "name": "Russian"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 21895,
+    "language": {
+     "id": 19,
+     "name": "Polish"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 21896,
+    "language": {
+     "id": 19,
+     "name": "Polish"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 21897,
+    "language": {
+     "id": 16,
+     "name": "Japanese"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 21898,
+    "language": {
+     "id": 16,
+     "name": "Japanese"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 21899,
+    "language": {
+     "id": 24,
+     "name": "Turkish"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 21900,
+    "language": {
+     "id": 24,
+     "name": "Turkish"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 1232277,
+    "language": {
+     "id": 1,
+     "name": "Arabic"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   }
+  ],
+  "game_type": 0
+ },
+ {
+  "id": 119133,
+  "age_ratings": [
+   {
+    "id": 57167,
+    "organization": {
+     "id": 4,
+     "name": "USK"
+    },
+    "rating_category": {
+     "id": 21,
+     "rating": "16"
+    }
+   },
+   {
+    "id": 57169,
+    "organization": {
+     "id": 6,
+     "name": "CLASS_IND"
+    },
+    "rating_category": {
+     "id": 32,
+     "rating": "16"
+    }
+   },
+   {
+    "id": 213790,
+    "organization": {
+     "id": 1,
+     "name": "ESRB"
+    },
+    "rating_category": {
+     "id": 6,
+     "rating": "M"
+    }
+   },
+   {
+    "id": 57164,
+    "organization": {
+     "id": 2,
+     "name": "PEGI"
+    },
+    "rating_category": {
+     "id": 11,
+     "rating": "16"
+    }
+   },
+   {
+    "id": 57168,
+    "organization": {
+     "id": 5,
+     "name": "GRAC"
+    },
+    "rating_category": {
+     "id": 26,
+     "rating": "19+"
+    }
+   },
+   {
+    "id": 57165,
+    "organization": {
+     "id": 3,
+     "name": "CERO"
+    },
+    "rating_category": {
+     "id": 16,
+     "rating": "D"
+    }
+   },
+   {
+    "id": 57170,
+    "organization": {
+     "id": 7,
+     "name": "ACB"
+    },
+    "rating_category": {
+     "id": 37,
+     "rating": "MA 15+"
+    }
+   }
+  ],
+  "aggregated_rating": 96.9,
+  "aggregated_rating_count": 10,
+  "alternative_names": [
+   {
+    "id": 24917,
+    "comment": "Other",
+    "name": "Great Rune"
+   },
+   {
+    "id": 79656,
+    "comment": "Stylized title",
+    "name": "ELDEN RING"
+   },
+   {
+    "id": 83944,
+    "comment": "Japanese title - translated",
+    "name": "エルデンリング"
+   },
+   {
+    "id": 123543,
+    "comment": "Chinese title - traditional",
+    "name": "艾爾登法環"
+   },
+   {
+    "id": 130570,
+    "comment": "Chinese title - simplified",
+    "name": "艾尔登法环"
+   }
+  ],
+  "artworks": [
+   {
+    "id": 168540,
+    "image_id": "ar3m1o"
+   },
+   {
+    "id": 168541,
+    "image_id": "ar3m1p"
+   },
+   {
+    "id": 52129,
+    "image_id": "ar1481"
+   },
+   {
+    "id": 168539,
+    "image_id": "ar3m1n"
+   }
+  ],
+  "bundles": [
+   287975,
+   287984,
+   338079
+  ],
+  "cover": {
+   "id": 212094,
+   "image_id": "co4jni"
+  },
+  "dlcs": [
+   415376
+  ],
+  "expansions": [
+   240009
+  ],
+  "external_games": [
+   {
+    "id": 1914490,
+    "uid": "512953",
+    "external_game_source": {
+     "id": 14,
+     "name": "Twitch"
+    }
+   },
+   {
+    "id": 1775842,
+    "uid": "73745",
+    "external_game_source": {
+     "id": 3,
+     "name": "GiantBomb"
+    }
+   },
+   {
+    "id": 2172221,
+    "uid": "10000333",
+    "external_game_source": {
+     "id": 36,
+     "name": "Playstation Store US"
+    }
+   },
+   {
+    "id": 2270864,
+    "uid": "9P3J32CTXLRZ",
+    "external_game_source": {
+     "id": 11,
+     "name": "Microsoft"
+    }
+   },
+   {
+    "id": 2084186,
+    "uid": "1245620",
+    "external_game_source": {
+     "id": 1,
+     "name": "Steam"
+    }
+   },
+   {
+    "id": 3190344,
+    "uid": "B09MG3FTNC",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 3223289,
+    "uid": "B09W9WGSVL",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2167628,
+    "uid": "B09L19LT8Q",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2062924,
+    "uid": "B097B15N2T",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2241810,
+    "uid": "B09QPZHJH9",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2636628,
+    "uid": "B09SMC6J15",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2064411,
+    "uid": "B097M66Y91",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2063058,
+    "uid": "B0979YW1Z9",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 3219800,
+    "uid": "B0H7Q922M5",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2241788,
+    "uid": "B09QPYZ6R2",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2062922,
+    "uid": "B0977LKSQ6",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2184002,
+    "uid": "B09P1MVC4J",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2233921,
+    "uid": "B09R3C1QHH",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2636627,
+    "uid": "B09SMC6J15",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2857523,
+    "uid": "B09R3HR7NY",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2233945,
+    "uid": "B09R3DSJMS",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2271134,
+    "uid": "B09QPYY5HJ",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2682308,
+    "uid": "B0B7RSBXFT",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2167564,
+    "uid": "B09L1C64SN",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2636625,
+    "uid": "B09SMC6J15",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2233934,
+    "uid": "B09R3HR7NY",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2254918,
+    "uid": "B09QPZHJH9",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2183928,
+    "uid": "B09P1LBC7K",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2225478,
+    "uid": "B09QQT2NWG",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2062880,
+    "uid": "B0977PVNYX",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2635202,
+    "uid": "B097M66Y91",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2882831,
+    "uid": "B09R3C1QHH",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2682054,
+    "uid": "B0B7RSBXFT",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2254996,
+    "uid": "B09QPYY5HJ",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 3232857,
+    "uid": "B07T8J27XQ",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2682210,
+    "uid": "B0B7RSBXFT",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2241900,
+    "uid": "B09QPYY5HJ",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2233957,
+    "uid": "B09R3BZHXX",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2184011,
+    "uid": "B09P1LTGH5",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2254935,
+    "uid": "B09SQ6VGTB",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2254895,
+    "uid": "B09SMC6J15",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2254892,
+    "uid": "B09QPYZ6R2",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2088476,
+    "uid": "B09D4KSL1B",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2635204,
+    "uid": "B097M66Y91",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2225572,
+    "uid": "B09QQYB8D9",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2271058,
+    "uid": "B09QPZHJH9",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2271018,
+    "uid": "B09QPYZ6R2",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1933890,
+    "uid": "B07T8J15JQ",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1932061,
+    "uid": "B07SMBNTSJ",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 1930111,
+    "uid": "B07SPYK271",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2062942,
+    "uid": "B0977QP5L6",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2063046,
+    "uid": "B0977MY2WM",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 2062011,
+    "uid": "B09743F8P6",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   },
+   {
+    "id": 3190333,
+    "uid": "B09MG5LQ18",
+    "external_game_source": {
+     "id": 20,
+     "name": "Amazon"
+    }
+   }
+  ],
+  "first_release_date": 1645747200,
+  "franchises": [
+   {
+    "id": 8190,
+    "name": "Elden Ring"
+   }
+  ],
+  "game_engines": [
+   {
+    "id": 1891,
+    "name": "Dantelion"
+   }
+  ],
+  "game_modes": [
+   {
+    "id": 1,
+    "name": "Single player"
+   },
+   {
+    "id": 2,
+    "name": "Multiplayer"
+   },
+   {
+    "id": 3,
+    "name": "Co-operative"
+   }
+  ],
+  "genres": [
+   {
+    "id": 12,
+    "name": "Role-playing (RPG)"
+   },
+   {
+    "id": 31,
+    "name": "Adventure"
+   }
+  ],
+  "hypes": 96,
+  "involved_companies": [
+   {
+    "id": 334813,
+    "company": {
+     "id": 248,
+     "name": "Bandai Namco Entertainment"
+    },
+    "developer": false,
+    "porting": false,
+    "publisher": true,
+    "supporting": false
+   },
+   {
+    "id": 334814,
+    "company": {
+     "id": 1012,
+     "name": "FromSoftware"
+    },
+    "developer": true,
+    "porting": false,
+    "publisher": true,
+    "supporting": false
+   }
+  ],
+  "keywords": [
+   {
+    "id": 72,
+    "name": "exploration"
+   },
+   {
+    "id": 98,
+    "name": "monsters"
+   },
+   {
+    "id": 105,
+    "name": "knights"
+   },
+   {
+    "id": 109,
+    "name": "violence"
+   },
+   {
+    "id": 151,
+    "name": "medieval"
+   },
+   {
+    "id": 162,
+    "name": "brutal"
+   },
+   {
+    "id": 226,
+    "name": "magic"
+   },
+   {
+    "id": 227,
+    "name": "sword"
+   },
+   {
+    "id": 250,
+    "name": "3d"
+   },
+   {
+    "id": 332,
+    "name": "dragons"
+   },
+   {
+    "id": 558,
+    "name": "death"
+   },
+   {
+    "id": 623,
+    "name": "horse"
+   },
+   {
+    "id": 701,
+    "name": "archery"
+   },
+   {
+    "id": 905,
+    "name": "difficult"
+   },
+   {
+    "id": 1032,
+    "name": "insanity"
+   },
+   {
+    "id": 1065,
+    "name": "dragon"
+   },
+   {
+    "id": 1293,
+    "name": "achievements"
+   },
+   {
+    "id": 1317,
+    "name": "apocalypse"
+   },
+   {
+    "id": 1320,
+    "name": "undead"
+   },
+   {
+    "id": 1333,
+    "name": "online"
+   },
+   {
+    "id": 1345,
+    "name": "traps"
+   },
+   {
+    "id": 1494,
+    "name": "steam trading cards"
+   },
+   {
+    "id": 1524,
+    "name": "explorable world"
+   },
+   {
+    "id": 3433,
+    "name": "horse riding"
+   },
+   {
+    "id": 3486,
+    "name": "boss fight"
+   },
+   {
+    "id": 4004,
+    "name": "steam achievements"
+   },
+   {
+    "id": 4135,
+    "name": "xbox controller support for pc"
+   },
+   {
+    "id": 4150,
+    "name": "steam cloud"
+   },
+   {
+    "id": 4272,
+    "name": "customizable characters"
+   },
+   {
+    "id": 4359,
+    "name": "polygonal 3d"
+   },
+   {
+    "id": 4392,
+    "name": "bow and arrow"
+   },
+   {
+    "id": 4397,
+    "name": "upgradeable weapons"
+   },
+   {
+    "id": 4580,
+    "name": "wasd movement"
+   },
+   {
+    "id": 4613,
+    "name": "non-player character"
+   },
+   {
+    "id": 4759,
+    "name": "minotaurs"
+   },
+   {
+    "id": 4770,
+    "name": "ragdoll physics"
+   },
+   {
+    "id": 4777,
+    "name": "checkpoints"
+   },
+   {
+    "id": 4843,
+    "name": "saving the world"
+   },
+   {
+    "id": 4850,
+    "name": "moral decisions"
+   },
+   {
+    "id": 4852,
+    "name": "side quests"
+   },
+   {
+    "id": 4855,
+    "name": "branching storyline"
+   },
+   {
+    "id": 4886,
+    "name": "player vs player"
+   },
+   {
+    "id": 4891,
+    "name": "melee"
+   },
+   {
+    "id": 4897,
+    "name": "auto-saving"
+   },
+   {
+    "id": 5018,
+    "name": "optional boss"
+   },
+   {
+    "id": 5019,
+    "name": "parrying"
+   },
+   {
+    "id": 5323,
+    "name": "mercenary"
+   },
+   {
+    "id": 5541,
+    "name": "non-linear storytelling"
+   },
+   {
+    "id": 5840,
+    "name": "multiple enemy boss fights"
+   },
+   {
+    "id": 5999,
+    "name": "stealth kill"
+   },
+   {
+    "id": 6648,
+    "name": "new game plus"
+   },
+   {
+    "id": 6716,
+    "name": "dual wielding"
+   },
+   {
+    "id": 7080,
+    "name": "fast traveling"
+   },
+   {
+    "id": 7369,
+    "name": "secret achievements"
+   },
+   {
+    "id": 7423,
+    "name": "status effects"
+   },
+   {
+    "id": 7653,
+    "name": "hidden room"
+   },
+   {
+    "id": 9533,
+    "name": "souls as currency"
+   },
+   {
+    "id": 9777,
+    "name": "soul steal"
+   },
+   {
+    "id": 9781,
+    "name": "old-fashioned english"
+   },
+   {
+    "id": 9782,
+    "name": "pyromancer"
+   },
+   {
+    "id": 12083,
+    "name": "the game awards - best score or music - nominee"
+   },
+   {
+    "id": 16877,
+    "name": "controller support"
+   },
+   {
+    "id": 17326,
+    "name": "soulslike"
+   },
+   {
+    "id": 17689,
+    "name": "dual wield"
+   },
+   {
+    "id": 24287,
+    "name": "fictional world"
+   },
+   {
+    "id": 38778,
+    "name": "bosses"
+   },
+   {
+    "id": 39010,
+    "name": "the game awards - best art direction - winner"
+   },
+   {
+    "id": 39011,
+    "name": "the game awards - best audio design - nominee"
+   },
+   {
+    "id": 39025,
+    "name": "the game awards - best game direction - winner"
+   },
+   {
+    "id": 39034,
+    "name": "the game awards - best narrative - nominee"
+   },
+   {
+    "id": 39041,
+    "name": "the game awards - best roleplaying game - winner"
+   },
+   {
+    "id": 39046,
+    "name": "the game awards - game of the year - winner"
+   },
+   {
+    "id": 39049,
+    "name": "the game awards - game of the year - nominee"
+   },
+   {
+    "id": 39942,
+    "name": "lore rich"
+   },
+   {
+    "id": 40744,
+    "name": "interconnected-world"
+   },
+   {
+    "id": 42105,
+    "name": "shield"
+   },
+   {
+    "id": 43613,
+    "name": "epic adventure"
+   },
+   {
+    "id": 44373,
+    "name": "axe"
+   },
+   {
+    "id": 44629,
+    "name": "steam families"
+   },
+   {
+    "id": 47799,
+    "name": "sword sorcery"
+   },
+   {
+    "id": 48013,
+    "name": "spear"
+   },
+   {
+    "id": 48014,
+    "name": "scythe"
+   },
+   {
+    "id": 48097,
+    "name": "dynamic weather"
+   },
+   {
+    "id": 48116,
+    "name": "the game awards 2022"
+   },
+   {
+    "id": 48594,
+    "name": "the game awards - most anticipated game - winner"
+   }
+  ],
+  "multiplayer_modes": [
+   {
+    "id": 28375,
+    "campaigncoop": true,
+    "dropin": true,
+    "game": 119133,
+    "lancoop": false,
+    "offlinecoop": false,
+    "offlinecoopmax": 1,
+    "offlinemax": 1,
+    "onlinecoop": true,
+    "onlinecoopmax": 3,
+    "onlinemax": 3,
+    "splitscreen": false,
+    "checksum": "a4a67ac9-26d4-fccb-d67a-10072a97d8ee"
+   }
+  ],
+  "name": "Elden Ring",
+  "platforms": [
+   {
+    "id": 169,
+    "abbreviation": "Series X|S",
+    "name": "Xbox Series X|S",
+    "platform_family": {
+     "id": 2,
+     "name": "Xbox"
+    }
+   },
+   {
+    "id": 48,
+    "abbreviation": "PS4",
+    "name": "PlayStation 4",
+    "platform_family": {
+     "id": 1,
+     "name": "PlayStation"
+    }
+   },
+   {
+    "id": 508,
+    "abbreviation": "Switch 2",
+    "name": "Nintendo Switch 2",
+    "platform_family": {
+     "id": 5,
+     "name": "Nintendo"
+    }
+   },
+   {
+    "id": 6,
+    "abbreviation": "PC",
+    "name": "PC (Microsoft Windows)"
+   },
+   {
+    "id": 167,
+    "abbreviation": "PS5",
+    "name": "PlayStation 5",
+    "platform_family": {
+     "id": 1,
+     "name": "PlayStation"
+    }
+   },
+   {
+    "id": 49,
+    "abbreviation": "XONE",
+    "name": "Xbox One",
+    "platform_family": {
+     "id": 2,
+     "name": "Xbox"
+    }
+   }
+  ],
+  "player_perspectives": [
+   {
+    "id": 2,
+    "name": "Third person"
+   }
+  ],
+  "release_dates": [
+   {
+    "id": 831464,
+    "date": 1645747200,
+    "human": "Feb 25, 2022",
+    "platform": {
+     "id": 6,
+     "abbreviation": "PC"
+    },
+    "status": {
+     "id": 6,
+     "name": "Full Release"
+    },
+    "date_format": {
+     "id": 0,
+     "format": "YYYYMMDD"
+    },
+    "release_region": {
+     "id": 8,
+     "region": "worldwide"
+    }
+   },
+   {
+    "id": 831465,
+    "date": 1645747200,
+    "human": "Feb 25, 2022",
+    "platform": {
+     "id": 48,
+     "abbreviation": "PS4"
+    },
+    "status": {
+     "id": 6,
+     "name": "Full Release"
+    },
+    "date_format": {
+     "id": 0,
+     "format": "YYYYMMDD"
+    },
+    "release_region": {
+     "id": 8,
+     "region": "worldwide"
+    }
+   },
+   {
+    "id": 831466,
+    "date": 1645747200,
+    "human": "Feb 25, 2022",
+    "platform": {
+     "id": 167,
+     "abbreviation": "PS5"
+    },
+    "status": {
+     "id": 6,
+     "name": "Full Release"
+    },
+    "date_format": {
+     "id": 0,
+     "format": "YYYYMMDD"
+    },
+    "release_region": {
+     "id": 8,
+     "region": "worldwide"
+    }
+   },
+   {
+    "id": 831467,
+    "date": 1645747200,
+    "human": "Feb 25, 2022",
+    "platform": {
+     "id": 49,
+     "abbreviation": "XONE"
+    },
+    "status": {
+     "id": 6,
+     "name": "Full Release"
+    },
+    "date_format": {
+     "id": 0,
+     "format": "YYYYMMDD"
+    },
+    "release_region": {
+     "id": 8,
+     "region": "worldwide"
+    }
+   },
+   {
+    "id": 831468,
+    "date": 1645747200,
+    "human": "Feb 25, 2022",
+    "platform": {
+     "id": 169,
+     "abbreviation": "Series X|S"
+    },
+    "status": {
+     "id": 6,
+     "name": "Full Release"
+    },
+    "date_format": {
+     "id": 0,
+     "format": "YYYYMMDD"
+    },
+    "release_region": {
+     "id": 8,
+     "region": "worldwide"
+    }
+   },
+   {
+    "id": 921938,
+    "date": 1787875200,
+    "human": "Aug 28, 2026",
+    "platform": {
+     "id": 508,
+     "abbreviation": "Switch 2"
+    },
+    "status": {
+     "id": 6,
+     "name": "Full Release"
+    },
+    "date_format": {
+     "id": 0,
+     "format": "YYYYMMDD"
+    },
+    "release_region": {
+     "id": 8,
+     "region": "worldwide"
+    }
+   }
+  ],
+  "screenshots": [
+   {
+    "id": 487788,
+    "image_id": "scagdo"
+   },
+   {
+    "id": 1406912,
+    "image_id": "scu5kw"
+   },
+   {
+    "id": 1406913,
+    "image_id": "scu5kx"
+   },
+   {
+    "id": 703441,
+    "image_id": "scf2s1"
+   },
+   {
+    "id": 487790,
+    "image_id": "scagdq"
+   },
+   {
+    "id": 487791,
+    "image_id": "scagdr"
+   },
+   {
+    "id": 487792,
+    "image_id": "scagds"
+   },
+   {
+    "id": 487786,
+    "image_id": "scagdm"
+   },
+   {
+    "id": 487789,
+    "image_id": "scagdp"
+   },
+   {
+    "id": 487787,
+    "image_id": "scagdn"
+   }
+  ],
+  "similar_games": [
+   2155,
+   2368,
+   23733,
+   5619,
+   1942,
+   103329,
+   115289,
+   1887,
+   6142,
+   3025
+  ],
+  "slug": "elden-ring",
+  "storyline": "Elden Ring takes place in the Lands Between, a fictional realm over which several demigods rule. It was previously ruled over by the immortal Queen Marika, who acted as keeper of the Elden Ring, a powerful force that manifested itself as the physical concept of order. When Marika shattered the Elden Ring and disappeared, her demigod children began fighting over pieces of the Ring in an event called The Shattering. Each demigod has a shard of the Ring called a Great Rune, which corrupts them with power. In the game, the player character is a Tarnished, one of a group of exiles from the Lands Between who are summoned back after the Shattering. The player must traverse the realm to repair the Elden Ring and become the Elden Lord.",
+  "summary": "Elden Ring is an action RPG developed by FromSoftware and published by Bandai Namco Entertainment, released in February 2022. Directed by Hidetaka Miyazaki, with world-building contributions from novelist George R. R. Martin, the game features an expansive open world called the Lands Between. Players assume the role of a customisable character known as the Tarnished, who must explore this world, battle formidable enemies, and seek to restore the Elden Ring to become the Elden Lord.\n\nThe game builds on the challenging gameplay mechanics familiar from the Dark Souls series but introduces a more open-ended structure with vast exploration, dynamic weather, and a day-night cycle. It offers deep lore, complex characters, and an interconnected world filled with secrets, dungeons, and powerful bosses.",
+  "themes": [
+   {
+    "id": 1,
+    "name": "Action"
+   },
+   {
+    "id": 17,
+    "name": "Fantasy"
+   },
+   {
+    "id": 38,
+    "name": "Open world"
+   }
+  ],
+  "total_rating": 95.17134314476607,
+  "total_rating_count": 2381,
+  "url": "https://www.igdb.com/games/elden-ring",
+  "videos": [
+   {
+    "id": 58619,
+    "name": "Trailer",
+    "video_id": "D1mDo1CEMuE"
+   },
+   {
+    "id": 50584,
+    "name": "Gameplay Trailer",
+    "video_id": "E3Huy2cdih0"
+   },
+   {
+    "id": 64564,
+    "name": "Launch Trailer",
+    "video_id": "qqiC88f9ogU"
+   },
+   {
+    "id": 61874,
+    "name": "Trailer",
+    "video_id": "D8YkCHkWRyk"
+   },
+   {
+    "id": 62187,
+    "name": "Trailer",
+    "video_id": "DbPbQMuEyX8"
+   },
+   {
+    "id": 62188,
+    "name": "Gameplay Trailer",
+    "video_id": "l6pCyV7PnqI"
+   },
+   {
+    "id": 121254,
+    "name": "Announcement Trailer",
+    "video_id": "e5wwSxl0atc"
+   },
+   {
+    "id": 185696,
+    "name": "Accolades Trailer",
+    "video_id": "gyMcCOc6bIM"
+   }
+  ],
+  "websites": [
+   {
+    "id": 247126,
+    "url": "https://www.twitch.tv/directory/game/Elden%20Ring"
+   },
+   {
+    "id": 247127,
+    "url": "https://www.youtube.com/c/BandaiNamcoEntertainmentAmerica"
+   },
+   {
+    "id": 790471,
+    "url": "https://store.playstation.com/en-us/concept/10000333"
+   },
+   {
+    "id": 790470,
+    "url": "https://www.xbox.com/en-us/games/store/elden-ring/9P3J32CTXLRZ"
+   },
+   {
+    "id": 210645,
+    "url": "https://store.steampowered.com/app/1245620"
+   },
+   {
+    "id": 225451,
+    "url": "https://www.facebook.com/ELDENRINGEU"
+   },
+   {
+    "id": 125915,
+    "url": "https://twitter.com/ELDENRING"
+   },
+   {
+    "id": 247128,
+    "url": "https://discord.gg/invite/eldenring"
+   },
+   {
+    "id": 611948,
+    "url": "https://www.bandainamcoent.com/games/elden-ring"
+   },
+   {
+    "id": 125916,
+    "url": "https://reddit.com/r/EldenRing"
+   },
+   {
+    "id": 225452,
+    "url": "https://www.instagram.com/eldenring?hl=en"
+   },
+   {
+    "id": 702891,
+    "url": "https://eldenring.wiki.gg/"
+   },
+   {
+    "id": 225453,
+    "url": "https://en.wikipedia.org/wiki/Elden_Ring"
+   }
+  ],
+  "language_supports": [
+   {
+    "id": 211093,
+    "language": {
+     "id": 12,
+     "name": "French"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 211095,
+    "language": {
+     "id": 9,
+     "name": "Spanish (Spain)"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 211094,
+    "language": {
+     "id": 21,
+     "name": "Portuguese (Brazil)"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 211092,
+    "language": {
+     "id": 7,
+     "name": "English"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 211096,
+    "language": {
+     "id": 7,
+     "name": "English"
+    },
+    "language_support_type": {
+     "id": 1,
+     "name": "Audio"
+    }
+   },
+   {
+    "id": 234332,
+    "language": {
+     "id": 12,
+     "name": "French"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 234331,
+    "language": {
+     "id": 7,
+     "name": "English"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 234333,
+    "language": {
+     "id": 15,
+     "name": "Italian"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 234334,
+    "language": {
+     "id": 15,
+     "name": "Italian"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 234335,
+    "language": {
+     "id": 27,
+     "name": "German"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 234336,
+    "language": {
+     "id": 27,
+     "name": "German"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 234337,
+    "language": {
+     "id": 9,
+     "name": "Spanish (Spain)"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 234338,
+    "language": {
+     "id": 16,
+     "name": "Japanese"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 234339,
+    "language": {
+     "id": 16,
+     "name": "Japanese"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 234344,
+    "language": {
+     "id": 21,
+     "name": "Portuguese (Brazil)"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 234341,
+    "language": {
+     "id": 17,
+     "name": "Korean"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 234342,
+    "language": {
+     "id": 19,
+     "name": "Polish"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 234350,
+    "language": {
+     "id": 25,
+     "name": "Thai"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 234345,
+    "language": {
+     "id": 22,
+     "name": "Russian"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 234348,
+    "language": {
+     "id": 2,
+     "name": "Chinese (Simplified)"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 234343,
+    "language": {
+     "id": 19,
+     "name": "Polish"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 234349,
+    "language": {
+     "id": 25,
+     "name": "Thai"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 234346,
+    "language": {
+     "id": 22,
+     "name": "Russian"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 234340,
+    "language": {
+     "id": 17,
+     "name": "Korean"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 234351,
+    "language": {
+     "id": 3,
+     "name": "Chinese (Traditional)"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 234347,
+    "language": {
+     "id": 2,
+     "name": "Chinese (Simplified)"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 234352,
+    "language": {
+     "id": 3,
+     "name": "Chinese (Traditional)"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   },
+   {
+    "id": 1730313,
+    "language": {
+     "id": 1,
+     "name": "Arabic"
+    },
+    "language_support_type": {
+     "id": 3,
+     "name": "Interface"
+    }
+   },
+   {
+    "id": 1730314,
+    "language": {
+     "id": 1,
+     "name": "Arabic"
+    },
+    "language_support_type": {
+     "id": 2,
+     "name": "Subtitles"
+    }
+   }
+  ],
+  "collections": [
+   {
+    "id": 10964,
+    "name": "Elden Ring"
+   }
+  ],
+  "game_type": 0
+ }
+]

@@ -1,0 +1,4 @@
+{
+  "about": "Recommended or story-chronology play orders that differ from release order. Add an entry only with a citable source: { \"franchise\": IGDB franchise or collection id, \"name\": \"…\", \"kind\": \"recommended\" | \"chronological\", \"order\": [IGDB game ids in order], \"source\": \"who recommends it\", \"url\": \"https://…\" }. Release, main-game, platform and personal orders are computed and need no entry.",
+  "orders": []
+}

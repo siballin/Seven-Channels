@@ -1,0 +1,131 @@
+[
+ {
+  "id": 248,
+  "country": 392,
+  "description": "Bandai Namco Entertainment is a Japanese multinational video game publisher headquartered in Minato-ku, Tokyo. The company owns several multi-million video game franchises, including PAC-MAN, Tekken, Soulcalibur, Tales, Ace Combat, Taiko no Tatsujin, The Idolmaster, and Dark Souls.",
+  "logo": {
+   "id": 26265,
+   "image_id": "clk9l"
+  },
+  "name": "Bandai Namco Entertainment",
+  "parent": {
+   "id": 5024,
+   "name": "Bandai Namco Holdings"
+  },
+  "start_date": 1427846400,
+  "websites": [
+   {
+    "id": 1279,
+    "url": "http://bandainamcoent.co.jp/english/"
+   },
+   {
+    "id": 8529,
+    "url": "https://www.bandainamcoent.com/"
+   }
+  ],
+  "status": {
+   "id": 0,
+   "name": "active"
+  }
+ },
+ {
+  "id": 70,
+  "country": 392,
+  "description": "Nintendo is a multinational corporation located in Kyoto, Japan. Founded by Fusajiro Yamauchi, it first produced handmade hanafuda cards and also tried several small niche businesses such as a cab company and a love hotel. Nintendo developed into a video game company, becoming one of the most influential in the industry and Japan's third most valuable listed company. The name Nintendo translated from Japanese to English means \"Leave luck to Heaven\".",
+  "logo": {
+   "id": 10782,
+   "image_id": "cl8bi"
+  },
+  "name": "Nintendo",
+  "start_date": -2533161600,
+  "websites": [
+   {
+    "id": 1096,
+    "url": "http://www.nintendo.com/"
+   }
+  ],
+  "status": {
+   "id": 0,
+   "name": "active"
+  }
+ },
+ {
+  "id": 51,
+  "country": 840,
+  "description": "By focusing on creating well-designed, highly enjoyable entertainment experiences, Blizzard Entertainment has maintained an unparalleled reputation for quality since its inception.",
+  "logo": {
+   "id": 5998,
+   "image_id": "cl4mm"
+  },
+  "name": "Blizzard Entertainment",
+  "parent": {
+   "id": 179,
+   "name": "Activision Blizzard"
+  },
+  "start_date": 760060800,
+  "websites": [
+   {
+    "id": 690,
+    "url": "http://blizzard.com"
+   },
+   {
+    "id": 19119,
+    "url": "https://blizzard.com"
+   }
+  ],
+  "status": {
+   "id": 0,
+   "name": "active"
+  }
+ },
+ {
+  "id": 1,
+  "changed_company_id": {
+   "id": 5,
+   "name": "Interplay Entertainment"
+  },
+  "country": 840,
+  "description": "Electronic Arts is a leading global interactive entertainment software company. EA delivers games, content and online services for Internet-connected consoles, personal computers, mobile phones and tablets.",
+  "logo": {
+   "id": 20818,
+   "image_id": "clg2a"
+  },
+  "name": "Electronic Arts",
+  "start_date": 391392000,
+  "websites": [
+   {
+    "id": 1076,
+    "url": "http://www.ea.com/"
+   }
+  ],
+  "status": {
+   "id": 0,
+   "name": "active"
+  }
+ },
+ {
+  "id": 908,
+  "country": 616,
+  "description": "CD Projekt Red – a Polish video game developer, established in 2002 as a subsidiary of CD Projekt. The studio belonged to the holding CDP Investment, which was later merged with Optimus. The company's registered office was located in Warsaw. As part of the subsequent numerous transformations of the parent company, CD Projekt RED became a legal subsidiary of CD Projekt.",
+  "logo": {
+   "id": 3080,
+   "image_id": "cl2dk"
+  },
+  "name": "CD Projekt RED",
+  "parent": {
+   "id": 4291,
+   "name": "CD Projekt"
+  },
+  "start_date": 1012521600,
+  "websites": [
+   {
+    "id": 849,
+    "url": "http://cdpred.com/"
+   }
+  ],
+  "status": {
+   "id": 0,
+   "name": "active"
+  }
+ }
+]

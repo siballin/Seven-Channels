@@ -663,7 +663,9 @@ def write(media, details, people, credits, voices, characters, char_media, char_
                 "animeWithDetails": sum(1 for mid in details if media.get(mid, {}).get("type") == "ANIME"), "people": len(people), "characters": len(characters),
                 "themes": len(themes), "crosswalkMedia": len(crosswalk.get("media") or {}), "crosswalkStaff": len(crosswalk.get("staff") or {})}
     previous = load_json(OUT / "meta.json", {}).get("coverage") or {}
-    if previous.get("anime", 0) > coverage["anime"] and previous.get("animeWithDetails", 0) > coverage["animeWithDetails"]:
+    # Keep the published files when this run's cache holds fewer titles or fewer detailed titles (a fresh cache on a
+    # new branch or runner must not replace a fuller snapshot).
+    if previous.get("anime", 0) > coverage["anime"] or previous.get("animeWithDetails", 0) > coverage["animeWithDetails"]:
         print(f"anime: cache covers {coverage['anime']} titles / {coverage['animeWithDetails']} with details, fewer than the published "
               f"{previous['anime']} / {previous['animeWithDetails']}; keeping the published data", file=log_stream)
         return

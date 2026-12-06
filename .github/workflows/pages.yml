@@ -65,6 +65,29 @@ jobs:
         with:
           path: data/games-catalog
           key: games-catalog-${{ github.run_id }}-${{ github.run_attempt }}
+      # Video Games research layer: Wikidata credits/soundtracks/adaptations, PCGamingWiki technical data, Steam player
+      # counts and patch notes, CheapShark price history. Cached (with the published files) so coverage and history grow.
+      - name: Restore games research
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            .cache/games-research
+            data/games-research
+          key: games-research-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: games-research-
+      - name: Build games research
+        continue-on-error: true
+        env:
+          GAMES_RESEARCH_SECONDS: "1500"
+        run: python scripts/build_games_research.py
+      - name: Cache games research
+        if: hashFiles('data/games-research/meta.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            .cache/games-research
+            data/games-research
+          key: games-research-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Refresh K-pop calendar preview
         continue-on-error: true
         run: python scripts/update_kpop_releases.py
