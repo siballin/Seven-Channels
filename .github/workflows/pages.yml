@@ -304,6 +304,7 @@ jobs:
           restore-keys: congress-members-
       - name: Refresh Congress member database
         continue-on-error: true
+        timeout-minutes: 8  # normally under a minute; once stalled for 30+ minutes and held up the deploy
         env:
           CONGRESS_GOV_API_KEY: ${{ secrets.CONGRESS_GOV_API_KEY }}
         run: python scripts/update_congress_members.py
