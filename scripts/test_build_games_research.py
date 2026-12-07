@@ -85,5 +85,71 @@ class Series(unittest.TestCase):
         self.assertTrue(all("title" in n for n in R.parse_news(real)))
 
 
+class Prices(unittest.TestCase):
+    def setUp(self):
+        import tempfile
+        self.tmp = Path(tempfile.mkdtemp())
+        self.saved = R.CACHE
+        R.CACHE = self.tmp
+
+    def tearDown(self):
+        import shutil
+        R.CACHE = self.saved
+        shutil.rmtree(self.tmp)
+
+    class Fake:
+        """CheapShark stand-in: app 1 isn't listed (404), app 2 maps to game "20", app 3 returns an empty list."""
+        def __init__(self):
+            self.calls = []
+
+        def get(self, url, **kwargs):
+            self.calls.append(url)
+            if url.endswith("/stores"):
+                return [{"storeID": "1", "storeName": "Steam", "isActive": 1}]
+            if "steamAppID=1&" in url:
+                from urllib.error import HTTPError
+                raise HTTPError(url, 404, "not found", {}, None)
+            if "steamAppID=2&" in url:
+                return [{"gameID": "20"}]
+            if "steamAppID=3&" in url:
+                return []
+            if "ids=" in url:
+                return {"20": {"info": {"title": "Two"}, "cheapestPriceEver": {"price": "4.99", "date": 1700000000},
+                               "deals": [{"storeID": "1", "dealID": "d", "price": "9.99", "retailPrice": "19.99"}]}}
+            raise AssertionError(url)
+
+    def test_lookups_cached_and_prices_written(self):
+        from collections import defaultdict
+        fake, log = self.Fake(), defaultdict(int)
+        prices = R.fetch_prices(fake, [1, 2, 3], {2: 200}, {}, log)
+        self.assertEqual(prices["20"]["deals"][0][:3], ["Steam", 9.99, 19.99])
+        self.assertEqual(prices["20"]["igdb"], 200)
+        self.assertEqual(prices["20"]["ever"], [4.99, "2023-11-14"])
+        self.assertEqual(len(prices["20"]["history"]), 1)
+        lookup = json.loads((self.tmp / "cheapshark-ids.json").read_text())
+        self.assertEqual(lookup, {"1": "", "2": "20", "3": ""}, "404 and empty results are remembered")
+        self.assertEqual(log["pricesWritten"], 1)
+        # Second run: no lookups, the price fetch comes first.
+        fake2 = self.Fake()
+        R.fetch_prices(fake2, [1, 2, 3], {2: 200}, prices, defaultdict(int))
+        self.assertFalse(any("steamAppID" in u for u in fake2.calls))
+        self.assertTrue(any("ids=20" in u for u in fake2.calls))
+
+    def test_budget_keeps_known_prices(self):
+        from collections import defaultdict
+        (self.tmp / "cheapshark-ids.json").write_text(json.dumps({"2": "20"}))
+        fake = self.Fake()
+        real_get = fake.get
+        def get(url, **kwargs):
+            if "steamAppID" in url:
+                raise R.Budget()
+            return real_get(url, **kwargs)
+        fake.get = get
+        log = defaultdict(int)
+        prices = R.fetch_prices(fake, [2, 5], {}, {}, log)
+        self.assertIn("20", prices, "known games get a price point before lookups run out of time")
+        self.assertEqual(log["priceBudgetStop"], 1)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -477,7 +477,13 @@ def price_point(history, day, price, store, retail):
     return history[-HISTORY_DAYS:]
 
 
+PRICE_LOOKUPS_PER_RUN = int(os.environ.get("GAMES_PRICE_LOOKUPS", "80"))
+
+
 def fetch_prices(client, apps, by_steam, previous, log):
+    """CheapShark prices: first a batched price fetch for games whose CheapShark id is already known (so every run
+    records a point even if time runs short), then up to PRICE_LOOKUPS_PER_RUN new Steam-app lookups. Apps CheapShark
+    doesn't list (empty result or 404) are remembered as "" and not looked up again."""
     prices = dict(previous)
     stores = {}
     try:
@@ -486,48 +492,69 @@ def fetch_prices(client, apps, by_steam, previous, log):
         print(f"games research: CheapShark stores unavailable ({error})", file=sys.stderr)
     day = today()
     lookup = load_json(CACHE / "cheapshark-ids.json", {})
+
+    def error_seen(error):
+        log["priceErrors"] += 1
+        log[f"priceError:{getattr(error, 'code', type(error).__name__)}"] += 1
+
+    def fetch_batch(ids):
+        """Returns False if the time budget stopped it."""
+        for start in range(0, len(ids), 25):
+            chunk = ids[start:start + 25]
+            try:
+                data = client.get(f"https://www.cheapshark.com/api/1.0/games?ids={','.join(cid for _a, cid in chunk)}", spacing=2.5, tries=3)
+            except Budget:
+                log["priceBudgetStop"] = 1
+                return False
+            except (HTTPError, URLError, TimeoutError, OSError, ValueError) as error:
+                error_seen(error)
+                continue
+            for appid, cid in chunk:
+                game = (data or {}).get(cid) or {}
+                deals = sorted(game.get("deals") or [], key=lambda d: float(d.get("price") or 1e9))
+                if not deals:
+                    continue
+                best = deals[0]
+                record = prices.get(cid) or {}
+                ever = game.get("cheapestPriceEver") or {}
+                ever_day = datetime.fromtimestamp(ever["date"], timezone.utc).strftime("%Y-%m-%d") if isinstance(ever.get("date"), int) and ever["date"] > 0 else ""
+                prices[cid] = {
+                    "title": (game.get("info") or {}).get("title", ""), "steam": appid, "igdb": by_steam.get(appid),
+                    "deals": [[stores.get(d["storeID"], d["storeID"]), float(d["price"]), float(d.get("retailPrice") or 0), d.get("dealID", "")] for d in deals[:8]],
+                    "ever": [float(ever["price"]), ever_day] if ever.get("price") and ever_day else None,
+                    "history": price_point(record.get("history", []), day, float(best["price"]), stores.get(best["storeID"], best["storeID"]), float(best.get("retailPrice") or 0)),
+                }
+                log["pricesWritten"] += 1
+        return True
+
+    known = [(appid, lookup[str(appid)]) for appid in apps if lookup.get(str(appid))]
+    if not fetch_batch(known):
+        return prices
+    found, lookups = [], 0
     for appid in apps:
         key = str(appid)
-        if key not in lookup:
-            try:
-                found = client.get(f"https://www.cheapshark.com/api/1.0/games?steamAppID={appid}&limit=1", spacing=2.5, tries=3)
-                lookup[key] = found[0]["gameID"] if found else ""
-            except Budget:
-                break
-            except (HTTPError, URLError, TimeoutError, OSError, ValueError, KeyError, IndexError) as error:
-                log["priceErrors"] += 1
-                log[f"priceError:{getattr(error, 'code', type(error).__name__)}"] += 1
-                if getattr(error, "code", None) == 429:
-                    time.sleep(30)
-                continue
+        if key in lookup:
+            continue
+        if lookups >= PRICE_LOOKUPS_PER_RUN:
+            break
+        lookups += 1
+        try:
+            result = client.get(f"https://www.cheapshark.com/api/1.0/games?steamAppID={appid}&limit=1", spacing=2.5, tries=3)
+            lookup[key] = result[0]["gameID"] if result else ""
+            if lookup[key]:
+                found.append((appid, lookup[key]))
+        except Budget:
+            log["priceBudgetStop"] = 1
+            break
+        except (HTTPError, URLError, TimeoutError, OSError, ValueError, KeyError, IndexError) as error:
+            error_seen(error)
+            if getattr(error, "code", None) == 404:
+                lookup[key] = ""  # CheapShark doesn't list this app; don't ask again
+            elif getattr(error, "code", None) == 429:
+                time.sleep(30)
     dump(CACHE / "cheapshark-ids.json", lookup)
     log["cheapsharkIds"] = sum(1 for v in lookup.values() if v)
-    ids = [(appid, lookup[str(appid)]) for appid in apps if lookup.get(str(appid))]
-    for start in range(0, len(ids), 25):
-        chunk = ids[start:start + 25]
-        try:
-            data = client.get(f"https://www.cheapshark.com/api/1.0/games?ids={','.join(cid for _a, cid in chunk)}", spacing=2.5, tries=3)
-        except Budget:
-            break
-        except (HTTPError, URLError, TimeoutError, OSError, ValueError) as error:
-            log["priceErrors"] += 1
-            log[f"priceError:{getattr(error, 'code', type(error).__name__)}"] += 1
-            continue
-        for appid, cid in chunk:
-            game = (data or {}).get(cid) or {}
-            deals = sorted(game.get("deals") or [], key=lambda d: float(d.get("price") or 1e9))
-            if not deals:
-                continue
-            best = deals[0]
-            record = prices.get(cid) or {}
-            ever = game.get("cheapestPriceEver") or {}
-            prices[cid] = {
-                "title": (game.get("info") or {}).get("title", ""), "steam": appid, "igdb": by_steam.get(appid),
-                "deals": [[stores.get(d["storeID"], d["storeID"]), float(d["price"]), float(d.get("retailPrice") or 0), d.get("dealID", "")] for d in deals[:8]],
-                "ever": [float(ever["price"]), datetime.fromtimestamp(ever["date"], timezone.utc).strftime("%Y-%m-%d")] if ever.get("price") and ever.get("date") else None,
-                "history": price_point(record.get("history", []), day, float(best["price"]), stores.get(best["storeID"], best["storeID"]), float(best.get("retailPrice") or 0)),
-            }
-            log["prices"] += 1
+    fetch_batch(found)
     return prices
 
 
@@ -543,15 +570,17 @@ def build(offline=False, seconds=1800, log_stream=sys.stdout):
     library = [g[0] for g in (load_json(STEAM, {}).get("games") or []) if isinstance(g, list) and isinstance(g[0], int)]
     parts = fetch_wikidata(client, log)
     crosswalk = build_crosswalk(parts, by_slug)
-    tech = fetch_pcgw(client, crosswalk, order, log)
+    # Prices, player counts and patch notes are daily series, so they run first; PCGamingWiki is cached and grows
+    # within its own per-run cap, so it takes whatever time is left.
+    prev_prices = load_json(CACHE / "prices.json", {}) or load_json(OUT / "prices.json", {}).get("games", {})
+    prices = fetch_prices(client, steam_apps(details, order, [], PRICE_APPS), by_steam, prev_prices, log)
+    dump(CACHE / "prices.json", prices)
     prev_players = load_json(CACHE / "players.json", {}) or load_json(OUT / "players.json", {}).get("apps", {})
     players = fetch_players(client, steam_apps(details, order, library, PLAYER_APPS), prev_players, log)
     dump(CACHE / "players.json", players)
     prev_patches = load_json(OUT / "patches.json", {}).get("apps", {})
     patches = fetch_patches(client, steam_apps(details, order, library, NEWS_APPS), prev_patches, log)
-    prev_prices = load_json(CACHE / "prices.json", {}) or load_json(OUT / "prices.json", {}).get("games", {})
-    prices = fetch_prices(client, steam_apps(details, order, [], PRICE_APPS), by_steam, prev_prices, log)
-    dump(CACHE / "prices.json", prices)
+    tech = fetch_pcgw(client, crosswalk, order, log)
     print(f"games research: {dict(log)}", file=log_stream)
     write(crosswalk, tech, players, patches, prices, log)
     return {"games": len(crosswalk["games"]), "people": len(crosswalk["people"]), "tech": len(tech), "players": len(players), "patches": len(patches), "prices": len(prices)}
