@@ -10,6 +10,8 @@ The `main` branch workflow in `.github/workflows/pages.yml` publishes the reposi
 
 https://siballin.github.io/Seven-Channels/
 
+The slow, rate-limited data builds — the shared music database (MusicBrainz), K-pop records and YouTube statistics, the anime hub data (AniList) and the games research layer (Wikidata, PCGamingWiki, Steam, CheapShark) — run once a day in `.github/workflows/data-refresh.yml` (in parallel, about 45 minutes) and then trigger a deploy. The Publish workflow only restores their latest output, so a merge goes live in about 20 minutes. Run **Refresh slow data** from the Actions tab to refresh them on demand.
+
 
 ### Speed
 

@@ -1,0 +1,184 @@
+name: Refresh slow data
+
+# The three rate-limited builders (MusicBrainz music database, AniList anime data, games research) take 25–45 minutes
+# each, so they run here once a day, in parallel, instead of in every deploy. Each keeps its working cache under the
+# same key and paths as before (so accumulated coverage carries over) and saves its finished output in an "-out" cache
+# that the Publish workflow restores. When all three are done, this triggers a deploy so the new data goes live.
+
+on:
+  schedule:
+    - cron: "20 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: data-refresh
+  cancel-in-progress: false
+
+jobs:
+  music:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Restore last idol directory
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/idols
+          key: idols-v2-${{ github.run_id }}
+          restore-keys: idols-v2-
+      - name: Use the cached idol directory if it is newer
+        run: python scripts/restore_cached_data.py .cache/idols data/idols --index index.json --keep overrides.json
+      - name: Restore last Music Lab snapshot
+        uses: actions/cache/restore@v4
+        with:
+          path: data/music-lab.json
+          key: music-lab-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: music-lab-
+      - name: Restore shared music database cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            .cache/music-core
+            .cache/kpop-records
+            data/kpop/youtube.json
+          key: music-core-${{ github.run_id }}
+          restore-keys: music-core-
+      - name: Restore last published music output
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            data/music
+            data/kpop/records.json
+            data/kpop/youtube.json
+          key: music-out-${{ github.run_id }}
+          restore-keys: music-out-
+      - name: Build shared music database (MusicBrainz; idol directory + Music Lab crosswalk)
+        continue-on-error: true
+        env:
+          MUSIC_CORE_BUDGET: "2400"
+          MUSIC_CORE_SECONDS: "2700"
+        run: python scripts/build_music_core.py
+      - name: Build K-pop records (music show winners, awards, Circle Chart, sales, survival shows; Wikipedia)
+        continue-on-error: true
+        run: python scripts/build_kpop_records.py
+      - name: Refresh K-pop YouTube statistics (official channels; needs the YOUTUBE_API_KEY secret)
+        continue-on-error: true
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python scripts/update_kpop_youtube.py
+      - name: Cache shared music database
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            .cache/music-core
+            .cache/kpop-records
+            data/kpop/youtube.json
+          key: music-core-${{ github.run_id }}
+      - name: Save music output for the deploy
+        if: always() && hashFiles('data/music/meta.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/music
+            data/kpop/records.json
+            data/kpop/youtube.json
+          key: music-out-${{ github.run_id }}
+
+  anime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Restore anime hub cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/anime
+          key: anime-data-${{ github.run_id }}
+          restore-keys: anime-data-
+      - name: Restore last published anime output
+        uses: actions/cache/restore@v4
+        with:
+          path: data/anime
+          key: anime-out-${{ github.run_id }}
+          restore-keys: anime-out-
+      - name: Build anime hub data (AniList, AnimeThemes, Wikidata)
+        continue-on-error: true
+        env:
+          ANIME_BUDGET: "1250"
+          ANIME_SECONDS: "2700"
+        run: python scripts/build_anime.py
+      - name: Cache anime hub data
+        if: always() && hashFiles('.cache/anime/**') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/anime
+          key: anime-data-${{ github.run_id }}
+      - name: Save anime output for the deploy
+        if: always() && hashFiles('data/anime/meta.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: data/anime
+          key: anime-out-${{ github.run_id }}
+
+  games:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Restore last game catalog
+        uses: actions/cache/restore@v4
+        with:
+          path: data/games-catalog
+          key: games-catalog-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: games-catalog-
+      - name: Steam library (for player counts and patch notes of your games)
+        continue-on-error: true
+        env:
+          STEAM_API_KEY: ${{ secrets.STEAM_API_KEY }}
+          STEAM_ID: ${{ secrets.STEAM_ID }}
+        run: python scripts/update_steam.py
+      - name: Restore games research
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            .cache/games-research
+            data/games-research
+          key: games-research-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: games-research-
+      - name: Build games research
+        continue-on-error: true
+        env:
+          GAMES_RESEARCH_SECONDS: "1500"
+        run: python scripts/build_games_research.py
+      - name: Cache games research
+        if: hashFiles('data/games-research/meta.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            .cache/games-research
+            data/games-research
+          key: games-research-${{ github.run_id }}-${{ github.run_attempt }}
+
+  publish:
+    needs: [music, anime, games]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy the refreshed data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --repo "${{ github.repository }}" --ref "${{ github.ref_name }}"
