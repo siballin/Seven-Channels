@@ -34,6 +34,9 @@ SPONSORED_PER_MEMBER = 5
 DETAIL_MAX_AGE_DAYS = 30
 # Sponsored-bill lists are refreshed weekly; the daily run reuses them in between (the full refresh takes ~20 minutes).
 LEGISLATION_MAX_AGE_DAYS = 7
+# Each run stops refreshing members after this many seconds and leaves the rest for the next run,
+# so the deploy isn't held up (a full refresh can take 20-60 minutes when Congress.gov is slow).
+REFRESH_BUDGET_SECONDS = 360
 CONGRESS_API = "https://api.congress.gov/v3"
 SOCIAL_URL = "https://raw.githubusercontent.com/unitedstates/congress-legislators/gh-pages/legislators-social-media.json"
 HOUSE_BUILDINGS = {"CHOB": "Cannon House Office Building", "LHOB": "Longworth House Office Building", "RHOB": "Rayburn House Office Building"}
@@ -376,6 +379,57 @@ def congress_details(member, key, previous, now):
     return detail, checked, legislation
 
 
+def last_checked(old):
+    """The older of a member's two Congress.gov check times; "" (never checked) sorts first."""
+    return min(old.get("legislationCheckedAt") or "", old.get("detailCheckedAt") or "")
+
+
+def refresh_congress_gov(members, previous_members, key, now, budget, clock=time.monotonic, details=None):
+    """Refresh stale members from Congress.gov, most out of date first, until the time budget runs out.
+
+    Members not refreshed keep their saved data and are picked up by the next run, so a slow
+    Congress.gov never holds up a deploy and every run still makes progress.
+    Returns (refreshed, failures, left over for the next run).
+    """
+    details = details or congress_details
+    olds = {}
+    for position, member in enumerate(sorted(members, key=lambda item: item["id"])):
+        old = previous_members.get(member["id"], {})
+        if old.get("legislation") is not None and not old.get("legislationCheckedAt") and old.get("detailCheckedAt"):
+            # Snapshots from before the weekly schedule: spread members over the week so each daily run does about a seventh.
+            old = dict(old, legislationCheckedAt=(now - timedelta(days=position % LEGISLATION_MAX_AGE_DAYS)).isoformat(timespec="seconds"))
+            member["legislationCheckedAt"] = old["legislationCheckedAt"]
+        olds[member["id"]] = old
+    stale = [member for member in members if key and needs_congress_refresh(olds[member["id"]], now)]
+    stale.sort(key=lambda member: (last_checked(olds[member["id"]]), member["id"]))
+    started = clock()
+    refreshed = failures = left = 0
+    done = set()
+    for member in stale:
+        if clock() - started >= budget:
+            left += 1
+            continue
+        refreshed += 1
+        if refreshed % 100 == 0:
+            print(f"Congress.gov: {refreshed} members refreshed", flush=True)
+        try:
+            detail, checked, legislation = details(member, key, previous_members, now)
+            member.update(detail=detail, detailCheckedAt=checked, legislation=legislation,
+                          legislationCheckedAt=now.isoformat(timespec="seconds"))
+            done.add(member["id"])
+        except Exception as error:
+            failures += 1
+            print(f"Congress.gov failed for {member['id']}: {error}", file=sys.stderr)
+    for member in members:
+        if member["id"] in done:
+            continue
+        old = olds[member["id"]]
+        for field in ("detail", "detailCheckedAt", "legislation", "legislationCheckedAt"):
+            if old.get(field) is not None:
+                member[field] = old[field]
+    return refreshed, failures, left
+
+
 def bill_kind(kind):
     return {"hr": "house-bill", "s": "senate-bill", "hres": "house-resolution", "sres": "senate-resolution",
             "hjres": "house-joint-resolution", "sjres": "senate-joint-resolution",
@@ -449,31 +503,11 @@ def main():
 
     print(f"{len(members)} members; roll calls: " + ", ".join(f"{chamber} {len(calls)}" for chamber, calls in roll_calls.items()), flush=True)
     key = os.environ.get("CONGRESS_GOV_API_KEY", "").strip()
-    api_failures = 0
-    refreshed = 0
-    for position, member in enumerate(sorted(members, key=lambda item: item["id"])):
-        old = previous_members.get(member["id"], {})
-        if old.get("legislation") is not None and not old.get("legislationCheckedAt") and old.get("detailCheckedAt"):
-            # Snapshots from before the weekly schedule: spread members over the week so each daily run does about a seventh.
-            old = dict(old, legislationCheckedAt=(now - timedelta(days=position % LEGISLATION_MAX_AGE_DAYS)).isoformat(timespec="seconds"))
-            member["legislationCheckedAt"] = old["legislationCheckedAt"]
-        if key and needs_congress_refresh(old, now):
-            refreshed += 1
-            if refreshed % 100 == 0:
-                print(f"Congress.gov: {refreshed} members refreshed", flush=True)
-            try:
-                detail, checked, legislation = congress_details(member, key, previous_members, now)
-                member.update(detail=detail, detailCheckedAt=checked, legislation=legislation,
-                              legislationCheckedAt=now.isoformat(timespec="seconds"))
-                continue
-            except Exception as error:
-                api_failures += 1
-                print(f"Congress.gov failed for {member['id']}: {error}", file=sys.stderr)
-        for field in ("detail", "detailCheckedAt", "legislation", "legislationCheckedAt"):
-            if old.get(field) is not None:
-                member[field] = old[field]
+    budget = float(os.environ.get("CONGRESS_REFRESH_BUDGET", "") or REFRESH_BUDGET_SECONDS)
+    refreshed, api_failures, left = refresh_congress_gov(members, previous_members, key, now, budget)
     if key:
-        print(f"Congress.gov: refreshed {refreshed} of {len(members)} members; the rest were checked in the last {LEGISLATION_MAX_AGE_DAYS} days", flush=True)
+        print(f"Congress.gov: refreshed {refreshed} of {len(members)} members; the rest were checked in the last {LEGISLATION_MAX_AGE_DAYS} days"
+              + (f"; budget reached, {left} left for the next run" if left else ""), flush=True)
         record("Congress.gov", api_failures <= refreshed / 10,
                f"{api_failures} members could not be refreshed from Congress.gov." if api_failures else "")
     else:

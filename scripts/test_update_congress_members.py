@@ -106,5 +106,33 @@ class CongressMemberTests(unittest.TestCase):
         self.assertEqual(members.normalize_role("Cochairman"), "Co-Chair")
 
 
+    def test_congress_gov_refresh_budget(self):
+        from datetime import datetime, timezone
+        now = datetime(2026, 12, 7, tzinfo=timezone.utc)
+        fresh = now.isoformat(timespec="seconds")
+        previous = {
+            "A1": {"detail": {"a": 1}, "detailCheckedAt": "2026-11-20T00:00:00+00:00", "legislation": [], "legislationCheckedAt": "2026-11-20T00:00:00+00:00"},
+            "B1": {"detail": {"b": 1}, "detailCheckedAt": "2026-11-01T00:00:00+00:00", "legislation": ["old"], "legislationCheckedAt": "2026-11-01T00:00:00+00:00"},
+            "C1": {"detail": {"c": 1}, "detailCheckedAt": fresh, "legislation": ["c"], "legislationCheckedAt": fresh},
+        }
+        roster = [{"id": "A1"}, {"id": "B1"}, {"id": "C1"}, {"id": "D1"}]
+        ticks = iter(range(0, 100, 10))  # each clock read advances 10 seconds
+        calls = []
+
+        def details(member, key, prev, when):
+            calls.append(member["id"])
+            return {"new": member["id"]}, fresh, ["new"]
+
+        refreshed, failures, left = members.refresh_congress_gov(
+            roster, previous, "key", now, budget=25, clock=lambda: next(ticks), details=details)
+        # Never-checked D1 goes first, then the oldest (B1); the budget stops before A1. C1 is current.
+        self.assertEqual(calls, ["D1", "B1"])
+        self.assertEqual((refreshed, failures, left), (2, 0, 1))
+        by_id = {m["id"]: m for m in roster}
+        self.assertEqual(by_id["B1"]["legislation"], ["new"])
+        self.assertEqual(by_id["A1"]["detail"], {"a": 1})  # left for the next run, keeps saved data
+        self.assertEqual(by_id["C1"]["legislation"], ["c"])
+
+
 if __name__ == "__main__":
     unittest.main()
