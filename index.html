@@ -6354,7 +6354,7 @@
       const section = element("section", "scoreboard nba-scoreboard");
       section.setAttribute("aria-labelledby", "scoreboard-title");
       const heading = element("div", "scoreboard-heading");
-      const title = element("h3", "", "NBA SCORES");
+      const title = element("h3", "", "NBA scores");
       title.id = "scoreboard-title";
       heading.append(title, element("p", "", "Every NBA game for the selected day · Live games refresh more frequently."));
       const controls = element("div", "score-controls");
@@ -6533,7 +6533,13 @@
       moreCell.append(createF1Card(), ...(typeof createUfcCard === "function" ? [createUfcCard()] : []), createRedditWidget("sports"));
       const plannerCell = element("div", "sh-cell sh-wide");
       plannerCell.append(planner);
-      hub.append(ticker, navCell, heroCell, myTeamsCell, standoutsCell, gamesCell, newsCell, tableCell, upcomingCell, injuryCell, moreCell, plannerCell, resources);
+      // Below the scores: a main column (news, then upcoming, injuries and the other cards side by side) and a side
+      // column (standings, power index, leaders), each stacking on its own so neither leaves gaps in the other.
+      const mainCol = element("div", "sh-cell sh-col-main");
+      mainCol.append(newsCell, upcomingCell, injuryCell, moreCell);
+      const sideCol = element("div", "sh-cell sh-col-side");
+      sideCol.append(tableCell);
+      hub.append(ticker, navCell, heroCell, myTeamsCell, standoutsCell, gamesCell, mainCol, sideCol, plannerCell, resources);
       let activeSport = "nba";
       const schedules = new Map();
       const selections = new Map();
@@ -6717,6 +6723,7 @@
         if (!entries.length) leadersBody.append(element("p", "", "No game leaders are available for this category."));
         else {
           const list = element("ul");
+          const top = entries[0].leader.value;
           entries.slice(0, 5).forEach(({ leader, team }, index) => {
             const row = element("li", "sports-widget-row");
             row.append(element("strong", "", String(index + 1)));
@@ -6725,7 +6732,12 @@
             if (logo) row.append(logo);
             const info = element("span");
             info.append(element("strong", "", leader.athlete.displayName), element("small", "", team.team?.abbreviation || ""));
-            row.append(info, element("strong", "", leader.displayValue || String(leader.value)));
+            row.append(info);
+            if (typeof svMeter === "function") {
+              row.classList.add("has-meter");
+              row.append(svMeter(leader.value, top));
+            }
+            row.append(element("strong", "", leader.displayValue || String(leader.value)));
             list.append(row);
           });
           leadersBody.append(list);
@@ -6878,6 +6890,12 @@
                 // Records with ties (NFL) come from the "overall" summary, e.g. 6-3-1.
                 const overall = statOf(entry, "overall")?.displayValue || statOf(entry, "overall")?.summary;
                 const ties = Number(statOf(entry, "ties")?.value) || 0;
+                const winPercent = Number(statOf(entry, "winPercent")?.value);
+                if (typeof svMeter === "function" && Number.isFinite(winPercent)) {
+                  row.classList.add("has-meter");
+                  if (followed) row.classList.add("is-followed");
+                  row.append(svMeter(winPercent, 1, `Win percentage ${statOf(entry, "winPercent")?.displayValue || winPercent.toFixed(3)}`));
+                }
                 row.append(element("strong", "", overall && /^\d+-\d+(-\d+)?$/.test(overall) ? overall : wins != null && losses != null ? `${wins}-${losses}${ties ? `-${ties}` : ""}` : "—"));
               }
               list.append(row);
@@ -7273,6 +7291,7 @@
             for (const team of competitors) if (team.team?.id) followControls.append(createTeamFollowButton("nfl", team.team));
             card.append(followControls);
             card.dataset.followCard = "";
+            if (typeof svDecorateGameCard === "function") svDecorateGameCard(card, competitors, "nfl");
             gameCards.append(card);
           }
           gamesContainer.replaceChildren(gameCards);
@@ -8031,6 +8050,7 @@
           card.append(followControls);
           if (String(event.id) === selectedNbaGameId) card.classList.add("selected");
           if (orderedTeams.some(isFollowingNbaTeam)) card.classList.add("has-followed-team");
+          if (typeof svDecorateGameCard === "function") svDecorateGameCard(card, competitors, "nba");
           gameCards.append(card);
           validEvents.push(event);
         }
@@ -12838,7 +12858,7 @@
     function createRedditWidget(channelId) {
       const section = element("section", "reddit-widget");
       section.setAttribute("aria-label", "Reddit shortcut");
-      section.append(element("h3", "", "REDDIT"));
+      section.append(element("h3", "", "Reddit"));
       const storageKey = `seven-channels.reddit-subreddit.v1.${channelId}`;
       const form = element("form", "reddit-form");
       const input = document.createElement("input");
@@ -13318,7 +13338,7 @@
       nbaPlayers: ["nba-players.js"],
       ufc: ["ufc-data.js", "ufc-hub.js", "ufc-fighters.js", "ufc-analyzer.js", "ufc-lab.js", "ufc-personal.js"],
       betting: ["prop-research.js", "bet-charts.js", "betting-dashboard.js", "bet-props.js", "bet-matchups.js", "bet-portfolio.js", "bet-odds.js"],
-      sports: ["bet-charts.js", "sports-home.js", "sports-gamecenter.js", "sports-standings.js", "sports-news.js", "sports-ufc.js"],
+      sports: ["bet-charts.js", "sports-viz.js", "sports-home.js", "sports-gamecenter.js", "sports-standings.js", "sports-news.js", "sports-ufc.js"],
       moviesDb: ["movies-db.js", "movies-discover.js", "movies-personal.js", "movies-tv.js"]
     };
     const lazyReady = new Set();

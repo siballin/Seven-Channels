@@ -47,6 +47,15 @@ The site uses the "Signal" design, laid out like a programme guide. Every channe
 - the next gaming showcase;
 - K-pop releases this week.
 
+**Sports charts** (`sports-viz.js`, drawn only from ESPN's feeds):
+- Every score card has a coloured edge for each team and a small chart of points per period, with away teams above the line and home teams below; whoever won the period is solid.
+- The featured game shows the same chart at full size with the numbers and Q1–Q4 / OT labels.
+- Standings rows have a win-percentage bar.
+- Game leaders have bars sized against the day's top value.
+- Below the scores, the page splits into a main column (news, upcoming games, injuries, other leagues) and a side column (standings, power index, leaders).
+
+Tests: `node tests/sports-viz.test.js`.
+
 A widget with nothing to show stays out of the way. **Edit widgets** lets you hide, re-add and reorder them; the layout is remembered on this device. Below the widgets: This week, Year in review, **All channels** (a tile per channel with its three summary lines) and the top headlines.
 
 ## Install as an app

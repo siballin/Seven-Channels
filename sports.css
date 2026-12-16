@@ -843,3 +843,84 @@ button.sn-injury-name:hover { text-decoration: underline; filter: none; }
   .st-facts { grid-template-columns: auto minmax(0, 1fr); }
   :root[data-channel="sports"] .nba-team-hub-hero { flex-direction: column; align-items: flex-start; padding: 18px; }
 }
+
+/* ---------- Signal: charts and team colour (sports-viz.js) ---------- */
+.sports-hub.sports-home { grid-auto-flow: row dense; }
+.sports-home .sports-widget { background: var(--surface); }
+.sports-home .sports-widget h3 { margin-bottom: 14px; font: 700 1.05rem/1.2 var(--sh-heading); letter-spacing: -.015em; text-transform: none; }
+.sports-home .sports-widget-row a { color: inherit; text-decoration: none; font-weight: 700; }
+.sports-home .sports-widget-row a:hover { text-decoration: underline; }
+
+/* Score cards: each team row carries its colour on the left edge. */
+.sv-card :is(.game-team, .league-team) { position: relative; padding-left: 11px; }
+.sv-card :is(.game-team, .league-team)::before {
+  content: ""; position: absolute; left: 0; top: 3px; bottom: 3px; width: 4px; border-radius: 2px; background: var(--team, var(--line));
+}
+:root[data-theme="dark"] .sv-card :is(.game-team, .league-team)::before { background: color-mix(in srgb, var(--team, var(--line)) 72%, #fff); }
+
+/* Points by period: away above the line, home below; the side that won the period is solid. */
+.sv-periods { display: grid; gap: 6px; margin: 2px 0 0; }
+.sv-periods-cols { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 3px; height: 30px; }
+.sv-period { display: grid; grid-template-rows: 1fr 1fr; gap: 1px; min-width: 0; }
+.sv-half { display: flex; min-height: 0; }
+.sv-half.is-top { align-items: flex-end; }
+.sv-half.is-bottom { align-items: flex-start; }
+.sv-bar { display: flex; justify-content: center; width: 100%; height: var(--h); min-height: 2px; box-sizing: border-box; border-radius: 2px 2px 0 0;
+  background: color-mix(in srgb, var(--team-a) 38%, transparent); }
+.sv-bar.is-home { border-radius: 0 0 2px 2px; background: color-mix(in srgb, var(--team-b) 38%, transparent); }
+.sv-bar.is-away.is-won { background: var(--team-a); }
+.sv-bar.is-home.is-won { background: var(--team-b); }
+:root[data-theme="dark"] .sv-bar.is-away { background: color-mix(in srgb, color-mix(in srgb, var(--team-a) 72%, #fff) 40%, transparent); }
+:root[data-theme="dark"] .sv-bar.is-home { background: color-mix(in srgb, color-mix(in srgb, var(--team-b) 72%, #fff) 40%, transparent); }
+:root[data-theme="dark"] .sv-bar.is-away.is-won { background: color-mix(in srgb, var(--team-a) 72%, #fff); }
+:root[data-theme="dark"] .sv-bar.is-home.is-won { background: color-mix(in srgb, var(--team-b) 72%, #fff); }
+
+/* The featured game's version: labelled, larger, white on the team-coloured panel. */
+.sv-periods.is-large { gap: 10px; padding: 14px 16px 12px; border-radius: 14px; background: rgb(0 0 0 / 24%); }
+.sv-periods.is-large .sv-periods-key { display: flex; justify-content: space-between; gap: 10px; color: rgb(255 255 255 / 72%); font-size: .74rem; font-weight: 600; }
+.sv-periods.is-large .sv-periods-key span:nth-child(2) { color: #fff; }
+.sv-periods.is-large .sv-periods-cols { height: 150px; gap: 10px; width: 100%; max-width: 620px; margin-inline: auto; }
+.sv-periods.is-large .sv-period { grid-template-rows: 1fr auto 1fr; gap: 4px; }
+.sv-periods.is-large .sv-bar { min-height: 20px; border-radius: 6px 6px 2px 2px; background: rgb(255 255 255 / 26%); color: #fff; }
+.sv-periods.is-large .sv-bar.is-home { align-items: flex-end; border-radius: 2px 2px 6px 6px; }
+.sv-periods.is-large .sv-bar.is-won { background: #fff; color: #0b0f17; }
+.sv-periods.is-large .sv-bar b { padding: 3px 0; font: 700 .74rem/1 var(--sh-body); font-variant-numeric: tabular-nums; }
+.sv-period-label { color: rgb(255 255 255 / 72%); font-size: .68rem; font-weight: 700; text-align: center; }
+
+/* Bars in standings (win percentage) and game leaders (share of the top value). */
+.sv-meter { position: relative; flex: 1 1 60px; max-width: 44%; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--ink) 8%, transparent); overflow: hidden; }
+.sv-meter::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--v); border-radius: 3px; background: var(--chan, var(--signal)); }
+.sports-widget-row.has-meter > :is(a, span:not(.sv-meter)) { flex: 0 1 auto; min-width: 2.6em; }
+.sports-widget-row.has-meter > span:not(.sv-meter) { flex: 1 1 auto; }
+.sports-widget-row.has-meter > .sv-meter { margin-left: auto; }
+.sports-widget-row.is-followed .sv-meter::before { background: var(--ink); }
+.sports-widget-row.has-meter > strong:last-child { min-width: 3.4em; text-align: right; }
+
+/* Two columns below the scores. */
+.sports-hub.sports-home > .sh-col-main { grid-column: span 8; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-content: start; }
+.sports-hub.sports-home > .sh-col-side { grid-column: span 4; display: grid; gap: 16px; align-content: start; }
+.sh-col-main > .sh-news-cell { grid-column: 1 / -1; }
+.sh-col-main > .sh-stack, .sh-col-side > .sh-stack { grid-column: auto; }
+@media (max-width: 1200px) {
+  .sports-hub.sports-home > .sh-col-main, .sports-hub.sports-home > .sh-col-side { grid-column: span 12; }
+  .sports-hub.sports-home > .sh-col-side .sh-table-cell { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); align-items: start; }
+}
+@media (max-width: 760px) {
+  .sports-hub.sports-home > .sh-col-main { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Featured game chart: slim bars centred in each period. */
+.sv-periods.is-large .sv-half { justify-content: center; }
+.sv-periods.is-large .sv-bar { width: min(52px, 70%); }
+.sv-periods-cols { gap: 4px; }
+.sv-half { justify-content: center; }
+.sv-bar { width: 82%; }
+
+/* Signal: sentence-case labels and headings (only the small live/final badges stay in capitals). */
+:root[data-channel="sports"] main :is(.sh-panel-head h3, .sgc-title, .sh-f1-kicker, .ufc-kicker, .sn-kicker, .sh-team-info > small, .sgc-tile span,
+  .sgc-meetings small, .sgc-field-period, .st-recent-label, .st-bracket-label, .sn-related-label, .f1-hero-kicker, .f1-bar-group h4,
+  .sgc-card-kicker, .play-lead-note, .sh-hero-kicker, .sports-widget h3, label, .field, h3) {
+  text-transform: none; letter-spacing: 0;
+}
+:root[data-channel="sports"] main :is(.sh-panel-head h3, .sgc-title, .sports-widget h3, .sh-games h3) { font: 700 1.05rem/1.2 var(--sh-heading); letter-spacing: -.015em; }
+:root[data-channel="sports"] main :is(.sh-f1-kicker, .ufc-kicker, .sn-kicker, .sgc-card-kicker) { font-size: .78rem; font-weight: 700; }
