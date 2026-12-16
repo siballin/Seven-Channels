@@ -665,3 +665,40 @@ a.tw-block:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .lev-artists { align-content: start; align-self: start; }
 .le-panel:has(> .lev-artists) { align-content: start; }
 .lev-stub-year .lev-stub-date small:last-child { display: none; }
+
+/* ---------- Politics (politics-viz.js) ---------- */
+:root[data-design="home"] { --pol-d: #2f6bd8; --pol-r: #d9453b; --pol-i: #8a63d2; --pol-yea: #2f9e6b; --pol-nay: #6b7385; }
+:root[data-design="home"][data-theme="dark"] { --pol-d: #6b9cff; --pol-r: #ff7a6b; --pol-i: #b597ff; --pol-yea: #4fd08f; --pol-nay: #8f99ad; }
+.pol-seats { display: grid; gap: 8px; margin: 10px 0 6px; }
+.pol-seats-head { display: flex; align-items: baseline; gap: 6px 14px; flex-wrap: wrap; }
+.pol-seats-head strong { font: 800 1.15rem/1.1 var(--font-heading, inherit); letter-spacing: -.02em; }
+.pol-seats-head span { color: var(--muted); font-size: .86rem; }
+.pol-seat-bar { position: relative; display: flex; gap: 2px; height: 34px; }
+.pol-seat-bar > span { display: flex; align-items: center; justify-content: center; min-width: 4px; color: #fff; font-size: .8rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.pol-seat-bar > span:first-of-type { border-radius: 8px 2px 2px 8px; }
+.pol-seat-bar > span:last-of-type { border-radius: 2px 8px 8px 2px; }
+.pol-seat-bar .is-d { background: var(--pol-d); }
+.pol-seat-bar .is-r { background: var(--pol-r); }
+.pol-seat-bar .is-i, .pol-seat-bar .is-id { background: var(--pol-i); }
+.pol-seat-bar .is-vacant { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--ink) 18%, transparent) 0 3px, transparent 3px 6px); }
+:root[data-theme="dark"] .pol-seat-bar > span { color: #0a0f1c; }
+.pol-majority { position: absolute; top: -5px; bottom: -5px; width: 2px; margin-left: -1px; background: var(--ink); border-radius: 1px; }
+.pol-majority::after { content: "Majority"; position: absolute; top: -16px; left: 50%; transform: translateX(-50%); color: var(--ink); font: 700 .66rem/1 var(--font-body); font-style: normal; white-space: nowrap; }
+.pol-seats { padding-top: 14px; }
+/* Vote tallies. */
+.pol-tally { display: flex; gap: 1px; width: 100%; height: 6px; margin-top: 6px; border-radius: 3px; overflow: hidden; }
+.pol-tally.is-large { height: 22px; border-radius: 6px; margin: 4px 0 10px; }
+.pol-tally > span { min-width: 2px; display: flex; align-items: center; padding: 0 6px; }
+.pol-tally b { color: #fff; font-size: .74rem; font-variant-numeric: tabular-nums; }
+:root[data-theme="dark"] .pol-tally b { color: #0a0f1c; }
+.pol-tally .is-yea { background: var(--pol-yea); }
+.pol-tally .is-nay { background: var(--pol-nay); }
+.pol-tally .is-present { background: color-mix(in srgb, var(--pol-nay) 45%, transparent); }
+.pol-tally .is-absent { background: color-mix(in srgb, var(--ink) 9%, transparent); }
+.pol-split { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 8px; }
+.pol-split li { display: grid; grid-template-columns: 8em minmax(0, 1fr) auto; align-items: center; gap: 10px; font-size: .84rem; }
+.pol-split .pol-tally { margin: 0; height: 10px; }
+.pol-split small { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pol-party.is-d { color: var(--pol-d); }
+.pol-party.is-r { color: var(--pol-r); }
+.pol-party.is-i, .pol-party.is-id { color: var(--pol-i); }

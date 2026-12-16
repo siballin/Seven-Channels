@@ -13198,6 +13198,8 @@
           detail.replaceChildren(element("h4", "", vote.question), element("p", "", `${vote.chamber} · ${vote.date} · ${vote.category} · ${vote.result}`));
           if (vote.description) detail.append(element("p", "", vote.description));
           detail.append(element("p", "", Object.entries(vote.tally || {}).filter(([, value]) => value !== "").map(([name, value]) => `${name}: ${value}`).join(" · ")));
+          const bigTally = typeof createPoliticsTallyBar === "function" ? createPoliticsTallyBar(vote.tally, { large: true }) : null;
+          if (bigTally) detail.append(bigTally);
           detail.append(link("Official vote record", vote.url));
           if (vote.billUrl) detail.append(document.createTextNode(" · "), link("Related bill", vote.billUrl));
           const grouped = new Map();
@@ -13208,7 +13210,9 @@
             counts.set(member.vote, (counts.get(member.vote) || 0) + 1);
           }
           detail.append(element("h4", "", "Party breakdown"));
-          for (const [party, counts] of grouped) detail.append(element("p", "", `${party}: ${[...counts].map(([value, count]) => `${value} ${count}`).join(" · ")}`));
+          const split = typeof createPoliticsPartySplit === "function" ? createPoliticsPartySplit(vote.members) : null;
+          if (split) detail.append(split);
+          else for (const [party, counts] of grouped) detail.append(element("p", "", `${party}: ${[...counts].map(([value, count]) => `${value} ${count}`).join(" · ")}`));
           const scroll = element("div", "politics-members");
           scroll.tabIndex = 0;
           const table = document.createElement("table");
@@ -13233,6 +13237,9 @@
             button.type = "button";
             button.setAttribute("aria-pressed", "false");
             button.append(element("strong", "", vote.question), element("small", "", `${vote.chamber} · ${vote.date} · ${vote.category} · ${vote.result}`), element("small", "", Object.entries(vote.tally || {}).filter(([, value]) => value !== "").map(([name, value]) => `${name}: ${value}`).join(" · ")));
+            // Yea / Nay split (politics-viz.js): close votes and lopsided ones read at a glance.
+            const tallyBar = typeof createPoliticsTallyBar === "function" ? createPoliticsTallyBar(vote.tally) : null;
+            if (tallyBar) button.append(tallyBar);
             button.addEventListener("click", () => showVote(vote, button));
             list.append(button);
           }
@@ -13288,6 +13295,9 @@
             const counts = Object.entries(membership.counts || {}).filter(([party]) => party !== "Vacant").map(([party, count]) => `${party}: ${count}`).join(" · ");
             const line = element("p", "", `${label}: ${membership.seated} seated · ${counts} · Vacancies: ${membership.vacancies} · `);
             line.append(link("Official membership", membership.url));
+            // Seats by party with the majority line (politics-viz.js); the line above keeps the exact counts.
+            const seats = typeof createPoliticsSeatBar === "function" ? createPoliticsSeatBar(label, membership, label === "House" ? 435 : 100) : null;
+            if (seats) balance.append(seats);
             balance.append(line);
           } else balance.append(element("p", "", `${label} membership is unavailable.`));
         }
@@ -13324,7 +13334,7 @@
 
     // Channel views that aren't needed at startup load on first visit (and in the background once the page is idle).
     const lazyScripts = {
-      politics: ["congress-members.js", "election-maps.js"],
+      politics: ["politics-viz.js", "congress-members.js", "election-maps.js"],
       music: ["music-core.js", "music-lab.js", "music-lab-research.js"],
       creator: ["creator-studio.js", "creator-clips.js"],
       live: ["live-viz.js", "live-events.js"],

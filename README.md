@@ -280,6 +280,11 @@ The Politics overview has a **Political news** feed (next to Today in Politics, 
 
 ### Members of Congress
 
+**Overview visuals** (`politics-viz.js`):
+- **Balance of Power.** Each chamber's seats are shown as a bar: Democrats from the left, Republicans from the right, independents and hatched vacancies between. A line marks the seats needed for a majority of the full chamber (218 of 435, 51 of 100).
+- **Congress Scoreboard.** Every roll call gets a Yea/Nay/Not voting split bar, and a selected vote shows how each party voted as a bar per party. Votes use green and slate rather than red and blue, which mean parties on this page.
+- **Tests.** `node tests/politics-viz.test.js`.
+
 The **Members of Congress** tab (`#politics/members`) lists every senator, representative and delegate. Search by name or state, and filter by chamber, party and committee. **Your delegation** shows your state's senators and your representative; pick your district (or look it up with your ZIP code on house.gov), and the choice is saved on this device only. Each member has a shareable profile at `#politics/members/<Bioguide ID>` with:
 
 - Party, state or district, leadership roles, the year they entered Congress, and when the seat is next up for election.
