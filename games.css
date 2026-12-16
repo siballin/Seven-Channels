@@ -533,3 +533,11 @@ main.wrap:has(.gm-hub) { width: min(1760px, 100%); }
 /* Selects size to their content except inside form grids and filters. */
 :root .gm-hub.gm-hub .gm-select { width: auto; max-width: 100%; }
 :root .gm-hub.gm-hub :is(.gm-form-grid, .gm-filter) .gm-select, :root .gm-hub.gm-hub .gm-form-grid .gm-input { width: 100%; }
+
+/* ---------- Signal ---------- */
+/* Ten stat tiles fit one row on a wide screen instead of leaving one alone on a second. */
+.gm-hub .gm-stat-row { grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); }
+.gm-hub .gm-kicker { font-size: .76rem; font-weight: 700; letter-spacing: 0; text-transform: none; }
+/* The play heatmap's 53 weeks share the card's width (cells stay square-ish, at least 9px). */
+.gm-hub .gm-heatmap { grid-auto-columns: minmax(9px, 1fr); grid-template-rows: repeat(7, auto); }
+.gm-hub .gm-heatmap > * { width: auto; height: auto; aspect-ratio: 1; }

@@ -233,43 +233,61 @@ function gmBars(rows, { format = (v) => String(v), max = null, empty = "No data 
 /** A small SVG line chart: series [{ label, points: [[x(Date|number), y]], dashed }]. Accessible description given. */
 function gmLineChart(series, { height = 180, yFormat = (v) => String(Math.round(v)), describe = "" } = {}) {
   const ns = "http://www.w3.org/2000/svg";
-  const width = 640, pad = { l: 52, r: 12, t: 12, b: 26 };
+  const pad = { l: 52, r: 12, t: 12, b: 26 };
   const all = series.flatMap((s) => s.points).filter((p) => Number.isFinite(+p[0]) && Number.isFinite(p[1]));
   const wrap = element("figure", "gm-chart");
   if (all.length < 2) { wrap.append(gmEmpty("Not enough data points yet.")); return wrap; }
   const xs = all.map((p) => +p[0]), ys = all.map((p) => p[1]);
   const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(0, Math.min(...ys)), y1 = Math.max(...ys) * 1.08 || 1;
-  const sx = (x) => pad.l + ((x - x0) / (x1 - x0 || 1)) * (width - pad.l - pad.r);
-  const sy = (y) => pad.t + (1 - (y - y0) / (y1 - y0 || 1)) * (height - pad.t - pad.b);
-  const svg = document.createElementNS(ns, "svg");
-  svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
-  svg.setAttribute("role", "img");
-  svg.setAttribute("aria-label", describe || `${series.map((s) => s.label).join(", ")} over time`);
-  for (let i = 0; i <= 3; i++) {
-    const y = y0 + ((y1 - y0) * i) / 3;
-    const line = document.createElementNS(ns, "line");
-    line.setAttribute("x1", pad.l); line.setAttribute("x2", width - pad.r); line.setAttribute("y1", sy(y)); line.setAttribute("y2", sy(y));
-    line.setAttribute("class", "gm-chart-grid");
-    const text = document.createElementNS(ns, "text");
-    text.setAttribute("x", pad.l - 6); text.setAttribute("y", sy(y) + 4); text.setAttribute("text-anchor", "end");
-    text.textContent = yFormat(y);
-    svg.append(line, text);
-  }
-  const isDate = all[0][0] instanceof Date;
-  for (const [x, anchor] of [[x0, "start"], [x1, "end"]]) {
-    const text = document.createElementNS(ns, "text");
-    text.setAttribute("x", sx(x)); text.setAttribute("y", height - 6); text.setAttribute("text-anchor", anchor);
-    text.textContent = isDate ? new Date(x).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "2-digit" }) : String(Math.round(x * 100) / 100);
-    svg.append(text);
-  }
-  series.forEach((s, i) => {
-    const pts = s.points.filter((p) => Number.isFinite(+p[0]) && Number.isFinite(p[1]));
-    const path = document.createElementNS(ns, "path");
-    path.setAttribute("d", pts.map((p, j) => `${j ? "L" : "M"}${sx(+p[0]).toFixed(1)},${sy(p[1]).toFixed(1)}`).join(""));
-    path.setAttribute("class", `gm-chart-line is-${i % 4}${s.dashed ? " is-dashed" : ""}`);
-    svg.append(path);
-  });
+  // Drawn at the card's real width (redrawn when it changes), so text keeps its size instead of being scaled with the chart.
+  const draw = (width) => {
+    const sx = (x) => pad.l + ((x - x0) / (x1 - x0 || 1)) * (width - pad.l - pad.r);
+    const sy = (y) => pad.t + (1 - (y - y0) / (y1 - y0 || 1)) * (height - pad.t - pad.b);
+    const svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+    svg.setAttribute("width", String(width));
+    svg.setAttribute("height", String(height));
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", describe || `${series.map((s) => s.label).join(", ")} over time`);
+    for (let i = 0; i <= 3; i++) {
+      const y = y0 + ((y1 - y0) * i) / 3;
+      const line = document.createElementNS(ns, "line");
+      line.setAttribute("x1", pad.l); line.setAttribute("x2", width - pad.r); line.setAttribute("y1", sy(y)); line.setAttribute("y2", sy(y));
+      line.setAttribute("class", "gm-chart-grid");
+      const text = document.createElementNS(ns, "text");
+      text.setAttribute("x", pad.l - 6); text.setAttribute("y", sy(y) + 4); text.setAttribute("text-anchor", "end");
+      text.textContent = yFormat(y);
+      svg.append(line, text);
+    }
+    const isDate = all[0][0] instanceof Date;
+    for (const [x, anchor] of [[x0, "start"], [x1, "end"]]) {
+      const text = document.createElementNS(ns, "text");
+      text.setAttribute("x", sx(x)); text.setAttribute("y", height - 6); text.setAttribute("text-anchor", anchor);
+      text.textContent = isDate ? new Date(x).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "2-digit" }) : String(Math.round(x * 100) / 100);
+      svg.append(text);
+    }
+    series.forEach((s, i) => {
+      const pts = s.points.filter((p) => Number.isFinite(+p[0]) && Number.isFinite(p[1]));
+      const path = document.createElementNS(ns, "path");
+      path.setAttribute("d", pts.map((p, j) => `${j ? "L" : "M"}${sx(+p[0]).toFixed(1)},${sy(p[1]).toFixed(1)}`).join(""));
+      path.setAttribute("class", `gm-chart-line is-${i % 4}${s.dashed ? " is-dashed" : ""}`);
+      svg.append(path);
+    });
+    return svg;
+  };
+  let drawn = 640;
+  let svg = draw(drawn);
   wrap.append(svg);
+  if (typeof ResizeObserver === "function") {
+    new ResizeObserver(([entry]) => {
+      const width = Math.max(240, Math.round(entry.contentRect.width));
+      if (Math.abs(width - drawn) < 8) return;
+      drawn = width;
+      const next = draw(width);
+      svg.replaceWith(next);
+      svg = next;
+    }).observe(wrap);
+  }
   if (series.length > 1) {
     const legend = element("figcaption", "gm-legend");
     series.forEach((s, i) => { const item = element("span", `is-${i % 4}`); item.append(element("i"), s.label); legend.append(item); });
