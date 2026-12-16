@@ -606,3 +606,62 @@ a.tw-block:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 }
 :root[data-design="home"] :is(.bowling-leaves caption, .bowling-stats caption, .bowling-catalog-specs dt, .bowling-live-game span, .bowling-badge) { text-transform: none; letter-spacing: 0; }
 :root[data-design="home"] :is(.bowling-leaves caption, .bowling-stats caption) { color: var(--ink); font-size: .88rem; font-weight: 700; }
+
+/* ---------- Live Events (live-viz.js) ---------- */
+:root[data-design="home"] :is(.le-metric span, .le-kicker, .le-field > span, .le-filters label) { text-transform: none; letter-spacing: 0; }
+:root[data-design="home"] .le-metric strong { font: 800 2rem/1.05 var(--font-heading); letter-spacing: -.035em; }
+
+/* Your concert years: a row per year, a cell per month, a dot per show. */
+.lev-years { display: grid; gap: 4px; margin: 0; overflow-x: auto; }
+.lev-row { display: grid; grid-template-columns: 3.4em repeat(12, minmax(34px, 1fr)) minmax(11em, auto); align-items: center; gap: 4px; min-width: 760px; }
+.lev-row.is-head { color: var(--muted); font-size: .7rem; font-weight: 600; }
+.lev-month-name { text-align: center; }
+.lev-year { font: 800 1rem/1 var(--font-heading, inherit); letter-spacing: -.02em; }
+.lev-month { display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 3px; min-height: 34px; padding: 4px; box-sizing: border-box; border-radius: 8px;
+  background: color-mix(in srgb, var(--ink) 4%, transparent); }
+.lev-month.has-shows { background: var(--chan-tint); }
+.lev-dot { width: 11px; height: 11px; border-radius: 50%; background: color-mix(in srgb, var(--chan) calc(var(--r) * 100%), var(--surface)); box-shadow: inset 0 0 0 1.5px var(--chan); }
+.lev-dot:hover, .lev-dot:focus-visible { transform: scale(1.35); outline: none; box-shadow: 0 0 0 2px var(--ink); }
+.lev-sum { padding-left: 10px; color: var(--muted); font-size: .8rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lev-key { display: flex; align-items: center; gap: 8px; margin-top: 8px; color: var(--muted); font-size: .76rem; }
+.lev-key-ramp { width: 90px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--surface), var(--chan)); box-shadow: inset 0 0 0 1px var(--hairline); }
+
+/* Favorite artists as bars. */
+.lev-artists { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.lev-artists li { display: grid; grid-template-columns: minmax(7em, 11em) minmax(0, 1fr) 2em 3.6em; align-items: center; gap: 10px; font-size: .9rem; }
+.lev-artists strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lev-artist-bar { position: relative; height: 10px; border-radius: 5px; background: color-mix(in srgb, var(--ink) 6%, transparent); overflow: hidden; }
+.lev-artist-bar::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--v); border-radius: 5px; background: var(--chan); }
+.lev-artists b { text-align: right; font-variant-numeric: tabular-nums; }
+.lev-artists small { color: var(--muted); font-size: .76rem; text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Journal rows as ticket stubs: a date block torn off by a dashed line. */
+.lev-stubs { display: grid; gap: 22px; }
+.lev-stub-year { display: grid; gap: 8px; }
+.lev-stub-year-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.lev-stub-year-head h4 { margin: 0; font: 800 1.5rem/1 var(--font-heading, inherit); letter-spacing: -.035em; }
+.lev-stub-year-head span { color: var(--muted); font-size: .86rem; }
+.lev-stub-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.lev-stub { display: grid; grid-template-columns: 4.4em minmax(0, 1fr) auto; align-items: stretch; border: 1px solid var(--hairline); border-radius: var(--block-radius, 12px); background: var(--surface); color: var(--ink); text-decoration: none; overflow: hidden; }
+.lev-stub:hover { border-color: var(--chan); }
+.lev-stub-date { display: grid; place-content: center; justify-items: center; gap: 1px; padding: 8px 4px; background: var(--chan-tint); border-right: 2px dashed color-mix(in srgb, var(--chan) 40%, transparent); }
+.lev-stub-date small { color: var(--chan); font-size: .66rem; font-weight: 700; }
+.lev-stub-date b { font: 800 1.5rem/1 var(--font-heading, inherit); letter-spacing: -.03em; }
+.lev-stub-body { display: grid; gap: 1px; align-content: center; padding: 10px 14px; min-width: 0; }
+.lev-stub-body strong { font-size: 1rem; }
+.lev-stub-body span, .lev-stub-body small { color: var(--muted); font-size: .84rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lev-stub-body small { font-size: .76rem; }
+.lev-stub-side { display: grid; justify-items: end; align-content: center; gap: 3px; padding: 10px 14px; }
+.lev-stub-side small { color: var(--muted); font-size: .74rem; font-variant-numeric: tabular-nums; }
+.lev-rating { display: flex; gap: 2px; }
+.lev-rating i { width: 6px; height: 14px; border-radius: 2px; background: color-mix(in srgb, var(--ink) 9%, transparent); }
+.lev-rating i.is-on { background: var(--chan); }
+@media (max-width: 560px) {
+  .lev-stub { grid-template-columns: 3.8em minmax(0, 1fr); }
+  .lev-stub-side { grid-column: 2; justify-items: start; padding-top: 0; grid-auto-flow: column; align-items: center; gap: 8px; }
+  .lev-artists li { grid-template-columns: minmax(0, 1fr) 2em 3.4em; }
+  .lev-artist-bar { grid-column: 1 / -1; grid-row: 2; }
+}
+.lev-artists { align-content: start; align-self: start; }
+.le-panel:has(> .lev-artists) { align-content: start; }
+.lev-stub-year .lev-stub-date small:last-child { display: none; }

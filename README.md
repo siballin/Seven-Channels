@@ -438,6 +438,12 @@ These links are optional; Creator Studio works on its own.
 
 Live Events (`#live`) helps you find concerts, follow artists' tours, plan trips and keep a journal of every show you've seen. Planner entries, journal entries and followed artists save in this browser and sync through your Seven Channels account, merging per record with deletions kept so they don't come back.
 
+**Visuals** (`live-viz.js`):
+- **Your concert years.** On the dashboard there's a row per year and a cell per month, with a dot for each show you've logged, shaded by your rating (5/10 pale to 10/10 dark), plus the year's shows, spend and average rating. Each dot opens that journal entry.
+- **Favorite artists seen live.** Shows as bars, with your average rating.
+- **Ticket stubs.** Journal entries are stubs with a date block and a ten-segment rating meter, and the full journal is grouped by year with each year's stats. Spend is totalled in the currency you used most that year.
+- **Tests.** `node tests/live-viz.test.js`.
+
 - **Dashboard** (`#live`): concerts attended, upcoming plans, artists followed, the artist you've seen most, a countdown to your next concert, upcoming shows from artists you follow, recently announced shows (ticket sales that opened in the last 3 weeks or haven't opened yet), shows near your saved location, your past concerts and favorite artists.
 - **Discover** (`#live/discover`): search Ticketmaster by artist, city, country, date range and genre, and filter the results by venue. List and calendar views. Cancelled, postponed and rescheduled shows are labeled.
 - **Default follows:** XG is followed for you the first time Live Events opens in a browser, by MusicBrainz ID. With a Ticketmaster key, it's linked to Ticketmaster automatically when exactly one Ticketmaster artist carries the same MusicBrainz ID; otherwise the artist page asks you to pick. Unfollowing it sticks.

@@ -400,6 +400,13 @@ function createLiveDashboard() {
   }
 
   const grid = leEl("div", "le-grid");
+  // Your concert years (live-viz.js): every show you've logged, by month.
+  const years = typeof createLiveYears === "function" ? createLiveYears(state.journal) : null;
+  if (years) {
+    const panel = lePanel("Your concert years", "le-years-title", "le-span-2");
+    panel.append(years);
+    grid.append(panel);
+  }
   const followed = lePanel("Upcoming from artists you follow", "le-followed-title", "le-span-2");
   if (!state.follows.some((follow) => follow.following && (follow.tmId || follow.mbid))) {
     followed.append(leEmpty("Follow artists to see their upcoming shows here.", leLink("Find artists", "#live/artists", "le-text-link")));
@@ -448,7 +455,9 @@ function createLiveDashboard() {
   grid.append(past);
 
   const loved = lePanel("Favorite artists seen live", "le-favorites-title");
-  if (favorites.length) {
+  const bars = typeof createLiveArtistBars === "function" ? createLiveArtistBars(state.journal) : null;
+  if (bars) loved.append(bars);
+  else if (favorites.length) {
     const list = leEl("ol", "le-simple-list");
     for (const [name, entries] of favorites.slice(0, 6)) {
       const rated = entries.filter((entry) => entry.rating);
@@ -987,7 +996,9 @@ function createLivePlanner() {
 
 // ---------- Journal ----------
 
-function leJournalList(entries) {
+function leJournalList(entries, { grouped = false } = {}) {
+  // Ticket stubs (live-viz.js); the plain list is the fallback.
+  if (typeof createLiveStubList === "function") return createLiveStubList(entries, { grouped });
   const list = leEl("ul", "le-journal-list");
   for (const entry of entries) {
     const item = leEl("li");
@@ -1033,7 +1044,7 @@ function createLiveJournal(id) {
       && words.every((word) => `${entry.artist.name} ${entry.venue} ${entry.city} ${entry.country} ${entry.tour} ${entry.lineup.join(" ")} ${entry.setlist?.songs.map((song) => song.name).join(" ") || ""} ${entry.notes}`.toLowerCase().includes(word)))
       .sort((a, b) => b.date.localeCompare(a.date));
     count.textContent = `${rows.length} of ${state.journal.length} concert${state.journal.length === 1 ? "" : "s"}`;
-    results.replaceChildren(rows.length ? leJournalList(rows) : leEmpty(state.journal.length ? "No concerts match." : "Log the shows you’ve been to: who, where, your seat, rating, favorite moment, photos and the setlist."));
+    results.replaceChildren(rows.length ? leJournalList(rows, { grouped: true }) : leEmpty(state.journal.length ? "No concerts match." : "Log the shows you’ve been to: who, where, your seat, rating, favorite moment, photos and the setlist."));
   };
   search.addEventListener("input", () => { filters.query = search.value; render(); });
   year.addEventListener("change", () => { filters.year = year.value; render(); });
