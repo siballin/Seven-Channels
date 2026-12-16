@@ -702,3 +702,25 @@ a.tw-block:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .pol-party.is-d { color: var(--pol-d); }
 .pol-party.is-r { color: var(--pol-r); }
 .pol-party.is-i, .pol-party.is-id { color: var(--pol-i); }
+
+/* ---------- Music Lab ---------- */
+:root[data-design="home"] { --ml-writing: #8f2bb3; --ml-production: #2f6bd8; --ml-engineering: #0b7a6b; --ml-performance: #d9782a; --ml-other: #8a93a6; }
+:root[data-design="home"][data-theme="dark"] { --ml-writing: #e08aff; --ml-production: #7fa5ff; --ml-engineering: #3fdcc8; --ml-performance: #ffad66; }
+.music-role-mix { display: flex; gap: 1px; height: 7px; margin: 8px 6px 0; border-radius: 4px; overflow: hidden; }
+.music-role-mix i { min-width: 3px; }
+:is(.music-role-mix, .music-role-key) .is-writing { --c: var(--ml-writing); }
+:is(.music-role-mix, .music-role-key) .is-production { --c: var(--ml-production); }
+:is(.music-role-mix, .music-role-key) .is-engineering { --c: var(--ml-engineering); }
+:is(.music-role-mix, .music-role-key) .is-performance { --c: var(--ml-performance); }
+:is(.music-role-mix, .music-role-key) .is-other { --c: var(--ml-other); }
+.music-role-mix i { background: var(--c); }
+.music-role-key { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 0 0 10px; color: var(--muted); font-size: .8rem; }
+.music-role-key span { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); font-weight: 600; }
+.music-role-key span i { width: 10px; height: 10px; border-radius: 3px; background: var(--c); }
+/* People with nothing documented yet: a compact card. */
+.music-card.is-person.is-empty .music-card-media { width: 40%; margin-top: 12px; opacity: .7; }
+.music-card.is-person.is-empty strong { font-size: .88rem; }
+/* Studio collaborations: shared songs as a bar. */
+.music-collab-bar { position: relative; display: block; height: 6px; margin-top: 6px; border-radius: 3px; background: color-mix(in srgb, var(--ink) 7%, transparent); overflow: hidden; }
+.music-collab-bar::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--v); border-radius: 3px; background: var(--chan); }
+.music-role-key[hidden] { display: none; }
