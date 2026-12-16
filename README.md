@@ -544,6 +544,19 @@ Data: ESPN game logs, athlete, schedule and injury endpoints (in the browser). `
 
 Fanatics: The Odds API only includes the `fanatics` bookmaker on paid plans, so on the free plan it never appears. Enter Fanatics prices by hand in the analyzer instead. With a paid plan, add `fanatics` to `ODDS_BOOKMAKERS`. Prices are always labelled with the bookmaker named by the API. FGA and 3PA have no Odds API market. Test: `python3 scripts/test_update_nba_odds.py`.
 
+## Betting overview and performance charts
+
+**Your form** opens the Betting Overview (`btFormPanel` in `betting-dashboard.js`):
+- Net profit over every settled bet.
+- The profit curve, filled green above zero and red below.
+- Your last 20 settled bets as a win/loss strip.
+- Your current streak.
+
+On **Performance**:
+- The cumulative profit chart gets the same two-colour fill.
+- The ROI trend starts after the first 10 settled bets, once a single result no longer swings it by double digits (with fewer than 20 bets it shows them all).
+- Axis labels in the period chart no longer overlap at zero.
+
 ## Betting unit size
 
 Set the dollar value of one unit in the betting dashboard (default $5). Stakes and performance remain stored in units; dollar equivalents use the current setting, including for previously recorded bets. When importing a slip, review the stake in units: extracted dollar amounts are not converted automatically.
