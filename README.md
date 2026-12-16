@@ -2,7 +2,7 @@
 
 A personal guide app hosted as a static site on GitHub Pages.
 
-The interface uses Manrope for body text and data, with Unbounded for selected headings. Fonts are loaded from Google Fonts with system fallbacks and `font-display: swap`.
+The interface uses Bricolage Grotesque for display headings and Instrument Sans for text and numbers. Fonts are loaded from Google Fonts with system fallbacks and `font-display: swap`.
 
 ## Publish with GitHub Pages
 
@@ -32,7 +32,9 @@ The **Search** button in the header (or press `/` or Ctrl+K anywhere) searches y
 
 ## Design
 
-The site uses the "home screen" design (style C): Space Grotesk headings and Inter text, white rounded tiles on a light gray canvas (slate tiles on near-black in dark mode), pill-shaped tabs and filters, and an icon sidebar for the channels. On phones the sidebar becomes a bottom tab bar (Home, Channels, Search, Settings); Channels opens a sheet with every channel. The color theme, colors, YouTube key, account and dark mode are in **Settings**. The look lives in `design.css`, loaded after the page's own styles. It restyles the site through the existing color variables, so the theme picker and dark switch keep working. The first visit after the redesign switches you to the new "Home screen" theme once.
+The site uses the "Signal" design, laid out like a programme guide. Every channel owns one colour: red for Sports, teal for Video Games, pink for K-Pop and so on. That colour marks the channel's things everywhere: its icon in the sidebar, the channel number badge next to its title, the selected tabs and filters, the thin rule under the header and its blocks in This week. Everything else stays in neutral ink on a cool grey canvas (white tiles), or on deep navy in dark mode. Headings are set in Bricolage Grotesque and text and numbers in Instrument Sans; each channel's own stylesheet uses the same two faces. On wide screens the channels sit in an icon sidebar under a seven-colour-bar mark. On phones the sidebar becomes a bottom tab bar (Home, Channels, Search, Settings), and Channels opens a sheet of colour-coded channel tiles. Colour theme, colours, YouTube key, account and dark mode are in **Settings**. The look lives in `design.css`, loaded after the page's own styles. It restyles the site through the existing colour variables, so the theme picker and dark switch keep working. The first visit after the redesign switches you to the new "Signal" theme once.
+
+**This week** is a programme guide. It has a row for each channel with something on and a column for each of the next seven days, with today highlighted. Each item is a block in its channel's colour. A bar above it shows how the week splits across channels. On phones it becomes a day-by-day agenda in the same colours. **Every channel** gives each channel a tile with its number, its three summary lines and a signal meter: one bar for each line that has something in it.
 
 **The Guide is a home screen** (`home-screen.js`): a greeting and a grid of widgets built from what you follow and log:
 - your teams' games today (live score first);

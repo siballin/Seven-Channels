@@ -50,8 +50,14 @@ function homeCountdown(target) {
   return hours ? `${hours}h ${minutes}m` : `${minutes}m`;
 }
 
+// Each widget belongs to a channel: its colour bar and accents come from that channel's hue (design.css).
+const homeWidgetChannel = { teams: "sports", race: "motorsports", playing: "games", deal: "games", esports: "games", showcase: "games",
+  concert: "live", bowling: "bowling", kpop: "kpop" };
+
 function homeTile(kind, tone = "") {
-  return element("article", `home-widget home-widget-${kind}${tone ? ` is-${tone}` : ""}`);
+  const tile = element("article", `home-widget home-widget-${kind}${tone === "dark" ? " is-dark" : ""}`);
+  tile.dataset.channel = homeWidgetChannel[kind] || "guide";
+  return tile;
 }
 
 function homeLabel(text, color) {
@@ -61,7 +67,7 @@ function homeLabel(text, color) {
 }
 
 function homeLink(text, href) {
-  const link = element("a", "home-widget-link", `${text} →`);
+  const link = element("a", "home-widget-link", text);
   link.href = href;
   return link;
 }
@@ -126,7 +132,7 @@ async function homeRaceWidget() {
   const short = Object.fromEntries(typeof motorsportsSeries !== "undefined" ? motorsportsSeries : []);
   const start = Date.parse(next.next.start);
   const tile = homeTile("race");
-  tile.append(homeLabel(`${short[next.id] || next.name} · next race`, "var(--home-red)"), element("strong", "home-widget-big", homeCountdown(start)),
+  tile.append(homeLabel(`${short[next.id] || next.name} · next race`), element("strong", "home-widget-big", homeCountdown(start)),
     element("span", "home-widget-note", `${next.next.name}${next.next.track ? ` · ${next.next.track}` : ""}`),
     element("span", "home-widget-note", new Date(start).toLocaleString(undefined, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })));
   tile.href = `#motorsports/${next.id}`;
@@ -142,7 +148,7 @@ function homePlayingWidget() {
   const stats = typeof gamesPlayStats === "function" ? gamesPlayStats(list) : null;
   const game = playing[0];
   const tile = homeTile("playing", "cyan");
-  tile.append(homeLabel("Playing", "var(--home-cyan)"), element("strong", "home-widget-title", game.title),
+  tile.append(homeLabel("Playing"), element("strong", "home-widget-title", game.title),
     element("span", "home-widget-note", [stats?.week ? `${typeof gamesHoursText === "function" ? gamesHoursText(stats.week) : Math.round(stats.week / 60) + "h"} this week` : "", stats?.streak ? `${stats.streak}-day streak` : "", playing.length > 1 ? `+${playing.length - 1} more` : ""].filter(Boolean).join(" · ") || "Log a session to track play time"));
   const main = game.game?.timeToBeat?.main;
   if (main && Number.isFinite(game.hours)) {
@@ -166,17 +172,17 @@ function homeDealWidget() {
   const tile = homeTile("deal");
   if (hits.length) {
     const { entry, check } = hits[0];
-    tile.append(homeLabel("Price alert hit", "var(--home-green)"), element("strong", "home-widget-big", check.price === 0 ? "Free" : money(check.price)),
+    tile.append(homeLabel("Price alert hit"), element("strong", "home-widget-big", check.price === 0 ? "Free" : money(check.price)),
       element("span", "home-widget-note", `${entry.title}${check.store ? ` at ${check.store}` : ""} · alert ${money(entry.priceAlert.target)}`));
     if (check.url) {
-      const link = element("a", "home-widget-link", "View deal →");
+      const link = element("a", "home-widget-link", "View deal");
       link.href = check.url;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
       tile.append(link);
     }
   } else {
-    tile.append(homeLabel("Price alerts", "var(--home-green)"), element("strong", "home-widget-big", String(watched.length)),
+    tile.append(homeLabel("Price alerts"), element("strong", "home-widget-big", String(watched.length)),
       element("span", "home-widget-note", `game${watched.length === 1 ? "" : "s"} watched · none at your price yet`), homeLink("My games", "#games"));
   }
   return tile;
@@ -192,14 +198,14 @@ async function homeEsportsWidget() {
   if (!next) return null;
   const tile = homeTile("esports");
   const label = next.game === "lol" ? "LoL" : "CS2";
-  tile.append(homeLabel(`${label} · ${live ? "live" : new Date(next.start).toLocaleString(undefined, { weekday: "short", hour: "numeric", minute: "2-digit" })}`, "var(--home-cyan)"));
+  tile.append(homeLabel(`${label} · ${live ? "live" : new Date(next.start).toLocaleString(undefined, { weekday: "short", hour: "numeric", minute: "2-digit" })}`));
   const row = element("div", "home-widget-row");
   row.append(element("strong", "", next.teams[0]?.short || next.teams[0]?.name || "TBD"),
     element("strong", "home-widget-big", live ? `${next.teams[0]?.score ?? 0}–${next.teams[1]?.score ?? 0}` : "vs"),
     element("strong", "", next.teams[1]?.short || next.teams[1]?.name || "TBD"));
   tile.append(row, element("span", "home-widget-note", next.league || ""));
   if (next.stream) {
-    const link = element("a", "home-widget-link", live ? "Watch live →" : "Stream →");
+    const link = element("a", "home-widget-link", live ? "Watch live" : "Stream");
     link.href = next.stream;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
@@ -216,7 +222,7 @@ function homeConcertWidget() {
   if (!plan) return null;
   const date = new Date(`${plan.event.date}T${plan.event.time || "20:00"}`);
   const tile = homeTile("concert", "teal");
-  tile.append(homeLabel(plan.status === "Planning" ? "Concert you're planning" : "Next concert", "var(--home-teal)"),
+  tile.append(homeLabel(plan.status === "Planning" ? "Concert you're planning" : "Next concert"),
     element("strong", "home-widget-title", plan.event.attractions?.[0]?.name || plan.event.name),
     element("span", "home-widget-note", [date.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" }), plan.event.venue?.name].filter(Boolean).join(" · ")),
     element("strong", "home-widget-big", homeCountdown(date)));
@@ -232,7 +238,7 @@ function homeBowlingWidget() {
   const averages = recent.map((summary) => summary.total / summary.scores.length);
   const overall = typeof bowlingOverall === "function" ? bowlingOverall(sessions) : null;
   const tile = homeTile("bowling");
-  tile.append(homeLabel("Bowling average", "var(--home-orange)"),
+  tile.append(homeLabel("Bowling average"),
     element("strong", "home-widget-big", overall?.games ? (typeof bowlingFormatAverage === "function" ? bowlingFormatAverage(overall.average) : overall.average.toFixed(1)) : "—"));
   const max = Math.max(...averages);
   const min = Math.min(...averages);
@@ -258,7 +264,7 @@ async function homeShowcaseWidget() {
     const [y, m, d] = next.start.split("-").map(Number);
     const name = next.text.split(/ (?:will|was|is|takes?|held)\b/)[0].slice(0, 60);
     const tile = homeTile("showcase");
-    tile.append(homeLabel(name, "var(--home-blue)"), element("strong", "home-widget-big", next.start <= today ? "Today" : homeCountdown(new Date(y, m - 1, d, 12))),
+    tile.append(homeLabel(name), element("strong", "home-widget-big", next.start <= today ? "Today" : homeCountdown(new Date(y, m - 1, d, 12))),
       element("span", "home-widget-note", new Date(y, m - 1, d).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" })), homeLink("Discover", "#games/discover"));
     return tile;
   } catch {
@@ -271,7 +277,7 @@ async function homeKpopWidget() {
   const items = await thisWeekKpop(thisWeekRange()).catch(() => []);
   if (!items.length) return null;
   const tile = homeTile("kpop", "pink");
-  tile.append(homeLabel("K-pop this week", "var(--home-pink)"));
+  tile.append(homeLabel("K-pop this week"));
   const list = element("ul", "home-list");
   for (const item of items.slice(0, 3)) {
     const li = element("li", "");
@@ -381,28 +387,43 @@ function createHomeScreen(rerender) {
   return root;
 }
 
-// Every channel at a glance: a tile per channel with its three summary lines.
+// Every channel at a glance: a tile per channel with its number, name, three summary lines and a signal meter
+// (one bar for each line that has something in it).
 function createHomeChannels(rows) {
   const section = element("section", "home-channels");
   section.setAttribute("aria-labelledby", "home-channels-title");
-  const title = element("h2", "home-section-title", "All channels");
+  const head = element("div", "home-section-head");
+  const title = element("h2", "home-section-title", "Every channel");
   title.id = "home-channels-title";
+  const live = rows.filter(({ cells }) => cells.some((cell) => cell.title)).length;
+  head.append(title, element("p", "home-section-note", `${live} of ${rows.length} with something going on`));
   const grid = element("div", "home-channel-grid");
   for (const { channel, cells } of rows) {
-    const link = element("a", "home-channel");
+    const filled = cells.filter((cell) => cell.title).length;
+    const link = element("a", `home-channel${filled ? "" : " is-quiet"}`);
     link.href = `#${channel.id}`;
     link.dataset.channel = channel.id;
-    const head = element("span", "home-channel-head");
-    if (typeof channelIcon === "function") head.append(channelIcon(channel.id));
-    head.append(element("strong", "", channel.name), element("small", "", `CH ${channel.number}`));
-    link.append(head);
+    const band = element("span", "home-channel-band");
+    const name = element("span", "home-channel-name");
+    if (typeof channelIcon === "function") name.append(channelIcon(channel.id));
+    name.append(element("strong", "", channel.name));
+    const meter = element("span", "home-signal");
+    meter.setAttribute("role", "img");
+    meter.setAttribute("aria-label", `${filled} of ${cells.length} filled`);
+    cells.forEach((_, index) => meter.append(element("i", index < filled ? "is-on" : "")));
+    const number = element("span", "home-channel-num", channel.number);
+    number.setAttribute("aria-label", `Channel ${channel.number}`);
+    band.append(number, name, meter);
+    const lines = element("span", "home-channel-lines");
     for (const cell of cells) {
-      const line = element("span", "home-channel-line");
-      line.append(element("small", "", cell.label), element("span", "", cell.title || "—"));
-      link.append(line);
+      const line = element("span", `home-channel-line${cell.title ? "" : " is-empty"}`);
+      const label = String(cell.label || "");
+      line.append(element("small", "", label.charAt(0).toUpperCase() + label.slice(1).toLowerCase()), element("span", "", cell.title || "Nothing yet"));
+      lines.append(line);
     }
+    link.append(band, lines);
     grid.append(link);
   }
-  section.append(title, grid);
+  section.append(head, grid);
   return section;
 }

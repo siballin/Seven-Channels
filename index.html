@@ -14,7 +14,7 @@
   <title>Seven Channels — Your personal guide</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: dark;
@@ -4081,7 +4081,6 @@
     .nba-history-more[open] { display: grid; }
     .nba-history-figure figcaption { font-size: .76rem; color: var(--muted); line-height: 1.4; }
   </style>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="design.css">
 </head>
 <body>
@@ -4131,7 +4130,7 @@
               <span>COLOR THEME</span>
               <select id="color-preset" aria-label="Color combination template">
                 <option value="custom">Custom</option>
-                <option value="home">Home screen</option>
+                <option value="home">Signal</option>
                 <option value="midnight">Midnight Blue</option>
                 <option value="emerald">Deep Emerald</option>
                 <option value="plum">Plum Night</option>
@@ -4277,7 +4276,7 @@
       publishableKey: "sb_publishable_dHTd0sBNc3sYGCMOjsPgWg_04IQv7X6"
     };
     const colorThemes = {
-      home: { darkMain: "#0f131b", lightMain: "#eceff4", accent: "#3a4fd6" },
+      home: { darkMain: "#0a0f1c", lightMain: "#eceef3", accent: "#4338ff" },
       midnight: { darkMain: "#11151d", lightMain: "#eef1f5", accent: "#7396ff" },
       emerald: { darkMain: "#101b19", lightMain: "#edf3ee", accent: "#53d6a1" },
       plum: { darkMain: "#1b1422", lightMain: "#f1edf6", accent: "#c3a6ff" },
@@ -4289,8 +4288,8 @@
       blush: { darkMain: "#24151c", lightMain: "#f7eef1", accent: "#b23861" }
     };
     const defaultAppearance = {
-      theme: "light", mode: "auto", main: "#eceff4", mainDark: "#0f131b", mainLight: "#eceff4",
-      accent: "#3a4fd6", preset: "home", design: 2
+      theme: "light", mode: "auto", main: "#eceef3", mainDark: "#0a0f1c", mainLight: "#eceef3",
+      accent: "#4338ff", preset: "home", design: 3
     };
     // "auto" follows the device's light/dark setting; older saved settings without a mode keep the theme they picked.
     const systemDark = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
@@ -4303,7 +4302,7 @@
       return mode === "light" ? "light" : "dark";
     }
     // The 2026 redesign switches everyone to its look once; the theme picker and dark switch still work after that.
-    const designVersionKey = "seven-channels.design.v2";
+    const designVersionKey = "seven-channels.design.v3";
     const appearance = loadAppearance();
     const initialEntries = [
       { id: "demo-sports", channel: "sports", title: "Sunday afternoon game", note: "Save a spot for your team", status: "next", created: "Sample" },
@@ -4710,8 +4709,8 @@
       root.style.setProperty("--header-surface", mix(lightCanvas ? 2 : 3));
       root.style.setProperty("--selected-surface", mix(lightCanvas ? 10 : 12));
       root.style.setProperty("--line", mix(lightCanvas ? 18 : 24));
-      root.style.setProperty("--ink", lightCanvas ? "#171d28" : "#edf1f7");
-      root.style.setProperty("--muted", lightCanvas ? "#687386" : "#9ba8ba");
+      root.style.setProperty("--ink", lightCanvas ? "#0d1321" : "#eef1f8");
+      root.style.setProperty("--muted", lightCanvas ? "#5e6679" : "#9aa5bd");
       root.style.colorScheme = lightCanvas ? "light" : "dark";
       root.dataset.theme = appearance.theme;
       mainPicker.value = appearance.main;
@@ -4733,7 +4732,7 @@
       const pair = channelAccents[root.dataset.channel];
       // The home-screen blue is too dark to read on dark tiles; dark mode uses its lighter partner.
       const accent = pair ? pair[appearance.theme === "light" ? 1 : 0]
-        : appearance.theme === "dark" && appearance.accent.toLowerCase() === "#3a4fd6" ? "#8f9dff" : appearance.accent;
+        : appearance.theme === "dark" && ["#3a4fd6", "#4338ff"].includes(appearance.accent.toLowerCase()) ? "#8e87ff" : appearance.accent;
       root.style.setProperty("--user-accent", accent);
       const linearChannel = (channel) => {
         const value = channel / 255;
