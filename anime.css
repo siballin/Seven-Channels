@@ -479,3 +479,21 @@ main.wrap:has(.an-hub) { width: min(1720px, 100%); }
   .an-hub *, .an-hub *::before, .an-hub *::after { animation: none !important; transition: none !important; }
 }
 .an-hub .an-async { display: grid; gap: 12px; min-width: 0; }
+
+/* ---------- Signal ---------- */
+/* Overview: recommendations scroll sideways like the other rows (each keeps its reason) and take the same width,
+   instead of a tall two-column stack in a narrow cell. */
+.an-hub .an-bento .an-reco-list { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(130px, 150px); overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; scroll-snap-type: x proximity; }
+.an-hub .an-bento .an-reco { scroll-snap-align: start; }
+.an-hub .an-bento .an-reco-why { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.an-hub .an-bento > .an-card:has(.an-reco-list) { grid-column: span 2; }
+@media (max-width: 900px) { .an-hub .an-bento > .an-card:has(.an-reco-list) { grid-column: 1 / -1; } }
+/* Sentence-case kickers. */
+.an-hub :is(.an-kicker, .an-card-kicker) { text-transform: none; letter-spacing: 0; font-size: .76rem; }
+/* Overview rows run the full width, except a row that comes right after a single card (Trending after Airing next,
+   On this day after Your numbers), which takes the other two columns; the last card closes the grid at full width. */
+@media (min-width: 901px) {
+  .an-hub .an-bento > .an-card:is(:has(.an-row), :has(.an-reco-list)) { grid-column: 1 / -1; }
+  .an-hub .an-bento > .an-card:not(.is-wide):not(:has(.an-row, .an-reco-list)) + .an-card:has(.an-row) { grid-column: span 2; }
+  .an-hub .an-bento > .an-card:last-child:not(:has(.an-row, .an-reco-list)) { grid-column: 1 / -1; }
+}
