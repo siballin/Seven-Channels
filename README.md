@@ -2,7 +2,7 @@
 
 A personal guide app hosted as a static site on GitHub Pages.
 
-The interface uses Manrope for body text and data, with Unbounded for selected headings. Fonts are loaded from Google Fonts with system fallbacks and `font-display: swap`.
+The interface uses Bricolage Grotesque for display headings and Instrument Sans for text and numbers. Fonts are loaded from Google Fonts with system fallbacks and `font-display: swap`.
 
 ## Publish with GitHub Pages
 
@@ -32,7 +32,9 @@ The **Search** button in the header (or press `/` or Ctrl+K anywhere) searches y
 
 ## Design
 
-The site uses the "home screen" design (style C): Space Grotesk headings and Inter text, white rounded tiles on a light gray canvas (slate tiles on near-black in dark mode), pill-shaped tabs and filters, and an icon sidebar for the channels. On phones the sidebar becomes a bottom tab bar (Home, Channels, Search, Settings); Channels opens a sheet with every channel. The color theme, colors, YouTube key, account and dark mode are in **Settings**. The look lives in `design.css`, loaded after the page's own styles. It restyles the site through the existing color variables, so the theme picker and dark switch keep working. The first visit after the redesign switches you to the new "Home screen" theme once.
+The site uses the "Signal" design, laid out like a programme guide. Every channel owns one colour: red for Sports, teal for Video Games, pink for K-Pop and so on. That colour marks the channel's things everywhere: its icon in the sidebar, the channel number badge next to its title, the selected tabs and filters, the thin rule under the header and its blocks in This week. Everything else stays in neutral ink on a cool grey canvas (white tiles), or on deep navy in dark mode. Headings are set in Bricolage Grotesque and text and numbers in Instrument Sans; each channel's own stylesheet uses the same two faces. On wide screens the channels sit in an icon sidebar under a seven-colour-bar mark. On phones the sidebar becomes a bottom tab bar (Home, Channels, Search, Settings), and Channels opens a sheet of colour-coded channel tiles. Colour theme, colours, YouTube key, account and dark mode are in **Settings**. The look lives in `design.css`, loaded after the page's own styles. It restyles the site through the existing colour variables, so the theme picker and dark switch keep working. The first visit after the redesign switches you to the new "Signal" theme once.
+
+**This week** is a programme guide. It has a row for each channel with something on and a column for each of the next seven days, with today highlighted. Each item is a block in its channel's colour. A bar above it shows how the week splits across channels. On phones it becomes a day-by-day agenda in the same colours. **Every channel** gives each channel a tile with its number, its three summary lines and a signal meter: one bar for each line that has something in it.
 
 **The Guide is a home screen** (`home-screen.js`): a greeting and a grid of widgets built from what you follow and log:
 - your teams' games today (live score first);
@@ -44,6 +46,15 @@ The site uses the "home screen" design (style C): Space Grotesk headings and Int
 - your bowling average trend;
 - the next gaming showcase;
 - K-pop releases this week.
+
+**Sports charts** (`sports-viz.js`, drawn only from ESPN's feeds):
+- Every score card has a coloured edge for each team and a small chart of points per period, with away teams above the line and home teams below; whoever won the period is solid.
+- The featured game shows the same chart at full size with the numbers and Q1–Q4 / OT labels.
+- Standings rows have a win-percentage bar.
+- Game leaders have bars sized against the day's top value.
+- Below the scores, the page splits into a main column (news, upcoming games, injuries, other leagues) and a side column (standings, power index, leaders).
+
+Tests: `node tests/sports-viz.test.js`.
 
 A widget with nothing to show stays out of the way. **Edit widgets** lets you hide, re-add and reorder them; the layout is remembered on this device. Below the widgets: This week, Year in review, **All channels** (a tile per channel with its three summary lines) and the top headlines.
 
@@ -100,6 +111,13 @@ Channel 03 covers **F1, NASCAR, IMSA and WEC** (`#motorsports`, `#motorsports/<f
 - **Flags** show each driver's country (images from flagcdn.com): F1 from Jolpica's nationality, NASCAR from each driver's home country in the results feed, IMSA and WEC from the flag beside each name on Wikipedia, and the live order from ESPN. `scripts/countries.py` maps codes, country names and nationalities to two-letter country codes.
 - Race weekends show in the Guide's Motorsports row and in **This week**, and race days can trigger a notification.
 
+- **Charts** (`motorsports-viz.js`):
+  - **Season strip.** Each series has one with a tile per round, coloured by the winning team (F1) or the winner's make (MotoGP, NASCAR, and IMSA/WEC by the make in the winning team's name). A wins-by-team bar sits under it.
+  - **Championship race.** F1 and MotoGP get a line chart of the top five's points after each round, adding race and sprint points. The totals match the published standings.
+  - **Overview cards.** Each leads with the next race's countdown or the champion, then the season strip and the top five's points.
+  - **Calendar.** Earlier finished rounds fold into **Earlier rounds**.
+  - **Tests.** `node tests/motorsports-viz.test.js`.
+
 **Data.** `scripts/update_motorsports.py` runs in the publish workflow and writes `data/motorsports/`: F1 from the Jolpica F1 API (the open successor to Ergast), NASCAR from NASCAR's public feeds (times converted from US Eastern), IMSA and WEC from their Wikipedia season articles (CC BY-SA 4.0; the timing sites don't offer a usable index). A series that fails keeps its previous file, and finished NASCAR races aren't refetched. News comes from The Race, RACER, Motorsport.com, Autosport, Formula 1, Sportscar365 and Jayski. Tests: `python3 scripts/test_update_motorsports.py`.
 
 ## NBA player database
@@ -122,6 +140,9 @@ Movies and Anime have a hub above your list (`media-hub.js`) with three tabs:
 - **Your stats:** what you've finished, are watching and plan to watch, your average rating, time watched (movie runtimes, or anime episodes at about 24 minutes each), top genres, top directors (movies) or formats (anime), titles by decade, and your highest rated.
 - **Release calendar / Airing schedule:** Movies shows US releases from two weeks ago to about two months out, from Wikidata release dates for films with an English Wikipedia article, with Wikipedia posters; titles in your list are marked. Anime shows this week's airing schedule from AniList, day by day, with shows in your list highlighted (and an option to show only those), plus next season's most anticipated premieres.
 - **Where to watch:** Anime lists the official streaming services AniList has for each title in your list (Crunchyroll, Netflix, HIDIVE and so on) and when the next episode airs. For movies there's no free service for streaming availability, so each title on your watchlist links to its JustWatch and Reelgood search, which list where it's streaming, renting and buying.
+
+
+**Film diary.** It is a poster wall, one per year, with the year's film count and average rating. Each poster carries the date you watched it, your rating and a rewatch mark, with Edit and Delete underneath; phones show three posters a row.
 
 ## Video Games hub
 
@@ -259,6 +280,11 @@ The Politics overview has a **Political news** feed (next to Today in Politics, 
 
 ### Members of Congress
 
+**Overview visuals** (`politics-viz.js`):
+- **Balance of Power.** Each chamber's seats are shown as a bar: Democrats from the left, Republicans from the right, independents and hatched vacancies between. A line marks the seats needed for a majority of the full chamber (218 of 435, 51 of 100).
+- **Congress Scoreboard.** Every roll call gets a Yea/Nay/Not voting split bar, and a selected vote shows how each party voted as a bar per party. Votes use green and slate rather than red and blue, which mean parties on this page.
+- **Tests.** `node tests/politics-viz.test.js`.
+
 The **Members of Congress** tab (`#politics/members`) lists every senator, representative and delegate. Search by name or state, and filter by chamber, party and committee. **Your delegation** shows your state's senators and your representative; pick your district (or look it up with your ZIP code on house.gov), and the choice is saved on this device only. Each member has a shareable profile at `#politics/members/<Bioguide ID>` with:
 
 - Party, state or district, leadership roles, the year they entered Congress, and when the seat is next up for election.
@@ -290,6 +316,12 @@ The optional editorial list is `data/politics-stories.json`: an array of objects
 Bowling (`#bowling`) is a personal league-night log. Each session defaults to today's local date and three games; you can change the date, add or remove games for practice or tournaments, and record an optional league, bowling center, session type (League, Practice, Tournament), starting ball and notes. The League menu lists the leagues set up in League tracker; a new session starts with the league that bowls on today's weekday (or your last session's league), and choosing a league fills in its center. Scores must be whole numbers from 0 to 300; leave unfinished games blank. Add any number of adjustments to a game, each with an optional ball switch, a move or release change, and what happened afterward.
 
 The arsenal stores each ball's name, layout, surface and notes as free text (for example `5 × 4.5 × 3.5` or `4000 grit + polish`). Black Venom, Motiv Nebula and C300 Pulse are offered as optional quick-add entries. Retire a ball to move it below active balls in the session form; sessions keep the ball name, layout and surface recorded that night even after the ball is edited or retired.
+
+**Visuals** (`bowling-viz.js`):
+- **Every game this season.** A heatmap on the dashboard with a column per session (the latest 20) and a row per game. Each cell is shaded by how far the score was above (orange) or below (slate) your average, and each row's own average sits at its end.
+- **Frame strips.** Each game tracked in the Score tracker shows its ten frames on its History card: strikes solid, spares tinted, splits outlined. The full scoresheets are behind one toggle.
+- **History length.** History shows the latest six sessions, with **Show all** for the rest (filters always show every match).
+- **Tests.** `node tests/bowling-viz.test.js`.
 
 The dashboard's average, games bowled and high game are calculated across individual scored games, so sessions with different game counts are weighted correctly. The series trend chart and high series only include three-game sessions with all three games scored. History is newest first and can be filtered by session type, by any ball used (starting ball or switch), and by text in notes and adjustments.
 
@@ -414,6 +446,12 @@ These links are optional; Creator Studio works on its own.
 
 Live Events (`#live`) helps you find concerts, follow artists' tours, plan trips and keep a journal of every show you've seen. Planner entries, journal entries and followed artists save in this browser and sync through your Seven Channels account, merging per record with deletions kept so they don't come back.
 
+**Visuals** (`live-viz.js`):
+- **Your concert years.** On the dashboard there's a row per year and a cell per month, with a dot for each show you've logged, shaded by your rating (5/10 pale to 10/10 dark), plus the year's shows, spend and average rating. Each dot opens that journal entry.
+- **Favorite artists seen live.** Shows as bars, with your average rating.
+- **Ticket stubs.** Journal entries are stubs with a date block and a ten-segment rating meter, and the full journal is grouped by year with each year's stats. Spend is totalled in the currency you used most that year.
+- **Tests.** `node tests/live-viz.test.js`.
+
 - **Dashboard** (`#live`): concerts attended, upcoming plans, artists followed, the artist you've seen most, a countdown to your next concert, upcoming shows from artists you follow, recently announced shows (ticket sales that opened in the last 3 weeks or haven't opened yet), shows near your saved location, your past concerts and favorite artists.
 - **Discover** (`#live/discover`): search Ticketmaster by artist, city, country, date range and genre, and filter the results by venue. List and calendar views. Cancelled, postponed and rescheduled shows are labeled.
 - **Default follows:** XG is followed for you the first time Live Events opens in a browser, by MusicBrainz ID. With a Ticketmaster key, it's linked to Ticketmaster automatically when exactly one Ticketmaster artist carries the same MusicBrainz ID; otherwise the artist page asks you to pick. Unfollowing it sticks.
@@ -519,6 +557,19 @@ Data: ESPN game logs, athlete, schedule and injury endpoints (in the browser). `
 4. Odds are bought only on the midday schedule (17:40 UTC) or a manual **Run workflow**, never on pushes. The defaults cost at most 16 credits a run, about 480 a month. The last file is cached, so other deploys keep showing it with its timestamp.
 
 Fanatics: The Odds API only includes the `fanatics` bookmaker on paid plans, so on the free plan it never appears. Enter Fanatics prices by hand in the analyzer instead. With a paid plan, add `fanatics` to `ODDS_BOOKMAKERS`. Prices are always labelled with the bookmaker named by the API. FGA and 3PA have no Odds API market. Test: `python3 scripts/test_update_nba_odds.py`.
+
+## Betting overview and performance charts
+
+**Your form** opens the Betting Overview (`btFormPanel` in `betting-dashboard.js`):
+- Net profit over every settled bet.
+- The profit curve, filled green above zero and red below.
+- Your last 20 settled bets as a win/loss strip.
+- Your current streak.
+
+On **Performance**:
+- The cumulative profit chart gets the same two-colour fill.
+- The ROI trend starts after the first 10 settled bets, once a single result no longer swings it by double digits (with fewer than 20 bets it shows them all).
+- Axis labels in the period chart no longer overlap at zero.
 
 ## Betting unit size
 

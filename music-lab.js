@@ -119,6 +119,47 @@ function musicLabCard({ href, image, title, subtitle, meta, round = false, fallb
   return card;
 }
 
+// Credit roles grouped into five families for the role-mix bars on people cards.
+const musicLabRoleFamilies = [
+  ["writing", "Writing", ["songwriting", "lyrics", "composition", "arrangement"]],
+  ["production", "Production", ["production", "vocalProduction", "programming", "remix"]],
+  ["engineering", "Engineering", ["mixing", "mastering", "engineering"]],
+  ["performance", "Performance", ["performance"]],
+  ["other", "Other", ["other"]],
+];
+
+/** Role counts (Map category -> credits) summed by family: [[family, label, credits]], families with none left out. */
+function musicLabRoleFamilyCounts(counts) {
+  return musicLabRoleFamilies.map(([id, label, roles]) => [id, label, roles.reduce((sum, role) => sum + (Number(counts?.get?.(role)) || 0), 0)]).filter(([, , value]) => value > 0);
+}
+
+function musicLabRoleMix(counts) {
+  const families = musicLabRoleFamilyCounts(counts);
+  const total = families.reduce((sum, [, , value]) => sum + value, 0);
+  if (!total) return null;
+  const bar = element("span", "music-role-mix");
+  bar.setAttribute("role", "img");
+  bar.setAttribute("aria-label", `Credits by role: ${families.map(([, label, value]) => `${label} ${value}`).join(", ")}`);
+  for (const [id, label, value] of families) {
+    const part = element("i", `is-${id}`);
+    part.style.flexGrow = String(value);
+    part.title = `${label}: ${value}`;
+    bar.append(part);
+  }
+  return bar;
+}
+
+function musicLabRoleKey() {
+  const key = element("p", "music-role-key");
+  key.append("Bars show each person's documented credits by role:");
+  for (const [id, label] of musicLabRoleFamilies.slice(0, 4)) {
+    const item = element("span", `is-${id}`);
+    item.append(element("i"), label);
+    key.append(item);
+  }
+  return key;
+}
+
 function musicLabPanel(title, id, className = "") {
   const panel = element("section", `music-panel ${className}`.trim());
   const heading = element("h3", "", title);
@@ -570,6 +611,11 @@ function createMusicLabHome(snapshot) {
       const link = musicLabLink("", `#music/pair/${encodeURIComponent(pair.person.id)}/${encodeURIComponent(pair.id)}`, "music-collab");
       link.append(element("strong", "", `${pair.person.name} × ${pair.name}`),
         element("small", "", `${pair.songs.length} shared song${pair.songs.length === 1 ? "" : "s"} · ${[...pair.types].slice(0, 2).map((type) => musicLabRelationLabels[type]).join(", ")}`));
+      // Shared songs against the busiest pair.
+      const bar = element("span", "music-collab-bar");
+      bar.style.setProperty("--v", `${(pair.songs.length / pairs[0].songs.length) * 100}%`);
+      bar.setAttribute("aria-hidden", "true");
+      link.append(bar);
       item.append(link);
       list.append(item);
     }

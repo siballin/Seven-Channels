@@ -365,6 +365,9 @@ function createSportsHero(event, { sport, summary = null, onOpen }) {
   }
   board.append(side(away, "away"), center, side(home, "home"));
   hero.append(board);
+  // Points by period (sports-viz.js), once the game has linescores.
+  const periods = status.state !== "pre" && typeof svPeriodChart === "function" ? svPeriodChart(teams, { large: true, sport }) : null;
+  if (periods) hero.append(periods);
 
   // Win probability (only when ESPN provides it).
   const probability = status.state === "in" ? shWinProbability(event, summary) : null;

@@ -112,14 +112,27 @@ async function kpHistoryView(body) {
     }
     summary.replaceChildren(chart, element("p", "kp-note", `${list.length.toLocaleString()} events. Click a year to zoom in. Debuts (bright), disbandments (dark), other events (light).`));
     area.replaceChildren();
-    const byYearList = new Map();
-    for (const e of list) { if (!byYearList.has(e.year)) byYearList.set(e.year, []); byYearList.get(e.year).push(e); }
-    const yearsShown = [...byYearList].sort((a, b) => b[0] - a[0]).slice(0, from.value ? 40 : 6);
-    for (const [year, items] of yearsShown) {
-      const section = element("section", "kp-history-year");
-      section.append(element("h3", "kp-history-year-title", String(year)));
-      const ol = element("ol", "kp-career");
-      for (const e of items.slice(0, 120)) {
+    // Newest first, a page at a time: the first page covers the latest events, "Show more" adds the next.
+    const ordered = [...list].sort((a, b) => b.date.localeCompare(a.date));
+    let shown = 0;
+    let section = null;
+    let ol = null;
+    let lastYear = null;
+    const more = element("button", "kp-button is-small kp-history-more", "");
+    more.type = "button";
+    const page = (count) => {
+      const slice = ordered.slice(shown, shown + count);
+      for (const e of slice) {
+        if (e.year !== lastYear) {
+          section = element("section", "kp-history-year");
+          const counted = ordered.filter((item) => item.year === e.year).length;
+          const head = element("header", "kp-history-year-head");
+          head.append(element("h3", "kp-history-year-title", String(e.year)), element("span", "kp-note", `${counted.toLocaleString()} event${counted === 1 ? "" : "s"}`));
+          ol = element("ol", "kp-career");
+          section.append(head, ol);
+          area.insertBefore(section, more.isConnected ? more : null);
+          lastYear = e.year;
+        }
         const li = element("li", `is-${e.type}`);
         li.append(element("time", "", kpDate(e.date, { month: "short", day: "numeric" })));
         const text = element("div");
@@ -128,12 +141,19 @@ async function kpHistoryView(body) {
         li.append(text);
         ol.append(li);
       }
-      if (items.length > 120) ol.append(element("li", "kp-note", `${items.length - 120} more — narrow the filters to see them.`));
-      section.append(ol);
-      area.append(section);
-    }
-    if (!yearsShown.length) area.append(kpEmpty("No events match."));
-    else if (!from.value && byYearList.size > 6) area.append(kpNote("Showing the six most recent years; pick a year range to go further back."));
+      shown += slice.length;
+      const left = ordered.length - shown;
+      more.textContent = `Show ${Math.min(left, 200).toLocaleString()} more (${left.toLocaleString()} left)`;
+      if (left > 0 && !more.isConnected) area.append(more);
+      if (left <= 0) more.remove();
+    };
+    more.addEventListener("click", () => {
+      const before = area.querySelectorAll(".kp-career > li").length;
+      page(200);
+      area.querySelectorAll(".kp-career > li")[before]?.querySelector("a")?.focus();
+    });
+    if (!ordered.length) area.append(kpEmpty("No events match."));
+    else page(120);
   };
   for (const s of [from, to, gen, agency]) s.addEventListener("change", draw);
   body.replaceChildren(kpHeader("K-pop history", [["K-pop", "#kpop"], ["History"]], { sub: "Debuts, disbandments, member changes, agency moves, first wins, grand prizes and first number ones, from documented dates. Some Wikidata dates are only known to the year or month." }),

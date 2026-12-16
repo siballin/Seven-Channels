@@ -958,6 +958,10 @@ def summarize(series_list, now=None):
                     winner_cc = first_class.get("cc", "")
             table = (group.get("standings") or data.get("standings") or [{}])[0]
             leader = (table.get("rows") or [{}])[0]
+            # Compact season for the overview's season strip and points bars (the channel draws them).
+            season_rounds = [{"round": entry.get("round") or index + 1, "name": entry.get("name", ""), **round_winner(entry)} for index, entry in enumerate(rounds)]
+            top = [{"name": row.get("name") or ", ".join(item["name"] if isinstance(item, dict) else item for item in row.get("drivers", [])),
+                    "team": row.get("team", ""), "points": row.get("points")} for row in (table.get("rows") or [])[:5]]
             out.append({"id": data["id"], "name": data["name"], "season": data.get("season"),
                         "next": {"name": upcoming[0]["name"], "start": upcoming[0].get("start", ""), "round": upcoming[0].get("round"),
                                  "track": upcoming[0].get("circuit") or upcoming[0].get("track", "")} if upcoming else None,
@@ -965,8 +969,20 @@ def summarize(series_list, now=None):
                         "leader": {"name": leader.get("name") or ", ".join(item["name"] if isinstance(item, dict) else item for item in leader.get("drivers", [])),
                                    "cc": leader.get("cc") or next((item.get("cc", "") for item in leader.get("drivers", []) if isinstance(item, dict)), ""),
                                    "points": leader.get("points"), "title": table.get("title", "")} if leader else None,
-                        "complete": bool(data.get("complete"))})
+                        "complete": bool(data.get("complete")), "rounds": season_rounds, "top": top})
     return out
+
+
+def round_winner(entry):
+    """Who won a round and for which team and make: the race winner, or the first class's winner in sports cars."""
+    results = entry.get("results")
+    if isinstance(results, list) and results:
+        first = results[0]
+        return {"done": True, "winner": first.get("driver", ""), "team": first.get("team", ""), "make": first.get("make", "")}
+    if entry.get("winners"):
+        first_class = next(iter(entry["winners"].values()))
+        return {"done": True, "winner": first_class.get("team", ""), "team": first_class.get("team", ""), "make": ""}
+    return {"done": False}
 
 
 def main():

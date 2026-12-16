@@ -27,6 +27,9 @@ let bowlingStatus = { form: "", formError: false, ball: "", ballError: false };
 let bowlingPendingDelete = null;
 let bowlingRoot = null;
 let bowlingFabHidden = false;
+// History shows the latest sessions until you ask for all of them (filters always show every match).
+const bowlingHistoryPage = 6;
+let bowlingHistoryAll = false;
 // Set by the app so local Bowling changes are pushed to the signed-in account.
 let bowlingOnChange = null;
 
@@ -868,6 +871,9 @@ function createBowlingDashboard(state) {
     line.append(link);
     panel.append(line);
   }
+  // Season heatmap (bowling-viz.js): every game, shaded against your average.
+  const heat = typeof createBowlingHeatmap === "function" ? createBowlingHeatmap(state) : null;
+  if (heat) panel.append(heat);
   panel.append(createBowlingTrend(state));
   return panel;
 }
@@ -1012,19 +1018,28 @@ function createBowlingSessionCard(session, ballsById) {
   head.append(when, total);
   const scores = element("ol", "bowling-score-chips");
   scores.setAttribute("aria-label", "Game scores");
+  // Tracked games also show their ten frames as a strip (bowling-viz.js).
+  const strips = typeof createBowlingFrameStrip === "function" && session.games.some((game) => game.frames);
+  if (strips) scores.classList.add("has-frames");
   session.games.forEach((game, index) => {
     const chip = element("li", game.score === null ? "unscored" : "");
     chip.append(element("span", "", `G${index + 1}`), element("strong", "", game.score === null ? "—" : String(game.score)));
+    const strip = strips && game.frames ? createBowlingFrameStrip(game.frames, `Game ${index + 1}`) : null;
+    if (strip) chip.append(strip);
     scores.append(chip);
   });
   card.append(head, scores);
-  session.games.forEach((game, index) => {
-    if (!game.frames) return;
+  // Full scoresheets for tracked games, together behind one toggle.
+  const tracked = session.games.map((game, index) => ({ game, index })).filter(({ game }) => game.frames);
+  if (tracked.length) {
     const details = element("details", "bowling-session-frames");
-    details.append(element("summary", "", `Game ${index + 1} frame by frame`),
-      createBowlingScoresheet(game.frames, { label: `Game ${index + 1} scoresheet`, balls: game.balls, ballNames: game.ballNames }));
+    details.append(element("summary", "", tracked.length === 1 ? `Game ${tracked[0].index + 1} scoresheet` : "Full scoresheets"));
+    for (const { game, index } of tracked) {
+      if (tracked.length > 1) details.append(element("h4", "bowling-sheet-title", `Game ${index + 1}`));
+      details.append(createBowlingScoresheet(game.frames, { label: `Game ${index + 1} scoresheet`, balls: game.balls, ballNames: game.ballNames }));
+    }
     card.append(details);
-  });
+  }
   if (session.startBall) card.append(bowlingBallLine("Started with", session.startBall, ballsById));
   const adjustments = session.games.flatMap((game, index) => game.adjustments.map((adjustment) => ({ adjustment, index })));
   if (adjustments.length) {
@@ -1156,7 +1171,18 @@ function createBowlingHistory(state) {
       list.append(empty);
       return;
     }
-    matches.forEach((session) => list.append(createBowlingSessionCard(session, ballsById)));
+    const shown = filtered || bowlingHistoryAll ? matches : matches.slice(0, bowlingHistoryPage);
+    shown.forEach((session) => list.append(createBowlingSessionCard(session, ballsById)));
+    if (shown.length < matches.length) {
+      const more = element("button", "secondary bowling-history-more", `Show all ${matches.length} sessions`);
+      more.type = "button";
+      more.addEventListener("click", () => {
+        bowlingHistoryAll = true;
+        renderList();
+        list.querySelectorAll(".bowling-session")[shown.length]?.querySelector("button")?.focus();
+      });
+      list.append(more);
+    }
   }
   type.addEventListener("change", () => { bowlingFilters.type = type.value; renderList(); });
   ball.addEventListener("change", () => { bowlingFilters.ball = ball.value; renderList(); });

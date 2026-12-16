@@ -452,9 +452,58 @@ function btRecentPanel() {
   return panel;
 }
 
+/** The current streak: how many of the latest decided bets (won or lost) share a result. */
+function btStreak(series) {
+  const decided = series.filter((point) => point.status === "won" || point.status === "lost");
+  const last = decided.at(-1)?.status;
+  if (!last) return null;
+  let count = 0;
+  for (let index = decided.length - 1; index >= 0 && decided[index].status === last; index--) count++;
+  return { status: last, count };
+}
+
+// Your form: the profit curve over every settled bet and the last 20 results as a strip.
+function btFormPanel(ctx) {
+  const summary = betLedgerSummary(ctx.entries, { sport: bettingView.sport, type: bettingView.type });
+  const series = summary.series;
+  const panel = btPanel("Your form", { span: "12", className: "bt-form", action: btLink("Performance", "#betting/performance") });
+  if (series.length < 2) {
+    panel.append(btEmpty("Settle a couple of bets and your profit curve and recent results appear here."));
+    return panel;
+  }
+  const body = element("div", "bt-form-body");
+  const lead = element("div", "bt-form-lead");
+  const unit = ctx.unitSize || 0;
+  lead.append(element("small", "", `Net over ${series.length} settled bet${series.length === 1 ? "" : "s"}`),
+    element("strong", `bt-form-net ${btTone(summary.net)}`, btUnits(summary.net)),
+    element("span", "bt-note", [unit ? `${btMoney(summary.net * unit)}` : "", summary.roi === null ? "" : `${btPercent(summary.roi, { signed: true })} ROI`].filter(Boolean).join(" · ")));
+  const recent = series.slice(-20);
+  const strip = element("ol", "bt-form-strip");
+  const counts = recent.reduce((tally, point) => ({ ...tally, [point.status]: (tally[point.status] || 0) + 1 }), {});
+  strip.setAttribute("aria-label", `Last ${recent.length} settled bets: ${counts.won || 0} won, ${counts.lost || 0} lost${counts.push || counts.void ? `, ${(counts.push || 0) + (counts.void || 0)} push or void` : ""}${counts.cashout ? `, ${counts.cashout} cashed out` : ""}`);
+  for (const point of recent) {
+    const item = element("li", `is-${point.status}`, point.status === "won" ? "W" : point.status === "lost" ? "L" : point.status === "cashout" ? "C" : "P");
+    item.title = `${point.title || "Bet"} · ${point.status} · ${btUnits(point.profit)}`;
+    item.setAttribute("aria-hidden", "true");
+    strip.append(item);
+  }
+  const streak = btStreak(series);
+  const recentBox = element("div", "bt-form-recent");
+  recentBox.append(element("small", "", `Last ${recent.length}, oldest to newest`), strip);
+  if (streak) recentBox.append(element("span", `bt-form-streak is-${streak.status}`, `${streak.count} ${streak.status === "won" ? "win" : "loss"}${streak.count === 1 ? "" : streak.status === "won" ? "s" : "es"} in a row`));
+  lead.append(recentBox);
+  const chart = betLineChart([{ name: "Net (units)", values: series.map((point) => Math.round(point.net * 100) / 100), className: summary.net < 0 ? "is-loss" : "is-gain", area: true }],
+    series.map((point) => point.date || "—"), { label: `Cumulative profit over ${series.length} settled bets, ending at ${btUnits(summary.net)}`,
+      format: (value) => `${value > 0 ? "+" : ""}${value.toFixed(1)}u`, reference: { value: 0 }, height: 190 });
+  chart.classList.add("bt-form-chart");
+  body.append(lead, chart);
+  panel.append(body);
+  return panel;
+}
+
 function createBettingOverview(ctx) {
   const grid = element("div", "bt-grid");
-  grid.append(btBoardPanel(), btOpenBetsPanel(ctx), btMoversPanel(), btWatchPanel(), btRecentPanel());
+  grid.append(btFormPanel(ctx), btBoardPanel(), btOpenBetsPanel(ctx), btMoversPanel(), btWatchPanel(), btRecentPanel());
   const root = element("div", "bt-stack");
   root.append(createBettingKpis(ctx), grid);
   return root;

@@ -151,18 +151,27 @@ function thisWeekTime(value) {
 
 const thisWeekOrder = ["concert", "race", "bowling", "creator", "birthday", "kpop", "game", "movie"];
 
+// Which channel each kind of item belongs to: its row in the programme guide and its colour.
+const thisWeekChannelOf = { concert: "live", race: "motorsports", bowling: "bowling", creator: "creator", birthday: "kpop", kpop: "kpop", game: "games", movie: "movies" };
+const thisWeekChannelNames = { live: "Live Events", motorsports: "Motorsports", bowling: "Bowling", creator: "Creator Studio", kpop: "K-Pop", games: "Video Games", movies: "Movies & TV" };
+const thisWeekRowOrder = ["live", "motorsports", "bowling", "creator", "kpop", "games", "movies"];
+const thisWeekCellLimit = 3;
+
 function createThisWeek({ signal } = {}) {
   const section = element("section", "this-week");
   section.setAttribute("aria-labelledby", "this-week-title");
   const head = element("div", "this-week-head");
+  const titles = element("div", "this-week-titles");
   const title = element("h2", "", "This week");
   title.id = "this-week-title";
+  const sum = element("p", "this-week-sum", "");
+  titles.append(title, sum);
   const days = thisWeekRange();
   const range = `${new Date(`${days[0]}T12:00:00`).toLocaleDateString(undefined, { month: "short", day: "numeric" })} – ${new Date(`${days[6]}T12:00:00`).toLocaleDateString(undefined, { month: "short", day: "numeric" })}`;
   const side = element("div", "this-week-side");
   side.append(element("span", "this-week-range", range));
   if (typeof createNotifySettings === "function") side.append(createNotifySettings());
-  head.append(title, side);
+  head.append(titles, side);
   const status = element("p", "this-week-status", "Loading releases…");
   status.setAttribute("role", "status");
   const body = element("div", "this-week-days");
@@ -170,47 +179,136 @@ function createThisWeek({ signal } = {}) {
 
   const items = thisWeekLocalItems(days);
   const notes = [];
+  let renders = 0;
   function render() {
+    renders++;
     body.replaceChildren();
-    const byDay = new Map(days.map((day) => [day, []]));
-    for (const item of items) byDay.get(item.date)?.push(item);
-    for (const [day, list] of byDay) {
+    // Group by channel, then by day.
+    const rows = new Map();
+    for (const item of items) {
+      if (!days.includes(item.date)) continue;
+      const channel = thisWeekChannelOf[item.kind] || "games";
+      if (!rows.has(channel)) rows.set(channel, new Map(days.map((day) => [day, []])));
+      rows.get(channel).get(item.date).push(item);
+    }
+    const order = [...rows.keys()].sort((a, b) => thisWeekRowOrder.indexOf(a) - thisWeekRowOrder.indexOf(b));
+    const counts = order.map((channel) => [channel, [...rows.get(channel).values()].reduce((total, list) => total + list.length, 0)]);
+    const total = counts.reduce((sum, [, count]) => sum + count, 0);
+    sum.replaceChildren();
+    if (total) {
+      sum.append(element("strong", "", String(total)), ` thing${total === 1 ? "" : "s"} on across `,
+        element("strong", "", String(order.length)), ` channel${order.length === 1 ? "" : "s"}`);
+    } else sum.textContent = "Your next seven days, channel by channel";
+    if (!total) {
+      body.append(element("p", "this-week-empty", "Nothing on the calendar this week. Plan a concert, set up a bowling league, follow K-pop artists or favorite a game release to fill this in."));
+      return;
+    }
+    // Where the week goes: a segment per channel, sized by its count.
+    const spectrum = element("div", `tw-spectrum${renders === 1 || renders === 2 ? " is-fresh" : ""}`);
+    spectrum.setAttribute("role", "img");
+    spectrum.setAttribute("aria-label", `This week by channel: ${counts.map(([channel, count]) => `${thisWeekChannelNames[channel]} ${count}`).join(", ")}`);
+    for (const [channel, count] of counts) {
+      const segment = element("span");
+      segment.dataset.channel = channel;
+      segment.style.setProperty("--n", String(count));
+      segment.title = `${thisWeekChannelNames[channel]}: ${count}`;
+      spectrum.append(segment);
+    }
+
+    const scroll = element("div", "tw-scroll");
+    const table = element("table", `tw-grid${renders <= 2 ? " is-fresh" : ""}`);
+    table.setAttribute("aria-label", `This week, ${range}`);
+    const colgroup = element("colgroup");
+    colgroup.append(element("col", "tw-col-chan"));
+    days.forEach(() => colgroup.append(element("col")));
+    const thead = element("thead");
+    const headRow = element("tr");
+    const corner = element("th", "", "");
+    corner.scope = "col";
+    corner.append(element("span", "visually-hidden", "Channel"));
+    headRow.append(corner);
+    for (const day of days) {
+      const date = new Date(`${day}T12:00:00`);
+      const th = element("th", day === days[0] ? "is-today" : "");
+      th.scope = "col";
+      th.append(day === days[0] ? "Today" : date.toLocaleDateString(undefined, { weekday: "short" }), element("b", "", String(date.getDate())));
+      headRow.append(th);
+    }
+    thead.append(headRow);
+    const tbody = element("tbody");
+    let delay = 0;
+    for (const [channel, count] of counts) {
+      const tr = element("tr");
+      tr.dataset.channel = channel;
+      const th = element("th", "tw-chan");
+      th.scope = "row";
+      const label = element("div", "tw-chan-inner");
+      if (typeof channelIcon === "function") label.append(channelIcon(channel));
+      label.append(element("span", "", thisWeekChannelNames[channel]), element("small", "", String(count)));
+      label.title = thisWeekChannelNames[channel];
+      th.append(label);
+      tr.append(th);
+      for (const day of days) {
+        const td = element("td", `tw-cell${day === days[0] ? " is-today" : ""}`);
+        const list = rows.get(channel).get(day);
+        if (list.length) {
+          list.sort((a, b) => thisWeekOrder.indexOf(a.kind) - thisWeekOrder.indexOf(b.kind) || (a.time || "99").localeCompare(b.time || "99") || Number(Boolean(b.starred)) - Number(Boolean(a.starred)));
+          const ul = element("ul");
+          for (const item of list.slice(0, thisWeekCellLimit)) {
+            const li = element("li");
+            const block = element(item.href ? "a" : "div", `tw-block${item.starred ? " is-starred" : ""}`);
+            block.style.setProperty("--d", String(delay++));
+            if (item.href) {
+              block.href = item.href;
+              if (item.external) {
+                block.target = "_blank";
+                block.rel = "noopener noreferrer";
+              }
+            }
+            if (item.note) block.title = `${item.title} · ${item.note}`;
+            block.append(element("small", "", [thisWeekTime(item.time), item.label].filter(Boolean).join(" · ")), element("strong", "", item.title));
+            li.append(block);
+            ul.append(li);
+          }
+          if (list.length > thisWeekCellLimit) ul.append(element("li", "tw-more", `+${list.length - thisWeekCellLimit} more`));
+          td.append(ul);
+        }
+        tr.append(td);
+      }
+      tbody.append(tr);
+    }
+    table.append(colgroup, thead, tbody);
+    scroll.append(table);
+    // Phones: the same items as an agenda, a day at a time (design.css shows one or the other).
+    const agenda = element("div", "tw-agenda");
+    for (const day of days) {
+      const list = items.filter((item) => item.date === day)
+        .sort((a, b) => thisWeekRowOrder.indexOf(thisWeekChannelOf[a.kind] || "games") - thisWeekRowOrder.indexOf(thisWeekChannelOf[b.kind] || "games") || (a.time || "99").localeCompare(b.time || "99"));
       if (!list.length) continue;
-      list.sort((a, b) => thisWeekOrder.indexOf(a.kind) - thisWeekOrder.indexOf(b.kind) || (a.time || "99").localeCompare(b.time || "99") || Number(Boolean(b.starred)) - Number(Boolean(a.starred)));
-      const group = element("div", `this-week-day${day === days[0] ? " is-today" : ""}`);
-      group.append(element("h3", "", thisWeekDayLabel(day, days[0])));
+      const date = new Date(`${day}T12:00:00`);
+      const group = element("div", `tw-agenda-day${day === days[0] ? " is-today" : ""}`);
+      const label = element("span", "tw-agenda-date", day === days[0] ? "Today" : date.toLocaleDateString(undefined, { weekday: "short" }));
+      label.append(element("b", "", String(date.getDate())));
       const ul = element("ul");
       for (const item of list) {
-        const li = element("li", `this-week-item ${item.kind}`);
-        const link = element(item.href ? "a" : "div", "this-week-link");
+        const li = element("li");
+        const block = element(item.href ? "a" : "div", `tw-block${item.starred ? " is-starred" : ""}`);
+        block.dataset.channel = thisWeekChannelOf[item.kind] || "games";
         if (item.href) {
-          link.href = item.href;
+          block.href = item.href;
           if (item.external) {
-            link.target = "_blank";
-            link.rel = "noopener noreferrer";
+            block.target = "_blank";
+            block.rel = "noopener noreferrer";
           }
         }
-        if (item.image && /^https:\/\//.test(item.image)) {
-          const image = element("img", "this-week-image");
-          image.src = item.image;
-          image.alt = "";
-          image.loading = "lazy";
-          image.addEventListener("error", () => image.remove(), { once: true });
-          link.append(image);
-        } else {
-          link.append(element("span", "this-week-dot"));
-        }
-        const text = element("span", "this-week-text");
-        text.append(element("small", "this-week-kind", [item.label, thisWeekTime(item.time)].filter(Boolean).join(" · ")), element("strong", "", item.title));
-        if (item.note) text.append(element("small", "", item.note));
-        link.append(text);
-        li.append(link);
+        block.append(element("small", "", [thisWeekTime(item.time), item.label, item.note].filter(Boolean).join(" · ")), element("strong", "", item.title));
+        li.append(block);
         ul.append(li);
       }
-      group.append(ul);
-      body.append(group);
+      group.append(label, ul);
+      agenda.append(group);
     }
-    if (!body.childElementCount) body.append(element("p", "this-week-empty", "Nothing on the calendar this week. Plan a concert, set up a bowling league, follow K-pop artists or favorite a game release to fill this in."));
+    body.append(spectrum, scroll, agenda);
   }
   render();
   const sources = [

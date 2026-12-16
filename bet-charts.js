@@ -174,6 +174,7 @@ function betBarChart(games, { line = null, side = "over", label = "Game-by-game 
  * Line chart with one or more series over the same x positions and a crosshair tooltip.
  * series: [{ name, values: [number|null], className }]; labels: x labels; options: { label, format, reference: { value, label } }.
  */
+let betClipCount = 0;
 function betLineChart(series, labels, { label = "Trend", format = (value) => String(value), reference = null, height = 150 } = {}) {
   const wrap = element("div", "bt-chart bt-lines");
   const all = series.flatMap((item) => item.values).filter((value) => typeof value === "number");
@@ -205,7 +206,27 @@ function betLineChart(series, labels, { label = "Trend", format = (value) => Str
     // Gaps (null) split the line instead of dropping to zero.
     let segment = [];
     const flush = () => {
-      if (segment.length > 1) svg.append(betSvg("polyline", { points: segment.join(" "), class: `bt-series ${item.className || ""}` }));
+      if (segment.length > 1) {
+        // area: fill between the line and the reference (or the bottom), under the line.
+        if (item.area) {
+          // Above the reference the fill is the gain colour, below it the loss colour (two clipped copies).
+          const base = y(reference ? reference.value : min);
+          const first = segment[0].split(",")[0];
+          const last = segment[segment.length - 1].split(",")[0];
+          const points = `${first},${base.toFixed(1)} ${segment.join(" ")} ${last},${base.toFixed(1)}`;
+          const id = `bt-clip-${++betClipCount}`;
+          const defs = betSvg("defs");
+          const above = betSvg("clipPath", { id: `${id}-a` });
+          above.append(betSvg("rect", { x: 0, y: 0, width, height: Math.max(0, base) }));
+          const below = betSvg("clipPath", { id: `${id}-b` });
+          below.append(betSvg("rect", { x: 0, y: base, width, height: Math.max(0, height - base) }));
+          defs.append(above, below);
+          svg.append(defs,
+            betSvg("polygon", { points, class: "bt-area is-gain", "clip-path": `url(#${id}-a)` }),
+            betSvg("polygon", { points, class: "bt-area is-loss", "clip-path": `url(#${id}-b)` }));
+        }
+        svg.append(betSvg("polyline", { points: segment.join(" "), class: `bt-series ${item.className || ""}` }));
+      }
       segment = [];
     };
     item.values.forEach((value, index) => {
@@ -317,8 +338,9 @@ function betSignedBars(points, { label = "Profit and loss", format = (value) => 
     const slot = (width - pad.left - pad.right) / points.length;
     const svg = betSvg("svg", { viewBox: `0 0 ${width} ${height}`, width, height, class: "bt-signed-svg", role: "img", tabindex: "0", "aria-label": label });
     for (const value of [max - span * 0.08, 0, min + span * 0.08]) {
-      svg.append(betSvg("line", { x1: pad.left, x2: width - pad.right, y1: y(value), y2: y(value), class: value === 0 ? "bt-zero-line" : "bt-grid-line" }),
-        betSvg("text", { x: pad.left - 6, y: y(value) + 3, "text-anchor": "end", class: "bt-axis" }, format(value)));
+      svg.append(betSvg("line", { x1: pad.left, x2: width - pad.right, y1: y(value), y2: y(value), class: value === 0 ? "bt-zero-line" : "bt-grid-line" }));
+      // A label too close to the zero line's would overlap it.
+      if (value === 0 || Math.abs(y(value) - y(0)) >= 14) svg.append(betSvg("text", { x: pad.left - 6, y: y(value) + 3, "text-anchor": "end", class: "bt-axis" }, format(value)));
     }
     const every = Math.max(1, Math.ceil(points.length / Math.max(3, Math.floor((width - pad.left) / 56))));
     bars = points.map((point, index) => {

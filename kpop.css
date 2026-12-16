@@ -684,3 +684,13 @@ a.kp-bar-label:hover { color: var(--kp-pink-ink); text-decoration: underline; }
   .kp-hub .kp-mini-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .kp-hub .kp-picker input { min-width: 0; }
 }
+
+/* ---------- Signal ---------- */
+/* Filters sit in one row instead of stacking full width. */
+.kp-hub .kp-controls > :is(select, input, .kp-entity-picker, div) { width: auto; flex: 1 1 160px; }
+.kp-hub .kp-controls > button { flex: none; }
+/* History: a header per year with its count; the list grows a page at a time. */
+.kp-hub .kp-history-year-head { display: flex; align-items: baseline; gap: 12px; }
+.kp-hub .kp-history-year-head .kp-note { margin: 0; }
+.kp-hub .kp-history-more { justify-self: start; margin: 8px 0 0 20px; }
+.kp-hub .kp-history-year-head { display: grid; align-content: start; gap: 2px; }

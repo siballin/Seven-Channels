@@ -277,7 +277,8 @@ function createCreatorDashboard() {
   wrap.append(metrics);
 
   const grid = csEl("div", "cs-grid");
-  const uploads = state.videos.filter((video) => video.youtubeId && video.publishedAt).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+  // Every published video counts, including ones added by hand in the library (not only imported YouTube uploads).
+  const uploads = state.videos.filter((video) => video.publishedAt && video.status === "Published").sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
   const recent = csPanel("Recent uploads", "cs-recent-title", "cs-span-2");
   if (uploads.length) {
     const row = csEl("div", "cs-card-row");
@@ -300,7 +301,13 @@ function createCreatorDashboard() {
       const row = csEl("tr");
       const name = csEl("th", "", video.title);
       name.scope = "row";
-      row.append(name, csEl("td", "", creatorFormatCount(video.views)), csEl("td", "", creatorFormatCount(Math.round(video.views / days))),
+      // Views with a bar against the busiest of these videos.
+      const views = csEl("td", "cs-views-cell");
+      const bar = csEl("span", "cs-views-bar");
+      bar.style.setProperty("--v", `${(video.views / Math.max(...measured.map((item) => item.views))) * 100}%`);
+      bar.setAttribute("aria-hidden", "true");
+      views.append(creatorFormatCount(video.views), bar);
+      row.append(name, views, csEl("td", "", creatorFormatCount(Math.round(video.views / days))),
         csEl("td", "", engagement === null ? "—" : `${(engagement * 100).toFixed(1)}%`));
       body.append(row);
     }
@@ -545,6 +552,15 @@ function creatorVideoCard(video, { compact = false } = {}) {
     stats.append(`${creatorFormatCount(video.views)} views · ${creatorFormatCount(video.likes)} likes · ${creatorFormatCount(video.comments)} comments · ${engagement === null ? "engagement —" : `${(engagement * 100).toFixed(1)}% engagement`}`);
     if (video.views === null) stats.title = "No public stats yet";
     body.append(stats);
+    // Views against your most-viewed video, so the hits stand out in the library.
+    const most = Math.max(0, ...state.videos.map((item) => item.views || 0));
+    if (video.views !== null && most > 0) {
+      const bar = csEl("span", "cs-views-bar");
+      bar.style.setProperty("--v", `${(video.views / most) * 100}%`);
+      bar.title = `${creatorFormatCount(video.views)} views (most-viewed: ${creatorFormatCount(most)})`;
+      bar.setAttribute("aria-hidden", "true");
+      body.append(bar);
+    }
     if (video.notes) body.append(csEl("p", "cs-notes", video.notes.length > 180 ? `${video.notes.slice(0, 177)}…` : video.notes));
     const shorts = state.videos.filter((item) => item.parentId === video.id);
     if (shorts.length) {

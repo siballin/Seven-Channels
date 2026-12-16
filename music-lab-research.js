@@ -1303,6 +1303,7 @@ function createMusicLabDirectory(snapshot, params) {
   const coverage = bowlingLikeSelect("music-people-coverage", "Coverage", [["all", "Any coverage"], ["musicbrainz", "Linked to MusicBrainz"], ["unlinked", "Not linked to MusicBrainz"], ["empty", "No credits documented yet"]], state.coverage);
   controls.append(search, role.field, artist.field, kind.field, coverage.field);
   const count = element("p", "music-count");
+  const roleKey = musicLabRoleKey();
   count.setAttribute("aria-live", "polite");
   const grid = element("div", "music-people-grid");
   const followedLive = musicLabGetState().items.filter((item) => item.following && !musicLabResolvePerson(item.key.slice(7), snapshot));
@@ -1320,12 +1321,18 @@ function createMusicLabDirectory(snapshot, params) {
       return true;
     });
     grid.replaceChildren();
+    roleKey.hidden = !matches.some((person) => counts.get(person.id).size);
     for (const person of matches) {
       const roles = [...counts.get(person.id)].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([category, value]) => `${musicLabRoleLabels[category]} ${value}`).join(" · ");
       const coverageText = !person.mbid ? "Not linked to MusicBrainz yet" : person.status === "stale" ? "Refresh pending" : "";
       grid.append(musicLabCard({ href: `#music/person/${person.id}`, image: person.photo?.url, title: person.name, round: true,
         subtitle: [person.kind && person.kind !== "person" ? musicLabKindLabels[person.kind] : "", person.disambiguation, person.area || person.country].filter(Boolean).join(" · ") || (person.aliases || []).slice(0, 2).join(", "),
         meta: [roles || "No credits documented yet", coverageText].filter(Boolean).join(" · ") }));
+      // Role mix: the person's documented credits by family, as one bar (people with none get a compact card).
+      const card = grid.lastElementChild;
+      const mix = musicLabRoleMix(counts.get(person.id));
+      if (mix) card.querySelector(".music-card-body")?.append(mix);
+      else card.classList.add("is-empty");
     }
     for (const item of followedLive.filter((entry) => !query || musicLabNormalizeName(entry.title).includes(query))) {
       if (state.role !== "all" || state.artist !== "all" || state.kind !== "all" || state.coverage !== "all") break;
@@ -1345,7 +1352,7 @@ function createMusicLabDirectory(snapshot, params) {
     });
   }
   render();
-  panel.append(element("p", "music-hint", "Every tracked person has a profile. Those not linked to MusicBrainz are built from Discogs, Genius, curated sources and credits naming them; their coverage is labeled."), controls, count, grid, musicLabSourceNote(snapshot));
+  panel.append(element("p", "music-hint", "Every tracked person has a profile. Those not linked to MusicBrainz are built from Discogs, Genius, curated sources and credits naming them; their coverage is labeled."), controls, count, roleKey, grid, musicLabSourceNote(snapshot));
   return panel;
 }
 

@@ -14,7 +14,7 @@
   <title>Seven Channels — Your personal guide</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: dark;
@@ -4081,7 +4081,6 @@
     .nba-history-more[open] { display: grid; }
     .nba-history-figure figcaption { font-size: .76rem; color: var(--muted); line-height: 1.4; }
   </style>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="design.css">
 </head>
 <body>
@@ -4131,7 +4130,7 @@
               <span>COLOR THEME</span>
               <select id="color-preset" aria-label="Color combination template">
                 <option value="custom">Custom</option>
-                <option value="home">Home screen</option>
+                <option value="home">Signal</option>
                 <option value="midnight">Midnight Blue</option>
                 <option value="emerald">Deep Emerald</option>
                 <option value="plum">Plum Night</option>
@@ -4221,6 +4220,7 @@
   <script src="bowling-scorer.js"></script>
   <script src="bowling-stats.js"></script>
   <script src="bowling-leagues.js"></script>
+  <script src="bowling-viz.js"></script>
   <script src="music-lab-data.js"></script>
   <script src="creator-studio-data.js"></script>
   <script src="live-events-data.js"></script>
@@ -4277,7 +4277,7 @@
       publishableKey: "sb_publishable_dHTd0sBNc3sYGCMOjsPgWg_04IQv7X6"
     };
     const colorThemes = {
-      home: { darkMain: "#0f131b", lightMain: "#eceff4", accent: "#3a4fd6" },
+      home: { darkMain: "#0a0f1c", lightMain: "#eceef3", accent: "#4338ff" },
       midnight: { darkMain: "#11151d", lightMain: "#eef1f5", accent: "#7396ff" },
       emerald: { darkMain: "#101b19", lightMain: "#edf3ee", accent: "#53d6a1" },
       plum: { darkMain: "#1b1422", lightMain: "#f1edf6", accent: "#c3a6ff" },
@@ -4289,8 +4289,8 @@
       blush: { darkMain: "#24151c", lightMain: "#f7eef1", accent: "#b23861" }
     };
     const defaultAppearance = {
-      theme: "light", mode: "auto", main: "#eceff4", mainDark: "#0f131b", mainLight: "#eceff4",
-      accent: "#3a4fd6", preset: "home", design: 2
+      theme: "light", mode: "auto", main: "#eceef3", mainDark: "#0a0f1c", mainLight: "#eceef3",
+      accent: "#4338ff", preset: "home", design: 3
     };
     // "auto" follows the device's light/dark setting; older saved settings without a mode keep the theme they picked.
     const systemDark = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
@@ -4303,7 +4303,7 @@
       return mode === "light" ? "light" : "dark";
     }
     // The 2026 redesign switches everyone to its look once; the theme picker and dark switch still work after that.
-    const designVersionKey = "seven-channels.design.v2";
+    const designVersionKey = "seven-channels.design.v3";
     const appearance = loadAppearance();
     const initialEntries = [
       { id: "demo-sports", channel: "sports", title: "Sunday afternoon game", note: "Save a spot for your team", status: "next", created: "Sample" },
@@ -4710,8 +4710,8 @@
       root.style.setProperty("--header-surface", mix(lightCanvas ? 2 : 3));
       root.style.setProperty("--selected-surface", mix(lightCanvas ? 10 : 12));
       root.style.setProperty("--line", mix(lightCanvas ? 18 : 24));
-      root.style.setProperty("--ink", lightCanvas ? "#171d28" : "#edf1f7");
-      root.style.setProperty("--muted", lightCanvas ? "#687386" : "#9ba8ba");
+      root.style.setProperty("--ink", lightCanvas ? "#0d1321" : "#eef1f8");
+      root.style.setProperty("--muted", lightCanvas ? "#5e6679" : "#9aa5bd");
       root.style.colorScheme = lightCanvas ? "light" : "dark";
       root.dataset.theme = appearance.theme;
       mainPicker.value = appearance.main;
@@ -4733,7 +4733,7 @@
       const pair = channelAccents[root.dataset.channel];
       // The home-screen blue is too dark to read on dark tiles; dark mode uses its lighter partner.
       const accent = pair ? pair[appearance.theme === "light" ? 1 : 0]
-        : appearance.theme === "dark" && appearance.accent.toLowerCase() === "#3a4fd6" ? "#8f9dff" : appearance.accent;
+        : appearance.theme === "dark" && ["#3a4fd6", "#4338ff"].includes(appearance.accent.toLowerCase()) ? "#8e87ff" : appearance.accent;
       root.style.setProperty("--user-accent", accent);
       const linearChannel = (channel) => {
         const value = channel / 255;
@@ -6355,7 +6355,7 @@
       const section = element("section", "scoreboard nba-scoreboard");
       section.setAttribute("aria-labelledby", "scoreboard-title");
       const heading = element("div", "scoreboard-heading");
-      const title = element("h3", "", "NBA SCORES");
+      const title = element("h3", "", "NBA scores");
       title.id = "scoreboard-title";
       heading.append(title, element("p", "", "Every NBA game for the selected day · Live games refresh more frequently."));
       const controls = element("div", "score-controls");
@@ -6534,7 +6534,13 @@
       moreCell.append(createF1Card(), ...(typeof createUfcCard === "function" ? [createUfcCard()] : []), createRedditWidget("sports"));
       const plannerCell = element("div", "sh-cell sh-wide");
       plannerCell.append(planner);
-      hub.append(ticker, navCell, heroCell, myTeamsCell, standoutsCell, gamesCell, newsCell, tableCell, upcomingCell, injuryCell, moreCell, plannerCell, resources);
+      // Below the scores: a main column (news, then upcoming, injuries and the other cards side by side) and a side
+      // column (standings, power index, leaders), each stacking on its own so neither leaves gaps in the other.
+      const mainCol = element("div", "sh-cell sh-col-main");
+      mainCol.append(newsCell, upcomingCell, injuryCell, moreCell);
+      const sideCol = element("div", "sh-cell sh-col-side");
+      sideCol.append(tableCell);
+      hub.append(ticker, navCell, heroCell, myTeamsCell, standoutsCell, gamesCell, mainCol, sideCol, plannerCell, resources);
       let activeSport = "nba";
       const schedules = new Map();
       const selections = new Map();
@@ -6718,6 +6724,7 @@
         if (!entries.length) leadersBody.append(element("p", "", "No game leaders are available for this category."));
         else {
           const list = element("ul");
+          const top = entries[0].leader.value;
           entries.slice(0, 5).forEach(({ leader, team }, index) => {
             const row = element("li", "sports-widget-row");
             row.append(element("strong", "", String(index + 1)));
@@ -6726,7 +6733,12 @@
             if (logo) row.append(logo);
             const info = element("span");
             info.append(element("strong", "", leader.athlete.displayName), element("small", "", team.team?.abbreviation || ""));
-            row.append(info, element("strong", "", leader.displayValue || String(leader.value)));
+            row.append(info);
+            if (typeof svMeter === "function") {
+              row.classList.add("has-meter");
+              row.append(svMeter(leader.value, top));
+            }
+            row.append(element("strong", "", leader.displayValue || String(leader.value)));
             list.append(row);
           });
           leadersBody.append(list);
@@ -6879,6 +6891,12 @@
                 // Records with ties (NFL) come from the "overall" summary, e.g. 6-3-1.
                 const overall = statOf(entry, "overall")?.displayValue || statOf(entry, "overall")?.summary;
                 const ties = Number(statOf(entry, "ties")?.value) || 0;
+                const winPercent = Number(statOf(entry, "winPercent")?.value);
+                if (typeof svMeter === "function" && Number.isFinite(winPercent)) {
+                  row.classList.add("has-meter");
+                  if (followed) row.classList.add("is-followed");
+                  row.append(svMeter(winPercent, 1, `Win percentage ${statOf(entry, "winPercent")?.displayValue || winPercent.toFixed(3)}`));
+                }
                 row.append(element("strong", "", overall && /^\d+-\d+(-\d+)?$/.test(overall) ? overall : wins != null && losses != null ? `${wins}-${losses}${ties ? `-${ties}` : ""}` : "—"));
               }
               list.append(row);
@@ -7274,6 +7292,7 @@
             for (const team of competitors) if (team.team?.id) followControls.append(createTeamFollowButton("nfl", team.team));
             card.append(followControls);
             card.dataset.followCard = "";
+            if (typeof svDecorateGameCard === "function") svDecorateGameCard(card, competitors, "nfl");
             gameCards.append(card);
           }
           gamesContainer.replaceChildren(gameCards);
@@ -8032,6 +8051,7 @@
           card.append(followControls);
           if (String(event.id) === selectedNbaGameId) card.classList.add("selected");
           if (orderedTeams.some(isFollowingNbaTeam)) card.classList.add("has-followed-team");
+          if (typeof svDecorateGameCard === "function") svDecorateGameCard(card, competitors, "nba");
           gameCards.append(card);
           validEvents.push(event);
         }
@@ -12839,7 +12859,7 @@
     function createRedditWidget(channelId) {
       const section = element("section", "reddit-widget");
       section.setAttribute("aria-label", "Reddit shortcut");
-      section.append(element("h3", "", "REDDIT"));
+      section.append(element("h3", "", "Reddit"));
       const storageKey = `seven-channels.reddit-subreddit.v1.${channelId}`;
       const form = element("form", "reddit-form");
       const input = document.createElement("input");
@@ -13178,6 +13198,8 @@
           detail.replaceChildren(element("h4", "", vote.question), element("p", "", `${vote.chamber} · ${vote.date} · ${vote.category} · ${vote.result}`));
           if (vote.description) detail.append(element("p", "", vote.description));
           detail.append(element("p", "", Object.entries(vote.tally || {}).filter(([, value]) => value !== "").map(([name, value]) => `${name}: ${value}`).join(" · ")));
+          const bigTally = typeof createPoliticsTallyBar === "function" ? createPoliticsTallyBar(vote.tally, { large: true }) : null;
+          if (bigTally) detail.append(bigTally);
           detail.append(link("Official vote record", vote.url));
           if (vote.billUrl) detail.append(document.createTextNode(" · "), link("Related bill", vote.billUrl));
           const grouped = new Map();
@@ -13188,7 +13210,9 @@
             counts.set(member.vote, (counts.get(member.vote) || 0) + 1);
           }
           detail.append(element("h4", "", "Party breakdown"));
-          for (const [party, counts] of grouped) detail.append(element("p", "", `${party}: ${[...counts].map(([value, count]) => `${value} ${count}`).join(" · ")}`));
+          const split = typeof createPoliticsPartySplit === "function" ? createPoliticsPartySplit(vote.members) : null;
+          if (split) detail.append(split);
+          else for (const [party, counts] of grouped) detail.append(element("p", "", `${party}: ${[...counts].map(([value, count]) => `${value} ${count}`).join(" · ")}`));
           const scroll = element("div", "politics-members");
           scroll.tabIndex = 0;
           const table = document.createElement("table");
@@ -13213,6 +13237,9 @@
             button.type = "button";
             button.setAttribute("aria-pressed", "false");
             button.append(element("strong", "", vote.question), element("small", "", `${vote.chamber} · ${vote.date} · ${vote.category} · ${vote.result}`), element("small", "", Object.entries(vote.tally || {}).filter(([, value]) => value !== "").map(([name, value]) => `${name}: ${value}`).join(" · ")));
+            // Yea / Nay split (politics-viz.js): close votes and lopsided ones read at a glance.
+            const tallyBar = typeof createPoliticsTallyBar === "function" ? createPoliticsTallyBar(vote.tally) : null;
+            if (tallyBar) button.append(tallyBar);
             button.addEventListener("click", () => showVote(vote, button));
             list.append(button);
           }
@@ -13268,6 +13295,9 @@
             const counts = Object.entries(membership.counts || {}).filter(([party]) => party !== "Vacant").map(([party, count]) => `${party}: ${count}`).join(" · ");
             const line = element("p", "", `${label}: ${membership.seated} seated · ${counts} · Vacancies: ${membership.vacancies} · `);
             line.append(link("Official membership", membership.url));
+            // Seats by party with the majority line (politics-viz.js); the line above keeps the exact counts.
+            const seats = typeof createPoliticsSeatBar === "function" ? createPoliticsSeatBar(label, membership, label === "House" ? 435 : 100) : null;
+            if (seats) balance.append(seats);
             balance.append(line);
           } else balance.append(element("p", "", `${label} membership is unavailable.`));
         }
@@ -13304,11 +13334,11 @@
 
     // Channel views that aren't needed at startup load on first visit (and in the background once the page is idle).
     const lazyScripts = {
-      politics: ["congress-members.js", "election-maps.js"],
+      politics: ["politics-viz.js", "congress-members.js", "election-maps.js"],
       music: ["music-core.js", "music-lab.js", "music-lab-research.js"],
       creator: ["creator-studio.js", "creator-clips.js"],
-      live: ["live-events.js"],
-      motorsports: ["motorsports.js", "motorsports-f1.js"],
+      live: ["live-viz.js", "live-events.js"],
+      motorsports: ["motorsports.js", "motorsports-f1.js", "motorsports-viz.js"],
       wrapped: ["year-in-review.js"],
       idols: ["idols.js"],
       kpop: ["music-core.js", "idols.js", "kpop-hub.js", "kpop-artists.js", "kpop-music.js", "kpop-credits.js", "kpop-charts.js", "kpop-release.js", "kpop-history.js", "kpop-media.js", "kpop-personal.js"],
@@ -13319,7 +13349,7 @@
       nbaPlayers: ["nba-players.js"],
       ufc: ["ufc-data.js", "ufc-hub.js", "ufc-fighters.js", "ufc-analyzer.js", "ufc-lab.js", "ufc-personal.js"],
       betting: ["prop-research.js", "bet-charts.js", "betting-dashboard.js", "bet-props.js", "bet-matchups.js", "bet-portfolio.js", "bet-odds.js"],
-      sports: ["bet-charts.js", "sports-home.js", "sports-gamecenter.js", "sports-standings.js", "sports-news.js", "sports-ufc.js"],
+      sports: ["bet-charts.js", "sports-viz.js", "sports-home.js", "sports-gamecenter.js", "sports-standings.js", "sports-news.js", "sports-ufc.js"],
       moviesDb: ["movies-db.js", "movies-discover.js", "movies-personal.js", "movies-tv.js"]
     };
     const lazyReady = new Set();

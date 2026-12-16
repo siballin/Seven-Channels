@@ -841,6 +841,7 @@ anViews[""] = function overview(route, ctx) {
         list.append(li);
       }
       card.append(list);
+      card.classList.add("is-wide");
       bento.append(card);
     }
 
@@ -849,7 +850,8 @@ anViews[""] = function overview(route, ctx) {
     const row = element("div", "an-stat-row");
     row.append(anStat(stats.total, "on your list"), anStat(stats.byStatus.completed, "completed"), anStat(stats.episodes, "episodes"), anStat(`${stats.estimatedHours} h`, "estimated", "episodes × length"));
     mini.append(row);
-    bento.append(mini);
+    // Your numbers sits just before On this day so the two share a row (design: a single card, then a row beside it).
+    bento.insertBefore(mini, today);
 
     if (ctx.news) {
       const news = anCard("News", { kicker: "Anime News Network and more", more: "#anime/news" });

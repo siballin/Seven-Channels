@@ -256,6 +256,7 @@ async function loadLeagueGames(section, { automatic = false } = {}) {
         teams.filter((team) => team.team?.id).forEach((team) => followRow.append(createTeamFollowButton(league.id, team.team)));
         wrap.append(followRow);
       }
+      if (typeof svDecorateGameCard === "function") svDecorateGameCard(wrap, competition.competitors, league.id);
       games.append(wrap);
     }
     if (typeof refreshTeamFollowButtons === "function") refreshTeamFollowButtons();

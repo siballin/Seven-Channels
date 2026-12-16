@@ -106,7 +106,7 @@ function createBettingPortfolio(ctx) {
   const series = summary.series;
   const curve = btPanel("Cumulative profit / loss", { span: "8" });
   if (series.length >= 2) {
-    curve.append(betLineChart([{ name: "Net (units)", values: series.map((point) => Math.round(point.net * 100) / 100), className: summary.net < 0 ? "is-loss" : "is-gain" }],
+    curve.append(betLineChart([{ name: "Net (units)", values: series.map((point) => Math.round(point.net * 100) / 100), className: summary.net < 0 ? "is-loss" : "is-gain", area: true }],
       series.map((point) => point.date || "—"), { label: `Cumulative profit over ${series.length} settled bets, ending at ${btUnits(summary.net)}`,
         format: (value) => `${value > 0 ? "+" : ""}${value.toFixed(1)}u`, reference: { value: 0 }, height: 200 }));
     curve.append(element("p", "bt-note", `After each settled bet, in the order placed.${unit ? ` 1u = ${btMoney(unit)}.` : ""}`));
@@ -114,11 +114,13 @@ function createBettingPortfolio(ctx) {
     curve.append(btEmpty("Settle at least two bets to draw the curve."));
   }
   const roi = btPanel("ROI trend", { span: "4" });
+  // The first few bets swing ROI wildly (one loss is −100%), so the line starts after the first ten.
+  const roiFrom = series.length > 20 ? 10 : 0;
   if (series.length >= 2) {
-    roi.append(betLineChart([{ name: "ROI %", values: series.map((point) => (point.roi === null ? null : Math.round(point.roi * 10) / 10)), className: "is-primary" }],
+    roi.append(betLineChart([{ name: "ROI %", values: series.map((point, index) => (point.roi === null || index < roiFrom ? null : Math.round(point.roi * 10) / 10)), className: "is-primary" }],
       series.map((point) => point.date || "—"), { label: `ROI after each settled bet, now ${btPercent(summary.roi, { signed: true })}`,
         format: (value) => `${Math.round(value)}%`, reference: { value: 0 }, height: 200 }),
-    element("p", "bt-note", "Net ÷ settled stakes. Pushes and voids aren’t counted as risked."));
+    element("p", "bt-note", `Net ÷ settled stakes. Pushes and voids aren’t counted as risked.${roiFrom ? ` Starts after the first ${roiFrom} bets, when one result no longer swings it.` : ""}`));
   } else {
     roi.append(btEmpty("Not enough settled bets yet."));
   }
