@@ -309,6 +309,12 @@ Bowling (`#bowling`) is a personal league-night log. Each session defaults to to
 
 The arsenal stores each ball's name, layout, surface and notes as free text (for example `5 × 4.5 × 3.5` or `4000 grit + polish`). Black Venom, Motiv Nebula and C300 Pulse are offered as optional quick-add entries. Retire a ball to move it below active balls in the session form; sessions keep the ball name, layout and surface recorded that night even after the ball is edited or retired.
 
+**Visuals** (`bowling-viz.js`):
+- **Every game this season.** A heatmap on the dashboard with a column per session (the latest 20) and a row per game. Each cell is shaded by how far the score was above (orange) or below (slate) your average, and each row's own average sits at its end.
+- **Frame strips.** Each game tracked in the Score tracker shows its ten frames on its History card: strikes solid, spares tinted, splits outlined. The full scoresheets are behind one toggle.
+- **History length.** History shows the latest six sessions, with **Show all** for the rest (filters always show every match).
+- **Tests.** `node tests/bowling-viz.test.js`.
+
 The dashboard's average, games bowled and high game are calculated across individual scored games, so sessions with different game counts are weighted correctly. The series trend chart and high series only include three-game sessions with all three games scored. History is newest first and can be filtered by session type, by any ball used (starting ball or switch), and by text in notes and adjustments.
 
 ### Score tracker

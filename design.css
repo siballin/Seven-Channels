@@ -556,3 +556,53 @@ a.tw-block:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
   --sh-heading: var(--font-heading); --sh-body: var(--font-body);
   --bt-heading: var(--font-heading); --bt-body: var(--font-body);
 }
+
+/* ---------- Bowling (bowling-viz.js) ---------- */
+/* Stats charts take the channel's colour, with ink as the second series. */
+:root[data-design="home"] .bowling-stats { --bs-c1: var(--chan); --bs-c2: color-mix(in srgb, var(--ink) 70%, var(--surface)); }
+:root[data-design="home"] :is(.bowling-metric span, .bowling-stats-metric span, .bowling-stats h4, .bowling-panel label, .bowling-panel .field) { text-transform: none; letter-spacing: 0; }
+:root[data-design="home"] .bowling-metric strong { font: 800 2rem/1 var(--font-heading); letter-spacing: -.04em; }
+:root[data-design="home"] .bowling-panel h3 { font: 800 1.2rem/1.2 var(--font-heading); letter-spacing: -.02em; }
+:root[data-design="home"] .bowling-session-total strong { font-family: var(--font-heading); font-weight: 800; letter-spacing: -.03em; color: var(--chan); }
+:root[data-design="home"] .bowling-session { border-radius: var(--block-radius); border-color: var(--hairline); }
+
+/* Season heatmap: orange above your average, slate below; deeper the further away. */
+.bowling-heat { display: grid; gap: 10px; margin: 16px 0 4px; }
+.bowling-heat-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.bowling-heat-head strong { font: 700 1rem var(--font-heading, inherit); }
+.bowling-heat-head span { color: var(--muted); font-size: .84rem; }
+.bowling-heat-scroll { overflow-x: auto; scrollbar-width: thin; }
+.bowling-heat-grid { border-collapse: separate; border-spacing: 3px; width: 100%; min-width: calc(var(--cols) * 44px + 140px); table-layout: fixed; }
+.bowling-heat-grid th { padding: 2px 4px; color: var(--muted); font-size: .7rem; font-weight: 600; text-align: center; white-space: nowrap; }
+.bowling-heat-grid tbody th { width: 64px; text-align: left; font-size: .78rem; color: var(--ink); }
+.bowling-heat-grid thead th:first-child { width: 64px; }
+.bowling-heat-grid td { height: 34px; border-radius: 6px; text-align: center; font-size: .76rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); }
+.bowling-heat-grid td.is-above { background: color-mix(in srgb, var(--chan) var(--a), color-mix(in srgb, var(--ink) 4%, var(--surface))); }
+.bowling-heat-grid td.is-below { background: color-mix(in srgb, #5b6b8c var(--a), color-mix(in srgb, var(--ink) 4%, var(--surface))); }
+.bowling-heat-grid td.is-empty { background: transparent; box-shadow: inset 0 0 0 1px var(--hairline); }
+.bowling-heat-grid td.is-strong { color: #fff; }
+:root[data-theme="dark"] .bowling-heat-grid td.is-above.is-strong { color: #0a0f1c; }
+.bowling-history-more { justify-self: start; margin-top: 4px; }
+.bowling-heat-grid .bowling-heat-avg { width: 56px; color: var(--ink); font-weight: 800; }
+.bowling-heat-grid td.bowling-heat-avg { background: transparent; }
+.bowling-heat-key { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--muted); font-size: .76rem; }
+.bowling-heat-ramp { width: 120px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #5b6b8c, color-mix(in srgb, var(--ink) 6%, var(--surface)) 50%, var(--chan)); }
+
+/* History: each game's score with its ten frames. */
+.bowling-score-chips.has-frames { display: grid; gap: 6px; }
+.bowling-score-chips.has-frames li { display: grid; grid-template-columns: 2.2em 3ch minmax(0, 1fr); align-items: center; gap: 10px; padding: 6px 8px; }
+.bowling-frame-strip { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)) minmax(0, 1.4fr); gap: 3px; }
+.bowling-frame-strip li { display: grid; place-items: center; height: 24px; border-radius: 5px; font: 700 .7rem/1 var(--font-body); font-variant-numeric: tabular-nums; letter-spacing: .02em;
+  background: color-mix(in srgb, var(--ink) 5%, transparent); color: var(--muted); }
+.bowling-frame-strip li.is-strike { background: var(--chan); color: var(--surface); }
+.bowling-frame-strip li.is-spare { background: color-mix(in srgb, var(--chan) 22%, var(--surface)); color: var(--ink); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--chan) 45%, transparent); }
+.bowling-frame-strip li.is-split { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ink) 45%, transparent); color: var(--ink); }
+:root[data-theme="dark"] .bowling-frame-strip li.is-strike { color: #0a0f1c; }
+.bowling-sheet-title { margin: 10px 0 4px; font-size: .84rem; }
+@media (max-width: 560px) {
+  .bowling-score-chips.has-frames li { grid-template-columns: 2.2em 1fr; }
+  .bowling-score-chips.has-frames .bowling-frame-strip { grid-column: 1 / -1; }
+  .bowling-frame-strip li { height: 22px; font-size: .62rem; }
+}
+:root[data-design="home"] :is(.bowling-leaves caption, .bowling-stats caption, .bowling-catalog-specs dt, .bowling-live-game span, .bowling-badge) { text-transform: none; letter-spacing: 0; }
+:root[data-design="home"] :is(.bowling-leaves caption, .bowling-stats caption) { color: var(--ink); font-size: .88rem; font-weight: 700; }
