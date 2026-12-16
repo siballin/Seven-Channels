@@ -111,6 +111,13 @@ Channel 03 covers **F1, NASCAR, IMSA and WEC** (`#motorsports`, `#motorsports/<f
 - **Flags** show each driver's country (images from flagcdn.com): F1 from Jolpica's nationality, NASCAR from each driver's home country in the results feed, IMSA and WEC from the flag beside each name on Wikipedia, and the live order from ESPN. `scripts/countries.py` maps codes, country names and nationalities to two-letter country codes.
 - Race weekends show in the Guide's Motorsports row and in **This week**, and race days can trigger a notification.
 
+- **Charts** (`motorsports-viz.js`):
+  - **Season strip.** Each series has one with a tile per round, coloured by the winning team (F1) or the winner's make (MotoGP, NASCAR, and IMSA/WEC by the make in the winning team's name). A wins-by-team bar sits under it.
+  - **Championship race.** F1 and MotoGP get a line chart of the top five's points after each round, adding race and sprint points. The totals match the published standings.
+  - **Overview cards.** Each leads with the next race's countdown or the champion, then the season strip and the top five's points.
+  - **Calendar.** Earlier finished rounds fold into **Earlier rounds**.
+  - **Tests.** `node tests/motorsports-viz.test.js`.
+
 **Data.** `scripts/update_motorsports.py` runs in the publish workflow and writes `data/motorsports/`: F1 from the Jolpica F1 API (the open successor to Ergast), NASCAR from NASCAR's public feeds (times converted from US Eastern), IMSA and WEC from their Wikipedia season articles (CC BY-SA 4.0; the timing sites don't offer a usable index). A series that fails keeps its previous file, and finished NASCAR races aren't refetched. News comes from The Race, RACER, Motorsport.com, Autosport, Formula 1, Sportscar365 and Jayski. Tests: `python3 scripts/test_update_motorsports.py`.
 
 ## NBA player database

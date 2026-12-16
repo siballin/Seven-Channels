@@ -226,6 +226,11 @@ def main():
     assert by_id["wec"]["last"]["winner"] == "No. 10 Garage 59" or by_id["wec"]["last"]["winner"].startswith("No.")
     assert by_id["f1"]["leader"] == {"name": "Lando Norris", "cc": "gb", "points": 25.0, "title": "Drivers"}
     assert by_id["f1"]["last"]["cc"] == "gb" and by_id["wec"]["leader"]["cc"] == "ch"
+    # Compact season for the overview: a winner (team and make) per finished round, and the top of the table.
+    f1_rounds = by_id["f1"]["rounds"]
+    assert f1_rounds[0]["done"] and f1_rounds[0]["winner"] == "Lando Norris" and "team" in f1_rounds[0]
+    assert any(not item["done"] for item in f1_rounds)
+    assert by_id["wec"]["rounds"][0]["winner"].startswith("No.") and by_id["f1"]["top"][0]["name"] == "Lando Norris"
     # Team logos: lead image when it's a logo, else the infobox logo; teams looked up before are kept.
     def wiki(url, params):
         if params.get("prop") == "pageimages":

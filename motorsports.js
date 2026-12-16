@@ -339,28 +339,37 @@ async function motorsportsOverview(container) {
       grid.append(card);
       continue;
     }
-    card.append(element("h3", "", item.name), element("p", "ms-muted", String(item.season || "")));
+    // Signal card: what's next (or who won), the season strip and the top of the table (motorsports-viz.js).
+    const head = element("div", "ms-card-head");
+    head.append(element("h3", "", item.name), element("span", "ms-card-season", String(item.season || "")));
+    card.append(head);
+    const hero = element("div", "ms-card-hero");
     if (item.next) {
-      const block = element("div", "ms-card-next");
-      block.append(element("small", "", "Next"), element("strong", "", item.next.name),
-        element("span", "", `${motorsportsDate(item.next.start)}${motorsportsCountdown(item.next.start) ? ` · ${motorsportsCountdown(item.next.start)}` : ""}`));
-      if (item.next.track) block.append(element("small", "", item.next.track));
-      card.append(block);
-    } else {
-      card.append(element("p", "ms-card-done", `${item.season} season complete`));
+      const countdown = motorsportsCountdown(item.next.start);
+      hero.append(element("small", "", `Next · round ${item.next.round ?? ""}`.replace(/ round $/, "")), element("strong", "ms-card-title", item.next.name),
+        element("b", "ms-card-big", countdown || motorsportsDate(item.next.start, false)),
+        element("small", "", [motorsportsDate(item.next.start), item.next.track].filter(Boolean).join(" · ")));
+    } else if (item.leader?.name) {
+      const scope = item.leader.title && !/^(drivers|riders)$/i.test(item.leader.title) ? ` · ${item.leader.title.replace(/ drivers$/, "")}` : "";
+      const name = element("strong", "ms-card-title");
+      name.append(motorsportsPerson({ name: item.leader.name, cc: item.leader.cc }));
+      hero.append(element("small", "", `${item.complete ? `${item.season} champion` : "Points leader"}${scope}`), name,
+        element("b", "ms-card-big", `${Number(item.leader.points).toLocaleString()} pts`));
     }
+    card.append(hero);
+    if (typeof msSeasonStrip === "function" && item.rounds?.length) {
+      const strip = msSeasonStrip(id, item.rounds, { nextRound: item.next?.round ?? null });
+      strip.setAttribute("aria-hidden", "true");
+      card.append(strip);
+    }
+    const top = typeof msTopBars === "function" ? msTopBars(id, item.top) : null;
+    if (top) card.append(top);
     if (item.last) {
       const block = element("div", "ms-card-last");
-      const winner = element("span", "", "🏁 ");
+      const winner = element("span", "");
       winner.append(item.last.winner ? motorsportsPerson({ name: item.last.winner, cc: item.last.cc }) : "Result pending");
       block.append(element("small", "", `Last: ${item.last.name}`), winner);
       card.append(block);
-    }
-    if (item.leader?.name) {
-      const scope = item.leader.title && item.leader.title !== "Drivers" ? ` (${item.leader.title.replace(/ drivers$/, "")})` : "";
-      const line = element("p", "ms-card-leader", `${item.next ? "Points leader" : "Champion"}${scope}: `);
-      line.append(motorsportsPerson({ name: item.leader.name, cc: item.leader.cc }), ` · ${item.leader.points.toLocaleString()} pts`);
-      card.append(line);
     }
     grid.append(card);
   }
@@ -524,12 +533,32 @@ async function motorsportsSeriesPage(container, id, roundNumber) {
     page.append(motorsportsRoundDetail(id, data, group, round));
   } else {
     const next = motorsportsNext(rounds);
+    // Season strip, wins by team and the championship race (motorsports-viz.js).
+    const season = typeof msSeasonPanel === "function" ? msSeasonPanel(id, data, group, next) : null;
+    const race = (id === "f1" || id === "motogp") && typeof msPointsRaceChart === "function" ? msPointsRaceChart(id, group) : null;
+    if (season || race) {
+      const visuals = element("div", "msv-panels");
+      for (const part of [season, race]) if (part) visuals.append(part);
+      page.append(visuals);
+    }
     const layout = element("div", "ms-layout");
     const calendar = element("section", "ms-section");
     calendar.append(element("h3", "", "Calendar"));
     if (!next) calendar.append(element("p", "ms-card-done", `${data.season} season complete. Next season’s calendar will appear when it’s published.`));
+    // The last three finished rounds stay in view; earlier ones fold into "Earlier rounds".
+    const finished = rounds.filter((item) => motorsportsDone(item));
+    const cutoff = finished.length > 5 ? rounds.indexOf(finished[finished.length - 3]) : 0;
+    const folded = new Set(rounds.slice(0, Math.max(0, cutoff)));
+    if (folded.size) {
+      const earlier = element("details", "ms-earlier");
+      earlier.append(element("summary", "", `Earlier rounds (${folded.size})`));
+      const old = element("ol", "ms-rounds");
+      rounds.filter((item) => folded.has(item)).forEach((item) => old.append(motorsportsRoundRow(id, item, next)));
+      earlier.append(old);
+      calendar.append(earlier);
+    }
     const list = element("ol", "ms-rounds");
-    rounds.forEach((item) => list.append(motorsportsRoundRow(id, item, next)));
+    rounds.filter((item) => !folded.has(item)).forEach((item) => list.append(motorsportsRoundRow(id, item, next)));
     calendar.append(list);
     const standings = element("section", "ms-section");
     standings.append(element("h3", "", "Standings"));
