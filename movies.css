@@ -243,3 +243,34 @@
   .mdb-season-head { grid-template-columns: 80px minmax(0, 1fr); gap: 12px; }
   .mdb-episode { grid-template-columns: 112px minmax(0, 1fr); gap: 10px; }
 }
+
+/* ---------- Signal: the diary as a poster wall ---------- */
+.mdb-diary-month { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+.mdb-diary-month .mdb-subhead { margin: 0; font: 800 1.6rem/1.1 var(--font-heading); letter-spacing: -.02em; text-transform: none; color: var(--ink); }
+.mdb-diary.is-wall { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 14px; }
+.mdb-diary.is-wall > .mdb-diary-form { grid-column: 1 / -1; }
+.mdb-diary.is-wall .mdb-diary-item { position: relative; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 0; border: 0; align-content: start; }
+.mdb-diary.is-wall .mdb-diary-day { position: absolute; z-index: 1; top: 6px; left: 6px; padding: 3px 7px; border-radius: 8px; box-sizing: border-box; font-size: .76rem !important; line-height: 1.2;
+  background: color-mix(in srgb, var(--surface) 92%, transparent); color: var(--ink); font-size: 1rem; text-align: center; box-shadow: 0 1px 3px rgb(0 0 0 / 18%); }
+.mdb-diary.is-wall .mdb-diary-poster { position: relative; display: block; border-radius: 10px; overflow: hidden; }
+.mdb-diary.is-wall .mdb-diary-poster .mdb-thumb { display: block; width: 100%; aspect-ratio: 2 / 3; height: auto; border-radius: 10px; }
+.mdb-diary.is-wall .mdb-diary-poster:hover { outline: 2px solid var(--chan); outline-offset: 2px; }
+.mdb-diary-rating { position: absolute; right: 6px; bottom: 6px; padding: 3px 7px; border-radius: 999px; background: var(--chan); color: var(--surface); font: 800 .76rem/1.2 var(--font-body); font-variant-numeric: tabular-nums; }
+:root[data-theme="dark"] .mdb-diary-rating { color: #0a0f1c; }
+.mdb-diary-rewatch { position: absolute; left: 6px; bottom: 6px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: color-mix(in srgb, var(--surface) 92%, transparent); color: var(--ink); font-weight: 800; font-size: .8rem; }
+.mdb-diary.is-wall .mdb-diary-body { gap: 2px; }
+.mdb-diary.is-wall .mdb-diary-title { font-size: .9rem; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.mdb-diary.is-wall .mdb-diary-body > .mdb-note { font-size: .76rem; }
+.mdb-diary.is-wall .mdb-diary-body > :not(.mdb-diary-title):not(.mdb-note):not(.mdb-actions) { font-size: .8rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.mdb-diary.is-wall .mdb-actions { gap: 4px; }
+.mdb-diary.is-wall .mdb-actions button { min-height: 30px; padding: 0 9px; font-size: .74rem; }
+/* Sentence-case labels. */
+:root[data-channel="movies"] :is(.mdb-metric span, .mdb-subhead, .mdb-field-label, .mdb-search-group h4, .mdb-kicker) { text-transform: none; letter-spacing: 0; }
+:root[data-channel="movies"] :is(.mdb-metric span, .mdb-field-label) { font-size: .78rem; font-weight: 600; }
+@media (max-width: 560px) {
+  .mdb-diary.is-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .mdb-diary.is-wall .mdb-diary-title { font-size: .78rem; }
+  .mdb-diary.is-wall .mdb-diary-body > .mdb-note { display: none; }
+  .mdb-diary.is-wall .mdb-actions button { min-height: 28px; padding: 0 6px; font-size: .68rem; }
+  .mdb-diary.is-wall .mdb-diary-day { font-size: .66rem !important; padding: 2px 5px; }
+}

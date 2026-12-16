@@ -53,22 +53,33 @@ function createMovieDiary() {
     let month2 = "";
     let group = null;
     for (const item of list) {
-      const key = item.date.slice(0, 7);
+      // One poster wall per year (months alone hold too few films to fill a row).
+      const key = item.date.slice(0, 4);
       if (key !== month2) {
         month2 = key;
-        panel.append(mdbNode("h4", "mdb-subhead", new Date(`${key}-15T12:00:00`).toLocaleDateString(undefined, { month: "long", year: "numeric" })));
-        group = mdbNode("ol", "mdb-diary");
+        // Month header with its count and average rating, then that month's viewings as a poster wall.
+        const inMonth = list.filter((entry) => entry.date.startsWith(key));
+        const rated = inMonth.filter((entry) => entry.rating);
+        const head = mdbNode("div", "mdb-diary-month");
+        head.append(mdbNode("h4", "mdb-subhead", key),
+          mdbNode("span", "mdb-note", [`${inMonth.length} film${inMonth.length === 1 ? "" : "s"}`, rated.length ? `★ ${(rated.reduce((sum, entry) => sum + entry.rating, 0) / rated.length).toFixed(1)} average` : ""].filter(Boolean).join(" · ")));
+        panel.append(head);
+        group = mdbNode("ol", "mdb-diary is-wall");
         panel.append(group);
       }
       const movie = mdbDiaryMovie(item);
       const li = mdbNode("li", "mdb-diary-item");
-      const day = mdbNode("span", "mdb-diary-day", String(Number(item.date.slice(8, 10))));
+      const day = mdbNode("span", "mdb-diary-day", new Date(`${item.date}T12:00:00`).toLocaleDateString(undefined, { month: "short", day: "numeric" }));
       day.setAttribute("aria-label", mdbDate(item.date));
       const link = mdbLink("", `#movies/movie/${movie.id}`, "mdb-diary-poster");
       link.append(mdbPoster(movie.poster, movie.title, "mdb-thumb"));
+      link.setAttribute("aria-label", `${movie.title}, watched ${mdbDate(item.date)}${item.rating ? `, rated ${item.rating}/10` : ""}${item.rewatch ? ", rewatch" : ""}`);
+      if (item.rating) link.append(mdbNode("span", "mdb-diary-rating", `★ ${item.rating}`));
+      if (item.rewatch) link.append(mdbNode("span", "mdb-diary-rewatch", "↻"));
       const body = mdbNode("div", "mdb-diary-body");
       const title = mdbLink(movie.title, `#movies/movie/${movie.id}`, "mdb-diary-title");
-      body.append(title, mdbNode("span", "mdb-note", [movie.year, item.rating ? `★ ${item.rating}/10` : "", item.rewatch ? "↻ Rewatch" : "", { theater: "Theater", streaming: "Streaming", physical: "Physical media", tv: "TV", other: "Other" }[item.format] || ""].filter(Boolean).join(" · ")));
+      // The rating and rewatch mark are on the poster; the note keeps the year and format.
+      body.append(title, mdbNode("span", "mdb-note", [movie.year, item.rewatch ? "Rewatch" : "", { theater: "Theater", streaming: "Streaming", physical: "Physical media", tv: "TV", other: "Other" }[item.format] || ""].filter(Boolean).join(" · ")));
       if (item.review) body.append(mdbSpoiler(item.review.length > 280 ? `${item.review.slice(0, 280)}…` : item.review, item.spoiler));
       const actions = mdbNode("div", "mdb-actions");
       const edit = mdbNode("button", "secondary mdb-small", "Edit");

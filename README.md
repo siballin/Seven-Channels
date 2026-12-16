@@ -141,6 +141,9 @@ Movies and Anime have a hub above your list (`media-hub.js`) with three tabs:
 - **Release calendar / Airing schedule:** Movies shows US releases from two weeks ago to about two months out, from Wikidata release dates for films with an English Wikipedia article, with Wikipedia posters; titles in your list are marked. Anime shows this week's airing schedule from AniList, day by day, with shows in your list highlighted (and an option to show only those), plus next season's most anticipated premieres.
 - **Where to watch:** Anime lists the official streaming services AniList has for each title in your list (Crunchyroll, Netflix, HIDIVE and so on) and when the next episode airs. For movies there's no free service for streaming availability, so each title on your watchlist links to its JustWatch and Reelgood search, which list where it's streaming, renting and buying.
 
+
+**Film diary.** It is a poster wall, one per year, with the year's film count and average rating. Each poster carries the date you watched it, your rating and a rewatch mark, with Edit and Delete underneath; phones show three posters a row.
+
 ## Video Games hub
 
 The Video Games channel (`#games…`, `games-*.js`, `games.css`) is built on the IGDB catalog (`scripts/update_game_catalog.py` → `data/games-catalog/`: games, companies, engines, franchises, events, platforms, popularity and compact filter data) and a research layer (`scripts/build_games_research.py` → `data/games-research/`), both refreshed in the Pages workflow.
