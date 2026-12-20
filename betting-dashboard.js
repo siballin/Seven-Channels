@@ -31,7 +31,7 @@ const bettingRedirects = { slate: "props?view=screener", watchlist: "props?view=
 const bettingViewKey = "seven-channels.betting-view.v1";
 // Which ESPN scoreboards a sport choice covers ("all" shows the big four US leagues plus college basketball).
 const bettingSportLeagues = { all: ["nba", "nfl", "nhl", "mlb", "cbb"], NBA: ["nba"], NFL: ["nfl"], MLB: ["mlb"], NHL: ["nhl"],
-  "College football": ["cfb"], "College basketball": ["cbb"], Soccer: ["epl", "laliga", "mls"] };
+  "College football": ["cfb"], "College basketball": ["cbb", "wcbb"], Soccer: ["epl", "laliga", "mls"] };
 
 const bettingView = (() => {
   const view = { sport: "all", type: "all", date: "" };

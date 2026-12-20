@@ -8,7 +8,7 @@ import build_league_players as lp  # noqa: E402
 
 
 def fetcher(url):
-    if url.endswith("/teams?limit=200"):
+    if url.endswith("/teams?limit=500") or url.endswith("/teams?limit=500&groups=50"):
         return {"sports": [{"leagues": [{"teams": [{"team": {"id": "12", "displayName": "Kansas City Chiefs", "abbreviation": "KC", "logos": [{"href": "https://a.espncdn.com/kc.png"}]}},
                                                    {"team": {"id": "6", "displayName": "Dallas Cowboys", "abbreviation": "DAL"}}]}]}]}
     if url.endswith("/teams/12/roster"):  # grouped by position (NFL, MLB, NHL)
@@ -26,6 +26,10 @@ def main():
     assert [row["n"] for row in data["players"]] == ["Al Linebacker", "Bo Kicker", "Zed Quarterback"], data["players"]
     zed = next(row for row in data["players"] if row["id"] == "1")
     assert zed == {"id": "1", "n": "Zed Quarterback", "t": "12", "pos": "QB", "j": "15", "age": 30, "h": "https://a.espncdn.com/1.png", "inj": "Questionable"}, zed
+    # College leagues ask ESPN for every Division I team (group 50).
+    asked = []
+    lp.build_league("wcbb", lambda url: (asked.append(url), fetcher(url))[1], log=lambda *args: None)
+    assert asked[0] == "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/teams?limit=500&groups=50", asked[0]
     print("build_league_players tests passed")
 
 

@@ -4238,6 +4238,7 @@
   <script src="movies-data.js"></script>
   <script src="sports-leagues.js"></script>
   <script src="league-hub.js"></script>
+  <script src="sports-college.js"></script>
   <script src="soccer.js"></script>
   <script src="media-hub.js"></script>
   <script src="this-week.js"></script>
@@ -8799,7 +8800,8 @@
       if (/^kpop\/.+/.test(route)) return "kpop";
       if (/^anime\/.+/.test(route)) return "anime";
       if (/^sports\/players(\/(\d+|records|compare(\/[\d,]*)?))?$/.test(route)) return "sports";
-      if (/^sports\/(nfl|mlb|nhl|cfb|cbb|epl|laliga|mls)\/(teams\/\d+|players(\/\d+)?)$/.test(route)) return "sports";
+      if (/^sports\/(nfl|mlb|nhl|cfb|cbb|wcbb|epl|laliga|mls)\/(teams\/\d+|players(\/\d+)?)$/.test(route)) return "sports";
+      if (/^sports\/(cfb|cbb|wcbb)\/(bracket|bowls|rankings|standings|conferences)$/.test(route)) return "sports";
       if (/^betting\/(overview|props|matchups|odds|slate|watchlist|import|bets|performance)(\?.*)?$/.test(route)) return "betting";
       if (/^movies\/.+/.test(route)) return "movies";
       if (/^creator\/.+/.test(route)) return "creator";
@@ -8813,7 +8815,7 @@
     function currentSportsPage() {
       const route = location.hash.slice(1);
       if (/^sports\/nba\/teams\//.test(route)) return "sports-team";
-      if (/^sports\/(nfl|mlb|nhl|cfb|cbb|epl|laliga|mls)\/(teams|players)/.test(route)) return "sports-league-page";
+      if (/^sports\/(nfl|mlb|nhl|cfb|cbb|wcbb|epl|laliga|mls)\/(teams|players|bracket|bowls|rankings|standings|conferences)/.test(route)) return "sports-league-page";
       if (/^sports-leaders(\/[a-z]+)?$/.test(route)) return "sports-leaders";
       if (/^sports\/standings(\/[a-z]+)?$/.test(route)) return "sports-standings-page";
       if (route === "sports/my-teams") return "sports-my-teams";

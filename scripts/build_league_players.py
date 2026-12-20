@@ -17,7 +17,10 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "players"
 USER_AGENT = "SevenChannels/1.0 (personal static site; player directory)"
-LEAGUES = {"nfl": "football/nfl", "mlb": "baseball/mlb", "nhl": "hockey/nhl", "epl": "soccer/eng.1", "laliga": "soccer/esp.1", "mls": "soccer/usa.1"}
+LEAGUES = {"nfl": "football/nfl", "mlb": "baseball/mlb", "nhl": "hockey/nhl", "cbb": "basketball/mens-college-basketball",
+           "wcbb": "basketball/womens-college-basketball", "epl": "soccer/eng.1", "laliga": "soccer/esp.1", "mls": "soccer/usa.1"}
+# College leagues list every Division I team only when asked for group 50 (and have 300+ teams, hence the larger limit).
+GROUPS = {"cbb": "50", "wcbb": "50"}
 REFRESH_DAYS = 6
 
 
@@ -43,7 +46,7 @@ def roster_players(roster):
 
 def build_league(league, fetcher=None, log=print):
     base = f"https://site.api.espn.com/apis/site/v2/sports/{LEAGUES[league]}"
-    data = fetch_json(f"{base}/teams?limit=200", fetcher)
+    data = fetch_json(f"{base}/teams?limit=500" + (f"&groups={GROUPS[league]}" if league in GROUPS else ""), fetcher)
     teams = [item.get("team") or {} for item in ((data.get("sports") or [{}])[0].get("leagues") or [{}])[0].get("teams") or []]
     out = {"teams": {}, "players": []}
     failures = 0

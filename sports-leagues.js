@@ -7,8 +7,9 @@ const sportsLeagues = [
   { id: "nfl", label: "NFL", path: "football/nfl", espn: "nfl" },
   { id: "mlb", label: "MLB", path: "baseball/mlb", espn: "mlb" },
   { id: "nhl", label: "NHL", path: "hockey/nhl", espn: "nhl" },
-  { id: "cfb", label: "College football", path: "football/college-football", espn: "college-football", groups: "80" },
-  { id: "cbb", label: "College basketball", path: "basketball/mens-college-basketball", espn: "mens-college-basketball", groups: "50" },
+  { id: "cfb", label: "College football", path: "football/college-football", espn: "college-football", groups: "80", college: true },
+  { id: "cbb", label: "Men's college basketball", path: "basketball/mens-college-basketball", espn: "mens-college-basketball", groups: "50", college: true },
+  { id: "wcbb", label: "Women's college basketball", path: "basketball/womens-college-basketball", espn: "womens-college-basketball", groups: "50", college: true },
   { id: "epl", label: "Premier League", path: "soccer/eng.1", espn: "soccer", soccer: true },
   { id: "laliga", label: "La Liga", path: "soccer/esp.1", espn: "soccer", soccer: true },
   { id: "mls", label: "MLS", path: "soccer/usa.1", espn: "soccer", soccer: true },
@@ -145,7 +146,7 @@ function createLeagueScoreboard(leagueId) {
   section.dataset.league = league.id;
   section.setAttribute("aria-labelledby", `${league.id}-scoreboard-title`);
   const heading = element("div", "scoreboard-heading");
-  const title = element("h3", "", `${league.label.toUpperCase()} SCORES`);
+  const title = element("h3", "", `${league.label} scores`);
   title.id = `${league.id}-scoreboard-title`;
   heading.append(title, element("p", "", `Every ${league.label} game for the selected day · Live games refresh more often.`));
   const controls = element("div", "score-controls");
@@ -186,6 +187,8 @@ function createLeagueScoreboard(leagueId) {
   section.reloadGames = (options) => loadLeagueGames(section, options);
   loadLeagueGames(section);
   if (league.soccer && typeof soccerEnhance === "function") soccerEnhance(section, league);
+  // College leagues: CFP bracket, bowls, rankings, conference standings and players (sports-college.js).
+  if (league.college && typeof collegeEnhance === "function") collegeEnhance(section, league);
   return section;
 }
 
@@ -207,7 +210,9 @@ async function loadLeagueGames(section, { automatic = false } = {}) {
   }
   try {
     const params = new URLSearchParams({ dates: date.replaceAll("-", ""), limit: "300" });
-    if (league.groups) params.set("groups", league.groups);
+    // A conference picked on the Conferences view narrows the scoreboard to it (ESPN groups = conference id).
+    if (section.dataset.conference) params.set("groups", section.dataset.conference);
+    else if (league.groups) params.set("groups", league.groups);
     const response = await fetch(`https://site.api.espn.com/apis/site/v2/sports/${league.path}/scoreboard?${params}`, { signal: controller.signal });
     if (!response.ok) throw new Error(`Scoreboard request failed (${response.status}).`);
     const data = await response.json();

@@ -995,3 +995,125 @@ button.sn-injury-name:hover { text-decoration: underline; filter: none; }
 .ms-earlier > summary::before { content: "+ "; color: var(--chan); font-weight: 800; }
 .ms-earlier[open] > summary::before { content: "− "; }
 .ms-earlier > .ms-rounds { margin-top: 8px; }
+
+/* ---------- College views (sports-college.js) ---------- */
+.cv-segmented { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border: 1px solid var(--sh-edge, var(--line)); border-radius: 999px; background: var(--surface); width: fit-content; max-width: 100%; }
+.cv-segmented button { min-height: 34px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: 700 .84rem var(--sh-body, inherit); cursor: pointer; }
+.cv-segmented button:hover { color: var(--ink); }
+.cv-segmented button[aria-pressed="true"] { background: var(--chan, var(--signal)); color: var(--signal-ink, #fff); }
+.cv-nav { margin: 4px 0 14px; }
+.cv-panel { display: grid; gap: 14px; }
+.cv-panel[hidden] { display: none; }
+.cv-state { margin: 0; padding: 18px; border-radius: var(--block-radius, 12px); background: color-mix(in srgb, var(--ink) 4%, transparent); color: var(--muted); }
+.cv-state.is-error { display: grid; gap: 8px; justify-items: start; }
+.cv-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.cv-head h3 { margin: 0; font: 800 1.25rem/1.2 var(--sh-heading, inherit); letter-spacing: -.02em; text-transform: none; }
+.cv-head select { width: auto; min-width: 240px; }
+.cv-note { margin: 0; color: var(--muted); font-size: .84rem; }
+.cv-champion { margin: 0; font-weight: 800; color: var(--chan, var(--signal)); }
+.cv-live { margin-right: 6px; padding: 1px 7px; border-radius: 999px; background: #e5383b; color: #fff; font-size: .68rem; font-weight: 800; }
+.cv-rank { color: var(--muted); font-weight: 700; }
+.cv-record { color: var(--muted); font-weight: 500; }
+
+/* A team row in the bracket and on bowl cards. */
+.cv-side { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: 8px; min-height: 30px; padding-left: 8px; border-left: 3px solid var(--team, transparent); }
+.cv-side .league-logo { width: 22px; height: 22px; }
+.cv-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .9rem; }
+.cv-name a { color: inherit; text-decoration: none; font-weight: 600; }
+.cv-name a:hover { text-decoration: underline; }
+.cv-score { min-width: 2ch; text-align: right; font: 800 1.05rem/1 var(--sh-heading, inherit); font-variant-numeric: tabular-nums; color: var(--muted); }
+.cv-side.is-winner .cv-name a, .cv-side.is-winner .cv-name > span { font-weight: 800; }
+.cv-side.is-winner .cv-score { color: var(--ink); }
+.cv-side.is-tbd { color: var(--muted); font-style: italic; border-left-color: color-mix(in srgb, var(--ink) 10%, transparent); }
+.cv-side.is-followed .cv-name::before { content: "★ "; color: var(--chan, var(--signal)); }
+.cv-seed { min-width: 1.5em; text-align: center; color: var(--muted); font-size: .74rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.cv-meta { margin: 2px 0 0; color: var(--muted); font-size: .74rem; }
+
+/* The CFP bracket: a column per round; later rounds' games sit level with the games that feed them. */
+.cv-bracket { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.cv-round { display: grid; grid-template-rows: auto 1fr; gap: 10px; min-width: 0; }
+.cv-round-head { display: grid; gap: 2px; }
+.cv-round-head h4 { margin: 0; font: 800 .95rem/1.2 var(--sh-heading, inherit); text-transform: none; }
+.cv-round-head small { color: var(--muted); font-size: .74rem; }
+.cv-slots { display: flex; flex-direction: column; justify-content: space-around; gap: 12px; }
+.cv-slot { position: relative; display: grid; gap: 4px; width: 100%; padding: 10px 12px; text-align: left; border: 1px solid var(--sh-edge, var(--line)); border-radius: var(--block-radius, 12px); background: var(--surface); color: var(--ink); font: inherit; }
+button.cv-slot { cursor: pointer; }
+button.cv-slot:hover { border-color: var(--chan, var(--signal)); }
+.cv-slot.is-live { border-color: #e5383b; }
+.cv-slot-bowl { color: var(--chan, var(--signal)); font-size: .72rem; font-weight: 800; }
+.cv-bracket.is-structured .cv-round:not(.is-final) .cv-slot::after { content: ""; position: absolute; top: 50%; right: -19px; width: 18px; height: 2px; background: color-mix(in srgb, var(--ink) 16%, transparent); }
+.cv-round.is-final .cv-slot { border-width: 2px; border-color: color-mix(in srgb, var(--chan, var(--signal)) 55%, var(--sh-edge, var(--line))); }
+.cv-trophy { display: grid; gap: 6px; justify-items: start; padding: 14px 16px; border-radius: var(--block-radius, 12px); background: color-mix(in srgb, var(--chan, var(--signal)) 10%, var(--surface)); }
+.cv-trophy small { color: var(--chan, var(--signal)); font-weight: 800; }
+@media (max-width: 900px) {
+  .cv-bracket { grid-template-columns: minmax(0, 1fr); }
+  .cv-bracket.is-structured .cv-round:not(.is-final) .cv-slot::after { display: none; }
+  .cv-slots { gap: 8px; }
+}
+
+/* Bowl games: a card per game, by day; CFP games marked. */
+.cv-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.cv-filters select { width: auto; }
+.cv-bowl-days { display: grid; gap: 18px; }
+.cv-bowl-day h4 { margin: 0 0 8px; font: 800 1rem/1.2 var(--sh-heading, inherit); text-transform: none; }
+.cv-bowl-day.is-mine h4 { color: var(--chan, var(--signal)); }
+.cv-bowl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 10px; }
+.cv-bowl { display: grid; gap: 4px; padding: 10px 12px; text-align: left; border: 1px solid var(--sh-edge, var(--line)); border-radius: var(--block-radius, 12px); background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
+.cv-bowl:hover { border-color: var(--chan, var(--signal)); }
+.cv-bowl.is-cfp { border-color: color-mix(in srgb, var(--chan, var(--signal)) 45%, var(--sh-edge, var(--line))); }
+.cv-bowl.is-live { border-color: #e5383b; }
+.cv-bowl-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+.cv-bowl-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .88rem; }
+.cv-badge { flex: none; padding: 2px 8px; border-radius: 999px; background: var(--chan, var(--signal)); color: var(--signal-ink, #fff); font-size: .66rem; font-weight: 800; }
+
+/* Rankings. */
+.cv-poll { display: grid; gap: 10px; }
+.cv-poll-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.cv-poll-row { display: grid; grid-template-columns: 2.2em 3.2em auto minmax(0, 1fr) minmax(90px, 26%); align-items: center; gap: 10px; padding: 6px 10px; border-radius: 10px; border-left: 3px solid var(--team, transparent); background: var(--surface); }
+.cv-poll-row.is-followed { background: color-mix(in srgb, var(--chan, var(--signal)) 9%, var(--surface)); }
+.cv-poll-row .league-logo { width: 26px; height: 26px; }
+.cv-poll-rank { font: 800 1.15rem/1 var(--sh-heading, inherit); font-variant-numeric: tabular-nums; text-align: right; }
+.cv-move { font-size: .72rem; font-weight: 800; color: var(--muted); font-variant-numeric: tabular-nums; }
+.cv-move.is-up { color: var(--sh-up, #2e7d4f); }
+.cv-move.is-down { color: var(--sh-down, #c4372f); }
+.cv-move.is-new { color: var(--chan, var(--signal)); }
+.cv-fpv { color: var(--muted); }
+.cv-points { position: relative; display: block; height: 18px; border-radius: 4px; background: color-mix(in srgb, var(--ink) 6%, transparent); overflow: hidden; }
+.cv-points::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--v); background: color-mix(in srgb, var(--chan, var(--signal)) 30%, transparent); }
+.cv-points small { position: relative; padding-left: 6px; font-size: .72rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 18px; }
+@media (max-width: 600px) { .cv-poll-row { grid-template-columns: 2em 2.8em auto minmax(0, 1fr); } .cv-points { grid-column: 3 / -1; } }
+
+/* Conference standings. */
+.cv-table-scroll { overflow-x: auto; }
+.cv-table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.cv-table th, .cv-table td { padding: 7px 8px; border-bottom: 1px solid var(--hairline, var(--line)); text-align: left; white-space: nowrap; }
+.cv-table thead th { color: var(--muted); font-size: .74rem; font-weight: 700; }
+.cv-table tr.is-followed { background: color-mix(in srgb, var(--chan, var(--signal)) 8%, transparent); }
+.cv-team { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.cv-team .league-logo { width: 22px; height: 22px; }
+.cv-team a { color: inherit; text-decoration: none; }
+.cv-team a:hover { text-decoration: underline; }
+.cv-division { color: var(--muted); font-weight: 500; }
+.cv-pos, .cv-num { font-variant-numeric: tabular-nums; }
+.cv-pct { display: flex; align-items: center; gap: 8px; min-width: 150px; }
+.cv-pct .sv-meter { flex: 1 1 80px; max-width: none; }
+.cv-pct small { font-variant-numeric: tabular-nums; }
+.cv-streak.is-up { color: var(--sh-up, #2e7d4f); font-weight: 700; }
+.cv-streak.is-down { color: var(--sh-down, #c4372f); font-weight: 700; }
+
+/* Conferences. */
+.cv-conf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 10px; }
+.cv-conf { display: grid; gap: 8px; align-content: start; padding: 12px 14px; border: 1px solid var(--sh-edge, var(--line)); border-radius: var(--block-radius, 12px); background: var(--surface); }
+.cv-conf header { display: grid; gap: 2px; }
+.cv-conf h4 { margin: 0; font: 800 .98rem/1.2 var(--sh-heading, inherit); text-transform: none; }
+.cv-conf header small, .cv-conf-lead small { color: var(--muted); font-size: .76rem; }
+.cv-conf-lead { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
+.cv-conf-lead a { color: inherit; font-weight: 700; }
+.cv-conf-ranked { margin: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+.cv-conf-ranked span { padding: 2px 7px; border-radius: 999px; background: color-mix(in srgb, var(--chan, var(--signal)) 12%, transparent); font-size: .72rem; font-weight: 700; }
+.cv-conf-actions { display: flex; gap: 6px; }
+.cv-conf-actions button { min-height: 32px; padding: 0 10px; font-size: .78rem; }
+.cv-conf-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 8px; color: var(--muted); font-size: .86rem; }
+.cv-page { display: grid; gap: 14px; }
+.league-scoreboard > .cv-off { display: none !important; }
+.cv-side.is-tbd .cv-name { padding-right: 3px; }
