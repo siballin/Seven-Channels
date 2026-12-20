@@ -103,6 +103,24 @@ function channelNewsCard(item, isGuide) {
   return card;
 }
 
+// Channels whose news panel you collapsed, remembered on this device.
+const channelNewsCollapsedKey = "seven-channels-news-collapsed";
+
+function channelNewsCollapsed() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(channelNewsCollapsedKey) || "[]");
+    return new Set(Array.isArray(saved) ? saved.filter((id) => typeof id === "string") : []);
+  } catch {
+    return new Set();
+  }
+}
+
+function channelNewsSaveCollapsed(channelId, collapsed) {
+  const ids = channelNewsCollapsed();
+  if (collapsed) ids.add(channelId); else ids.delete(channelId);
+  try { localStorage.setItem(channelNewsCollapsedKey, JSON.stringify([...ids])); } catch { /* storage full or blocked: the panel still toggles */ }
+}
+
 function createChannelNews(channelId) {
   const isGuide = channelId === "guide";
   const panel = element("section", "channel-news");
@@ -119,7 +137,34 @@ function createChannelNews(channelId) {
   const more = element("button", "secondary channel-news-more", "Show more");
   more.type = "button";
   more.hidden = true;
-  panel.append(title, filters, status, list, more);
+  // Header: the title, a headline count shown while collapsed, and the collapse arrow on the right.
+  const head = element("div", "channel-news-head");
+  const count = element("span", "channel-news-count", "");
+  const body = element("div", "channel-news-body");
+  body.id = `channel-news-body-${channelId}`;
+  const toggle = element("button", "secondary channel-news-toggle", "");
+  toggle.type = "button";
+  toggle.setAttribute("aria-controls", body.id);
+  toggle.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  head.append(title, count, toggle);
+  body.append(filters, status, list, more);
+  panel.append(head, body);
+  const setCollapsed = (collapsed) => {
+    body.hidden = collapsed;
+    panel.classList.toggle("is-collapsed", collapsed);
+    toggle.setAttribute("aria-expanded", String(!collapsed));
+    toggle.setAttribute("aria-label", collapsed ? "Expand news" : "Collapse news");
+    toggle.title = collapsed ? "Show news" : "Hide news";
+  };
+  setCollapsed(channelNewsCollapsed().has(channelId));
+  const flip = () => {
+    const collapsed = !body.hidden;
+    setCollapsed(collapsed);
+    channelNewsSaveCollapsed(channelId, collapsed);
+  };
+  toggle.addEventListener("click", flip);
+  // The whole header row is a bigger tap target; the button stays the accessible control.
+  head.addEventListener("click", (event) => { if (event.target === head || event.target === title || event.target === count) flip(); });
   const ui = channelNewsUi.get(channelId) || { source: "all", limit: channelNewsStep };
   channelNewsUi.set(channelId, ui);
 
@@ -158,6 +203,7 @@ function createChannelNews(channelId) {
     if (!shown.length && items.length) list.append(element("li", "channel-news-empty", "No recent headlines from this outlet."));
     // No headlines at all: shrink to a single line instead of an empty panel.
     panel.classList.toggle("is-empty", !items.length);
+    count.textContent = items.length ? `${items.length} headline${items.length === 1 ? "" : "s"}` : "";
     more.hidden = shown.length <= ui.limit;
     const fetched = Date.parse(channelNewsData?.fetchedAt || "");
     const missing = (block?.sources || []).filter((source) => source.status === "stale" || source.status === "unavailable")
