@@ -18,7 +18,7 @@ function leagueHubFetch(url, maxAge = 300000) {
 }
 
 // Leagues with a player database; the Sports hub's database card follows the league tab.
-const leaguePlayerLeagues = ["nfl", "mlb", "nhl", "epl", "laliga", "mls"];
+const leaguePlayerLeagues = ["nfl", "mlb", "nhl", "cbb", "wcbb", "epl", "laliga", "mls"];
 const sportsPlayerDatabases = {
   nba: { label: "NBA player database", href: "#sports/players" },
   ...Object.fromEntries(leaguePlayerLeagues.map((id) => [id, { label: `${sportsLeague(id).label} player database`, href: `#sports/${id}/players` }])),
@@ -444,9 +444,17 @@ async function leaguePlayerIndex(league) {
         const response = await fetch(new URL(`data/players/${league.id}.json`, location.href));
         if (response.ok) return await response.json();
       } catch { /* fall back to live rosters */ }
-      const teamsData = await leagueHubFetch(`${leagueBase(league)}/teams?limit=200`);
-      const teams = (teamsData.sports?.[0]?.leagues?.[0]?.teams || []).map((item) => item.team).filter(Boolean);
+      const teamsData = await leagueHubFetch(`${leagueBase(league)}/teams?limit=500${league.groups ? `&groups=${league.groups}` : ""}`);
+      let teams = (teamsData.sports?.[0]?.leagues?.[0]?.teams || []).map((item) => item.team).filter(Boolean);
       const out = { generatedAt: new Date().toISOString(), live: true, teams: {}, players: [] };
+      // College leagues have 300+ teams: until the nightly file is published, read ranked and followed teams' rosters only.
+      if (league.college) {
+        const rankings = await leagueHubFetch(`${leagueBase(league)}/rankings`, 3600000).catch(() => null);
+        const keep = new Set((rankings?.rankings || []).flatMap((poll) => (poll.ranks || []).map((row) => String(row.team?.id))));
+        const followed = (id) => typeof isFollowingTeamId === "function" && isFollowingTeamId(league.id, id);
+        teams = teams.filter((team) => keep.has(String(team.id)) || followed(team.id));
+        out.partial = true;
+      }
       let next = 0;
       await Promise.all(Array.from({ length: 5 }, async () => {
         while (next < teams.length) {
@@ -475,7 +483,7 @@ async function leaguePlayerDirectory(container, league) {
   const back = element("a", "nba-data-back", `← ${league.label} scores`);
   back.href = "#sports";
   page.append(back, element("h2", "", `${league.label} player database`),
-    element("p", "nba-team-hub-note", `${index.players.length.toLocaleString()} players on current ${league.soccer ? "squads" : "rosters"}. Open a player for their bio and season-by-season stats from ESPN.`));
+    element("p", "nba-team-hub-note", `${index.players.length.toLocaleString()} players on current ${league.soccer ? "squads" : "rosters"}${index.partial ? " of ranked and followed teams (every team’s roster arrives with the nightly data build)" : ""}. Open a player for their bio and season-by-season stats from ESPN.`));
   const controls = element("div", "nba-team-hub-filters league-db-controls");
   const search = element("input");
   search.type = "search";
@@ -635,8 +643,13 @@ async function leaguePlayerProfile(container, league, athleteId) {
 function createLeagueHubPage(route) {
   const container = element("div", "league-hub");
   container.append(element("p", "nba-data-state", "Loading…"));
-  const match = /^(\w+)\/(teams|players)(?:\/([\w-]+))?$/.exec(route || "");
+  const match = /^(\w+)\/(teams|players|bracket|bowls|rankings|standings|conferences)(?:\/([\w-]+))?$/.exec(route || "");
   const league = match ? sportsLeagues.find((item) => item.id === match[1]) : null;
+  // College sections as their own pages (sports-college.js): #sports/<league>/bracket, /bowls, /rankings, /standings, /conferences.
+  if (league?.college && ["bracket", "bowls", "rankings", "standings", "conferences"].includes(match[2]) && typeof createCollegePage === "function") {
+    createCollegePage(container, league, match[2]);
+    return container;
+  }
   const task = !league ? Promise.reject(new Error("Unknown page.")) : match[2] === "teams" && match[3] ? leagueTeamPage(container, league, match[3])
     : match[2] === "players" && match[3] ? leaguePlayerProfile(container, league, match[3]) : leaguePlayerDirectory(container, league);
   task.catch((error) => {

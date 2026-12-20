@@ -120,6 +120,31 @@ Channel 03 covers **F1, NASCAR, IMSA and WEC** (`#motorsports`, `#motorsports/<f
 
 **Data.** `scripts/update_motorsports.py` runs in the publish workflow and writes `data/motorsports/`: F1 from the Jolpica F1 API (the open successor to Ergast), NASCAR from NASCAR's public feeds (times converted from US Eastern), IMSA and WEC from their Wikipedia season articles (CC BY-SA 4.0; the timing sites don't offer a usable index). A series that fails keeps its previous file, and finished NASCAR races aren't refetched. News comes from The Race, RACER, Motorsport.com, Autosport, Formula 1, Sportscar365 and Jayski. Tests: `python3 scripts/test_update_motorsports.py`.
 
+## College sports
+
+The Sports channel's college tabs are **College football**, **Men's college basketball** and **Women's college basketball**. Each has a switcher under its scoreboard:
+
+- **College football:** Scores · CFP bracket · Bowl games · Rankings · Standings. During December and January the tab opens on the bracket.
+  - **CFP bracket.** The 12-team College Football Playoff, placed by the committee's seeds. Seeds 1–4 have byes; 5 v 12, 6 v 11, 7 v 10 and 8 v 9 play on campus; quarterfinals are at the named bowls. Unplayed games read "Winner of …". Scores, TV and the champion fill in as games finish; select a game for its box score.
+  - **Bowl games.** Every postseason game by day, with ranks, records, kickoff in your time zone, TV, location and the final score. Playoff games carry a CFP badge. Filters cover upcoming, final, CFP only and conference, and bowls involving teams you follow come first.
+- **Basketball, men's and women's:** Scores · Rankings · Standings · Conferences · Players.
+  - **Conferences.** One card per conference with its leader and ranked teams. Buttons open the conference's standings or filter the scoreboard to its games.
+  - **Players.** The player database, with profiles, game logs and season stats.
+  - **Team pages and leaders.** Team pages and the league leaders page work as for the other leagues.
+- **In every college tab:**
+  - **Rankings.** The AP and coaches polls, plus the CFP rankings for football, with movement from last week, first-place votes and points.
+  - **Standings.** By conference: conference record, overall record, a win-percentage bar and streak, with AP ranks. Divisions, such as football's Sun Belt, are merged into one table and tagged.
+- **Pages.** Each section is also a page: `#sports/<cfb|cbb|wcbb>/<bracket|bowls|rankings|standings|conferences>`.
+
+**Data.** Everything comes from ESPN's public site API:
+- **Postseason scoreboard:** `seasontype=3`, for the season year.
+- **`rankings`:** includes the CFP's "Seedings" list, which places the bracket.
+- **`standings`:** one child per conference.
+
+**Player directory.** `scripts/build_league_players.py` now also builds `data/players/cbb.json` and `wcbb.json`, covering every Division I roster. Until the nightly build has published them, the directory reads only ranked and followed teams' rosters.
+
+**Tests.** `node tests/sports-college.test.js` runs on ESPN responses saved in `tests/fixtures/espn-college/`.
+
 ## NBA player database
 
 `#sports/players` (the **NBA player database** card on the Sports channel) covers every player with regular-season stats on ESPN:

@@ -6,7 +6,7 @@
 // Pure helpers (svPeriods, svPeriodLabels, svTeamColors) are tested in tests/sports-viz.test.js.
 
 // Regulation periods per league, so extra periods are labelled OT (or extra innings) instead of 5, 6…
-const svRegulation = { nba: 4, wnba: 4, nfl: 4, cfb: 4, cbb: 2, nhl: 3, mlb: 9, epl: 2, laliga: 2, mls: 2 };
+const svRegulation = { nba: 4, wnba: 4, nfl: 4, cfb: 4, cbb: 2, wcbb: 4, nhl: 3, mlb: 9, epl: 2, laliga: 2, mls: 2 };
 
 /** Competitors in away, home order. */
 function svOrdered(competitors) {
