@@ -60,7 +60,9 @@ def stamp_service_worker(out):
     with open(os.path.join(out, "index.html"), encoding="utf-8") as handle:
         html = handle.read()
     scripts = [src for src in re.findall(r'<script src="([^"]+)"', html) if not re.match(r"https?://", src)]
-    precache = ["./", "index.html", "manifest.webmanifest", *scripts, "assets/app/icon-192.png", "assets/app/icon-512.png"]
+    styles = [href for href in re.findall(r'<link rel="stylesheet" href="([^"]+)"', html) if not re.match(r"https?://", href)]
+    bowling_data = ["data/bowling-balls.json"] if os.path.isfile(os.path.join(out, "data", "bowling-balls.json")) else []
+    precache = ["./", "index.html", "manifest.webmanifest", *scripts, *styles, *bowling_data, "assets/app/icon-192.png", "assets/app/icon-512.png"]
     digest = hashlib.sha256()
     for root, _dirs, files in sorted(os.walk(out)):
         for name in sorted(files):

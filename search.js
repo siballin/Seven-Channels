@@ -28,9 +28,9 @@ function searchLocalRecords(entries, channelList) {
   const bowling = searchSafe(() => [bowlingGetState()])[0] || {};
   for (const session of bowling.sessions || []) {
     const scores = session.games.map((game) => game.score).filter(Number.isFinite);
-    add("Bowling", `${session.league?.name || session.center || "Session"} · ${session.date}`, [session.center, scores.length ? `Games ${scores.join(", ")}` : ""].filter(Boolean).join(" · "), "#bowling", [session.notes, session.type]);
+    add("Bowling", `${session.league?.name || session.center || "Session"} · ${session.date}`, [session.center, scores.length ? `Games ${scores.join(", ")}` : ""].filter(Boolean).join(" · "), "#bowling/log", [session.notes, session.type]);
   }
-  for (const ball of bowling.balls || []) add("Bowling", ball.name, ["Your arsenal", ball.layout, ball.surface].filter(Boolean).join(" · "), "#bowling", [ball.notes]);
+  for (const ball of bowling.balls || []) add("Bowling", ball.name, ["Your arsenal", ball.layout, ball.surface].filter(Boolean).join(" · "), "#bowling/arsenal", [ball.notes]);
   for (const league of bowling.leagues || []) add("Bowling", league.name, ["League", league.center].filter(Boolean).join(" · "), "#bowling/leagues", [league.team]);
   const live = searchSafe(() => [liveGetState()])[0] || {};
   for (const show of live.journal || []) add("Concerts", show.artist.name, ["Journal", show.date, show.venue, show.city].filter(Boolean).join(" · "), "#live/journal", [show.tour, show.notes, show.favorite, ...(show.lineup || [])]);

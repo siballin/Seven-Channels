@@ -5,7 +5,7 @@ let bowlingLeagueDraft = null;
 let bowlingLeagueStatus = { text: "", error: false };
 
 function bowlingEmptyLeagueDraft() {
-  return { id: null, name: "", center: "", night: "", time: "", team: "", seasonStart: "", seasonEnd: "" };
+  return { id: null, name: "", center: "", night: "", time: "", team: "", seasonStart: "", seasonEnd: "", handicapBase: "", handicapPercent: "", handicapAverage: "" };
 }
 
 function bowlingFormatTime(value) {
@@ -38,7 +38,7 @@ function bowlingLogForLeague(league) {
   if (!draft.center.trim()) draft.center = league.center;
   bowlingDraft = draft;
   bowlingStatus.form = "";
-  location.hash = "#bowling";
+  location.hash = "#bowling/log";
   requestAnimationFrame(() => {
     document.getElementById("bowling-log")?.scrollIntoView({ block: "start", behavior: bowlingScrollBehavior() });
     document.getElementById("bowling-date")?.focus({ preventScroll: true });
@@ -66,10 +66,14 @@ function createBowlingLeagueForm(state) {
   const team = bowlingInput("bowling-league-team", draft.team, { maxLength: bowlingLimits.team, placeholder: "Optional" });
   const seasonStart = bowlingInput("bowling-league-start", draft.seasonStart, { type: "date" });
   const seasonEnd = bowlingInput("bowling-league-end", draft.seasonEnd, { type: "date" });
+  const handicapBase = bowlingInput("bowling-league-hcap-base", String(draft.handicapBase ?? ""), { type: "number", placeholder: "e.g. 230" });
+  const handicapPercent = bowlingInput("bowling-league-hcap-pct", String(draft.handicapPercent ?? ""), { type: "number", placeholder: "e.g. 90" });
+  const handicapAverage = bowlingInput("bowling-league-hcap-avg", String(draft.handicapAverage ?? ""), { type: "number", placeholder: "Optional entering average" });
+  for (const [input,max] of [[handicapBase,300],[handicapPercent,100],[handicapAverage,300]]) { input.min=0; input.max=max; input.step="any"; }
   const keep = () => {
-    bowlingLeagueDraft = { id: draft.id, name: name.value, center: center.value, night: night.value, time: time.value, team: team.value, seasonStart: seasonStart.value, seasonEnd: seasonEnd.value };
+    bowlingLeagueDraft = { id: draft.id, name: name.value, center: center.value, night: night.value, time: time.value, team: team.value, seasonStart: seasonStart.value, seasonEnd: seasonEnd.value, handicapBase: handicapBase.value, handicapPercent: handicapPercent.value, handicapAverage: handicapAverage.value };
   };
-  [name, center, time, team, seasonStart, seasonEnd].forEach((input) => input.addEventListener("input", keep));
+  [name, center, time, team, seasonStart, seasonEnd, handicapBase, handicapPercent, handicapAverage].forEach((input) => input.addEventListener("input", keep));
   night.addEventListener("change", keep);
   const grid = element("div", "bowling-form-grid");
   const nameField = bowlingField("League name", name);
@@ -80,7 +84,8 @@ function createBowlingLeagueForm(state) {
     bowlingField("Season starts", seasonStart), bowlingField("Season ends", seasonEnd));
   const teamField = bowlingField("Team", team);
   teamField.classList.add("bowling-field-wide");
-  grid.append(teamField, bowlingDatalist("bowling-league-center-list", centers));
+  grid.append(teamField, bowlingDatalist("bowling-league-center-list", centers),
+    bowlingField("Handicap base (optional)", handicapBase), bowlingField("Handicap percentage (%)", handicapPercent), bowlingField("Entering average (optional)", handicapAverage));
   const footer = element("div", "bowling-form-footer");
   const save = element("button", "", editing ? "Save league" : "Add league");
   save.type = "submit";
@@ -114,6 +119,8 @@ function createBowlingLeagueForm(state) {
     const duplicate = state.leagues.find((league) => league.id !== draft.id && league.name.toLowerCase() === leagueName.toLowerCase());
     if (duplicate) return fail(`You already have a league called ${duplicate.name}.`, name);
     if (seasonStart.value && seasonEnd.value && seasonEnd.value < seasonStart.value) return fail("The season can't end before it starts.", seasonEnd);
+    if ((handicapBase.value === "") !== (handicapPercent.value === "")) return fail("Enter both handicap base and percentage, or leave both blank.", handicapBase);
+    for (const input of [handicapBase,handicapPercent,handicapAverage]) if (!input.checkValidity()) return fail("Enter a handicap setting in the allowed range.", input);
     const saved = bowlingCommit((next, now) => {
       const previous = editing ? next.leagues.find((league) => league.id === editing.id) : null;
       const league = {
@@ -125,6 +132,9 @@ function createBowlingLeagueForm(state) {
         team: team.value.trim(),
         seasonStart: seasonStart.value,
         seasonEnd: seasonEnd.value,
+        handicapBase: handicapBase.value === "" ? null : Number(handicapBase.value),
+        handicapPercent: handicapPercent.value === "" ? null : Number(handicapPercent.value),
+        handicapAverage: handicapAverage.value === "" ? null : Number(handicapAverage.value),
         archived: previous?.archived || false,
         createdAt: previous?.createdAt || now,
         updatedAt: now
@@ -173,6 +183,10 @@ function createBowlingLeagueCard(league, state) {
     metrics.append(metric);
   }
   card.append(metrics);
+  const configured = typeof bowlingLabHandicap === "function" && league.handicapBase !== null && league.handicapPercent !== null;
+  const average = league.handicapAverage ?? overall.average;
+  const handicap = configured ? bowlingLabHandicap(league.handicapBase, league.handicapPercent, average) : null;
+  if (configured) card.append(element("p","bowling-tracked-line",`Handicap: ${league.handicapPercent}% of ${league.handicapBase} · ${handicap === null ? "Awaiting average" : "+" + handicap + " pins per game (estimate)"} · ${league.handicapAverage !== null ? "Entering average" : "Current logged average"}`));
   const tracked = bowlingFrameStats(sessions);
   if (tracked.games) {
     const spares = tracked.chances ? ` · ${bowlingPercent(tracked.spares, tracked.chances)} of spares converted` : "";
@@ -183,7 +197,7 @@ function createBowlingLeagueCard(league, state) {
     details.append(element("summary", "", `Week by week (${sessions.length})`));
     const table = element("table", "bowling-leaves");
     const headRow = element("tr", "");
-    for (const text of ["Date", "Games", "Series"]) {
+    for (const text of ["Date", "Games", "Series", ...(configured ? ["Adjusted (est.)"] : [])]) {
       const cell = element("th", "", text);
       cell.scope = "col";
       headRow.append(cell);
@@ -199,6 +213,12 @@ function createBowlingLeagueCard(league, state) {
       row.append(date,
         element("td", "", session.games.map((game) => game.score ?? "—").join(" · ")),
         element("td", "", summary.scores.length ? String(summary.total) : "—"));
+      if (configured) {
+        const previousScores = sessions.filter(item => item.date < session.date).flatMap(bowlingScores);
+        const avg = league.handicapAverage ?? (previousScores.length ? previousScores.reduce((s,n)=>s+n,0)/previousScores.length : null);
+        const h = bowlingLabHandicap(league.handicapBase,league.handicapPercent,avg);
+        row.append(element("td","",h === null || !summary.scores.length ? "—" : String(summary.total + h * summary.scores.length)));
+      }
       body.append(row);
     }
     table.append(thead, body);
@@ -224,7 +244,7 @@ function createBowlingLeagueCard(league, state) {
   edit.addEventListener("click", () => {
     bowlingLeagueDraft = {
       id: league.id, name: league.name, center: league.center, night: league.night === null ? "" : String(league.night),
-      time: league.time, team: league.team, seasonStart: league.seasonStart, seasonEnd: league.seasonEnd
+      time: league.time, team: league.team, seasonStart: league.seasonStart, seasonEnd: league.seasonEnd, handicapBase: league.handicapBase, handicapPercent: league.handicapPercent, handicapAverage: league.handicapAverage
     };
     bowlingLeagueStatus = { text: "", error: false };
     bowlingRefresh("bowling-league-name");

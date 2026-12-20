@@ -128,6 +128,9 @@ function bowlingNormalizeLeague(value) {
     team: bowlingText(value.team, bowlingLimits.team),
     seasonStart: bowlingValidDate(value.seasonStart) ? value.seasonStart : "",
     seasonEnd: bowlingValidDate(value.seasonEnd) ? value.seasonEnd : "",
+    handicapBase: Number.isFinite(value.handicapBase) && value.handicapBase >= 0 && value.handicapBase <= 300 ? value.handicapBase : null,
+    handicapPercent: Number.isFinite(value.handicapPercent) && value.handicapPercent >= 0 && value.handicapPercent <= 100 ? value.handicapPercent : null,
+    handicapAverage: Number.isFinite(value.handicapAverage) && value.handicapAverage >= 0 && value.handicapAverage <= 300 ? value.handicapAverage : null,
     archived: value.archived === true,
     createdAt: typeof value.createdAt === "string" ? value.createdAt : "",
     updatedAt: typeof value.updatedAt === "string" ? value.updatedAt : ""
@@ -162,6 +165,10 @@ function bowlingNormalizeSession(value) {
     };
     if (frames) {
       record.frames = frames;
+      if (typeof bowlingLabShotRows === "function") {
+        const shotMeta = bowlingLabShotRows(frames, game.shotMeta);
+        if (shotMeta) record.shotMeta = shotMeta;
+      }
       // Which ball was thrown and whether it hit the pocket, per throw, when recorded in the Score tracker.
       const meta = typeof bowlingNormalizeThrowMeta === "function" ? bowlingNormalizeThrowMeta(frames, game.balls, game.pocket) : null;
       if (meta) {
@@ -212,7 +219,8 @@ function bowlingNormalizeState(value) {
     sessions: [...sessions.values()].sort(bowlingSortSessions),
     leagues: [...leagues.values()].sort((a, b) => bowlingTime(a.createdAt) - bowlingTime(b.createdAt) || a.id.localeCompare(b.id)),
     balls: [...balls.values()].sort((a, b) => bowlingTime(a.createdAt) - bowlingTime(b.createdAt) || a.id.localeCompare(b.id)),
-    deletedSessionIds: tombstones
+    deletedSessionIds: tombstones,
+    ...(typeof bowlingLabNormalize === "function" ? { lab: bowlingLabNormalize(source.lab) } : {})
   };
 }
 
@@ -246,7 +254,8 @@ function bowlingMergeState(local, remote) {
     sessions: pick([...remoteState.sessions, ...localState.sessions]),
     balls: pick([...remoteState.balls, ...localState.balls]),
     leagues: pick([...remoteState.leagues, ...localState.leagues]),
-    deletedSessionIds: tombstones
+    deletedSessionIds: tombstones,
+    ...(typeof bowlingLabMerge === "function" ? { lab: bowlingLabMerge(localState.lab, remoteState.lab) } : {})
   });
 }
 
@@ -615,6 +624,10 @@ function createBowlingSessionForm(state) {
     const scoreLabel = element("label", "", `Game ${gameIndex + 1}`);
     scoreLabel.htmlFor = scoreId;
     const score = bowlingInput(scoreId, game.score, { placeholder: "Score" });
+    if (editing?.games.find(saved => saved.id === game.id)?.frames) {
+      score.readOnly = true;
+      score.title = "Correct tracked throws using History → Correct scorecard";
+    }
     score.inputMode = "numeric";
     score.autocomplete = "off";
     score.enterKeyHint = "next";
@@ -636,6 +649,7 @@ function createBowlingSessionForm(state) {
     });
     if (game.score) showValidity();
     scoreField.append(scoreLabel, score, error);
+    if (score.readOnly) scoreField.append(element("small","bowling-stats-note","Correct tracked throws in History."));
     const actions = element("div", "bowling-game-actions");
     const addAdjustment = element("button", "secondary", "+ Adjustment");
     addAdjustment.type = "button";
@@ -652,6 +666,7 @@ function createBowlingSessionForm(state) {
       remove.setAttribute("aria-label", `Remove game ${gameIndex + 1}`);
       remove.title = "Remove game";
       remove.addEventListener("click", () => {
+        if (editing?.games.find(saved => saved.id === game.id)?.frames && !window.confirm("Remove this tracked game and its throw history from the session?")) return;
         draft.games.splice(gameIndex, 1);
         bowlingRefresh("bowling-add-game");
       });
@@ -791,12 +806,19 @@ function bowlingSaveDraft(form) {
     if (previous?.id === ballId) return previous;
     return bowlingBallSnapshot(ballsById.get(ballId)) || previous || null;
   };
+  if (existing && draft.games.some(game => {
+    const savedGame = existing.games.find(saved => saved.id === game.id);
+    return savedGame?.frames && savedGame.score !== bowlingParseScore(game.score).score;
+  })) {
+    bowlingSetFormStatus("Tracked games must be corrected with Correct scorecard in History, preserving unchanged throws.", true);
+    return;
+  }
   const games = draft.games.map((game) => {
     const savedGame = existing?.games.find((saved) => saved.id === game.id);
     const score = bowlingParseScore(game.score).score;
     // Editing a tracked game's total by hand drops its frames, since they no longer add up.
     const frames = savedGame?.frames && savedGame.score === score
-      ? Object.fromEntries(["frames", "balls", "pocket", "ballNames"].filter((key) => savedGame[key]).map((key) => [key, savedGame[key]]))
+      ? Object.fromEntries(["frames", "balls", "pocket", "ballNames", "shotMeta"].filter((key) => savedGame[key]).map((key) => [key, savedGame[key]]))
       : {};
     return {
       ...frames,
@@ -1037,6 +1059,7 @@ function createBowlingSessionCard(session, ballsById) {
     for (const { game, index } of tracked) {
       if (tracked.length > 1) details.append(element("h4", "bowling-sheet-title", `Game ${index + 1}`));
       details.append(createBowlingScoresheet(game.frames, { label: `Game ${index + 1} scoresheet`, balls: game.balls, ballNames: game.ballNames }));
+      if (typeof createBowlingLabCorrection === "function") details.append(createBowlingLabCorrection(session, game, index));
     }
     card.append(details);
   }
@@ -1344,6 +1367,8 @@ function createBowlingArsenal(state) {
         if (target) {
           target.archived = !ball.archived;
           target.updatedAt = now;
+          const equipment = next.lab?.equipment?.find(item => item.id === target.id && !item.deleted);
+          if (equipment) { equipment.status = target.archived ? "retired" : "active"; equipment.updatedAt = now; }
         }
       });
       bowlingStatus.ball = ball.archived ? `${ball.name} is back in your active arsenal.` : `${ball.name} retired. Past sessions still show it.`;
@@ -1369,7 +1394,7 @@ function bowlingScrollBehavior() {
 
 function bowlingJumpToLog() {
   const log = document.getElementById("bowling-log");
-  if (!log) return;
+  if (!log) { location.hash = "#bowling/log"; return; }
   log.scrollIntoView({ block: "start", behavior: bowlingScrollBehavior() });
   document.getElementById("bowling-date")?.focus({ preventScroll: true });
 }
@@ -1568,6 +1593,7 @@ function createBowlingCatalogView() {
   const title = element("h3", "", "Ball database");
   title.id = "bowling-catalog-title";
   panel.append(title, element("p", "bowling-panel-intro", "Look up a ball’s RG, differential, intermediate differential and cover type, then add it to your arsenal."));
+  if (typeof bowlingLabLink === "function") panel.append(bowlingLabLink("Compare balls at the same weight", "compare"));
   createBowlingCatalogLoading(panel, (catalog) => {
     const state = bowlingGetState();
     const brands = [...new Set(catalog.balls.map((ball) => ball.brand))].sort();
@@ -1931,17 +1957,17 @@ function createBowlingReleaseView() {
 }
 
 function bowlingView() {
-  const match = /^#bowling\/(scorer|stats|balls|releases|leagues)$/.exec(location.hash);
-  return match ? match[1] : "log";
+  const match = /^#bowling\/(log|scorer|stats|balls|releases|leagues|arsenal|lane|profile|compare|coach|news)$/.exec(location.hash);
+  return match ? match[1] : "overview";
 }
 
 function createBowlingTabs(active) {
   const nav = element("nav", "bowling-tabs");
   nav.setAttribute("aria-label", "Bowling sections");
-  for (const [view, label, href] of [["log", "League night", "#bowling"], ["scorer", "Score tracker", "#bowling/scorer"], ["stats", "Stats", "#bowling/stats"], ["balls", "Ball database", "#bowling/balls"], ["releases", "Release calendar", "#bowling/releases"], ["leagues", "League tracker", "#bowling/leagues"]]) {
+  for (const [view, label, href] of [["overview","Overview","#bowling"],["scorer","Live Bowling","#bowling/scorer"],["log","Sessions","#bowling/log"],["stats","Analytics","#bowling/stats"],["arsenal","Arsenal","#bowling/arsenal"],["lane","Lane Lab","#bowling/lane"],["profile","Profile & Video","#bowling/profile"],["balls","Ball Database","#bowling/balls"],["compare","Compare","#bowling/compare"],["leagues","Leagues","#bowling/leagues"],["coach","Coach","#bowling/coach"],["releases","News & Releases","#bowling/releases"]]) {
     const link = element("a", "", label);
     link.href = href;
-    if (view === active) link.setAttribute("aria-current", "page");
+    if (view === active || (view === "releases" && active === "news")) link.setAttribute("aria-current", "page");
     nav.append(link);
   }
   return nav;
@@ -1951,10 +1977,15 @@ function createBowlingChannel() {
   const view = bowlingView();
   if (view !== "log") {
     const root = element("div", "bowling");
-    root.append(createBowlingTabs(view), view === "scorer" ? createBowlingScorerView()
-      : view === "stats" ? createBowlingStatsView()
-      : view === "leagues" ? createBowlingLeagueView()
-      : view === "balls" ? createBowlingCatalogView() : createBowlingReleaseView());
+    const state = bowlingGetState();
+    const views = {
+      overview: () => createBowlingLabOverview(state),
+      scorer: createBowlingScorerView, stats: createBowlingStatsView, leagues: createBowlingLeagueView,
+      balls: createBowlingCatalogView, releases: createBowlingReleaseView, news: createBowlingReleaseView,
+      arsenal: () => createBowlingLabArsenal(state), lane: () => createBowlingLabLane(state),
+      profile: () => createBowlingLabProfile(state), compare: () => createBowlingLabCompare(state), coach: () => createBowlingLabCoach(state)
+    };
+    root.append(createBowlingTabs(view), (views[view] || views.overview)());
     bowlingRoot = root;
     return root;
   }
@@ -1962,7 +1993,8 @@ function createBowlingChannel() {
   const root = element("div", "bowling");
   const layout = element("div", "bowling-layout");
   const log = createBowlingSessionForm(state);
-  layout.append(log, createBowlingHistory(state), createBowlingArsenal(state));
+  layout.classList.add("bl-sessions-layout");
+  layout.append(log, createBowlingHistory(state));
   const fab = element("button", `bowling-fab${bowlingFabHidden ? " is-hidden" : ""}`, "Log session");
   fab.type = "button";
   fab.tabIndex = bowlingFabHidden ? -1 : 0;
@@ -1978,7 +2010,7 @@ function createBowlingChannel() {
     observer.observe(log);
     root.bowlingObserver = observer;
   }
-  root.append(createBowlingTabs(view), createBowlingDashboard(state), layout, fab);
+  root.append(createBowlingTabs(view), layout, fab);
   bowlingRoot = root;
   return root;
 }

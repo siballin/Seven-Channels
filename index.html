@@ -4082,6 +4082,7 @@
     .nba-history-figure figcaption { font-size: .76rem; color: var(--muted); line-height: 1.4; }
   </style>
   <link rel="stylesheet" href="design.css">
+  <link rel="stylesheet" href="bowling-lab.css">
 </head>
 <body>
   <header class="masthead">
@@ -4221,6 +4222,7 @@
   <script src="bowling-stats.js"></script>
   <script src="bowling-leagues.js"></script>
   <script src="bowling-viz.js"></script>
+  <script src="bowling-lab.js"></script>
   <script src="music-lab-data.js"></script>
   <script src="creator-studio-data.js"></script>
   <script src="live-events-data.js"></script>
@@ -4259,7 +4261,7 @@
       { id: "anime", number: "07", name: "Anime", description: "Keep your series queue in tune, from the next episode to the final credits.", labels: ["Watching", "Plan to watch", "Finished"], hints: ["Series title", "Season, episode, notes"], links: ["MyAnimeList", "AniList"] },
       { id: "games", number: "08", name: "Video Games", description: "Track what you’re playing now, what’s in the backlog, and what you’ve finished.", labels: ["Playing", "Backlog", "Finished"], hints: ["Game title", "Platform, notes"], links: ["Backloggd", "OpenCritic"] },
       { id: "politics", number: "09", name: "Politics", description: "Official U.S. federal votes, legislation, and congressional schedules.", labels: ["Following", "Watchlist", "Archived"], hints: ["Title", "Notes"], links: [] },
-      { id: "bowling", number: "10", name: "Bowling", description: "Log league nights, track your arsenal, and look back at which ball changes and lane moves worked.", labels: ["Last session", "Average", "High game"], hints: ["Session", "Notes"], links: [] },
+      { id: "bowling", number: "10", name: "Bowling", description: "Track your scores, equipment, shot lines and lane adjustments.", labels: ["Last session", "Average", "High game"], hints: ["Session", "Notes"], links: [] },
       { id: "music", number: "11", name: "Music Lab", description: "Dig into who wrote, produced and engineered the songs you love, follow their collaborations, and keep your own ratings and notes.", labels: ["Following", "Last rated", "Saved"], hints: ["Song or album", "Notes"], links: [] },
       { id: "creator", number: "12", name: "Creator Studio", description: "Plan, film, clip and track your YouTube channel: uploads, reaction clips, the content calendar and your ideas.", labels: ["Next post", "In production", "Ideas"], hints: ["Video", "Notes"], links: [] },
       { id: "live", number: "13", name: "Live Events", description: "Find concerts, follow your artists’ tours, plan trips, and keep a journal of every show you’ve seen.", labels: ["Next concert", "Following", "Seen live"], hints: ["Concert", "Notes"], links: [] }
@@ -8794,7 +8796,7 @@
       const route = location.hash.slice(1);
       if (route === "sports-standings" || /^sports-leaders(\/[a-z]+)?$/.test(route) || /^sports\/standings(\/[a-z]+)?$/.test(route) || route === "sports/my-teams" || /^sports\/ufc(\/[\w-]+)*\/?$/.test(route) ||
         /^sports\/nba\/(teams|games)\//.test(route)) return "sports";
-      if (/^bowling\/(scorer|stats|balls|releases|leagues)$/.test(route)) return "bowling";
+      if (/^bowling\/(log|scorer|stats|balls|releases|leagues|arsenal|lane|profile|compare|coach|news)$/.test(route)) return "bowling";
       if (/^games\/.+/.test(route)) return "games";
       if (/^music\/.+/.test(route)) return "music";
       if (/^kpop\/.+/.test(route)) return "kpop";
@@ -13432,7 +13434,8 @@
         return;
       }
       if (channel.id === "bowling") {
-        view.replaceChildren(heading, description, withChannelNews(channel.id, [createBowlingChannel()]));
+        const content = createBowlingChannel();
+        view.replaceChildren(heading, description, ...(bowlingView() === "releases" || bowlingView() === "news" ? [withChannelNews(channel.id, [content])] : [content]));
         return;
       }
       if (channel.id === "music") {

@@ -2,8 +2,8 @@
 // detail (strikes, spares, opens, pins left) from games kept in the score tracker.
 // Loaded after bowling.js and bowling-scorer.js; reuses their helpers.
 
-let bowlingStatsFilters = { range: "all", league: "all", type: "all" };
-const bowlingStatsRanges = [["all", "All time"], ["last10", "Last 10 sessions"], ["90", "Last 90 days"], ["year", "This year"]];
+let bowlingStatsFilters = { range: "all", league: "all", type: "all", from: "", to: "", center: "all" };
+const bowlingStatsRanges = [["all", "All time"], ["last10", "Last 10 sessions"], ["90", "Last 90 days"], ["year", "This year"], ["custom", "Custom dates"]];
 const bowlingStatsBuckets = [[0, 119, "Under 120"], [120, 139, "120–139"], [140, 159, "140–159"], [160, 179, "160–179"], [180, 199, "180–199"], [200, 219, "200–219"], [220, 239, "220–239"], [240, 300, "240+"]];
 const bowlingStatsRolling = 5;
 
@@ -16,9 +16,10 @@ function bowlingStatsDaysAgo(days, today = bowlingToday()) {
 // Oldest first, so charts read left to right.
 function bowlingStatsSessions(sessions, filters = bowlingStatsFilters, today = bowlingToday()) {
   let list = sessions.filter((session) => (filters.type === "all" || session.type === filters.type)
-    && (filters.league === "all" || session.league?.id === filters.league));
+    && (filters.league === "all" || session.league?.id === filters.league) && (!filters.center || filters.center === "all" || session.center === filters.center));
   if (filters.range === "90") list = list.filter((session) => session.date >= bowlingStatsDaysAgo(90, today));
   if (filters.range === "year") list = list.filter((session) => session.date.slice(0, 4) === today.slice(0, 4));
+  if (filters.range === "custom") list = list.filter(session => (!filters.from || session.date >= filters.from) && (!filters.to || session.date <= filters.to));
   list = list.slice().sort((a, b) => a.date.localeCompare(b.date) || bowlingTime(a.createdAt) - bowlingTime(b.createdAt) || a.id.localeCompare(b.id));
   if (filters.range === "last10") list = list.filter((session) => bowlingScores(session).length).slice(-10);
   return list;
@@ -44,7 +45,7 @@ function bowlingStatsData(sessions) {
   const byGame = [];
   for (const session of sessions) {
     session.games.forEach((game, index) => {
-      if (game.score === null || index > 4) return;
+      if (game.score === null) return;
       byGame[index] ||= { game: index + 1, scores: [] };
       byGame[index].scores.push(game.score);
     });
@@ -443,6 +444,13 @@ function createBowlingStatsView() {
   if (state.leagues.length) {
     filters.append(bowlingStatsSelect("bowling-stats-league", "League", [["all", "All leagues"], ...state.leagues.map((league) => [league.id, league.name])], bowlingStatsFilters.league, "league"));
   }
+  const centers = [...new Set(state.sessions.map(s => s.center).filter(Boolean))];
+  if (centers.length) filters.append(bowlingStatsSelect("bowling-stats-center", "Center", [["all","All centers"], ...centers.map(c=>[c,c])], bowlingStatsFilters.center, "center"));
+  if (bowlingStatsFilters.range === "custom") for (const [key,label] of [["from","From"],["to","To"]]) {
+    const input = bowlingInput("bowling-stats-" + key, bowlingStatsFilters[key], {type:"date"});
+    input.addEventListener("change",()=>{bowlingStatsFilters[key]=input.value;bowlingRefresh(input.id);});
+    filters.append(bowlingField(label,input));
+  }
   head.append(title, filters);
   root.append(head);
 
@@ -508,6 +516,7 @@ function createBowlingStatsView() {
     empty.append(link);
     framePanel.append(empty);
     root.append(framePanel, createBowlingStatsByBall(sessions, state));
+    if (typeof createBowlingLabAnalytics === "function") root.append(createBowlingLabAnalytics(sessions,state));
     return root;
   }
   framePanel.append(element("p", "bowling-stats-note", `From ${frames.games} game${frames.games === 1 ? "" : "s"} kept in the Score tracker.`));
@@ -545,6 +554,7 @@ function createBowlingStatsView() {
   if (frames.leaves.size) pinGrid.append(bowlingStatsLeaves(frames));
   framePanel.append(pinsHead, pinsNote, pinGrid);
   root.append(framePanel, createBowlingStatsByBall(sessions, state));
+  if (typeof createBowlingLabAnalytics === "function") root.append(createBowlingLabAnalytics(sessions,state));
   return root;
 }
 
@@ -581,7 +591,7 @@ function bowlingStatsRate(made, chances) {
 }
 
 function createBowlingStatsByBall(sessions, state) {
-  const panel = bowlingStatsPanel("bowling-stats-balls", "By ball", "Strikes, carry and spares come from Score tracker games with a ball picked. Averages also count League night games by the ball you started with or switched to.");
+  const panel = bowlingStatsPanel("bowling-stats-balls", "By ball", "Actual per-ball strikes, carry and spares come from tracked throws. Whole-game averages are attributed to the most-used first-ball selection (or starting ball for score-only games); mixed-ball games are not exclusive ball performance.");
   const balls = bowlingStatsBalls(sessions, state);
   if (!balls.length) {
     const empty = element("p", "bowling-empty", "Pick a strike ball in the Score tracker, or a starting ball when you log a session, to compare your balls. ");
@@ -598,7 +608,7 @@ function createBowlingStatsByBall(sessions, state) {
   };
   const strikeBalls = balls.filter((ball) => ball.games || ball.firstBalls);
   if (strikeBalls.length) {
-    panel.append(bowlingStatsTable("Scoring and first balls", ["Ball", "Games", "Average", "Strikes", "First ball", "Carry", "Most common leaves"], strikeBalls.map((ball) => [
+    panel.append(bowlingStatsTable("Scoring and first balls", ["Ball", "Attributed games", "Whole-game average", "Strikes", "First ball", "Carry", "Most common leaves"], strikeBalls.map((ball) => [
       nameCell(ball, ball.games < 5 ? "few games" : ""),
       String(ball.games),
       ball.average === null ? "—" : bowlingFormatAverage(Math.round(ball.average * 10) / 10),
@@ -627,7 +637,7 @@ function bowlingBallSummary(ballId, state = bowlingGetState()) {
   const ball = bowlingStatsBalls(state.sessions, state).find((entry) => entry.id === ballId);
   if (!ball || (!ball.games && !ball.firstBalls && !ball.chances)) return "";
   return [
-    ball.games ? `Average ${bowlingFormatAverage(Math.round(ball.average * 10) / 10)} in ${ball.games} game${ball.games === 1 ? "" : "s"}` : "",
+    ball.games ? `Attributed game avg ${bowlingFormatAverage(Math.round(ball.average * 10) / 10)} in ${ball.games} game${ball.games === 1 ? "" : "s"}` : "",
     ball.firstBalls ? `${bowlingPercent(ball.strikes, ball.firstBalls)} strikes` : "",
     ball.pocketHits ? `${bowlingPercent(ball.pocketStrikes, ball.pocketHits)} carry` : "",
     ball.chances ? `${bowlingPercent(ball.spares, ball.chances)} spares` : ""

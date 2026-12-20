@@ -182,10 +182,16 @@ function bowlingLoadLive() {
   let mode = null;
   let meta = { balls: [], pocket: [] };
   let gear = { strikeBall: "", spareBall: "", trackPocket: false };
+  let labOpen = false, labDraft = {}, shotMeta = [];
   try {
     const saved = JSON.parse(localStorage.getItem(bowlingLiveKey) || "null");
     if (saved && Array.isArray(saved.frames)) frames = bowlingReplayFrames(saved.frames).data;
     meta = bowlingNormalizeThrowMeta(frames, saved?.balls, saved?.pocket) || { balls: [], pocket: [] };
+    if (typeof bowlingLabShotRows === "function") {
+      shotMeta = bowlingLabShotRows(frames, saved?.shotMeta) || frames.map(frame => frame.map(() => null));
+      labOpen = saved?.labOpen === true;
+      labDraft = bowlingLabShot(saved?.labDraft) || {};
+    }
     gear = {
       strikeBall: typeof saved?.strikeBall === "string" ? saved.strikeBall.slice(0, 80) : "",
       spareBall: typeof saved?.spareBall === "string" ? saved.spareBall.slice(0, 80) : "",
@@ -198,17 +204,18 @@ function bowlingLoadLive() {
     console.error("Could not read the game in progress.", error);
   }
   if (!meta.balls.length) meta = { balls: frames.map((frame) => frame.map(() => "")), pocket: frames.map((frame) => frame.map(() => null)) };
-  bowlingLive = { frames, mode, ...meta, ...gear, pocketChoice: null };
+  bowlingLive = { frames, mode, ...meta, ...gear, pocketChoice: null, labOpen, labDraft, shotMeta };
   return bowlingLive;
 }
 
 function bowlingStoreLive() {
   try {
     const live = bowlingLive;
-    if (live.frames.length || live.mode || live.strikeBall || live.trackPocket) {
+    if (live.frames.length || live.mode || live.strikeBall || live.spareBall || live.trackPocket || live.labOpen || Object.keys(live.labDraft || {}).length) {
       localStorage.setItem(bowlingLiveKey, JSON.stringify({
         frames: live.frames, balls: live.balls, pocket: live.pocket, mode: live.mode,
         strikeBall: live.strikeBall, spareBall: live.spareBall, trackPocket: live.trackPocket,
+        shotMeta: live.shotMeta, labOpen: live.labOpen, labDraft: live.labDraft,
         updatedAt: new Date().toISOString()
       }));
     } else localStorage.removeItem(bowlingLiveKey);
@@ -228,8 +235,17 @@ function bowlingRecordThrow(standing) {
   for (const key of ["balls", "pocket"]) if (!live[key][frame]) live[key][frame] = [];
   live.balls[frame].push(fresh ? live.strikeBall : live.spareBall || live.strikeBall);
   live.pocket[frame].push(fresh && live.trackPocket && live.pocketChoice !== null ? (live.pocketChoice ? 1 : 0) : null);
+  if (typeof bowlingLabShotWithBall === "function") {
+    live.shotMeta ||= [];
+    live.shotMeta[frame] ||= [];
+    const ballId = fresh ? live.strikeBall : live.spareBall || live.strikeBall;
+    const ball = bowlingGetState().balls.find(b => b.id === ballId);
+    live.shotMeta[frame].push(bowlingLabShotWithBall(live.labDraft || {}, ball));
+    live.labDraft = { ...live.labDraft, result: "", move: "", notes: "" };
+  }
   live.frames = bowlingReplayFrames(frames).data;
   Object.assign(live, bowlingNormalizeThrowMeta(live.frames, live.balls, live.pocket, { keepEmpty: true }));
+  if (typeof bowlingLabShotRows === "function") live.shotMeta = bowlingLabShotRows(live.frames, live.shotMeta) || live.frames.map(row => row.map(() => null));
   live.pocketChoice = null;
   bowlingLiveSelection = 0;
   bowlingLiveStatus = { text: "", error: false };
@@ -245,6 +261,7 @@ function bowlingUndoThrow() {
   if (!frames[frames.length - 1].length) frames.pop();
   live.frames = frames;
   Object.assign(live, bowlingNormalizeThrowMeta(frames, live.balls, live.pocket, { keepEmpty: true }));
+  if (typeof bowlingLabShotRows === "function") live.shotMeta = bowlingLabShotRows(frames, live.shotMeta) || frames.map(row => row.map(() => null));
   live.pocketChoice = null;
   bowlingLiveSelection = 0;
   bowlingLiveStatus = { text: "", error: false };
@@ -256,6 +273,7 @@ function bowlingResetLive() {
   live.frames = [];
   live.balls = [];
   live.pocket = [];
+  live.shotMeta = [];
   live.pocketChoice = null;
   bowlingLiveSelection = 0;
   bowlingLiveConfirmReset = false;
@@ -299,7 +317,7 @@ function createBowlingLiveGear(state) {
   if (!active.length) {
     const hint = element("p", "bowling-tracker-hint", "");
     const link = element("a", "", "Add the balls you carry");
-    link.href = "#bowling";
+    link.href = "#bowling/arsenal";
     link.addEventListener("click", () => requestAnimationFrame(() => document.getElementById("bowling-ball-name")?.focus()));
     hint.append(link, " in your arsenal to track stats by ball.");
     gear.append(hint);
@@ -538,6 +556,8 @@ function bowlingSaveLiveGame() {
   const saved = bowlingCommit((next, now) => {
     const meta = bowlingNormalizeThrowMeta(replay.data, live.balls, live.pocket);
     const extra = meta ? { ...meta, ballNames: Object.fromEntries([...new Set(meta.balls.flat().filter(Boolean))].map((id) => [id, bowlingBallNameFor(id, next)])) } : {};
+    const shotMeta = typeof bowlingLabShotRows === "function" ? bowlingLabShotRows(replay.data, live.shotMeta) : null;
+    if (shotMeta) extra.shotMeta = shotMeta;
     const game = { id: bowlingId("game"), score: replay.total, adjustments: [], frames: replay.data, ...extra };
     if (target) {
       const session = next.sessions.find((item) => item.id === target.id);
@@ -560,7 +580,7 @@ function bowlingSaveLiveGame() {
   }
   bowlingResetLive();
   bowlingLiveTarget = null;
-  bowlingLiveStatus = saved ? { text: message, error: false, link: "Add balls and notes in League night" } : { text: "Saved for this visit only; browser storage is unavailable.", error: true };
+  bowlingLiveStatus = saved ? { text: message, error: false, link: "Review scores or add session notes" } : { text: "Saved for this visit only; browser storage is unavailable.", error: true };
   bowlingRefresh("bowling-live-status");
 }
 
@@ -590,7 +610,7 @@ function createBowlingTracker(state) {
   status.setAttribute("role", "status");
   if (bowlingLiveStatus.link) {
     const view = element("a", "", bowlingLiveStatus.link);
-    view.href = "#bowling";
+    view.href = "#bowling/log";
     status.append(" ", view);
   }
 
@@ -642,6 +662,7 @@ function createBowlingTracker(state) {
     panel.append(where, hint, createBowlingPinDeck(next));
     if (pocketRow.childNodes.length) panel.append(pocketRow);
     panel.append(actions);
+    if (typeof createBowlingLabLiveFields === "function") panel.append(createBowlingLabLiveFields(state, live, next));
     panel.addEventListener("keydown", (event) => {
       if (event.target.closest("select, input, textarea") || event.ctrlKey || event.metaKey || event.altKey) return;
       if (/^[0-9]$/.test(event.key)) {
