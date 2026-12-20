@@ -1,8 +1,8 @@
 // Unit tests for the pure parts of bet-props.js and bet-matchups.js. Run: node tests/bet-props.test.js
 const assert = require('assert');
-Object.assign(global, require('../prop-data.js'));
-const P = require('../bet-props.js');
-const M = require('../bet-matchups.js');
+Object.assign(global, require('../src/betting/prop-data.js'));
+const P = require('../src/betting/bet-props.js');
+const M = require('../src/betting/bet-matchups.js');
 
 const slate = {
   generatedAt: '2026-12-04T10:00:00Z',

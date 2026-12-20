@@ -1,6 +1,6 @@
 // Unit tests for the pure helpers in sports-viz.js. Run: node tests/sports-viz.test.js
 const assert = require('assert');
-const V = require('../sports-viz.js');
+const V = require('../src/sports/sports-viz.js');
 
 const side = (homeAway, color, linescores, alternateColor) => ({ homeAway, team: { color, alternateColor }, linescores });
 

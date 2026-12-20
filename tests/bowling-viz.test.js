@@ -3,7 +3,7 @@ const fs = require('fs'); const path = require('path'); const vm = require('vm')
 const store = {};
 const ctx = { localStorage: { getItem: (k) => store[k] ?? null, setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => delete store[k] }, crypto: require('crypto'), structuredClone, console, Intl, Date };
 vm.createContext(ctx);
-const load = (file) => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
+const load = (file) => fs.readFileSync(path.join(__dirname, '..', 'src', 'bowling', file), 'utf8');
 vm.runInContext([load('bowling.js'), load('bowling-scorer.js'), load('bowling-viz.js')].join('\n;\n') + ';this.B={bowlingFrameMarks,bowlingHeatData,bowlingHeatLevel,bowlingPinBit};', ctx);
 const B = ctx.B;
 // Arrays from the vm context have their own prototypes, so compare as JSON.

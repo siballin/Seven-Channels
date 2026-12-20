@@ -360,7 +360,7 @@ jobs:
       - name: Build minified site
         # Copies the site into _site/ and minifies JS and CSS; any file that can't be minified is published as is.
         run: |
-          python scripts/build_site.py || { rm -rf _site && mkdir _site && cp -r index.html *.js assets data docs _site/ && rm -rf _site/data/nba-props/cache _site/data/odds/cache _site/data/movies/cache; }
+          python scripts/build_site.py || { rm -rf _site && mkdir _site && cp -r index.html sw.js manifest.webmanifest src assets data docs _site/ && rm -rf _site/data/nba-props/cache _site/data/odds/cache _site/data/movies/cache; }
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload site files

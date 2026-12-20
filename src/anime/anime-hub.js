@@ -28,7 +28,7 @@ const anSubnav = {
   const link = document.createElement("link");
   link.id = "anime-css";
   link.rel = "stylesheet";
-  link.href = "anime.css";
+  link.href = "src/anime/anime.css";
   document.head.append(link);
 })();
 

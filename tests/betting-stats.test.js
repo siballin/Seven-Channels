@@ -2,7 +2,7 @@
 const fs = require('fs'); const path = require('path'); const vm = require('vm'); const assert = require('assert');
 const ctx = { console };
 vm.createContext(ctx);
-vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'betting-stats.js'), 'utf8') + ';this.B={bettingStats,bettingSportOf,bettingDateOf,bettingProfit};', ctx);
+vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'src/betting/betting-stats.js'), 'utf8') + ';this.B={bettingStats,bettingSportOf,bettingDateOf,bettingProfit};', ctx);
 const B = ctx.B; const eq = (a, b) => assert.strictEqual(JSON.stringify(a), JSON.stringify(b));
 const bet = (id, extra) => ({ id, channel: 'betting', title: 'x', odds: -110, stake: 1.1, status: 'won', betType: 'straight', ...extra });
 const entries = [
@@ -34,7 +34,7 @@ eq(B.bettingStats(entries, { type: 'parlay' }).bets, 1);
 // With bet-ledger.js loaded (as on the site): void and cash out count, a cash out without an amount stays open.
 const ctx2 = { console };
 vm.createContext(ctx2);
-vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'betting-stats.js'), 'utf8') + ';' + fs.readFileSync(path.join(__dirname, '..', 'bet-ledger.js'), 'utf8') + ';this.B={bettingStats};', ctx2);
+vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'src/betting/betting-stats.js'), 'utf8') + ';' + fs.readFileSync(path.join(__dirname, '..', 'src/betting/bet-ledger.js'), 'utf8') + ';this.B={bettingStats};', ctx2);
 const withLedger = ctx2.B.bettingStats([...entries, bet('8', { status: 'void', placedOn: '2026-01-06' }), bet('9', { status: 'cashout', cashout: 2, stake: 1, placedOn: '2026-01-07' }),
   bet('10', { status: 'cashout', placedOn: '2026-01-08' })]);
 eq([withLedger.bets, withLedger.pushes], [7, 2]);

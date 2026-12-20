@@ -1,6 +1,6 @@
 // Unit tests for bet-ledger.js. Run: node tests/bet-ledger.test.js
 const assert = require('assert');
-const L = require('../bet-ledger.js');
+const L = require('../src/betting/bet-ledger.js');
 const round = (value) => Math.round(value * 1000) / 1000;
 const bet = (id, extra) => ({ id, channel: 'betting', title: `Bet ${id}`, odds: -110, stake: 1.1, status: 'won', betType: 'straight', placedOn: `2026-01-0${id}`, ...extra });
 

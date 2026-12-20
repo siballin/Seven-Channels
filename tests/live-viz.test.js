@@ -1,6 +1,6 @@
 // Unit tests for the pure helpers in live-viz.js. Run: node tests/live-viz.test.js
 const assert = require('assert');
-const V = require('../live-viz.js');
+const V = require('../src/live/live-viz.js');
 
 const e = (id, date, artist, rating, price, currency = 'USD') => ({ id, date, artist: { name: artist }, rating, price, currency });
 const entries = [

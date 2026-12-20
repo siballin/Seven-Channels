@@ -1,7 +1,7 @@
 // Unit tests for the pure helpers in sports-gamecenter.js, against real ESPN game summaries in tests/fixtures/espn-games.
 // Run: node tests/sports-gamecenter.test.js
 const assert = require('assert');
-const G = require('../sports-gamecenter.js');
+const G = require('../src/sports/sports-gamecenter.js');
 const fixture = (name) => require(`./fixtures/espn-games/${name}.json`);
 
 // Box score lines and game score.

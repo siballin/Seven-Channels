@@ -57,7 +57,7 @@ if (typeof module !== "undefined" && module.exports) {
   const link = document.createElement("link");
   link.id = "sports-css";
   link.rel = "stylesheet";
-  link.href = "sports.css";
+  link.href = "src/sports/sports.css";
   document.head.append(link);
 })();
 

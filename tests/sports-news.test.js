@@ -1,7 +1,7 @@
 // Unit tests for the pure helpers in sports-news.js, against real ESPN news and injury reports in
 // tests/fixtures/espn-games. Run: node tests/sports-news.test.js
 const assert = require('assert');
-const N = require('../sports-news.js');
+const N = require('../src/sports/sports-news.js');
 const fixture = (name) => require(`./fixtures/espn-games/${name}.json`);
 
 // Stories: ESPN links only, https, unique, with teams, players and topic tags.

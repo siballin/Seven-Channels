@@ -4,7 +4,7 @@ const storage={};
 const ctx={console,Intl,Date,structuredClone,crypto:require("crypto"),localStorage:{getItem:k=>storage[k]??null,setItem:(k,v)=>storage[k]=String(v),removeItem:k=>delete storage[k]}};
 vm.createContext(ctx);
 const files=["bowling.js","bowling-scorer.js","bowling-stats.js","bowling-leagues.js","bowling-viz.js","bowling-lab.js"];
-vm.runInContext(files.map(f=>fs.readFileSync(path.join(__dirname,"..",f),"utf8")).join("\n;\n")+`
+vm.runInContext(files.map(f=>fs.readFileSync(path.join(__dirname,"..","src","bowling",f),"utf8")).join("\n;\n")+`
 this.B={bowlingNormalizeState,bowlingMergeState,bowlingLabNormalize,bowlingLabMerge,bowlingLabMeasurement,bowlingLabHandicap,bowlingLabShot,bowlingLabShotRows,bowlingLabAnalytics,bowlingLabParseFrames,bowlingLabCorrectGame,bowlingLabUsage,bowlingLabExportCsv,bowlingLabImportCsv,bowlingLabParseCsv,bowlingStatsSessions,bowlingPinBit,bowlingRecordThrow,bowlingUndoThrow,bowlingLoadLive,bowlingGetState,bowlingReplaceState,bowlingStoreLive};`,ctx);
 const B=ctx.B,eq=(a,b)=>assert.strictEqual(JSON.stringify(a),JSON.stringify(b));
 const old=B.bowlingNormalizeState({sessions:[],balls:[],deletedSessionIds:[]});

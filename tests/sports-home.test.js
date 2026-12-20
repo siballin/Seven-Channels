@@ -1,6 +1,6 @@
 // Unit tests for the pure helpers in sports-home.js. Run: node tests/sports-home.test.js
 const assert = require('assert');
-const S = require('../sports-home.js');
+const S = require('../src/sports/sports-home.js');
 
 const team = (id, abbr, score, record, extra = {}) => ({ homeAway: extra.homeAway || 'home', score, winner: extra.winner, team: { id, abbreviation: abbr }, records: [{ type: 'total', summary: record }] });
 const game = (id, state, away, home, extra = {}) => ({ id, date: extra.date || '2026-12-05T00:00:00Z',

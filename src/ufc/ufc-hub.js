@@ -14,7 +14,7 @@ const ufcEspnWeb = "https://site.web.api.espn.com/apis/common/v3/sports/mma";
   const link = document.createElement("link");
   link.id = "ufc-css";
   link.rel = "stylesheet";
-  link.href = "ufc.css";
+  link.href = "src/ufc/ufc.css";
   document.head.append(link);
 })();
 

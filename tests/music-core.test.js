@@ -1,7 +1,7 @@
 // Unit tests for music-core.js (shared music database helpers) and kpop-state.js. Run: node tests/music-core.test.js
 const assert = require('assert');
-const M = require('../music-core.js');
-const S = require('../kpop-state.js');
+const M = require('../src/core/music-core.js');
+const S = require('../src/kpop/kpop-state.js');
 const near = (a, b, eps = 1e-9) => assert.ok(Math.abs(a - b) < eps, `${a} ≉ ${b}`);
 
 // Folding keeps Hangul, drops accents and punctuation.

@@ -4,7 +4,7 @@ const assert = require("assert");
 const vm = require("vm");
 const context = { console };
 vm.createContext(context);
-vm.runInContext(fs.readFileSync(__dirname + "/../search.js", "utf8"), context);
+vm.runInContext(fs.readFileSync(__dirname + "/../src/core/search.js", "utf8"), context);
 const rec = (group, title, extra = "") => ({ group, title, href: "#x", text: context.searchFold(`${title} ${extra}`) });
 context.records = [rec("Your lists", "Beyoncé live"), rec("Concerts", "aespa", "UBS Arena Elmont"), rec("Music Lab", "aespa Supernova"), rec("Headlines", "Why aespa is touring"),
   ...Array.from({ length: 9 }, (_, i) => rec("Headlines", `Story ${i} aespa`))];
