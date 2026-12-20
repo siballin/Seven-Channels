@@ -1,7 +1,7 @@
 // Unit tests for the pure parts of bet-odds.js. Run: node tests/bet-odds.test.js
 const assert = require('assert');
-Object.assign(global, require('../prop-data.js'));
-const O = require('../bet-odds.js');
+Object.assign(global, require('../src/betting/prop-data.js'));
+const O = require('../src/betting/bet-odds.js');
 
 const q = (book, title, side, line, price, extra = {}) => ({ eventId: 'e1', home: 'LAL', away: 'GS', commence: '2026-12-05T03:00:00Z', player: 'LeBron James', market: 'points',
   book, bookTitle: title, side, line, price, lastUpdate: '2026-12-04T17:00:00Z', ...extra });

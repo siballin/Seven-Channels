@@ -19,7 +19,7 @@ const mdbState = { config: undefined, mode: null, failures: 0 };
   const link = document.createElement("link");
   link.id = "movies-css";
   link.rel = "stylesheet";
-  link.href = "movies.css";
+  link.href = "src/movies/movies.css";
   document.head.append(link);
 })();
 

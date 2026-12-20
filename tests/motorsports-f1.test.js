@@ -1,6 +1,6 @@
 // Unit tests for the pure helpers in motorsports-f1.js against the real 2026 F1 data. Run: node tests/motorsports-f1.test.js
 const assert = require('assert');
-const F = require('../motorsports-f1.js');
+const F = require('../src/motorsports/motorsports-f1.js');
 const data = require('../data/motorsports/f1.json');
 
 const rows = [

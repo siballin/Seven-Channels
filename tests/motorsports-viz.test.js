@@ -2,7 +2,7 @@
 const assert = require('assert');
 const path = require('path');
 const fs = require('fs');
-const V = require('../motorsports-viz.js');
+const V = require('../src/motorsports/motorsports-viz.js');
 
 // Compact rounds: race winners, sports-car class winners, and rounds still to run.
 const rounds = V.msCompactRounds([

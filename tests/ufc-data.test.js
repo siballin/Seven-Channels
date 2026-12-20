@@ -1,7 +1,7 @@
 // Unit tests for ufc-data.js and ufc-state.js. Run: node tests/ufc-data.test.js
 const assert = require('assert');
-const U = require('../ufc-data.js');
-const S = require('../ufc-state.js');
+const U = require('../src/ufc/ufc-data.js');
+const S = require('../src/ufc/ufc-state.js');
 const near = (a, b, eps = 1e-6) => assert.ok(Math.abs(a - b) < eps, `${a} ≉ ${b}`);
 const stats = (values) => U.UFC_STAT_KEYS.map((key) => values[key] || 0);
 

@@ -1,8 +1,8 @@
 // Unit tests for anime-data.js (tracker, spoilers, franchise orders, stats, discovery, quiz, imports) and anime-state.js.
 // Run: node tests/anime-data.test.js
 const assert = require('assert');
-const A = require('../anime-data.js');
-const S = require('../anime-state.js');
+const A = require('../src/anime/anime-data.js');
+const S = require('../src/anime/anime-state.js');
 
 // Existing entries keep their meaning: now/next/done map to Watching/Plan/Completed until a new status is chosen.
 assert.strictEqual(A.anStatusOf({ status: 'now' }), 'watching');

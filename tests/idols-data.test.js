@@ -5,7 +5,7 @@ const vm = require("vm");
 const store = {};
 const context = { console, localStorage: { getItem: (k) => store[k] ?? null, setItem: (k, v) => { store[k] = String(v); } } };
 vm.createContext(context);
-vm.runInContext(fs.readFileSync(__dirname + "/../idols-data.js", "utf8"), context);
+vm.runInContext(fs.readFileSync(__dirname + "/../src/kpop/idols-data.js", "utf8"), context);
 const run = (code) => JSON.parse(JSON.stringify(vm.runInContext(code, context)));
 assert.deepStrictEqual(run('idolNormalizeValue("positions", "Leader,  Main dancer, Leader")'), ["Leader", "Main dancer"]);
 assert.strictEqual(run('idolNormalizeValue("mbti", "enfp")'), "ENFP");

@@ -29,7 +29,7 @@ const gmSubnav = {
   const link = document.createElement("link");
   link.id = "games-css";
   link.rel = "stylesheet";
-  link.href = "games.css";
+  link.href = "src/games/games.css";
   document.head.append(link);
 })();
 

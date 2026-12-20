@@ -10,7 +10,7 @@
   const link = document.createElement("link");
   link.id = "music-research-css";
   link.rel = "stylesheet";
-  link.href = "music-research.css";
+  link.href = "src/music-lab/music-research.css";
   document.head.append(link);
 })();
 

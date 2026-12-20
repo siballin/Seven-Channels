@@ -3,7 +3,7 @@
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
-const C = require('../sports-college.js');
+const C = require('../src/sports/sports-college.js');
 
 const load = (name) => JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'espn-college', name), 'utf8'));
 const post = load('cfb-postseason.json');

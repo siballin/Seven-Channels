@@ -4,7 +4,7 @@ const assert = require("assert");
 const vm = require("vm");
 const context = { console };
 vm.createContext(context);
-vm.runInContext(fs.readFileSync(__dirname + "/../notifications.js", "utf8"), context);
+vm.runInContext(fs.readFileSync(__dirname + "/../src/core/notifications.js", "utf8"), context);
 context.input = {
   plans: [{ status: "Ticket Purchased", event: { id: "e1", date: "2026-11-19", time: "20:00", name: "Tour", attractions: [{ name: "aespa" }], venue: { name: "MSG" } } },
     { status: "Interested", event: { id: "e2", date: "2026-11-19", name: "Other", venue: {} } }],

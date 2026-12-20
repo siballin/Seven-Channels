@@ -1,7 +1,7 @@
 // Unit tests for the pure helpers in sports-standings.js, against real ESPN standings and game logs in
 // tests/fixtures/espn-games and tests/fixtures/espn-soccer. Run: node tests/sports-standings.test.js
 const assert = require('assert');
-const S = require('../sports-standings.js');
+const S = require('../src/sports/sports-standings.js');
 const fixture = (name) => require(`./fixtures/espn-games/${name}.json`);
 const abbr = (entry) => entry.team.abbreviation;
 const groupsOf = (league) => S.stGroups(fixture(`${league}-standings`), league);

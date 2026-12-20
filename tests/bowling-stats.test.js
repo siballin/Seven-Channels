@@ -3,7 +3,7 @@ const fs = require('fs'); const path = require('path'); const vm = require('vm')
 const store = {};
 const ctx = { localStorage: { getItem: (k) => store[k] ?? null, setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => delete store[k] }, crypto: require('crypto'), structuredClone, console, Intl, Date };
 vm.createContext(ctx);
-const load = (file) => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
+const load = (file) => fs.readFileSync(path.join(__dirname, '..', 'src', 'bowling', file), 'utf8');
 vm.runInContext([load('bowling.js'), load('bowling-scorer.js'), load('bowling-stats.js')].join('\n;\n') + ';this.B={bowlingStatsData,bowlingStatsSessions,bowlingNormalizeSession,bowlingPinBit,bowlingStatsBalls,bowlingNormalizeThrowMeta,bowlingBallSwitches,bowlingNormalizeState};', ctx);
 const B = ctx.B; const eq = (a, b) => assert.strictEqual(JSON.stringify(a), JSON.stringify(b));
 const bit = (...pins) => pins.reduce((mask, pin) => mask | B.bowlingPinBit(pin), 0);

@@ -3,7 +3,7 @@ const fs = require('fs'); const path = require('path'); const vm = require('vm')
 const store = {};
 const ctx = { localStorage: { getItem: (k) => store[k] ?? null, setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => delete store[k] }, crypto: require('crypto'), structuredClone, URL, URLSearchParams, console };
 vm.createContext(ctx);
-vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'live-events-data.js'), 'utf8') + ';this.L={liveParseSetlist,liveSetlistText,liveEventFromApi,liveNormalizeState,liveMergeState,liveUpsert,liveRemove,liveGetState,liveSetlistFromSnapshot,liveNormalizeFollow,liveSaveLocal,liveLocal,liveEventsPlannedConcerts};', ctx);
+vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'src/live/live-events-data.js'), 'utf8') + ';this.L={liveParseSetlist,liveSetlistText,liveEventFromApi,liveNormalizeState,liveMergeState,liveUpsert,liveRemove,liveGetState,liveSetlistFromSnapshot,liveNormalizeFollow,liveSaveLocal,liveLocal,liveEventsPlannedConcerts};', ctx);
 const L = ctx.L; const eq = (a, b) => assert.strictEqual(JSON.stringify(a), JSON.stringify(b));
 // Setlists
 const songs = L.liveParseSetlist('1. Intro\n2) Hit Song\n\nEncore:\n- Finale\n--- encore 2 ---\nBonus');

@@ -109,8 +109,13 @@ def main():
     copy_site(args.out)
     stamp_service_worker(args.out)
     before = after = 0
-    for name in sorted(os.listdir(args.out)):
-        path = os.path.join(args.out, name)
+    # The page and service worker at the top, and every script under src/ (one folder per channel).
+    paths = [os.path.join(args.out, name) for name in sorted(os.listdir(args.out))]
+    for root, dirs, files in os.walk(os.path.join(args.out, "src")):
+        dirs.sort()
+        paths += [os.path.join(root, name) for name in sorted(files)]
+    for path in paths:
+        name = os.path.relpath(path, args.out)
         if not (name.endswith(".js") or name.endswith(".html")) or not os.path.isfile(path):
             continue
         with open(path, encoding="utf-8") as handle:

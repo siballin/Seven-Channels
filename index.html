@@ -4081,8 +4081,8 @@
     .nba-history-more[open] { display: grid; }
     .nba-history-figure figcaption { font-size: .76rem; color: var(--muted); line-height: 1.4; }
   </style>
-  <link rel="stylesheet" href="design.css">
-  <link rel="stylesheet" href="bowling-lab.css">
+  <link rel="stylesheet" href="src/core/design.css">
+  <link rel="stylesheet" href="src/bowling/bowling-lab.css">
 </head>
 <body>
   <header class="masthead">
@@ -4216,40 +4216,40 @@
     </div>
   </dialog>
   <footer><div class="wrap">A personal guide, tuned by you. Your entries stay in this browser unless you sign in to sync them.</div></footer>
-  <script src="nba-team-hub.js"></script>
-  <script src="bowling.js"></script>
-  <script src="bowling-scorer.js"></script>
-  <script src="bowling-stats.js"></script>
-  <script src="bowling-leagues.js"></script>
-  <script src="bowling-viz.js"></script>
-  <script src="bowling-lab.js"></script>
-  <script src="music-lab-data.js"></script>
-  <script src="creator-studio-data.js"></script>
-  <script src="live-events-data.js"></script>
-  <script src="idols-data.js"></script>
-  <script src="motorsports-data.js"></script>
-  <script src="channel-news.js"></script>
-  <script src="betting-stats.js"></script>
-  <script src="bet-ledger.js"></script>
-  <script src="prop-data.js"></script>
-  <script src="ufc-state.js"></script>
-  <script src="kpop-state.js"></script>
-  <script src="anime-state.js"></script>
-  <script src="games-state.js"></script>
-  <script src="gear-state.js"></script>
-  <script src="movies-data.js"></script>
-  <script src="sports-leagues.js"></script>
-  <script src="league-hub.js"></script>
-  <script src="sports-college.js"></script>
-  <script src="soccer.js"></script>
-  <script src="media-hub.js"></script>
-  <script src="this-week.js"></script>
-  <script src="search.js"></script>
-  <script src="notifications.js"></script>
-  <script src="pwa.js"></script>
-  <script src="home-screen.js"></script>
-  <script src="games-hub.js"></script>
-  <script src="games-more.js"></script>
+  <script src="src/sports/nba-team-hub.js"></script>
+  <script src="src/bowling/bowling.js"></script>
+  <script src="src/bowling/bowling-scorer.js"></script>
+  <script src="src/bowling/bowling-stats.js"></script>
+  <script src="src/bowling/bowling-leagues.js"></script>
+  <script src="src/bowling/bowling-viz.js"></script>
+  <script src="src/bowling/bowling-lab.js"></script>
+  <script src="src/music-lab/music-lab-data.js"></script>
+  <script src="src/creator/creator-studio-data.js"></script>
+  <script src="src/live/live-events-data.js"></script>
+  <script src="src/kpop/idols-data.js"></script>
+  <script src="src/motorsports/motorsports-data.js"></script>
+  <script src="src/core/channel-news.js"></script>
+  <script src="src/betting/betting-stats.js"></script>
+  <script src="src/betting/bet-ledger.js"></script>
+  <script src="src/betting/prop-data.js"></script>
+  <script src="src/ufc/ufc-state.js"></script>
+  <script src="src/kpop/kpop-state.js"></script>
+  <script src="src/anime/anime-state.js"></script>
+  <script src="src/games/games-state.js"></script>
+  <script src="src/core/gear-state.js"></script>
+  <script src="src/movies/movies-data.js"></script>
+  <script src="src/sports/sports-leagues.js"></script>
+  <script src="src/sports/league-hub.js"></script>
+  <script src="src/sports/sports-college.js"></script>
+  <script src="src/sports/soccer.js"></script>
+  <script src="src/core/media-hub.js"></script>
+  <script src="src/core/this-week.js"></script>
+  <script src="src/core/search.js"></script>
+  <script src="src/core/notifications.js"></script>
+  <script src="src/core/pwa.js"></script>
+  <script src="src/core/home-screen.js"></script>
+  <script src="src/games/games-hub.js"></script>
+  <script src="src/games/games-more.js"></script>
   <script>
     "use strict";
     const channels = [
@@ -13338,23 +13338,23 @@
 
     // Channel views that aren't needed at startup load on first visit (and in the background once the page is idle).
     const lazyScripts = {
-      politics: ["politics-viz.js", "congress-members.js", "election-maps.js"],
-      music: ["music-core.js", "music-lab.js", "music-lab-research.js"],
-      creator: ["creator-studio.js", "creator-clips.js"],
-      live: ["live-viz.js", "live-events.js"],
-      motorsports: ["motorsports.js", "motorsports-f1.js", "motorsports-viz.js"],
-      wrapped: ["year-in-review.js"],
-      idols: ["idols.js"],
-      kpop: ["music-core.js", "idols.js", "kpop-hub.js", "kpop-artists.js", "kpop-music.js", "kpop-credits.js", "kpop-charts.js", "kpop-release.js", "kpop-history.js", "kpop-media.js", "kpop-personal.js"],
-      games: ["music-core.js", "games-data.js", "games-platform.js", "games-db.js", "games-discover.js", "games-library.js", "games-tech.js", "games-deals.js", "games-encyclopedia.js",
-        "games-music.js", "games-guides.js", "games-modules.js", "games-racing.js", "games-media.js"],
-      anime: ["movies-db.js", "music-core.js", "anime-data.js", "anime-hub.js", "anime-db.js", "anime-discover.js", "anime-season.js", "anime-people.js", "anime-music.js",
-        "anime-franchise.js", "anime-personal.js", "anime-media.js"],
-      nbaPlayers: ["nba-players.js"],
-      ufc: ["ufc-data.js", "ufc-hub.js", "ufc-fighters.js", "ufc-analyzer.js", "ufc-lab.js", "ufc-personal.js"],
-      betting: ["prop-research.js", "bet-charts.js", "betting-dashboard.js", "bet-props.js", "bet-matchups.js", "bet-portfolio.js", "bet-odds.js"],
-      sports: ["bet-charts.js", "sports-viz.js", "sports-home.js", "sports-gamecenter.js", "sports-standings.js", "sports-news.js", "sports-ufc.js"],
-      moviesDb: ["movies-db.js", "movies-discover.js", "movies-personal.js", "movies-tv.js"]
+      politics: ["src/politics/politics-viz.js", "src/politics/congress-members.js", "src/politics/election-maps.js"],
+      music: ["src/core/music-core.js", "src/music-lab/music-lab.js", "src/music-lab/music-lab-research.js"],
+      creator: ["src/creator/creator-studio.js", "src/creator/creator-clips.js"],
+      live: ["src/live/live-viz.js", "src/live/live-events.js"],
+      motorsports: ["src/motorsports/motorsports.js", "src/motorsports/motorsports-f1.js", "src/motorsports/motorsports-viz.js"],
+      wrapped: ["src/core/year-in-review.js"],
+      idols: ["src/kpop/idols.js"],
+      kpop: ["src/core/music-core.js", "src/kpop/idols.js", "src/kpop/kpop-hub.js", "src/kpop/kpop-artists.js", "src/kpop/kpop-music.js", "src/kpop/kpop-credits.js", "src/kpop/kpop-charts.js", "src/kpop/kpop-release.js", "src/kpop/kpop-history.js", "src/kpop/kpop-media.js", "src/kpop/kpop-personal.js"],
+      games: ["src/core/music-core.js", "src/games/games-data.js", "src/games/games-platform.js", "src/games/games-db.js", "src/games/games-discover.js", "src/games/games-library.js", "src/games/games-tech.js", "src/games/games-deals.js", "src/games/games-encyclopedia.js",
+        "src/games/games-music.js", "src/games/games-guides.js", "src/games/games-modules.js", "src/games/games-racing.js", "src/games/games-media.js"],
+      anime: ["src/movies/movies-db.js", "src/core/music-core.js", "src/anime/anime-data.js", "src/anime/anime-hub.js", "src/anime/anime-db.js", "src/anime/anime-discover.js", "src/anime/anime-season.js", "src/anime/anime-people.js", "src/anime/anime-music.js",
+        "src/anime/anime-franchise.js", "src/anime/anime-personal.js", "src/anime/anime-media.js"],
+      nbaPlayers: ["src/sports/nba-players.js"],
+      ufc: ["src/ufc/ufc-data.js", "src/ufc/ufc-hub.js", "src/ufc/ufc-fighters.js", "src/ufc/ufc-analyzer.js", "src/ufc/ufc-lab.js", "src/ufc/ufc-personal.js"],
+      betting: ["src/betting/prop-research.js", "src/betting/bet-charts.js", "src/betting/betting-dashboard.js", "src/betting/bet-props.js", "src/betting/bet-matchups.js", "src/betting/bet-portfolio.js", "src/betting/bet-odds.js"],
+      sports: ["src/betting/bet-charts.js", "src/sports/sports-viz.js", "src/sports/sports-home.js", "src/sports/sports-gamecenter.js", "src/sports/sports-standings.js", "src/sports/sports-news.js", "src/sports/sports-ufc.js"],
+      moviesDb: ["src/movies/movies-db.js", "src/movies/movies-discover.js", "src/movies/movies-personal.js", "src/movies/movies-tv.js"]
     };
     const lazyReady = new Set();
     const lazyPending = new Map();

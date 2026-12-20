@@ -25,7 +25,7 @@ const kpSubnav = {
   const link = document.createElement("link");
   link.id = "kpop-css";
   link.rel = "stylesheet";
-  link.href = "kpop.css";
+  link.href = "src/kpop/kpop.css";
   document.head.append(link);
 })();
 

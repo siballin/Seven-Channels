@@ -4,6 +4,20 @@ A personal guide app hosted as a static site on GitHub Pages.
 
 The interface uses Bricolage Grotesque for display headings and Instrument Sans for text and numbers. Fonts are loaded from Google Fonts with system fallbacks and `font-display: swap`.
 
+## Project layout
+
+- `index.html`: the app shell. It loads the shared scripts up front and each channel's scripts on first visit (the `lazyScripts` map).
+- `sw.js` and `manifest.webmanifest`: offline support and app install. They stay at the root so the service worker covers the whole site.
+- `src/<channel>/`: each channel's scripts and stylesheet. The channels are `sports`, `ufc`, `motorsports`, `bowling`, `betting`, `live`, `kpop`, `movies`, `games`, `anime`, `politics`, `music-lab` and `creator`.
+- `src/core/`: what every channel shares: the design system (`design.css`), search, notifications, the Guide home screen, This week, Year in review, channel news, and the shared music and gear clients.
+- Other folders:
+  - `data/`: generated JSON.
+  - `scripts/`: the Python data builders and `build_site.py`.
+  - `tests/`: Node tests for the scripts in `src/`.
+  - `assets/`, `docs/`, `supabase/`.
+
+The rest of this README names files without their folder, e.g. `sports-college.js` is `src/sports/sports-college.js`.
+
 ## Publish with GitHub Pages
 
 The `main` branch workflow in `.github/workflows/pages.yml` publishes the repository root. In GitHub, open **Settings → Pages**, choose **GitHub Actions** as the build and deployment source, and wait for the workflow to finish. The site URL is:

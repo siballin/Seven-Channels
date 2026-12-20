@@ -1,6 +1,6 @@
 // Unit tests for the pure helpers in sports-ufc.js against real ESPN UFC scoreboards. Run: node tests/sports-ufc.test.js
 const assert = require('assert');
-const U = require('../sports-ufc.js');
+const U = require('../src/sports/sports-ufc.js');
 const results = require('./fixtures/espn-games/ufc-results.json');
 const upcoming = require('./fixtures/espn-games/ufc-scoreboard.json');
 

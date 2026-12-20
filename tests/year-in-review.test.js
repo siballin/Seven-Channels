@@ -4,7 +4,7 @@ const assert = require("assert");
 const vm = require("vm");
 const context = { console };
 vm.createContext(context);
-vm.runInContext(fs.readFileSync(__dirname + "/../betting-stats.js", "utf8") + fs.readFileSync(__dirname + "/../year-in-review.js", "utf8"), context);
+vm.runInContext(fs.readFileSync(__dirname + "/../src/betting/betting-stats.js", "utf8") + fs.readFileSync(__dirname + "/../src/core/year-in-review.js", "utf8"), context);
 const run = (code) => vm.runInContext(code, context);
 context.input = {
   entries: [

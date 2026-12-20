@@ -1,6 +1,6 @@
 // Unit tests for the pure helpers in politics-viz.js. Run: node tests/politics-viz.test.js
 const assert = require('assert');
-const V = require('../politics-viz.js');
+const V = require('../src/politics/politics-viz.js');
 
 // House: D from the left, I, vacant, R from the right; majority of the full 435; R short of it with 2 vacant.
 const house = V.politicsSeatData({ R: 218, D: 214, I: 1, Vacant: 2 }, 435);

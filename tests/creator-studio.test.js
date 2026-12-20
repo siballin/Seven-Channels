@@ -3,7 +3,7 @@ const fs = require('fs'); const vm = require('vm'); const assert = require('asse
 const store = {};
 const ctx = { localStorage: { getItem: (k) => store[k] ?? null, setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => delete store[k] }, crypto: require('crypto'), structuredClone, URL, URLSearchParams, Intl, console };
 vm.createContext(ctx);
-vm.runInContext(fs.readFileSync(require('path').join(__dirname, '..', 'creator-studio-data.js'), 'utf8') + ';this.C={creatorParseTime,creatorFormatTime,creatorTimecode,creatorIsoDuration,creatorYoutubeId,creatorChannelQuery,creatorParseTranscript,creatorChaptersFromDescription,creatorClipCsv,creatorNormalizeState,creatorMergeState,creatorStartTimeFromUrl,creatorEngagement,creatorStudioAddIdea,creatorGetState,creatorRemove,creatorUpsert};', ctx);
+vm.runInContext(fs.readFileSync(require('path').join(__dirname, '..', 'src/creator/creator-studio-data.js'), 'utf8') + ';this.C={creatorParseTime,creatorFormatTime,creatorTimecode,creatorIsoDuration,creatorYoutubeId,creatorChannelQuery,creatorParseTranscript,creatorChaptersFromDescription,creatorClipCsv,creatorNormalizeState,creatorMergeState,creatorStartTimeFromUrl,creatorEngagement,creatorStudioAddIdea,creatorGetState,creatorRemove,creatorUpsert};', ctx);
 const C = ctx.C; const eq = (a, b) => assert.strictEqual(JSON.stringify(a), JSON.stringify(b));
 eq(C.creatorParseTime('1:02:03.5'), 3723.5); eq(C.creatorParseTime('02:03'), 123); eq(C.creatorParseTime('1h2m3s'), 3723); eq(C.creatorParseTime('90'), 90); eq(C.creatorParseTime('1:75'), null); eq(C.creatorParseTime(''), null);
 eq(C.creatorFormatTime(3723.5, { decimals: 1 }), '1:02:03.5'); eq(C.creatorFormatTime(65), '1:05');

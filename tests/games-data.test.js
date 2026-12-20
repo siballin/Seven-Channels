@@ -2,9 +2,9 @@
 // lap analytics, telemetry and library CSV imports, franchise orders, Wrapped) and games/gear state.
 // Run: node tests/games-data.test.js
 const assert = require('assert');
-const G = require('../games-data.js');
-const S = require('../games-state.js');
-const H = require('../gear-state.js');
+const G = require('../src/games/games-data.js');
+const S = require('../src/games/games-state.js');
+const H = require('../src/core/gear-state.js');
 
 // Existing entries keep their meaning.
 assert.strictEqual(G.gdStatusOf({ status: 'now' }), 'playing');

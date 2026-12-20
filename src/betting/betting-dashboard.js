@@ -13,7 +13,7 @@
   const link = document.createElement("link");
   link.id = "betting-css";
   link.rel = "stylesheet";
-  link.href = "betting.css";
+  link.href = "src/betting/betting.css";
   document.head.append(link);
 })();
 
