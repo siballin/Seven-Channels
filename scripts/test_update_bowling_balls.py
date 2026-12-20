@@ -97,12 +97,61 @@ class BowlingBallTests(unittest.TestCase):
         collector = balls.Collector({})
         with patch.object(balls, "fetch", side_effect=fake_fetch):
             balls.collect_storm(collector)
-        self.assertEqual(fetched[1:], ["https://www.stormbowling.com/storm-level-bowling-ball-2025"])
+        self.assertEqual(fetched.count("https://www.stormbowling.com/storm-level-bowling-ball-2025"), 1)
         level, unlinked = collector.balls.values()
         self.assertEqual((level["url"], level["rg"]), ("https://www.stormbowling.com/storm-level-bowling-ball-2025", 2.47))
         # Entries without a product page keep their release details, link to Storm's catalog and have no specs.
         self.assertEqual((unlinked["name"], unlinked["url"], unlinked["releaseDate"], unlinked["rg"]),
                          ("No link", balls.STORM_CATALOG_URL, "2025-01-17", None))
+
+    def test_storm_announced_balls_before_the_feed(self):
+        # Just-announced balls have product pages linked from the catalog menu and home-page banners, but aren't in the feed yet.
+        feed = [{"name": "Level", "brand": "STORM", "dateAvailable": "2025-01-17", "url": "/storm-level-bowling-ball", "discontinued": "no"}]
+        catalog = '<a href="https://www.stormbowling.com/storm-eos-bowling-ball">EOS</a><a href="/storm-level-bowling-ball/">Level</a>'
+        home = '<a href="https://www.stormbowling.com/roto-grip-gremlin-stp-bowling-ball"><img alt="Gremlin STP"></a>'
+        stp = ('<meta property="og:title" content="Roto Grip Gremlin STP Bowling Ball | V-R2 Pearl Reactive">'
+               '<meta property="og:image" content="https://example.test/stp.png"><p>Brand: Roto Grip</p><p>Line: HP3</p>'
+               '<p>Core: R_Light Weight</p><p>Weight Block: R_Rondure_MaxD</p><p>Finish: R_2000 Grit</p><p>Symmetry: R_Asymmetrical</p>'
+               '<p>Differential: 0.056</p><p>Radius of Gyration: 2.5</p><p>Weight: 16</p><p>Coverstock: R_VR2_Pearl</p>'
+               '<p>Release Date: 01/15/27</p><p>PSA:</p><button>Add To Compare</button><p>RG 2.50 Diff .058 PSA .010</p>')
+        eos = '<meta property="og:title" content="Storm EOS Bowling Ball | Axis Gradient Core &amp; N2X Cover">' + STORM_PAGE
+        pages = {balls.STORM_FEED: json.dumps(feed), balls.STORM_CATALOG_URL: catalog, "https://www.stormbowling.com/": home,
+                 "https://www.stormbowling.com/storm-level-bowling-ball": STORM_PAGE,
+                 "https://www.stormbowling.com/storm-eos-bowling-ball": eos, "https://www.stormbowling.com/roto-grip-gremlin-stp-bowling-ball": stp}
+        fetched = []
+
+        def fake_fetch(url, budgeted=True):
+            fetched.append(url)
+            return pages[url]
+
+        collector = balls.Collector({})
+        with patch.object(balls, "fetch", side_effect=fake_fetch):
+            balls.collect_storm(collector)
+        self.assertEqual(fetched.count("https://www.stormbowling.com/storm-level-bowling-ball"), 1)  # feed balls aren't read twice
+        found = {ball["name"]: ball for ball in collector.balls.values()}
+        self.assertEqual(sorted(found), ["EOS", "Gremlin STP", "Level"])
+        stp_ball = found["Gremlin STP"]
+        self.assertEqual((stp_ball["brand"], stp_ball["releaseDate"], stp_ball["image"]), ("Roto Grip", "2027-01-15", "https://example.test/stp.png"))
+        # Roto Grip's R_ codes are dropped like Storm's S_, and an empty PSA stays empty.
+        self.assertEqual((stp_ball["coverstock"], stp_ball["core"], stp_ball["finish"]), ("VR2 Pearl", "Rondure MaxD", "2000 Grit"))
+        self.assertEqual((stp_ball["rg"], stp_ball["diff"], stp_ball["intDiff"], stp_ball["coverType"]), (2.5, 0.056, None, "pearl"))
+        self.assertEqual(found["EOS"]["brand"], "Storm")
+        # A second run reuses the saved parse instead of fetching the product pages again.
+        second = balls.Collector({"balls": list(collector.balls.values()), "checked": collector.checked})
+        fetched.clear()
+        with patch.object(balls, "fetch", side_effect=fake_fetch):
+            balls.collect_storm(second)
+        self.assertEqual(fetched, [balls.STORM_FEED, balls.STORM_CATALOG_URL, "https://www.stormbowling.com/"])
+        self.assertEqual(sorted(ball["name"] for ball in second.balls.values()), ["EOS", "Gremlin STP", "Level"])
+
+    def test_saved_storm_balls_are_tidied(self):
+        saved = {"brand": "Roto Grip", "name": "Wicked Gremlin", "coverstock": "R GR1 Solid", "core": "R Rondure MaxD",
+                 "finish": "R 2000 Grit", "performance": "HP3", "rg": 2.5, "diff": 0.054, "intDiff": 2.5, "sourceKey": "https://x.test/wg"}
+        collector = balls.Collector({"balls": [saved], "checked": {"https://x.test/wg": "v"}})
+        self.assertTrue(collector.cached("https://x.test/wg", "v"))
+        ball = collector.balls["https://x.test/wg"]
+        self.assertEqual((ball["coverstock"], ball["core"], ball["finish"], ball["intDiff"], ball["rg"]),
+                         ("GR1 Solid", "Rondure MaxD", "2000 Grit", None, 2.5))
 
     def test_storm_missing_page_keeps_release(self):
         from urllib.error import HTTPError
