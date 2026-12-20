@@ -2,7 +2,8 @@
 """Refresh the bowling ball spec database from manufacturer websites.
 
 Sources (manufacturer sites, plus one retailer for Motiv):
-- Storm, Roto Grip and 900 Global: Storm's ball feed plus each ball's page on stormbowling.com.
+- Storm, Roto Grip and 900 Global: Storm's ball feed plus each ball's page on stormbowling.com, and balls linked from
+  Storm's catalog and home page that aren't in the feed yet (just-announced releases).
 - Brunswick, Radical and DV8: each site's product sitemap and ball pages.
 - Hammer, Ebonite, Track and Columbia 300: each Shopify store's product feed and ball pages.
 - Motiv: motivbowling.com's ball catalog (current and retired balls) and each ball's page, which gives the
@@ -263,9 +264,11 @@ def parse_brunswick_family_page(markup, *, brand, url, fallback_name=""):
 
 
 def storm_value(text, label, next_labels):
-    match = re.search(rf"{re.escape(label)}: (.*?)(?= (?:{'|'.join(re.escape(item) for item in next_labels)}):|$)", text)
+    # "Add To Compare" is a button, not a label, so it ends a value without a colon (an empty PSA reads "PSA: Add To Compare").
+    match = re.search(rf"{re.escape(label)}: (.*?)(?= (?:{'|'.join(re.escape(item) for item in next_labels)}):|\s?Add To Compare\b|$)", text)
     value = match.group(1).strip() if match else ""
-    return re.sub(r"_", " ", re.sub(r"^S_", "", value)).strip()
+    # Storm's values carry a brand code: S_ for Storm, R_ for Roto Grip, etc.
+    return re.sub(r"_", " ", re.sub(r"^[A-Z]_", "", value)).strip()
 
 
 STORM_LABELS = ["Brand", "Line", "Core", "Weight Block", "Finish", "Durometer", "Symmetry", "Differential", "Flare Potential",
@@ -341,7 +344,8 @@ class Collector:
             return False
         self.checked[url] = version
         if url in self.previous_balls:
-            self.balls[url] = self.previous_balls[url]
+            ball = self.previous_balls[url]
+            self.balls[url] = storm_tidy(ball) if ball.get("brand") in STORM_BRANDS.values() else ball
         return True
 
     def record(self, url, version, ball):
@@ -351,6 +355,8 @@ class Collector:
 
 
 STORM_CATALOG_URL = "https://www.stormbowling.com/products/equipment/bowling-balls/"
+# Pages that link just-announced balls (the catalog's menu and the home page's banners) before the feed lists them.
+STORM_ANNOUNCEMENT_PAGES = [STORM_CATALOG_URL, "https://www.stormbowling.com/"]
 
 
 def storm_feed_only_ball(item):
@@ -364,14 +370,78 @@ def storm_feed_only_ball(item):
     )
 
 
+def storm_catalog_links(markup):
+    """Product links on one of Storm's pages, in page order. New balls appear on the catalog menu and the home page's
+    banners (and get product pages) when they're announced, before Storm adds them to its data feed."""
+    links = []
+    for link in re.findall(r'href="((?:https://www\.stormbowling\.com)?/[a-z0-9-]+-bowling-ball)/?"', markup):
+        url = urljoin("https://www.stormbowling.com/", link).rstrip("/")
+        if url not in links:
+            links.append(url)
+    return links
+
+
+def storm_page_item(markup, url):
+    """Feed-style details for a ball known only from its product page: name and brand from the page title
+    ("Storm EOS Bowling Ball | …"), picture from its og:image."""
+    meta = lambda prop: html.unescape((re.search(rf'<meta property="og:{prop}" content="([^"]*)"', markup) or [None, ""])[1]).strip()
+    title = re.split(r"\s+Bowling Ball\b|\s*\|", re.sub(r"\s+", " ", meta("title")), maxsplit=1)[0].strip()
+    brand = "STORM"
+    for key, label in STORM_BRANDS.items():
+        if title.lower().startswith(label.lower() + " "):
+            brand, title = key, title[len(label):].strip()
+            break
+    return {"name": title, "brand": brand, "url": url, "image": meta("image"), "dateAvailable": "", "discontinued": "no"}
+
+
+def collect_storm_catalog(collector, known):
+    """Balls Storm links from its catalog and home page that its feed doesn't list yet (just-announced releases)."""
+    links = []
+    for page in STORM_ANNOUNCEMENT_PAGES:
+        try:
+            links += [url for url in storm_catalog_links(fetch(page, budgeted=False)) if url not in links]
+        except Exception as error:  # The feed already covers everything released; this only adds early announcements.
+            print(f"Storm page failed {page}: {error}", file=sys.stderr)
+    version = "catalog"
+    for url in links:
+        if url in known or collector.cached(url, version):
+            continue
+        try:
+            markup = fetch(url)
+            item = storm_page_item(markup, url)
+            if item["name"]:
+                collector.record(url, version, parse_storm_page(markup, item))
+        except FetchBudgetExceeded:
+            collector.incomplete = True
+            return
+        except Exception as error:
+            print(f"Storm page failed {url}: {error}", file=sys.stderr)
+
+
+def storm_tidy(ball):
+    """Fix balls saved by earlier versions of parse_storm_page, which kept Roto Grip's R_ codes ("R VR2 Pearl") and read an
+    empty PSA as the RG. Saved balls aren't re-read until Storm changes them, so they're corrected here."""
+    fixed = {key: re.sub(r"^[A-Z] (?=\S)", "", ball[key]) if isinstance(ball.get(key), str) else ball.get(key)
+             for key in ("coverstock", "core", "finish", "performance")}
+    if isinstance(ball.get("intDiff"), (int, float)) and ball["intDiff"] > 0.1:
+        fixed["intDiff"] = None
+    return {**ball, **{key: value for key, value in fixed.items() if key in ball}}
+
+
+def storm_feed_url(item):
+    # The feed mixes absolute and site-relative links, and some entries have none.
+    link = str(item.get("url") or "").strip()
+    return urljoin("https://www.stormbowling.com/", link) if link else ""
+
+
 def collect_storm(collector):
     feed = json.loads(fetch(STORM_FEED, budgeted=False))
+    # Announced balls first: it's a few pages, so a refresh that runs out of time still finds them.
+    collect_storm_catalog(collector, {storm_feed_url(item).rstrip("/") for item in feed if storm_feed_url(item)})
     for item in feed:
         if not str(item.get("name", "")).strip():
             continue
-        # The feed mixes absolute and site-relative links, and some entries have none.
-        link = str(item.get("url") or "").strip()
-        url = urljoin("https://www.stormbowling.com/", link) if link else ""
+        url = storm_feed_url(item)
         version = f"{item.get('dateAvailable', '')}|{item.get('discontinued', '')}"
         if not url.startswith("https://www.stormbowling.com/") or url.rstrip("/") == "https://www.stormbowling.com":
             key = f"{STORM_CATALOG_URL}#{slug(str(item.get('name', '')))}"
