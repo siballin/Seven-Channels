@@ -171,6 +171,7 @@
 :root[data-design="home"] button { border-radius: var(--ctl-radius); font-family: var(--font-body); font-weight: 600; }
 :root[data-design="home"] button.secondary { background: var(--surface); border: 1px solid var(--ctl-line); color: var(--ink); }
 :root[data-design="home"] button.secondary:hover { border-color: color-mix(in srgb, var(--ink) 40%, var(--ctl-line)); }
+:root[data-design="home"] .channel-news-toggle { border-radius: 999px; }
 :root[data-design="home"] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]), select, textarea) {
   border-radius: var(--ctl-radius); border: 1px solid var(--ctl-line); background: var(--surface); color: var(--ink); font-family: var(--font-body);
 }
