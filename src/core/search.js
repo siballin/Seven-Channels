@@ -10,9 +10,44 @@ function searchSafe(read) {
   try { return read() || []; } catch (error) { console.warn("Search: a source was unavailable.", error); return []; }
 }
 
+// NBA routes ship with the page, so even the first Enter press works before other catalogs load.
+function searchTeamRecord(league, id, title, abbr, aliases = []) {
+  const detail = [league.label, abbr].filter(Boolean).join(" · ");
+  return { group: "Teams", title, detail, href: `#sports/${league.id}/teams/${id}`, external: false,
+    teamAliases: [abbr, ...aliases].filter(Boolean).map(searchFold),
+    text: searchFold([title, league.label, league.id, abbr, ...aliases].join(" ")) };
+}
+
+function searchNbaTeams() {
+  if (typeof nbaTeamRoutes === "undefined") return [];
+  const extra = {
+    "san-antonio-spurs": ["SA"], "golden-state-warriors": ["GS", "Dubs"],
+    "la-clippers": ["Los Angeles Clippers"], "los-angeles-lakers": ["LA Lakers"],
+    "philadelphia-76ers": ["Sixers"], "portland-trail-blazers": ["Blazers", "Trailblazers"],
+    "cleveland-cavaliers": ["Cavs"], "dallas-mavericks": ["Mavs"], "minnesota-timberwolves": ["Wolves"],
+    "new-york-knicks": ["NY Knicks"], "new-orleans-pelicans": ["Pels"]
+  };
+  return nbaTeamRoutes.map(([, slug, abbr]) => {
+    const title = slug.split("-").map((word) => word === "la" ? "LA" : word[0].toUpperCase() + word.slice(1)).join(" ");
+    return searchTeamRecord({ id: "nba", label: "NBA" }, slug, title, abbr, extra[slug]);
+  });
+}
+
+function searchLeagueTeams(index) {
+  const records = [];
+  for (const league of sportsLeagues) {
+    if (league.id === "nba") continue;
+    for (const [id, row] of Object.entries(index?.[league.id] || {})) {
+      if (!/^\d+$/.test(id) || !Array.isArray(row) || !row[0]) continue;
+      records.push(searchTeamRecord(league, id, row[0], row[1]));
+    }
+  }
+  return records;
+}
+
 // Records: { group, title, detail, href, external, text }. `text` holds every searchable field.
 function searchLocalRecords(entries, channelList) {
-  const records = [];
+  const records = searchNbaTeams();
   const add = (group, title, detail, href, extra = [], external = false) => {
     if (!title) return;
     records.push({ group, title, detail, href, external, text: searchFold([title, detail, ...extra].join(" ")) });
@@ -184,11 +219,11 @@ function searchRemoteRecords() {
   return searchRemotePromise;
 }
 
-// Every word must match; titles that start with the query rank first, then title matches, then other fields.
+// Exact team names, nicknames and codes win over headlines and player mentions.
 function searchRank(records, query, limitPerGroup = 6) {
   const words = searchFold(query).split(/\s+/).filter(Boolean);
   if (!words.length) return [];
-  const folded = searchFold(query).trim();
+  const folded = words.join(" ");
   const scored = [];
   const seen = new Set();
   for (const record of records) {
@@ -197,7 +232,8 @@ function searchRank(records, query, limitPerGroup = 6) {
     if (seen.has(key)) continue;
     seen.add(key);
     const title = searchFold(record.title);
-    const score = title === folded ? 0 : title.startsWith(folded) ? 1 : words.every((word) => title.includes(word)) ? 2 : 3;
+    const teamMatch = record.teamAliases && (title === folded || title.endsWith(" " + folded) || record.teamAliases.includes(folded));
+    const score = teamMatch ? -1 : title === folded ? 0 : title.startsWith(folded) ? 1 : words.every((word) => title.includes(word)) ? 2 : 3;
     scored.push({ record, score });
   }
   scored.sort((a, b) => a.score - b.score || a.record.title.length - b.record.title.length);
@@ -220,7 +256,7 @@ function createSiteSearch({ getEntries, channelList }) {
   form.method = "dialog";
   const input = element("input");
   input.type = "search";
-  input.placeholder = "Search your lists, bowling, concerts, Music Lab, headlines…";
+  input.placeholder = "Search teams, players, lists, concerts, headlines…";
   input.setAttribute("aria-label", "Search everything");
   input.setAttribute("role", "combobox");
   input.setAttribute("aria-controls", "site-search-results");
@@ -239,6 +275,8 @@ function createSiteSearch({ getEntries, channelList }) {
   document.body.append(dialog);
 
   let local = [];
+  let teams = [];
+  let loadingTeams = false;
   let remote = [];
   let remoteLoaded = false;
   let active = -1;
@@ -252,15 +290,17 @@ function createSiteSearch({ getEntries, channelList }) {
       list[active].scrollIntoView({ block: "nearest" });
     } else input.removeAttribute("aria-activedescendant");
   }
-  function render() {
+  function render(keepSelection = false) {
+    const selected = keepSelection && active >= 0 ? options()[active] : null;
     const query = input.value.trim();
     results.replaceChildren();
     active = -1;
+    input.removeAttribute("aria-activedescendant");
     if (!query) {
-      status.textContent = "Type to search everything you’ve saved, plus the latest headlines.";
+      status.textContent = "Search by team name, city or abbreviation, or find players, saved items and headlines.";
       return;
     }
-    const groups = searchRank([...local, ...remote], query);
+    const groups = searchRank([...local, ...teams, ...remote], query);
     let index = 0;
     for (const { group, items, total } of groups) {
       const section = element("div", "site-search-group");
@@ -284,10 +324,15 @@ function createSiteSearch({ getEntries, channelList }) {
       }
       results.append(section);
     }
+    if (selected) {
+      const position = options().findIndex((option) => option.href === selected.href && option.textContent === selected.textContent);
+      if (position >= 0) setActive(position);
+    }
     const count = groups.reduce((sum, group) => sum + group.total, 0);
-    status.textContent = count ? `${count} result${count === 1 ? "" : "s"}${remoteLoaded ? "" : " (headlines still loading)"}` : remoteLoaded ? "No matches." : "No matches yet. Still loading headlines…";
+    const loaded = remoteLoaded && !loadingTeams;
+    status.textContent = count ? `${count} result${count === 1 ? "" : "s"}${loaded ? "" : " (more results loading)"}` : loaded ? "No matches." : "No matches yet. Still loading…";
   }
-  input.addEventListener("input", render);
+  input.addEventListener("input", () => render());
   input.addEventListener("keydown", (event) => {
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
@@ -304,11 +349,22 @@ function createSiteSearch({ getEntries, channelList }) {
     local = searchLocalRecords(getEntries(), channelList);
     if (!dialog.open) dialog.showModal();
     input.select();
+    // Load team links independently of the larger news and entertainment catalogs.
+    if (!teams.length && !loadingTeams && typeof leagueHubFetch === "function") {
+      loadingTeams = true;
+      leagueHubFetch(new URL("data/players/teams.json", location.href).href).then((index) => {
+        teams = searchLeagueTeams(index);
+      }).catch((error) => console.warn("Search: team directory unavailable.", error)).finally(() => {
+        loadingTeams = false;
+        if (dialog.open) render(true);
+      });
+    }
     render();
+    if (remoteLoaded) return;
     searchRemoteRecords().then((records) => {
       remote = records;
       remoteLoaded = true;
-      if (dialog.open) render();
+      if (dialog.open) render(true);
     });
   }
   document.addEventListener("keydown", (event) => {

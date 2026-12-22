@@ -1,15 +1,15 @@
 // ESPN's stable team IDs are used independently of display names and route slugs.
 const nbaTeamRoutes = [
-  ["1", "atlanta-hawks"], ["2", "boston-celtics"], ["17", "brooklyn-nets"],
-  ["30", "charlotte-hornets"], ["4", "chicago-bulls"], ["5", "cleveland-cavaliers"],
-  ["6", "dallas-mavericks"], ["7", "denver-nuggets"], ["8", "detroit-pistons"],
-  ["9", "golden-state-warriors"], ["10", "houston-rockets"], ["11", "indiana-pacers"],
-  ["12", "la-clippers"], ["13", "los-angeles-lakers"], ["29", "memphis-grizzlies"],
-  ["14", "miami-heat"], ["15", "milwaukee-bucks"], ["16", "minnesota-timberwolves"],
-  ["3", "new-orleans-pelicans"], ["18", "new-york-knicks"], ["25", "oklahoma-city-thunder"],
-  ["19", "orlando-magic"], ["20", "philadelphia-76ers"], ["21", "phoenix-suns"],
-  ["22", "portland-trail-blazers"], ["23", "sacramento-kings"], ["24", "san-antonio-spurs"],
-  ["28", "toronto-raptors"], ["26", "utah-jazz"], ["27", "washington-wizards"]
+  ["1", "atlanta-hawks", "ATL"], ["2", "boston-celtics", "BOS"], ["17", "brooklyn-nets", "BKN"],
+  ["30", "charlotte-hornets", "CHA"], ["4", "chicago-bulls", "CHI"], ["5", "cleveland-cavaliers", "CLE"],
+  ["6", "dallas-mavericks", "DAL"], ["7", "denver-nuggets", "DEN"], ["8", "detroit-pistons", "DET"],
+  ["9", "golden-state-warriors", "GSW"], ["10", "houston-rockets", "HOU"], ["11", "indiana-pacers", "IND"],
+  ["12", "la-clippers", "LAC"], ["13", "los-angeles-lakers", "LAL"], ["29", "memphis-grizzlies", "MEM"],
+  ["14", "miami-heat", "MIA"], ["15", "milwaukee-bucks", "MIL"], ["16", "minnesota-timberwolves", "MIN"],
+  ["3", "new-orleans-pelicans", "NOP"], ["18", "new-york-knicks", "NYK"], ["25", "oklahoma-city-thunder", "OKC"],
+  ["19", "orlando-magic", "ORL"], ["20", "philadelphia-76ers", "PHI"], ["21", "phoenix-suns", "PHX"],
+  ["22", "portland-trail-blazers", "POR"], ["23", "sacramento-kings", "SAC"], ["24", "san-antonio-spurs", "SAS"],
+  ["28", "toronto-raptors", "TOR"], ["26", "utah-jazz", "UTA"], ["27", "washington-wizards", "WAS"]
 ];
 const nbaTeamSlugs = new Map(nbaTeamRoutes);
 const nbaTeamIds = new Map(nbaTeamRoutes.map(([id, slug]) => [slug, id]));

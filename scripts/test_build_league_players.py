@@ -1,7 +1,9 @@
 """Tests for build_league_players.py with canned ESPN responses. Run: python3 scripts/test_build_league_players.py"""
 
+import json
 from pathlib import Path
 import sys
+import tempfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_league_players as lp  # noqa: E402
@@ -30,6 +32,23 @@ def main():
     asked = []
     lp.build_league("wcbb", lambda url: (asked.append(url), fetcher(url))[1], log=lambda *args: None)
     assert asked[0] == "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/teams?limit=500&groups=50", asked[0]
+    # The global search needs just team names and codes, plus college football teams without rosters.
+    with tempfile.TemporaryDirectory() as tmp:
+        directory = Path(tmp)
+        for league in lp.LEAGUES:
+            (directory / f"{league}.json").write_text(json.dumps(data))
+        football = {"id": 164, "displayName": "Rutgers Scarlet Knights", "abbreviation": "RUTG"}
+        response = {"sports": [{"leagues": [{"teams": [{"team": football}]}]}]}
+        lp.build_team_search(directory, lambda url: (asked.append(url), response)[1])
+        assert asked[-1].endswith("college-football/teams?limit=500&groups=80")
+        target = directory / "teams.json"
+        index = json.loads(target.read_text())
+        assert set(index) == set(lp.LEAGUES) | {"cfb"}
+        assert index["nfl"]["6"] == ["Dallas Cowboys", "DAL"]
+        assert index["cfb"]["164"] == ["Rutgers Scarlet Knights", "RUTG"]
+        (directory / "nfl.json").write_text('{"teams": {}}')
+        lp.build_team_search(directory, lambda url: {})
+        assert json.loads(target.read_text()) == index, "empty responses should keep the previous teams"
     print("build_league_players tests passed")
 
 

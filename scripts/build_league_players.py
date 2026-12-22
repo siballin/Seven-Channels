@@ -44,10 +44,14 @@ def roster_players(roster):
     return athletes
 
 
+def league_teams(base, group, fetcher=None):
+    data = fetch_json(f"{base}/teams?limit=500" + (f"&groups={group}" if group else ""), fetcher)
+    return [item.get("team") or {} for item in ((data.get("sports") or [{}])[0].get("leagues") or [{}])[0].get("teams") or []]
+
+
 def build_league(league, fetcher=None, log=print):
     base = f"https://site.api.espn.com/apis/site/v2/sports/{LEAGUES[league]}"
-    data = fetch_json(f"{base}/teams?limit=500" + (f"&groups={GROUPS[league]}" if league in GROUPS else ""), fetcher)
-    teams = [item.get("team") or {} for item in ((data.get("sports") or [{}])[0].get("leagues") or [{}])[0].get("teams") or []]
+    teams = league_teams(base, GROUPS.get(league), fetcher)
     out = {"teams": {}, "players": []}
     failures = 0
     for team in teams:
@@ -77,6 +81,33 @@ def build_league(league, fetcher=None, log=print):
     return out
 
 
+def build_team_search(directory, fetcher=None):
+    """One small search index, without downloading entire player rosters in the browser."""
+    target = directory / "teams.json"
+    try:
+        index = json.loads(target.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        index = {}
+    for league in LEAGUES:
+        try:
+            data = json.loads((directory / f"{league}.json").read_text(encoding="utf-8"))
+            teams = {key: [team["name"], team.get("abbr", "")] for key, team in data["teams"].items() if team.get("name")}
+            if teams:
+                index[league] = teams
+        except (OSError, ValueError, KeyError) as error:
+            print(f"Team search: keeping previous {league} teams: {error}", file=sys.stderr)
+    # College football has team pages but no player directory. Group 80 is the FBS scoreboard group.
+    try:
+        teams = league_teams("https://site.api.espn.com/apis/site/v2/sports/football/college-football", "80", fetcher)
+        football = {str(team["id"]): [team["displayName"], team.get("abbreviation", "")]
+                    for team in teams if team.get("id") and team.get("displayName")}
+        if football:
+            index["cfb"] = football
+    except Exception as error:
+        print(f"Team search: keeping previous college football teams: {error}", file=sys.stderr)
+    target.write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--force", action="store_true")
@@ -100,6 +131,8 @@ def main():
             continue
         target.write_text(json.dumps({"generatedAt": now.isoformat(timespec="seconds"), "league": league, **data}, ensure_ascii=False, separators=(",", ":")))
         print(f"{league}: {len(data['players'])} players on {len(data['teams'])} teams")
+    if not args.league:
+        build_team_search(OUT)
 
 
 if __name__ == "__main__":
