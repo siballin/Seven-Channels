@@ -1,0 +1,273 @@
+name: Refresh channel data
+
+on:
+  schedule:
+    - cron: "15 5 * * *"
+    - cron: "40 17 * * *"
+  workflow_dispatch:
+    inputs:
+      refresh_odds:
+        description: Fetch paid odds using the existing credit limits
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: refresh-channels
+  cancel-in-progress: false
+
+jobs:
+  news:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Check out site
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - uses: ./.github/actions/snapshot
+        with:
+          group: news
+      - name: Refresh games news, trailers and free games
+        continue-on-error: true
+        run: python scripts/update_games_sidebar.py
+      - name: Refresh K-pop news and videos
+        continue-on-error: true
+        run: python scripts/update_kpop_sidebar.py
+      - name: Refresh Politics news (The Hill, Politico, Punchbowl News, Roll Call, Axios)
+        continue-on-error: true
+        run: python scripts/update_politics_news.py
+      - name: Refresh channel news columns (Movies, Anime, Bowling, Music Lab, Live Events, Betting, Creator Studio, Guide)
+        continue-on-error: true
+        run: cd scripts && python update_channel_news.py
+      - name: Refresh team news from many outlets (Google News per team; every 3 hours)
+        continue-on-error: true
+        run: python scripts/update_team_news.py
+      - uses: ./.github/actions/snapshot
+        with:
+          group: news
+          save: 'true'
+
+  games:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Check out site
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - uses: ./.github/actions/snapshot
+        with:
+          group: games
+      - name: Refresh game release data
+        continue-on-error: true
+        run: python scripts/update_game_releases.py
+      - name: Refresh Steam library
+        continue-on-error: true
+        env:
+          STEAM_API_KEY: ${{ secrets.STEAM_API_KEY }}
+          STEAM_ID: ${{ secrets.STEAM_ID }}
+        run: python scripts/update_steam.py
+      - name: Refresh esports matches
+        continue-on-error: true
+        env:
+          PANDASCORE_KEY: ${{ secrets.PANDASCORE_KEY }}
+        run: python scripts/update_esports.py
+      - name: Refresh game catalog from IGDB
+        continue-on-error: true
+        env:
+          TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
+          TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
+        run: python scripts/update_game_catalog.py
+      - uses: ./.github/actions/snapshot
+        with:
+          group: games
+          save: 'true'
+
+  sports:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Check out site
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - uses: ./.github/actions/snapshot
+        with:
+          group: sports
+      - name: Refresh motorsports (F1, NASCAR, IMSA, WEC)
+        continue-on-error: true
+        run: python scripts/update_motorsports.py
+      - name: Refresh NBA logo and uniform history from Wikipedia (every 30 days)
+        continue-on-error: true
+        run: python scripts/build_nba_team_history.py
+      - name: Refresh NBA logo and uniform history from SportsLogos.Net (every 30 days; credited, non-commercial use)
+        continue-on-error: true
+        run: python scripts/build_sportslogos.py
+      - name: Refresh NBA player database from ESPN (weekly; retired players are kept)
+        continue-on-error: true
+        run: python scripts/build_nba_players.py
+      - name: Refresh NBA headshots for players ESPN has none for (NBA.com, then Wikimedia Commons; monthly)
+        continue-on-error: true
+        run: python scripts/build_nba_headshots.py
+      - name: Restore NBA box-score cache for prop research
+        uses: actions/cache/restore@v4
+        with:
+          path: data/nba-props/cache
+          key: nba-props-${{ github.run_id }}
+          restore-keys: nba-props-
+      - name: Refresh NBA prop research data (box scores, defense allowed, today's slate)
+        continue-on-error: true
+        run: python scripts/build_nba_props.py
+      - name: Cache NBA box scores
+        uses: actions/cache/save@v4
+        with:
+          path: data/nba-props/cache
+          key: nba-props-${{ github.run_id }}
+      - name: Build UFC hub data (UFC Stats dataset, Wikipedia, ESPN)
+        continue-on-error: true
+        run: python scripts/build_ufc.py
+      - name: Refresh league player directories (NFL, MLB, NHL, Premier League, La Liga, MLS rosters; weekly)
+        continue-on-error: true
+        run: python scripts/build_league_players.py
+      - name: Find photos for soccer players ESPN has none for (Wikimedia Commons via Wikidata; weekly)
+        continue-on-error: true
+        run: python scripts/build_soccer_photos.py
+      - name: Restore last live odds
+        uses: actions/cache/restore@v4
+        with:
+          path: data/odds
+          key: nba-odds-${{ github.run_id }}
+          restore-keys: nba-odds-
+      # Spends Odds API credits, so it only runs on the midday schedule or an explicit manual request.
+      # The key is a repository secret passed as an environment variable; it never reaches the published files.
+      - name: Fetch NBA player-prop odds (The Odds API, needs the ODDS_API_KEY secret)
+        if: inputs.refresh_odds == true || github.event.schedule == '40 17 * * *'
+        continue-on-error: true
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          ODDS_MARKETS: ${{ vars.ODDS_MARKETS }}
+          ODDS_BOOKMAKERS: ${{ vars.ODDS_BOOKMAKERS }}
+          ODDS_MAX_EVENTS: ${{ vars.ODDS_MAX_EVENTS }}
+          ODDS_MIN_REMAINING: ${{ vars.ODDS_MIN_REMAINING }}
+        run: python scripts/update_nba_odds.py
+      # UFC moneylines: the bout list is free; odds (1 credit) only when a bout starts within 3 days.
+      - name: Fetch UFC moneylines on fight weeks (The Odds API, needs the ODDS_API_KEY secret)
+        if: inputs.refresh_odds == true || github.event.schedule == '40 17 * * *'
+        continue-on-error: true
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          ODDS_MIN_REMAINING: ${{ vars.ODDS_MIN_REMAINING }}
+        run: python scripts/update_ufc_odds.py
+      - name: Cache live odds
+        if: hashFiles('data/odds/nba-player-props.json') != '' || hashFiles('data/odds/ufc.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: data/odds
+          key: nba-odds-${{ github.run_id }}
+      - uses: ./.github/actions/snapshot
+        with:
+          group: sports
+          save: 'true'
+
+  guide:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Check out site
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - uses: ./.github/actions/snapshot
+        with:
+          group: guide
+      - name: Refresh K-pop calendar preview
+        continue-on-error: true
+        run: python scripts/update_kpop_releases.py
+      - name: Refresh K-pop-adjacent releases from MusicBrainz
+        continue-on-error: true
+        run: python scripts/update_kpop_extra.py
+      - name: Refresh idol directory from Wikidata, Wikipedia and Commons (weekly, or when overrides change)
+        continue-on-error: true
+        run: python scripts/build_idols.py
+      - name: Restore TMDB response cache for Movies
+        uses: actions/cache/restore@v4
+        with:
+          path: data/movies/cache
+          key: tmdb-movies-${{ github.run_id }}
+          restore-keys: tmdb-movies-
+      # Needs the TMDB_TOKEN repository secret (TMDB API Read Access Token); without it only config.json is written.
+      # TMDB_PROXY_URL (repository variable) is the deployed Supabase function URL for live pages and search.
+      - name: Build Movies snapshot (TMDB)
+        continue-on-error: true
+        env:
+          TMDB_TOKEN: ${{ secrets.TMDB_TOKEN }}
+          TMDB_PROXY_URL: ${{ vars.TMDB_PROXY_URL }}
+        run: python scripts/build_movies.py
+      - name: Cache TMDB responses
+        if: hashFiles('data/movies/cache/responses.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: data/movies/cache
+          key: tmdb-movies-${{ github.run_id }}
+      - name: Refresh Politics data
+        continue-on-error: true
+        env:
+          CONGRESS_GOV_API_KEY: ${{ secrets.CONGRESS_GOV_API_KEY }}
+        run: python scripts/update_politics.py
+      - name: Refresh Congress member database
+        continue-on-error: true
+        env:
+          CONGRESS_GOV_API_KEY: ${{ secrets.CONGRESS_GOV_API_KEY }}
+        run: python scripts/update_congress_members.py
+      - name: Refresh preliminary 2026 election results
+        continue-on-error: true
+        run: python scripts/update_election_2026.py
+      - name: Refresh preliminary governor results
+        continue-on-error: true
+        run: python scripts/build_governors.py --preliminary
+      - name: Rebuild the midterm comparison
+        continue-on-error: true
+        run: python scripts/build_midterm_summary.py
+      - name: Refresh bowling ball specs
+        continue-on-error: true
+        run: python scripts/update_bowling_balls.py
+      - name: Refresh setlists from setlist.fm
+        continue-on-error: true
+        env:
+          SETLISTFM_API_KEY: ${{ secrets.SETLISTFM_API_KEY }}
+        run: python scripts/update_setlists.py
+      - uses: ./.github/actions/snapshot
+        with:
+          group: guide
+          save: 'true'
+
+
+  publish:
+    needs: [news, games, sports, guide]
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/main' && contains(needs.*.result, 'success')
+    permissions:
+      actions: write
+      contents: read
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish the latest main with refreshed data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main

@@ -1,9 +1,7 @@
 name: Refresh slow data
 
-# The three rate-limited builders (MusicBrainz music database, AniList anime data, games research) take 25–45 minutes
-# each, so they run here once a day, in parallel, instead of in every deploy. Each keeps its working cache under the
-# same key and paths as before (so accumulated coverage carries over) and saves its finished output in an "-out" cache
-# that the Publish workflow restores. When all three are done, this triggers a deploy so the new data goes live.
+# The daily builders share their finished data with Pages. Music Lab follows
+# the music database so the two MusicBrainz clients do not compete for requests.
 
 on:
   schedule:
@@ -12,7 +10,7 @@ on:
 
 permissions:
   contents: read
-  actions: write
+  actions: read
 
 concurrency:
   group: data-refresh
@@ -27,14 +25,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.x"
-      - name: Restore last idol directory
-        uses: actions/cache/restore@v4
+      - uses: ./.github/actions/snapshot
         with:
-          path: .cache/idols
-          key: idols-v2-${{ github.run_id }}
-          restore-keys: idols-v2-
-      - name: Use the cached idol directory if it is newer
-        run: python scripts/restore_cached_data.py .cache/idols data/idols --index index.json --keep overrides.json
+          group: guide
       - name: Restore last Music Lab snapshot
         uses: actions/cache/restore@v4
         with:
@@ -139,12 +132,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.x"
-      - name: Restore last game catalog
-        uses: actions/cache/restore@v4
+      - uses: ./.github/actions/snapshot
         with:
-          path: data/games-catalog
-          key: games-catalog-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: games-catalog-
+          group: games
       - name: Steam library (for player counts and patch notes of your games)
         continue-on-error: true
         env:
@@ -173,12 +163,45 @@ jobs:
             data/games-research
           key: games-research-${{ github.run_id }}-${{ github.run_attempt }}
 
+  music-lab:
+    needs: music
+    if: "!cancelled()"
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out site
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Restore last Music Lab snapshot
+        uses: actions/cache/restore@v4
+        with:
+          path: data/music-lab.json
+          key: music-lab-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: music-lab-
+      - name: Refresh Music Lab credits from MusicBrainz, Discogs and Genius
+        continue-on-error: true
+        env:
+          DISCOGS_TOKEN: ${{ secrets.DISCOGS_TOKEN }}
+          GENIUS_ACCESS_TOKEN: ${{ secrets.GENIUS_ACCESS_TOKEN }}
+        run: python scripts/update_music_lab.py
+      - name: Cache Music Lab snapshot
+        uses: actions/cache/save@v4
+        with:
+          path: data/music-lab.json
+          key: music-lab-${{ github.run_id }}-${{ github.run_attempt }}
+
   publish:
-    needs: [music, anime, games]
-    if: always()
+    needs: [music, anime, games, music-lab]
+    if: "!cancelled() && github.ref == 'refs/heads/main'"
+    permissions:
+      actions: write
+      contents: read
     runs-on: ubuntu-latest
     steps:
       - name: Deploy the refreshed data
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run pages.yml --repo "${{ github.repository }}" --ref "${{ github.ref_name }}"
+        run: gh workflow run pages.yml --repo "${{ github.repository }}" --ref main

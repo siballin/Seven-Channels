@@ -3,14 +3,11 @@ name: Publish Seven Channels
 on:
   push:
     branches: [main]
-  schedule:
-    - cron: "15 5 * * *"
-    # Midday (US Eastern) run: sportsbooks post that night's player props by then; this is the only run that buys odds.
-    - cron: "40 17 * * *"
   workflow_dispatch:
 
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 
@@ -20,6 +17,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.ref == 'refs/heads/main'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
@@ -31,42 +29,18 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.x"
-      - name: Refresh game release data
-        run: python scripts/update_game_releases.py
-      - name: Refresh games news, trailers and free games
-        continue-on-error: true
-        run: python scripts/update_games_sidebar.py
-      - name: Refresh Steam library
-        continue-on-error: true
-        env:
-          STEAM_API_KEY: ${{ secrets.STEAM_API_KEY }}
-          STEAM_ID: ${{ secrets.STEAM_ID }}
-        run: python scripts/update_steam.py
-      - name: Refresh esports matches
-        continue-on-error: true
-        env:
-          PANDASCORE_KEY: ${{ secrets.PANDASCORE_KEY }}
-        run: python scripts/update_esports.py
-      - name: Restore last game catalog
-        uses: actions/cache/restore@v4
+      - uses: ./.github/actions/snapshot
         with:
-          path: data/games-catalog
-          key: games-catalog-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: games-catalog-
-      - name: Refresh game catalog from IGDB
-        continue-on-error: true
-        env:
-          TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
-          TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
-        run: python scripts/update_game_catalog.py
-      - name: Cache game catalog
-        if: hashFiles('data/games-catalog/index.json') != ''
-        uses: actions/cache/save@v4
+          group: news
+      - uses: ./.github/actions/snapshot
         with:
-          path: data/games-catalog
-          key: games-catalog-${{ github.run_id }}-${{ github.run_attempt }}
-      # Video Games research layer (Wikidata, PCGamingWiki, Steam, CheapShark) is built daily by the "Refresh slow data"
-      # workflow; the deploy restores its latest output.
+          group: games
+      - uses: ./.github/actions/snapshot
+        with:
+          group: sports
+      - uses: ./.github/actions/snapshot
+        with:
+          group: guide
       - name: Restore games research
         uses: actions/cache/restore@v4
         with:
@@ -75,37 +49,6 @@ jobs:
             data/games-research
           key: games-research-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: games-research-
-      - name: Refresh K-pop calendar preview
-        continue-on-error: true
-        run: python scripts/update_kpop_releases.py
-      - name: Refresh K-pop-adjacent releases from MusicBrainz
-        continue-on-error: true
-        run: python scripts/update_kpop_extra.py
-      - name: Refresh K-pop news and videos
-        continue-on-error: true
-        run: python scripts/update_kpop_sidebar.py
-      # The cache goes to its own folder and is used only when newer than the committed directory,
-      # so it can't replace data committed since or your overrides.json.
-      - name: Restore last idol directory
-        uses: actions/cache/restore@v4
-        with:
-          path: .cache/idols
-          key: idols-v2-${{ github.run_id }}
-          restore-keys: idols-v2-
-      - name: Use the cached idol directory if it is newer
-        run: python scripts/restore_cached_data.py .cache/idols data/idols --index index.json --keep overrides.json
-      - name: Refresh idol directory from Wikidata, Wikipedia and Commons (weekly, or when overrides change)
-        continue-on-error: true
-        run: python scripts/build_idols.py
-      - name: Copy idol directory for the cache
-        run: rm -rf .cache/idols && mkdir -p .cache && cp -r data/idols .cache/idols
-      - name: Cache idol directory
-        uses: actions/cache/save@v4
-        with:
-          path: .cache/idols
-          key: idols-v2-${{ github.run_id }}
-      # Shared music database (MusicBrainz), K-pop records and K-pop YouTube statistics are built daily by the
-      # "Refresh slow data" workflow; the deploy restores its latest output (the committed data is used until one exists).
       - name: Restore shared music database output
         uses: actions/cache/restore@v4
         with:
@@ -123,240 +66,18 @@ jobs:
           path: data/anime
           key: anime-out-${{ github.run_id }}
           restore-keys: anime-out-
-      - name: Refresh motorsports (F1, NASCAR, IMSA, WEC)
-        continue-on-error: true
-        run: python scripts/update_motorsports.py
-      - name: Refresh NBA logo and uniform history from Wikipedia (every 30 days)
-        continue-on-error: true
-        run: python scripts/build_nba_team_history.py
-      - name: Restore SportsLogos.Net images
-        uses: actions/cache/restore@v4
-        with:
-          path: data/sportslogos
-          key: sportslogos-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: sportslogos-
-      - name: Refresh NBA logo and uniform history from SportsLogos.Net (every 30 days; credited, non-commercial use)
-        continue-on-error: true
-        run: python scripts/build_sportslogos.py
-      - name: Cache SportsLogos.Net images
-        if: hashFiles('data/sportslogos/img/*') != ''
-        uses: actions/cache/save@v4
-        with:
-          path: data/sportslogos
-          key: sportslogos-${{ github.run_id }}-${{ github.run_attempt }}
-      - name: Restore last NBA player database
-        uses: actions/cache/restore@v4
-        with:
-          path: data/nba
-          key: nba-players-${{ github.run_id }}
-          restore-keys: nba-players-
-      - name: Refresh NBA player database from ESPN (weekly; retired players are kept)
-        continue-on-error: true
-        run: python scripts/build_nba_players.py
-      - name: Refresh NBA headshots for players ESPN has none for (NBA.com, then Wikimedia Commons; monthly)
-        continue-on-error: true
-        run: python scripts/build_nba_headshots.py
-      - name: Cache NBA player database
-        uses: actions/cache/save@v4
-        with:
-          path: data/nba
-          key: nba-players-${{ github.run_id }}
-      - name: Restore NBA box-score cache for prop research
-        uses: actions/cache/restore@v4
-        with:
-          path: data/nba-props/cache
-          key: nba-props-${{ github.run_id }}
-          restore-keys: nba-props-
-      - name: Refresh NBA prop research data (box scores, defense allowed, today's slate)
-        continue-on-error: true
-        run: python scripts/build_nba_props.py
-      - name: Cache NBA box scores
-        uses: actions/cache/save@v4
-        with:
-          path: data/nba-props/cache
-          key: nba-props-${{ github.run_id }}
-      - name: Restore TMDB response cache for Movies
-        uses: actions/cache/restore@v4
-        with:
-          path: data/movies/cache
-          key: tmdb-movies-${{ github.run_id }}
-          restore-keys: tmdb-movies-
-      # Needs the TMDB_TOKEN repository secret (TMDB API Read Access Token); without it only config.json is written.
-      # TMDB_PROXY_URL (repository variable) is the deployed Supabase function URL for live pages and search.
-      - name: Build Movies snapshot (TMDB)
-        continue-on-error: true
-        env:
-          TMDB_TOKEN: ${{ secrets.TMDB_TOKEN }}
-          TMDB_PROXY_URL: ${{ vars.TMDB_PROXY_URL }}
-        run: python scripts/build_movies.py
-      - name: Cache TMDB responses
-        if: hashFiles('data/movies/cache/responses.json') != ''
-        uses: actions/cache/save@v4
-        with:
-          path: data/movies/cache
-          key: tmdb-movies-${{ github.run_id }}
-      - name: Restore last UFC hub data
-        uses: actions/cache/restore@v4
-        with:
-          path: data/ufc
-          key: ufc-data-${{ github.run_id }}
-          restore-keys: ufc-data-
-      # UFC hub: UFC Stats dataset (Greco1899/scrape_ufc_stats, GPL-3.0, credited), Wikipedia rankings/champions and ESPN
-      # cards and bios. Keeps the previous output for any source that fails.
-      - name: Build UFC hub data (UFC Stats dataset, Wikipedia, ESPN)
-        continue-on-error: true
-        run: python scripts/build_ufc.py
-      - name: Cache UFC hub data
-        if: hashFiles('data/ufc/index.json') != ''
-        uses: actions/cache/save@v4
-        with:
-          path: data/ufc
-          key: ufc-data-${{ github.run_id }}
-      - name: Restore last live odds
-        uses: actions/cache/restore@v4
-        with:
-          path: data/odds
-          key: nba-odds-${{ github.run_id }}
-          restore-keys: nba-odds-
-      # Spends Odds API credits, so it only runs on the midday schedule or a manual run (not on every push).
-      # The key is a repository secret passed as an environment variable; it never reaches the published files.
-      - name: Fetch NBA player-prop odds (The Odds API, needs the ODDS_API_KEY secret)
-        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '40 17 * * *'
-        continue-on-error: true
-        env:
-          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
-          ODDS_MARKETS: ${{ vars.ODDS_MARKETS }}
-          ODDS_BOOKMAKERS: ${{ vars.ODDS_BOOKMAKERS }}
-          ODDS_MAX_EVENTS: ${{ vars.ODDS_MAX_EVENTS }}
-          ODDS_MIN_REMAINING: ${{ vars.ODDS_MIN_REMAINING }}
-        run: python scripts/update_nba_odds.py
-      # UFC moneylines: the bout list is free; odds (1 credit) only when a bout starts within 3 days.
-      - name: Fetch UFC moneylines on fight weeks (The Odds API, needs the ODDS_API_KEY secret)
-        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '40 17 * * *'
-        continue-on-error: true
-        env:
-          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
-          ODDS_MIN_REMAINING: ${{ vars.ODDS_MIN_REMAINING }}
-        run: python scripts/update_ufc_odds.py
-      - name: Cache live odds
-        if: hashFiles('data/odds/nba-player-props.json') != '' || hashFiles('data/odds/ufc.json') != ''
-        uses: actions/cache/save@v4
-        with:
-          path: data/odds
-          key: nba-odds-${{ github.run_id }}
-      - name: Restore last team news
-        uses: actions/cache/restore@v4
-        with:
-          path: data/team-news
-          key: team-news-${{ github.run_id }}
-          restore-keys: team-news-
-      - name: Refresh team news from many outlets (Google News per team; every 3 hours)
-        continue-on-error: true
-        run: python scripts/update_team_news.py
-      - name: Cache team news
-        uses: actions/cache/save@v4
-        with:
-          path: data/team-news
-          key: team-news-${{ github.run_id }}
-      - name: Restore last league player directories
-        uses: actions/cache/restore@v4
-        with:
-          path: data/players
-          key: league-players-${{ github.run_id }}
-          restore-keys: league-players-
-      - name: Refresh league player directories (NFL, MLB, NHL, Premier League, La Liga, MLS rosters; weekly)
-        continue-on-error: true
-        run: python scripts/build_league_players.py
-      - name: Find photos for soccer players ESPN has none for (Wikimedia Commons via Wikidata; weekly)
-        continue-on-error: true
-        run: python scripts/build_soccer_photos.py
-      - name: Cache league player directories
-        uses: actions/cache/save@v4
-        with:
-          path: data/players
-          key: league-players-${{ github.run_id }}
-      - name: Refresh Politics news (The Hill, Politico, Punchbowl News, Roll Call, Axios)
-        continue-on-error: true
-        run: python scripts/update_politics_news.py
-      - name: Refresh channel news columns (Movies, Anime, Bowling, Music Lab, Live Events, Betting, Creator Studio, Guide)
-        continue-on-error: true
-        run: cd scripts && python update_channel_news.py
-      - name: Restore last Politics snapshot
-        uses: actions/cache/restore@v4
-        with:
-          path: data/politics.json
-          key: politics-snapshot-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: politics-snapshot-
-      - name: Refresh Politics data
-        env:
-          CONGRESS_GOV_API_KEY: ${{ secrets.CONGRESS_GOV_API_KEY }}
-        run: python scripts/update_politics.py
-      - name: Cache Politics snapshot
-        uses: actions/cache/save@v4
-        with:
-          path: data/politics.json
-          key: politics-snapshot-${{ github.run_id }}-${{ github.run_attempt }}
-      - name: Restore last Congress member snapshot
-        uses: actions/cache/restore@v4
-        with:
-          path: data/congress-members.json
-          key: congress-members-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: congress-members-
-      - name: Refresh Congress member database
-        continue-on-error: true
-        env:
-          CONGRESS_GOV_API_KEY: ${{ secrets.CONGRESS_GOV_API_KEY }}
-        run: python scripts/update_congress_members.py
-      - name: Cache Congress member snapshot
-        uses: actions/cache/save@v4
-        with:
-          path: data/congress-members.json
-          key: congress-members-${{ github.run_id }}-${{ github.run_attempt }}
-      - name: Refresh preliminary 2026 election results
-        continue-on-error: true
-        run: python scripts/update_election_2026.py
-      - name: Refresh preliminary governor results
-        continue-on-error: true
-        run: python scripts/build_governors.py --preliminary
-      - name: Rebuild the midterm comparison
-        continue-on-error: true
-        run: python scripts/build_midterm_summary.py
-      - name: Restore last bowling ball snapshot
-        uses: actions/cache/restore@v4
-        with:
-          path: data/bowling-balls.json
-          key: bowling-balls-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: bowling-balls-
-      - name: Refresh bowling ball specs
-        continue-on-error: true
-        run: python scripts/update_bowling_balls.py
-      - name: Cache bowling ball snapshot
-        uses: actions/cache/save@v4
-        with:
-          path: data/bowling-balls.json
-          key: bowling-balls-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Restore last Music Lab snapshot
         uses: actions/cache/restore@v4
         with:
           path: data/music-lab.json
           key: music-lab-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: music-lab-
-      - name: Refresh Music Lab credits from MusicBrainz, Discogs and Genius
-        continue-on-error: true
-        env:
-          DISCOGS_TOKEN: ${{ secrets.DISCOGS_TOKEN }}
-          GENIUS_ACCESS_TOKEN: ${{ secrets.GENIUS_ACCESS_TOKEN }}
-        run: python scripts/update_music_lab.py
-      - name: Cache Music Lab snapshot
-        uses: actions/cache/save@v4
+      - name: Restore last live odds
+        uses: actions/cache/restore@v4
         with:
-          path: data/music-lab.json
-          key: music-lab-${{ github.run_id }}-${{ github.run_attempt }}
-      - name: Refresh setlists from setlist.fm
-        continue-on-error: true
-        env:
-          SETLISTFM_API_KEY: ${{ secrets.SETLISTFM_API_KEY }}
-        run: python scripts/update_setlists.py
+          path: data/odds
+          key: nba-odds-${{ github.run_id }}
+          restore-keys: nba-odds-
       - name: Build minified site
         # Copies the site into _site/ and minifies JS and CSS; any file that can't be minified is published as is.
         run: |
@@ -367,6 +88,7 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+          retention-days: 3
       # GitHub sometimes can't see the just-uploaded files for a few seconds ("No artifacts named github-pages"), so wait and try once more.
       - name: Deploy site
         id: deployment

@@ -1,0 +1,29 @@
+name: Channel data snapshot
+description: Restore the last public files for a group, or save validated refresh results.
+inputs:
+  group:
+    description: Group in site_snapshots.py
+    required: true
+  save:
+    description: Save after updating instead of restoring
+    default: 'false'
+runs:
+  using: composite
+  steps:
+    - uses: actions/cache/restore@v4
+      if: inputs.save != 'true'
+      with:
+        path: .snapshots/${{ inputs.group }}
+        key: channel-v1-${{ inputs.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+        restore-keys: channel-v1-${{ inputs.group }}-
+    - shell: bash
+      env:
+        GROUP: ${{ inputs.group }}
+        MODE: ${{ inputs.save == 'true' && 'save' || 'restore' }}
+        GH_TOKEN: ${{ github.token }}
+      run: python scripts/site_snapshots.py "$MODE" "$GROUP"
+    - uses: actions/cache/save@v4
+      if: inputs.save == 'true'
+      with:
+        path: .snapshots/${{ inputs.group }}
+        key: channel-v1-${{ inputs.group }}-${{ github.run_id }}-${{ github.run_attempt }}
