@@ -238,6 +238,16 @@ function nbaLineups(event, summary) {
     }
     if (five.length) {
       body.append(stage, detail, credits);
+      // A live refresh should leave the same starter in view on narrow screens.
+      state.scroll ??= new Map();
+      stage.onscroll = () => {
+        if (stage.isConnected) state.scroll.set(team.id, stage.scrollLeft);
+      };
+      const left = state.scroll.get(team.id);
+      if (left)
+        requestAnimationFrame(() => {
+          if (stage.isConnected) stage.scrollLeft = left;
+        });
       select(five.find((r) => r.athlete.id === state.player) || five[0]);
       channelMotion.once(stage, "lineup:" + event.id + ":" + team.id, () => stage.classList.add("five-intro"));
     }

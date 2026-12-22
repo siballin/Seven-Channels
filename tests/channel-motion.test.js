@@ -86,3 +86,13 @@ test("Only a fresh rack counts towards a strike streak", () => {
   assert.equal(bowlingStrikeChain([strike, { fresh: true, mask: 512 }, { fresh: false, mask: 0 }]), 0);
   assert.equal(bowlingStrikeChain([strike, { fresh: false, mask: 0 }, strike]), 1);
 });
+
+test("Live polls keep unfinished replays in the same game and release them at End or on a switch", () => {
+  const { sgcKeepReplay } = require("../src/sports/sports-gamecenter.js");
+  const slider = { valueAsNumber: 4, max: "187" };
+  assert.equal(sgcKeepReplay("401910086", 401910086, slider), true);
+  assert.equal(sgcKeepReplay("401910086", "401910086", { ...slider, valueAsNumber: 0 }), true);
+  assert.equal(sgcKeepReplay("401910086", "401910086", { ...slider, valueAsNumber: 187 }), false);
+  assert.equal(sgcKeepReplay("401910086", "401910087", slider), false);
+  assert.equal(sgcKeepReplay("401910086", "401910086", null), false);
+});

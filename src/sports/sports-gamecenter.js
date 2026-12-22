@@ -322,8 +322,13 @@ function sgcPlayKind(play, sport = "nba") {
   return null;
 }
 
+function sgcKeepReplay(previousGame, nextGame, slider) {
+  return nextGame != null && previousGame === String(nextGame) && slider != null &&
+    slider.valueAsNumber >= 0 && slider.valueAsNumber < Number(slider.max);
+}
+
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { sgcNum, sgcPair, sgcNbaLine, sgcGameScore, sgcMilestones, sgcNbaPlayers, sgcStandouts, sgcHotStreak, sgcLeaderCards,
+  module.exports = { sgcKeepReplay, sgcNum, sgcPair, sgcNbaLine, sgcGameScore, sgcMilestones, sgcNbaPlayers, sgcStandouts, sgcHotStreak, sgcLeaderCards,
     sgcShots, sgcScoreTimeline, sgcGameFlowStats, sgcWinSeries, sgcYard, sgcDrives, sgcNflSplits, sgcPitches, sgcSpray, sgcPlayKind };
 }
 
@@ -1188,7 +1193,21 @@ function sgcSoccerExtras(summary, homeId) {
 /** Extra tabs for the NBA and NFL game centers (renderGameTabs in index.html). */
 function sgcGameCenterPanels(event, summary, sport) {
   const panel = (id, title, parts) => {
+    // A live poll rebuilds the tabs every ten seconds. Keep a playing or scrubbed
+    // replay on its original data while the score above it continues to refresh.
+    if (sport === "nba" && (id === "shot-chart" || id === "charts")) {
+      const existing = document.getElementById("nba-panel-" + id);
+      const slider = existing?.querySelector(".sc-transport input[type=range]");
+      if (sgcKeepReplay(existing?.dataset.game, event.id, slider)) {
+        const focus = document.activeElement;
+        if (existing.contains(focus)) {
+          queueMicrotask(() => { if (focus.isConnected) focus.focus({ preventScroll: true }); });
+        }
+        return existing;
+      }
+    }
     const wrap = element("section", "game-tab-panel sgc-panel");
+    wrap.dataset.game = String(event.id);
     wrap.setAttribute("role", "tabpanel");
     wrap.tabIndex = 0;
     const built = parts.map((build) => { try { return build(); } catch (error) { console.error(error); return null; } }).filter(Boolean);
