@@ -982,6 +982,8 @@ function createBowlingTrend(state) {
       }, bowlingFormatDate(item.session.date, { month: "short", day: "numeric" })));
     }
   });
+  const trend = svg.querySelector(".bowling-chart-line");
+  if (trend) channelMotion.trace(trend, "bowling:trend");
   const plot = element("div", "bowling-chart-plot");
   plot.append(svg, tooltip);
   const details = element("details", "bowling-chart-data");

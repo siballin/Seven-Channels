@@ -243,6 +243,7 @@ function electionMapSvg(shapes, kind, results, onSelect) {
     path.setAttribute("d", (kind === "house" ? shapes.districts : shapes.states)[key]);
     const result = results(key);
     path.setAttribute("class", `election-shape election-fill-${electionShade(result)}${electionSelected === key ? " is-selected" : ""}`);
+    path.style.setProperty("--n",String(Math.floor(fillLayer.childElementCount*12/keys.length)));
     path.dataset.key = key;
     fillLayer.append(path);
   }

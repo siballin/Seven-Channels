@@ -98,6 +98,7 @@ function motorsportsLoadTracks() {
 
 // The layout used by this series: sports cars race road courses (Daytona's road course, not the tri-oval).
 function motorsportsTrackMap(seriesId, circuit, { small = false } = {}) {
+  if (seriesId==="f1" && !small && scCircuits[circuit]) return msCircuitTrace(circuit);
   const entry = motorsportsTracks[circuit];
   const maps = (entry?.maps || []).filter((item) => /^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(item.url));
   if (!maps.length) return null;
@@ -459,6 +460,7 @@ function motorsportsRoundDetail(id, data, group, round) {
       const visuals = element("div", "f1-visuals");
       for (const part of [msF1GridView(round.results), msF1PositionChart(round.results)]) if (part) visuals.append(part);
       if (visuals.childElementCount) page.append(visuals);
+      page.append(msLapPanel(data.season,round));
     }
     for (const [title, rows] of [["Race", round.results || []], ["Sprint", round.sprint || []]]) {
       if (!rows.length) continue;

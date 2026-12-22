@@ -4094,6 +4094,7 @@
   </style>
   <link rel="stylesheet" href="src/core/design.css">
   <link rel="stylesheet" href="src/bowling/bowling-lab.css">
+  <link rel="stylesheet" href="src/core/motion.css">
 </head>
 <body>
   <header class="masthead">
@@ -4233,6 +4234,7 @@
   <script src="src/bowling/bowling-stats.js"></script>
   <script src="src/bowling/bowling-leagues.js"></script>
   <script src="src/bowling/bowling-viz.js"></script>
+  <script src="src/bowling/lane-replay.js"></script>
   <script src="src/bowling/bowling-lab.js"></script>
   <script src="src/music-lab/music-lab-data.js"></script>
   <script src="src/creator/creator-studio-data.js"></script>
@@ -4258,6 +4260,7 @@
   <script src="src/core/search.js"></script>
   <script src="src/core/notifications.js"></script>
   <script src="src/core/pwa.js"></script>
+  <script src="src/core/motion.js"></script>
   <script src="src/core/home-screen.js"></script>
   <script src="src/games/games-hub.js"></script>
   <script src="src/games/games-more.js"></script>
@@ -4867,7 +4870,7 @@
         : 300;
       const panels = [
         { id: "stats", label: "Stats", render: () => renderTeamStats(boxscore, competitors, sport) },
-        { id: "boxscore", label: "Box Score", render: () => nfl ? renderNflPlayerStats(boxscore) : renderBoxScore(boxscore, competitors) },
+        { id: "boxscore", label: "Box Score", render: () => nfl ? renderNflPlayerStats(boxscore) : renderBoxScore(boxscore, competitors, event.id) },
         // Shot chart, win probability, runs (NBA) and the drive chart (NFL) from sports-gamecenter.js.
         ...(typeof sgcGameCenterPanels === "function" ? sgcGameCenterPanels(event, summary, sport) : []),
         { id: "play-by-play", label: "Play-by-Play", render: () => renderPlayByPlay(plays, sport) },
@@ -5679,7 +5682,7 @@
       return panel;
     }
 
-    function renderBoxScore(boxscore, competitors) {
+    function renderBoxScore(boxscore, competitors, gameId) {
       const panel = tabPanel("boxscore", "BOX SCORE");
       const teams = Array.isArray(boxscore.players) ? boxscore.players : [];
       if (!teams.length) {
@@ -5745,7 +5748,11 @@
           const playerName = player.athlete?.displayName || "Player";
           athleteRow.append(playerNameCell(player.athlete, player.didNotPlay ? `${playerName} (DNP)` : playerName, team.team?.abbreviation || "NBA"));
           const stats = Array.isArray(player.stats) ? player.stats : [];
-          labels.forEach((_, index) => athleteRow.append(element("td", "", stats[index] || "—")));
+          labels.forEach((label, index) => {
+            const cell = element("td", "", stats[index] || "—");
+            if (player.athlete?.id && stats[index] != null && channelMotion.delta("box:" + [gameId, player.athlete.id, label].join(":"), stats[index])) cell.classList.add("stat-changed");
+            athleteRow.append(cell);
+          });
           tbody.append(athleteRow);
         }
         if (group.totals?.length) {
@@ -5998,6 +6005,7 @@
       const pathCoordinates = stepPoints.map((point) => `${point.x},${yFor(point.margin)}`).join(" ");
       path.setAttribute("points", pathCoordinates);
       svg.append(path);
+      channelMotion.trace(path, "flow:" + plays[0]?.id);
       const wrap = element("div", "flow-wrap");
       wrap.style.position = "relative";
       const tooltip = element("div", "flow-tooltip");
@@ -6108,6 +6116,8 @@
           teamLink,
           element("span", "game-hero-points", scoreValue)
         );
+        channelMotion.score(group.lastElementChild, "detail:" + event.id + ":" + team?.team?.id,
+          team?.team?.color && "#" + team.team.color, competition?.status?.type?.state === "in");
         score.append(group);
         if (team === away) score.append(element("span", "game-hero-divider", "AT"));
       }
@@ -6238,7 +6248,15 @@
               else progress = `${distance} to line`;
               text = `${formatPropLeg(leg)} · ${current} ${leg.stat} (${progress})`;
             }
-            item.append(element("span", "game-bet-stat", `${prefix}${text}`));
+            const stat = element("span", "game-bet-stat", prefix+text);
+            if (Number.isFinite(current) && Number(leg.line)>0) {
+              const track=element("span","sc-line-meter"),fill=element("i","sc-grow");
+              track.setAttribute("aria-hidden","true");
+              track.title=current+" of "+leg.line+" · Stat relative to line";
+              fill.style.width=Math.max(0,Math.min(100,current/Number(leg.line)*100))+"%";
+              track.append(fill);stat.append(track);
+            }
+            item.append(stat);
           }
           if (bet.note) item.append(element("span", "game-bet-type", bet.note));
           list.append(item);
@@ -13350,10 +13368,10 @@
     // Channel views that aren't needed at startup load on first visit (and in the background once the page is idle).
     const lazyScripts = {
       politics: ["src/politics/politics-viz.js", "src/politics/congress-members.js", "src/politics/election-maps.js"],
-      music: ["src/core/music-core.js", "src/music-lab/music-lab.js", "src/music-lab/music-lab-research.js"],
+      music: ["src/music-lab/visualizer.js", "src/core/music-core.js", "src/music-lab/music-lab.js", "src/music-lab/music-lab-research.js"],
       creator: ["src/creator/creator-studio.js", "src/creator/creator-clips.js"],
       live: ["src/live/live-viz.js", "src/live/live-events.js"],
-      motorsports: ["src/motorsports/motorsports.js", "src/motorsports/motorsports-f1.js", "src/motorsports/motorsports-viz.js"],
+      motorsports: ["src/motorsports/trace-data.js", "src/motorsports/race-replay.js", "src/motorsports/motorsports.js", "src/motorsports/motorsports-f1.js", "src/motorsports/motorsports-viz.js"],
       wrapped: ["src/core/year-in-review.js"],
       idols: ["src/kpop/idols.js"],
       kpop: ["src/core/music-core.js", "src/kpop/idols.js", "src/kpop/kpop-hub.js", "src/kpop/kpop-artists.js", "src/kpop/kpop-music.js", "src/kpop/kpop-credits.js", "src/kpop/kpop-charts.js", "src/kpop/kpop-release.js", "src/kpop/kpop-history.js", "src/kpop/kpop-media.js", "src/kpop/kpop-personal.js"],
@@ -13361,10 +13379,10 @@
         "src/games/games-music.js", "src/games/games-guides.js", "src/games/games-modules.js", "src/games/games-racing.js", "src/games/games-media.js"],
       anime: ["src/movies/movies-db.js", "src/core/music-core.js", "src/anime/anime-data.js", "src/anime/anime-hub.js", "src/anime/anime-db.js", "src/anime/anime-discover.js", "src/anime/anime-season.js", "src/anime/anime-people.js", "src/anime/anime-music.js",
         "src/anime/anime-franchise.js", "src/anime/anime-personal.js", "src/anime/anime-media.js"],
-      nbaPlayers: ["src/sports/nba-players.js"],
+      nbaPlayers: ["src/sports/replays.js", "src/sports/nba-players.js"],
       ufc: ["src/ufc/ufc-data.js", "src/ufc/ufc-hub.js", "src/ufc/ufc-fighters.js", "src/ufc/ufc-analyzer.js", "src/ufc/ufc-lab.js", "src/ufc/ufc-personal.js"],
       betting: ["src/betting/prop-research.js", "src/betting/bet-charts.js", "src/betting/betting-dashboard.js", "src/betting/bet-props.js", "src/betting/bet-matchups.js", "src/betting/bet-portfolio.js", "src/betting/bet-odds.js"],
-      sports: ["src/betting/bet-charts.js", "src/sports/sports-viz.js", "src/sports/sports-home.js", "src/sports/sports-gamecenter.js", "src/sports/sports-standings.js", "src/sports/sports-news.js", "src/sports/sports-ufc.js"],
+      sports: ["src/sports/replays.js", "src/betting/bet-charts.js", "src/sports/sports-viz.js", "src/sports/sports-home.js", "src/sports/sports-gamecenter.js", "src/sports/lineups.js", "src/sports/sports-standings.js", "src/sports/sports-news.js", "src/sports/sports-ufc.js"],
       moviesDb: ["src/movies/movies-db.js", "src/movies/movies-discover.js", "src/movies/movies-personal.js", "src/movies/movies-tv.js"]
     };
     const lazyReady = new Set();
@@ -14144,7 +14162,7 @@
         dashboard.append(leftColumn, middle, right);
         view.replaceChildren(heading, description, withChannelNews("kpop", [dashboard]));
       } else if (channel.id === "sports" && scoreboard) {
-        view.replaceChildren(heading, description, withChannelNews("sports", [createSportsHub(scoreboard, planner, resources)]));
+        view.replaceChildren(heading, description, createSportsHub(scoreboard, planner, resources), createChannelNews("sports"));
       } else if (channel.id === "anime") {
         // Anime hub (anime-*.js, loaded by the lazyScripts check above). The classic list form, live media panel, Reddit and
         // resources are handed in and live under My Library → Classic list; the entries themselves are shared with the hub.
@@ -14214,12 +14232,14 @@
       if (route !== "betting") editingBetId = null;
       mediaLookupId++;
       mediaLookupController?.abort();
+      const railTop = dial.querySelector('[aria-current="page"]')?.getBoundingClientRect().top;
       renderDial(route);
       const channel = channels.find((item) => item.id === route);
       document.documentElement.dataset.channel = channel ? channel.id : "guide";
       applyAccent();
       if (channel) renderChannel(channel, route === "sports" ? currentSportsPage() : null);
       else renderGuide();
+      channelMotion.change(route, railTop);
     }
 
     function updateClock() {

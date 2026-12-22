@@ -1,0 +1,602 @@
+.sc-transport {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+  min-width: 0;
+}
+.sc-transport button,
+.sc-action {
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 8px 13px;
+  border-radius: 12px;
+  min-height: 40px;
+}
+.sc-transport input[type="range"] {
+  flex: 1 1 80px;
+  width: 80px;
+  min-width: 54px;
+  accent-color: var(--signal);
+  padding: 0;
+}
+.sc-caption {
+  flex-basis: 100%;
+  font-size: 0.87rem;
+  min-height: 1.5em;
+  overflow-wrap: anywhere;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tune-bar {
+    position: fixed;
+    inset: 0 0 auto;
+    height: 4px;
+    z-index: 9999;
+    pointer-events: none;
+    background: var(--signal);
+    animation: tune 0.48s ease-out both;
+  }
+  .dial a.tuned[aria-current="page"]::before {
+    animation: rail-slide 0.27s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .tune-title,
+  .tune-title .number {
+    animation: channel-in 0.26s ease-out;
+  }
+  .home-signal i.is-on {
+    transform-origin: bottom;
+    animation: meter-rise 0.3s ease-out backwards;
+  }
+  .home-signal i:nth-child(2) {
+    animation-delay: 55ms;
+  }
+  .home-signal i:nth-child(3) {
+    animation-delay: 110ms;
+  }
+  .score-roll,
+  .sh-tick-score.score-roll {
+    display: inline-block;
+    animation: score-roll 0.44s ease-out;
+  }
+  .stat-changed {
+    animation: stat-flash 1.1s ease-out;
+  }
+  .play-new {
+    animation: channel-in 0.26s ease-out;
+  }
+  .sgc-split-bar::before,
+  .sgc-period-bars i,
+  .sh-prob i,
+  .sc-grow {
+    transform-origin: left;
+    animation: sc-grow 0.42s ease-out;
+  }
+  .sgc-period-bars i {
+    transform-origin: bottom;
+    animation-name: meter-rise;
+  }
+  @keyframes tune {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    65% {
+      clip-path: inset(0);
+    }
+    to {
+      clip-path: inset(0 0 0 100%);
+    }
+  }
+  @keyframes rail-slide {
+    from {
+      transform: translateY(var(--travel));
+    }
+  }
+  @keyframes channel-in {
+    from {
+      opacity: 0.25;
+      translate: var(--enter-x, -10px) var(--enter-y, 0);
+    }
+  }
+  @keyframes meter-rise {
+    from {
+      scale: 1 0;
+    }
+  }
+  @keyframes sc-grow {
+    from {
+      scale: 0 1;
+    }
+  }
+  @keyframes score-roll {
+    0% {
+      translate: 0 0.45em;
+      opacity: 0.32;
+    }
+    45% {
+      translate: 0 -0.06em;
+      text-shadow: 0 0 12px var(--flash);
+    }
+  }
+  @keyframes stat-flash {
+    from {
+      background: #14be8566;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:root {
+    scroll-behavior: auto;
+  }
+  body *,
+  body *::before,
+  body *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+.sc-radar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  border-radius: 18px;
+  padding: 14px;
+  background: var(--surface);
+}
+.sc-radar svg {
+  width: min(100%, 360px);
+  font-size: 14px;
+  font-weight: 700;
+}
+.sc-radar > div {
+  flex: 1 1 220px;
+}
+.sc-radar strong {
+  display: block;
+  padding: 4px 10px;
+  margin-block: 6px;
+}
+.sc-compare-bar {
+  display: block;
+  height: 5px;
+  border-radius: 6px;
+  background: #099989;
+  margin-left: auto;
+  transform-origin: right;
+}
+.nba-db-compare td:last-child .sc-compare-bar {
+  margin-left: 0;
+  background: #da5940;
+  transform-origin: left;
+}
+.sc-run {
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+}
+.sc-run-score {
+  display: block;
+  text-align: center;
+  font-size: clamp(1.2rem, 4vw, 2rem);
+  font-variant-numeric: tabular-nums;
+}
+.sc-run-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  align-items: center;
+  gap: 18px;
+}
+.sc-run-list {
+  font-size: 0.86rem;
+  line-height: 1.5;
+  padding-left: 24px;
+}
+.sc-run-list li {
+  padding: 5px;
+}
+.sc-run-list .is-latest {
+  font-weight: bold;
+  background: color-mix(in srgb, var(--signal) 12%, transparent);
+}
+.sc-run-info svg {
+  width: 100%;
+}
+.sc-run-slot,
+.sc-shot-player {
+  min-width: 0;
+}
+.sc-run-slot:empty,
+.sc-shot-player:empty {
+  display: none;
+}
+@media (max-width: 640px) {
+  .sc-run-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sc-run-layout .sgc-court-svg {
+    max-height: 220px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shot-now,
+  .sc-polygon {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: sc-bloom 0.38s ease-out;
+  }
+  .shot-now {
+    animation-name: shot-pulse;
+  }
+  @keyframes sc-bloom {
+    from {
+      scale: 0.1;
+    }
+  }
+  @keyframes shot-pulse {
+    from {
+      scale: 2.3;
+      opacity: 0.4;
+    }
+  }
+}
+.bl-map,
+.bl-chart,
+.bl-playback {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.bl-playback:not(:empty) {
+  padding-top: 12px;
+}
+.sc-strikes {
+  display: inline-block;
+  padding: 0.35em 0.9em;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  background: var(--signal);
+  color: var(--signal-ink);
+}
+.bowling .bowling-pin.is-down {
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sc-strikes {
+    animation: sc-bloom 0.34s ease-out;
+  }
+  .bowling .bowling-pin.sc-fall {
+    animation: pin-fall 0.32s ease-in;
+  }
+  @keyframes pin-fall {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+      transform: translateY(-13px) rotate(36deg) scale(0.55);
+    }
+  }
+}
+.sc-lap-list {
+  position: relative;
+  max-width: 580px;
+}
+.sc-lap-row {
+  position: absolute;
+  inset: 0 0 auto;
+  display: grid;
+  grid-template-columns: 46px 1fr auto;
+  text-transform: capitalize;
+  padding: 5px 8px;
+  line-height: 21px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+.sc-lap-row[hidden] {
+  display: none;
+}
+.sc-lap-row b {
+  color: var(--signal);
+}
+.ms-track svg {
+  max-height: 250px;
+  max-width: 355px;
+}
+.msv-race,
+.msv-panels {
+  min-width: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sc-lap-row {
+    transition: transform 0.35s ease-out;
+  }
+  .ms-track img,
+  .gm-track-map img {
+    animation: sc-scan 0.75s ease-out;
+  }
+  @keyframes sc-scan {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+}
+@property --sweep {
+  syntax: "<number>";
+  initial-value: 1;
+  inherits: false;
+}
+.sc-line-meter {
+  display: block;
+  max-width: 280px;
+  margin-top: 5px;
+  background: color-mix(in srgb, var(--ink) 9%, transparent);
+  overflow: hidden;
+  border-radius: 5px;
+}
+.sc-line-meter i {
+  display: block;
+  height: 5px;
+  background: var(--signal);
+}
+.sc-rate,
+.sc-watch-ring {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  vertical-align: middle;
+  aspect-ratio: 1;
+  width: 24px;
+  margin-inline-end: 5px;
+  border-radius: 50%;
+  background: conic-gradient(
+    currentColor calc(var(--portion) * var(--sweep) * 1turn),
+    color-mix(in srgb, currentColor 14%, transparent) 0
+  );
+  mask: radial-gradient(circle, transparent 48%, black 52%);
+  color: inherit;
+}
+.mdb-metric .sc-watch-ring {
+  width: 56px;
+  color: var(--signal);
+  font-weight: 800;
+  font-size: 0.83rem;
+  mask: none;
+  background:
+    radial-gradient(closest-side, var(--surface) 79%, transparent 81%),
+    conic-gradient(
+      currentColor calc(var(--portion) * var(--sweep) * 1turn),
+      color-mix(in srgb, currentColor 14%, transparent) 0
+    );
+}
+.sc-stages {
+  display: flex;
+  gap: 4px;
+  margin-block: 8px;
+}
+.sc-stages i {
+  border-radius: 4px;
+  flex: 1;
+  height: 6px;
+  background: color-mix(in srgb, var(--ink) 12%, transparent);
+}
+.sc-stages i.done {
+  background: var(--signal);
+}
+.sc-years {
+  display: flex;
+  overflow-x: auto;
+  gap: 6px;
+  margin: 8px 0;
+  max-width: 100%;
+  min-width: 0;
+}
+.sc-years button {
+  font-size: 0.82rem;
+}
+.sc-scope {
+  min-width: 0;
+}
+.sc-scope summary {
+  font-weight: 750;
+  cursor: pointer;
+}
+.sc-scope[open] summary {
+  margin-bottom: 12px;
+}
+.sc-scope input,
+.sc-scope audio:not([hidden]) {
+  display: block;
+  width: 100%;
+  margin-block: 12px;
+}
+.sc-deck:not([hidden]) {
+  display: grid;
+  grid-template-columns: 18% minmax(0, 1fr);
+  align-items: center;
+  gap: 3%;
+  background: #131624;
+  padding: 15px;
+  border-radius: 16px;
+}
+.sc-deck canvas {
+  width: 100%;
+}
+.sc-record {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #151323 4%, #71f4ce 5% 26%, transparent 27%),
+    repeating-radial-gradient(transparent 0 3px, #fff1 4px),
+    conic-gradient(#12131c, #626578, #12131c 35% 50%, #444661, #12131c);
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-channel="motorsports"] .tune-title {
+    --enter-x: -24px;
+    transform: skewX(-3deg);
+  }
+  :is([data-channel="kpop"], [data-channel="live"], [data-channel="bowling"], [data-channel="movies"])
+    .tune-title {
+    --enter-y: 9px;
+    --enter-x: 0px;
+  }
+  .btp-rate .sc-rate,
+  .sc-watch-ring,
+  .sc-rate {
+    animation: sc-sweep 0.56s ease-out;
+  }
+  .bt-donut-seg {
+    animation: sc-donut 0.68s ease-out;
+  }
+  .bt-lines-svg :is(.bt-area, .bt-series),
+  .bt-spark,
+  .gm-chart,
+  .cs-line-chart,
+  .kp-disc-timeline,
+  .pol-seat-bar,
+  .election-bar,
+  .election-change-chart,
+  .mdb-timeline {
+    animation: sc-scan 0.72s ease-out;
+  }
+  .bt-bar rect:not(.bt-hit-area),
+  .games-week-bar,
+  .mdb-column-bar {
+    transform-origin: bottom;
+    transform-box: fill-box;
+    animation: meter-rise 0.36s ease-out;
+  }
+  .gm-bar-fill,
+  .an-bar-fill,
+  .an-progress::after,
+  .gm-progress::after,
+  .kp-progress-bar,
+  .idol-lineup-bar,
+  .cs-views-bar::after,
+  .cs-bar,
+  .lev-artist-bar,
+  .mdb-progress span,
+  .sc-stages i.done {
+    transform-origin: left;
+    animation: sc-grow 0.52s ease-out calc(35ms * var(--n, 0)) backwards;
+  }
+  .kp-release-hero .kp-cover.is-hero {
+    transform-origin: left;
+    animation: sc-album 0.48s ease-out;
+  }
+  .kp-tracklist > li,
+  .an-order-item,
+  .kp-timeline-mini li,
+  .kp-timeline-item,
+  .kp-count-cell b,
+  .le-countdown,
+  .le-big-countdown strong,
+  .soccer-pitch-line {
+    --enter-x: 0px;
+    --enter-y: 7px;
+    animation: channel-in 0.29s ease-out calc(32ms * var(--n, 0)) backwards;
+  }
+  .mdb-hero,
+  .mdb-banner,
+  .an-hero,
+  .gm-hero,
+  .kp-artist-hero {
+    animation: sc-fade 0.54s ease-out;
+  }
+  .mdb-card .mdb-poster img {
+    transition: scale 0.25s ease;
+  }
+  .mdb-card:is(:hover, :focus-visible) .mdb-poster img {
+    scale: 1.07;
+  }
+  .lev-stub,
+  .le-plan {
+    animation: sc-ticket 0.36s ease-out;
+    transform-origin: top;
+  }
+  .election-shape,
+  .lev-dot {
+    animation: sc-fade 0.34s ease-out calc(var(--n, 0) * 30ms) backwards;
+  }
+  .sc-record.is-playing {
+    animation: sc-spin 2.4s linear infinite;
+  }
+  .gm-ring.sc-achieved {
+    animation: sc-unlock 0.54s ease-out;
+  }
+  .gm-ring.sc-achieved::after {
+    content: "✓";
+    position: absolute;
+    right: -2px;
+    top: -2px;
+    border-radius: 50%;
+    background: #137860;
+    color: white;
+    padding: 3px 6px;
+  }
+  .cs-chip {
+    transition:
+      opacity 0.16s,
+      translate 0.16s;
+  }
+  .cs-chip.is-dragging {
+    translate: 0 -3px;
+    opacity: 0.45;
+  }
+  @keyframes sc-fade {
+    from {
+      opacity: 0.1;
+    }
+  }
+  @keyframes sc-ticket {
+    from {
+      opacity: 0.3;
+      transform: perspective(600px) rotateX(-18deg) translateY(-5px);
+    }
+  }
+  @keyframes sc-donut {
+    from {
+      stroke-dasharray: 0 290;
+    }
+  }
+  @keyframes sc-sweep {
+    from {
+      --sweep: 0;
+    }
+    to {
+      --sweep: 1;
+    }
+  }
+  @keyframes sc-album {
+    from {
+      opacity: 0.3;
+      transform: perspective(600px) rotateY(40deg) scale(0.93);
+    }
+  }
+  @keyframes sc-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes sc-unlock {
+    0% {
+      scale: 0.82;
+      opacity: 0.6;
+    }
+    68% {
+      scale: 1.06;
+    }
+  }
+}

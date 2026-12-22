@@ -298,6 +298,7 @@ function gmLineChart(series, { height = 180, yFormat = (v) => String(Math.round(
 
 function gmRing(fraction, label) {
   const box = element("div", "gm-ring");
+  if(fraction>=1){box.classList.add("sc-achieved");box.title="Completed · "+label;}
   box.style.setProperty("--p", String(Math.max(0, Math.min(1, fraction || 0))));
   box.setAttribute("role", "img");
   box.setAttribute("aria-label", `${label}: ${Math.round((fraction || 0) * 100)}%`);

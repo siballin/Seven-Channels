@@ -82,6 +82,7 @@ function createLiveYears(entries) {
         const label = `${entry.artist.name}, ${leDate(entry.date, { month: "short", day: "numeric" })}${entry.venue ? `, ${entry.venue}` : ""}${entry.rating ? `, ${entry.rating}/10` : ""}`;
         dot.title = label;
         dot.setAttribute("aria-label", label);
+        dot.style.setProperty("--n",String(row.childElementCount));
         cell.append(dot);
       }
       cell.title = `${months[index]} ${year.year}: ${shows.length} show${shows.length === 1 ? "" : "s"}`;

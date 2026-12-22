@@ -340,7 +340,7 @@ function createHomeScreen(rerender) {
           const to = order.indexOf(shown[index + delta]);
           [order[from], order[to]] = [order[to], order[from]];
           homeSaveLayout({ ...layout, order });
-          rerender();
+          channelMotion.reorder(".home-slot", rerender);
         });
         return button;
       };

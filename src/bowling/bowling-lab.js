@@ -448,8 +448,11 @@ function bowlingLabLaneCanvas(rows, current, onPoint) {
     }
     for (const board of [1,5,10,15,20,25,30,35,39]) { ctx.fillStyle="#f1f5f9";ctx.font="12px system-ui";ctx.textAlign="center";ctx.fillText(String(board),x(board),bottom+22); }
     ctx.fillStyle="#f8fafc";ctx.beginPath();ctx.arc(x(20),top+3,5,0,Math.PI*2);ctx.fill();
-    const draw = (shot,color,preview) => {
-      const points = [[shot.laydown,0],[shot.arrows,15],[shot.breakpoint,shot.distance]].filter(([board,feet])=>Number.isFinite(board)&&Number.isFinite(feet));
+    const lane = document.createElement("canvas");
+    lane.width=canvas.width; lane.height=canvas.height;
+    lane.getContext("2d").drawImage(canvas,0,0);
+    const draw = (shot,color,preview,progress) => {
+      const points = laneSamples(shot,progress);
       if (points.length) {
         ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=preview?3:2;
         ctx.setLineDash(preview?[7,4]:[]);ctx.beginPath();
@@ -458,7 +461,15 @@ function bowlingLabLaneCanvas(rows, current, onPoint) {
       }
       if (Number.isFinite(shot.foot)) { ctx.strokeStyle=color;ctx.lineWidth=2;ctx.beginPath();ctx.arc(x(shot.foot),bottom+44,5,0,Math.PI*2);ctx.stroke(); }
     };
-    rows.forEach((row,i)=>draw(row,colors[i%colors.length],false)); if(current) draw(current,"#fff",true);
+    canvas.drawLines=(progress=1,active=null)=>{
+      ctx.drawImage(lane,0,0);
+      if(active) draw(active,"#fff",false,progress);
+      else {
+        rows.forEach((row,i)=>draw(row,colors[i%colors.length],false,progress));
+        if(current) draw(current,"#fff",true,progress);
+      }
+    };
+    canvas.drawLines();
   }
   if (onPoint) canvas.addEventListener("pointerdown", event => {
     const rect=canvas.getBoundingClientRect(), px=(event.clientX-rect.left)*420/rect.width, py=(event.clientY-rect.top)*670/rect.height;
@@ -489,6 +500,8 @@ function createBowlingLabLane(state) {
       if(step==="breakpoint") fields.controls.distance.value=String(feet);
       refresh();
     }));
+    const canvas=chart.firstChild;
+    if(canvas.drawLines)chart.append(lanePlayer(selected,current,mapped.filter(s=>filter.value==="all"||s.date===filter.value),canvas));
     legend.replaceChildren(...selected.map((s,i)=>{
       const text=element("div","bl-legend-item"); const dot=element("span","bl-dot");dot.style.background=colors[i%colors.length];
       text.append(dot,element("span","",`${s.date} · G${s.game??"?"} F${s.frame??"?"} · ${s.ball?.name||bowlingBallNameFor(s.ballId,state)||"Ball not set"}`));return text;

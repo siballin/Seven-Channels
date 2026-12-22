@@ -1063,6 +1063,9 @@ function renderPersonPage(root, person) {
     const fill = mdbNode("span");
     fill.style.width = `${completion.percent * 100}%`;
     progress.append(fill);
+    const ring = tiles.firstElementChild.querySelector("strong");
+    ring.classList.add("sc-watch-ring");
+    ring.style.setProperty("--portion", String(completion.percent));
     summary.append(progress);
     if (completion.unwatched.length) {
       const add = mdbNode("button", "secondary", `Add ${completion.unwatched.filter((credit) => !mdbEntry(credit.id)).length} unseen films to your watchlist`);

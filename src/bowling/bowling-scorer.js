@@ -501,6 +501,7 @@ function createBowlingPinDeck(next) {
       const button = element("button", `bowling-pin${standing ? " is-standing" : ""}${available ? "" : " is-down"}`, String(pin));
       button.type = "button";
       button.id = `bowling-pin-${pin}`;
+      if(channelMotion.delta("pin:"+pin,Number(available))<0)button.classList.add("sc-fall");
       button.disabled = !available;
       button.setAttribute("aria-pressed", String(standing));
       button.setAttribute("aria-label", available ? `Pin ${pin}${standing ? ", standing" : ""}` : `Pin ${pin}, already down`);
@@ -601,6 +602,9 @@ function createBowlingTracker(state) {
   const back = element("a", "bowling-head-link", "League night dashboard");
   back.href = "#bowling";
   heading.append(title, back);
+  const streak=bowlingStrikeChain(replay.frames.flatMap(frame=>frame.throws));
+  if(streak>=2)heading.append(element("span","sc-strikes",streak===2?"Double":streak===3?"Turkey":streak+" strikes in a row"));
+  if(channelMotion.delta("bowling:score",replay.running)>0)score.firstElementChild.classList.add("score-roll");
   head.append(heading, score);
   panel.append(head, createBowlingLiveMode(state), createBowlingScoresheet(replay.data, { current: replay.next?.frame ?? -1, label: "Current game", balls: bowlingLoadLive().balls }));
 

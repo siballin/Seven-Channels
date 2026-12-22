@@ -271,6 +271,11 @@ function btpPropCard(row, data, { expanded = false, onToggle = null } = {}) {
     for (const [label, result] of [["L5", l5], ["L10", l10], ["Season", season]]) {
       const chip = element("span", `btp-rate ${btpHitClass(result)}`);
       chip.append(element("small", "", label), element("b", "", btpPct(result)), element("small", "", result.games ? `${result.hits}/${result.decided}` : "—"));
+      if(Number.isFinite(result.hitRate)){
+        const ring=element("i","sc-rate");
+        ring.style.setProperty("--portion",String(result.hitRate));
+        ring.setAttribute("aria-hidden","true");chip.prepend(ring);
+      }
       stats.append(chip);
     }
     const avg = element("span", "btp-rate");

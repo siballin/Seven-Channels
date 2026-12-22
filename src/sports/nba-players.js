@@ -494,6 +494,10 @@ async function nbaDbComparePage(container, ids) {
   }
   head.append(headRow);
   const body = element("tbody");
+  if (players.length>1) {
+    const radar=playerRadar(players);
+    if(radar) page.append(radar);
+  }
   const rowsFor = players.map((player) => index.players.find((row) => row.id === player.id) || {});
   const lines = [
     ["Seasons", (player, row) => nbaDbYears(row.from, row.to, player.active), null],
@@ -511,6 +515,12 @@ async function nbaDbComparePage(container, ids) {
     const numeric = digits !== null && values.filter((value) => typeof value === "number");
     const top = numeric && numeric.length > 1 ? Math.max(...numeric) : null;
     values.forEach((value) => tr.append(element("td", top !== null && value === top ? "is-best" : "", digits === null ? value || "—" : nbaDbFormat(value, digits))));
+    if (top>0 && players.length===2) values.forEach((v,i)=>{
+      if(!Number.isFinite(v))return;
+      const bar=element("i","sc-compare-bar sc-grow");
+      bar.style.width=(100*v/top)+"%";
+      tr.children[i+1].append(bar);
+    });
     body.append(tr);
   }
   table.append(head, body);

@@ -227,7 +227,7 @@ function msPointsRaceChart(seriesId, group) {
     g.append(msSvg("title", {}, `${line.name}: ${line.points[last]} points`));
     svg.append(g);
   });
-  section.append(svg);
+  section.append(svg, msChampionshipTransport(svg, race, x, y, pad, plotH));
   return section;
 }
 

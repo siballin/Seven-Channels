@@ -422,6 +422,8 @@ function stTable(league, group, { zones, cuts }, movement) {
     });
     expandCell.append(expand);
     row.append(expandCell);
+    const shift = movement.get(entry.id);
+    if(shift) channelMotion.once(row,"rank:"+league+":"+entry.id,()=>row.animate([{translate:"0 "+Math.sign(shift)*Math.min(4,Math.abs(shift))*row.offsetHeight+"px",opacity:.4},{translate:"0 0",opacity:1}],{duration:430,easing:"ease-out"}));
     body.append(row);
   });
   table.append(head, body);

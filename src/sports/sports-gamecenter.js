@@ -586,7 +586,8 @@ function sgcShotChart(summary, event, sport = "nba") {
   const chart = element("div", rink ? "sgc-rink-wrap" : "sgc-court-wrap");
   const splits = element("div", "sgc-splits");
   layout.append(chart, splits);
-  section.append(controls, layout);
+  const replaySlot = element("div", "sc-shot-player");
+  section.append(controls, replaySlot, layout);
 
   function draw() {
     const list = shots.filter((shot) => (team === "all" || shot.team === team) && (player === "all" || shot.player === player));
@@ -615,6 +616,19 @@ function sgcShotChart(summary, event, sport = "nba") {
       svg.append(dot);
     }
     chart.replaceChildren(svg);
+    replaySlot.replaceChildren();
+    if (list.length) {
+      const dots = Array.from(svg.querySelectorAll(".sgc-shot"));
+      const player = channelMotion.player("Replay shots", list.length, Math.max(105, Math.min(650, 15500 / list.length)), n => {
+        dots.forEach((dot,i) => {
+          dot.style.visibility = i<n ? "" : "hidden";
+          dot.classList.toggle("shot-now", i === n-1 && n < list.length);
+        });
+        const shot = list[n-1];
+        return n + " / " + list.length + (shot ? " · " + (rink ? "P"+shot.period : sgcQuarter(shot.period)) + " " + shot.clock + " · " + shot.text : "");
+      });
+      replaySlot.append(player);
+    }
     splits.replaceChildren();
     if (rink) {
       const goals = list.filter((shot) => shot.made).length;
@@ -717,6 +731,15 @@ function sgcWinChart(summary, event, periodLabel = sgcQuarter) {
     svg.append(sgcSvg("path", { d: area, fill: colors.home, "fill-opacity": ".35", "clip-path": `url(#${id}-a)` }),
       sgcSvg("path", { d: area, fill: colors.away, "fill-opacity": ".35", "clip-path": `url(#${id}-b)` }),
       sgcSvg("path", { d: line, class: "sgc-win-line" }));
+    const biggest = series.reduce((best,p,i)=>i && Math.abs(p.home-series[i-1].home)>best.value ? {i,value:Math.abs(p.home-series[i-1].home)}:best,{value:0});
+    if (biggest.value>=5) {
+      const point=series[biggest.i];
+      const marker=sgcSvg("circle",{cx:x(biggest.i),cy:y(point.home),r:4,fill:"var(--signal)",stroke:"var(--surface)"});
+      const message=periodLabel(point.period)+" · Biggest swing "+biggest.value.toFixed(1)+" percentage points toward "+((point.home>series[biggest.i-1].home?home:away).abbreviation||"the leader");
+      marker.append(sgcSvg("title",{},message));svg.append(marker);
+      if(!section.querySelector(".sc-swing"))section.append(element("small","sc-swing",message));
+    }
+    channelMotion.trace(svg.querySelector(".sgc-win-line"),"win:"+event.id);
     return svg;
   }, 640);
   section.append(legend, wrap);
@@ -752,15 +775,29 @@ function sgcFlowSummary(plays, event, summary, { minRun = 8, unit = "pts", perio
   if (stats.runs.length) {
     const list = element("ol", "sgc-runs");
     list.setAttribute("aria-label", `Scoring runs of ${minRun} or more unanswered ${unit}`);
+    const replay = element("div","sc-run-slot");
     for (const run of stats.runs) {
       const team = run.side === "home" ? home : away;
       const item = element("li");
       item.style.setProperty("--c", run.side === "home" ? colors.home : colors.away);
       item.append(element("b", "", `${team.abbreviation || ""} ${run.points}–0`),
         element("span", "", `${periodLabel(run.start.period)} ${run.start.clock}${run.end !== run.start ? ` → ${run.end.period !== run.start.period ? `${periodLabel(run.end.period)} ` : ""}${run.end.clock}` : ""}`));
+      if (unit==="pts" && minRun===8 && summary.boxscore?.players && plays===summary.plays) {
+        const button=element("button","sc-action","Replay");
+        button.type="button";
+        button.setAttribute("aria-label","Replay "+team.abbreviation+" run at "+run.start.clock);
+        button.onclick=()=>{
+          const points=stats.timeline.filter(p=>p.index>=run.start.index && p.index<=run.end.index);
+          replay.replaceChildren(scoringReplay(plays,points,away,home,colors));
+          const play=replay.querySelector("button");
+          play.focus({preventScroll:true});play.click();
+          replay.scrollIntoView({block:"nearest",behavior:channelMotion.reduce.matches?"instant":"smooth"});
+        };
+        item.append(button);
+      }
       list.append(item);
     }
-    section.append(element("p", "sgc-note", `Runs of ${minRun}+ unanswered ${unit}`), list);
+    section.append(element("p", "sgc-note", `Runs of ${minRun}+ unanswered ${unit}`), list, replay);
   }
   // Points per period.
   const periods = Math.max((awayC.linescores || []).length, (homeC.linescores || []).length);
@@ -1165,6 +1202,7 @@ function sgcGameCenterPanels(event, summary, sport) {
       () => sgcWinChart(summary, event), () => sgcFlowSummary(plays, event, summary, { minRun: 10, unit: "points" }), () => sgcSeasonSeries(summary)]) }];
   }
   return [
+    { id: "lineups", label: "Lineups", render: () => panel("lineups", "Lineups", [() => nbaLineups(event, summary)]) },
     { id: "shot-chart", label: "Shot Chart", render: () => panel("shot-chart", "The shot chart", [() => sgcShotChart(summary, event, "nba")]) },
     { id: "charts", label: "Win % & Runs", render: () => panel("charts", "Charts", [() => sgcWinChart(summary, event), () => sgcFlowSummary(summary.plays || [], event, summary), () => sgcSeasonSeries(summary)]) },
   ];

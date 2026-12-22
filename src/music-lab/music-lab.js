@@ -505,6 +505,7 @@ function musicLabRoleCounts(songs) {
 // Dashboard: featured producer and research tools first, then only the sections that have something in them.
 function createMusicLabHome(snapshot) {
   const wrap = element("div", "music-home");
+  wrap.append(musicScope());
   const banner = musicLabStaleBanner(snapshot);
   if (banner) wrap.append(banner);
   const state = musicLabGetState();

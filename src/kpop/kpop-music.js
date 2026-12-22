@@ -111,6 +111,7 @@ async function kpReleasePage(body, id) {
     const ol = element("ol", "kp-tracklist");
     for (const [disc, pos, rec, title, length, trackArtists, links] of d.tr) {
       const li = element("li", lead.has(rec) ? "is-lead" : "");
+      li.style.setProperty("--n",Math.min(ol.childElementCount,10));
       const row = element("div", "kp-track-row");
       row.append(element("span", "kp-track-no", `${d.tr.some((t) => t[0] > 1) ? `${disc}-` : ""}${pos}`), kpLink(`#kpop/song/${rec}`, title, "kp-track-title"));
       if (lead.has(rec)) row.append(element("span", "kp-chip is-small", "Also a single"));

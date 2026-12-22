@@ -215,7 +215,6 @@ function createSportsTicker({ onOpen }) {
   viewport.append(track);
   root.append(filters, prev, viewport, next);
   const boards = new Map(); // sport -> { events, at }
-  const scores = new Map(); // event id -> "a-b" (to flash changes)
   let filter = "all";
   const scrollBy = (direction) => viewport.scrollBy({ left: direction * viewport.clientWidth * 0.8, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   prev.addEventListener("click", () => scrollBy(-1));
@@ -262,14 +261,15 @@ function createSportsTicker({ onOpen }) {
     top.append(element("b", "", sportsLeague(sport).label), status.state === "in" ? element("span", "sh-live", status.detail || "Live")
       : element("span", "", status.special || (status.state === "pre" ? shTime(event.date) : status.detail || "Final")));
     button.append(top);
-    const key = teams.map((team) => team.score ?? "").join("-");
-    const changed = scores.has(event.id) && scores.get(event.id) !== key && status.state === "in";
-    scores.set(event.id, key);
     for (const team of teams) {
       const row = element("span", `sh-tick-team${status.completed && team.winner ? " is-winner" : ""}`);
       row.append(shLogo(team.team, "sh-tick-logo"), element("strong", "", team.team?.abbreviation || team.team?.shortDisplayName || "—"));
       if (situation?.possession && String(situation.possession) === String(team.team?.id)) row.append(element("i", "sh-possession", "●"));
-      if (status.state !== "pre") row.append(element("b", `sh-tick-score${changed ? " is-changed" : ""}`, String(team.score ?? "")));
+      if (status.state !== "pre") {
+        const digit = element("b", "sh-tick-score", String(team.score ?? ""));
+        channelMotion.score(digit, "ticker:" + [sport,event.id,team.team?.id].join(":"), shColor(team.team), status.state === "in");
+        row.append(digit);
+      }
       button.append(row);
     }
     if (status.state === "in" && situation?.downDistanceText) button.append(element("small", "sh-tick-note", situation.downDistanceText));
@@ -361,6 +361,7 @@ function createSportsHero(event, { sport, summary = null, onOpen }) {
   } else {
     const score = element("div", "sh-hero-score");
     score.append(element("b", away?.winner ? "is-winner" : "", String(away?.score ?? "–")), element("span", "", "–"), element("b", home?.winner ? "is-winner" : "", String(home?.score ?? "–")));
+    score.querySelectorAll("b").forEach((digit, i) => channelMotion.score(digit, "hero:" + [sport,event.id,i].join(":"), shColor(teams[i]?.team), status.state === "in"));
     center.append(score, element("span", "sh-hero-clock", status.detail));
   }
   board.append(side(away, "away"), center, side(home, "home"));

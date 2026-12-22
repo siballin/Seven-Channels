@@ -473,7 +473,10 @@ function createMovieStats() {
           const fill = mdbNode("span");
           fill.style.width = `${result.percent * 100}%`;
           bar.append(fill);
+          const ring=mdbNode("span","sc-rate");ring.setAttribute("aria-hidden","true");
+          ring.style.setProperty("--portion",String(result.percent));
           li.append(bar, mdbNode("small", "", `${result.watched} of ${result.total} (${Math.round(result.percent * 100)}%)`));
+          li.lastElementChild.prepend(ring);
           list.append(li);
         }
         completion.append(list);

@@ -54,6 +54,8 @@ async function anFranchiseBody(group, currentId) {
     if (!order.length) list.append(element("li", "an-muted", mode === "alternative" ? "No alternative versions are linked." : "Nothing to order."));
     for (const m of order) {
       const li = element("li", `an-order-item${m.id === currentId ? " is-current" : ""}`);
+      li.style.setProperty("--n",Math.min(list.childElementCount,10));
+      if(m.year)li.dataset.year=String(m.year);
       const entry = anEntry(m.id);
       const link = anLink(anHref(m), "", "an-order-link");
       const edge = group.edges.find(([a, b]) => b === m.id && group.members.includes(a));
@@ -88,7 +90,21 @@ async function anFranchiseBody(group, currentId) {
     rel.append(li);
   }
   relations.append(rel);
-  box.append(summary, chips, note, list, sourceCard, relations);
+  const jump=element("div","sc-years");
+  const years=[...new Set(group.members.map(id=>index.byId.get(id)?.year).filter(Boolean))].sort((a,b)=>a-b);
+  if(years.length>1){
+    for(const year of years){
+      const button=element("button","sc-action",String(year));button.type="button";
+      button.onclick=()=>{
+        const item=Array.from(list.children).find(row=>row.dataset.year===String(year));
+        if(item){item.querySelector("a")?.focus({preventScroll:true});item.scrollIntoView({block:"center"});}
+      };
+      jump.append(button);
+    }
+    const sync=()=>{for(const button of jump.children)button.hidden=!Array.from(list.children).some(row=>row.dataset.year===button.textContent)};
+    chips.addEventListener("click",sync);sync();
+  }
+  box.append(summary, chips, note, jump, list, sourceCard, relations);
   return box;
 }
 
