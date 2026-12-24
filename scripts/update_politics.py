@@ -2,6 +2,7 @@
 """Refresh independently sourced public congressional snapshots."""
 
 from datetime import datetime, timezone
+from html import unescape
 from collections import Counter
 import json
 import os
@@ -105,7 +106,11 @@ def senate_votes(now):
         if not question or not members:
             raise ValueError(f"Incomplete Senate vote {number}")
         date = datetime.strptime(" ".join(text(root, "vote_date").split()), "%B %d, %Y, %I:%M %p").date().isoformat()
+        purpose = text(root, "amendment/amendment_purpose")
+        if purpose.lower().startswith("no statement of purpose") or not text(root, "amendment/amendment_number"):
+            purpose = ""
         votes.append({"chamber": "Senate", "question": question, "description": text(root, "vote_document_text"),
+                      "amendmentPurpose": purpose,
                       "date": date, "result": text(root, "vote_result_text"), "category": category(question),
                       "tally": {label: text(root, f"count/{tag}") for label, tag in [("Yea", "yeas"), ("Nay", "nays"), ("Present", "present"), ("Not voting", "absent")]},
                       "members": members, "url": f"{base}/roll_call_votes/vote{congress}{session}/vote_{congress}_{session}_{number}.htm",
@@ -174,6 +179,49 @@ def bills(now):
     return output
 
 
+def vote_summaries(votes, key):
+    """Attach only a CRS summary for passage on that date in that chamber.
+
+    The introduced bill can have an entirely different subject. A committee,
+    amendment or procedural vote must never inherit the bill's passage summary.
+    """
+    if not key:
+        return
+    kinds = {"house-bill": "hr", "senate-bill": "s", "house-resolution": "hres",
+             "senate-resolution": "sres", "house-joint-resolution": "hjres", "senate-joint-resolution": "sjres"}
+    records = {}
+    for vote in votes:
+        question = vote.get("question", "").lower()
+        if not re.match(r"^on (?:passage\b|motion to suspend the rules and pass\b)", question):
+            continue
+        if not re.match(r"^(?:passed|bill passed)\b", vote.get("result", ""), re.I):
+            continue
+        match = re.fullmatch(r"https://www\.congress\.gov/bill/(\d+)(?:st|nd|rd|th)-congress/([a-z-]+)/(\d+)", vote.get("billUrl", ""))
+        if not match or match[2] not in kinds:
+            continue
+        path = f"{match[1]}/{kinds[match[2]]}/{match[3]}"
+        try:
+            if path not in records:
+                records[path] = json.loads(fetch(f"https://api.congress.gov/v3/bill/{path}/summaries?format=json", key)).get("summaries", [])
+            for entry in records[path]:
+                stage = entry.get("actionDesc", "").lower()
+                if entry.get("actionDate") != vote["date"] or not stage.startswith("passed " + vote["chamber"].lower()):
+                    continue
+                # Skip title-only paragraphs. Use a complete introductory sentence or leave the official title in place.
+                for part in re.split(r"</p\s*>", entry.get("text", ""), flags=re.I):
+                    line = " ".join(unescape(re.sub(r"<[^>]+>", " ", part)).split())
+                    if not re.match(r"^This (?:bill|resolution|joint resolution|concurrent resolution)\b", line, re.I):
+                        continue
+                    sentence = re.split(r"(?<!\.\w)(?<!Sec)(?<!No)\.\s+(?=[A-Z])", line, maxsplit=1)[0].rstrip(".")
+                    if 18 <= len(sentence) <= 320:
+                        vote["summary"] = sentence + "."
+                    break
+                break
+        except Exception as exc:
+            # Summary publication may lag the vote. Preserve every roll call on API errors.
+            print(f"Summary unavailable for {path}: {type(exc).__name__}", file=sys.stderr)
+
+
 def main():
     now = datetime.now(timezone.utc)
     if OUTPUT.exists():
@@ -188,6 +236,8 @@ def main():
     for name, loader in [("house", house_votes), ("senate", senate_votes), ("hearings", hearings), ("houseSeats", house_seats), ("senateSeats", senate_seats), ("bills", bills)]:
         try:
             items = loader(now)
+            if name in ("house", "senate"):
+                vote_summaries(items, os.environ.get("CONGRESS_GOV_API_KEY", "").strip())
             snapshot[name] = {"fetchedAt": now.isoformat(timespec="seconds"), "items": items}
             print(f"{name}: refreshed {len(items)} records")
         except Exception as exc:

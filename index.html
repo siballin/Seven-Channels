@@ -2113,14 +2113,22 @@
     .politics-vote strong, .politics-vote small { display: block; overflow-wrap: anywhere; }
     .politics-vote small { color: var(--muted); margin-top: 5px; }
     .politics-vote[aria-pressed="true"], .politics-vote:hover { border-color: var(--signal); }
+    .vote-excerpt { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 5px; font-size: .82rem; font-weight: 400; line-height: 1.45; color: var(--ink); }
+    .vote-detail { min-width: 0; overflow-wrap: anywhere; scroll-margin-top: 116px; }
+    .vote-detail > h4:first-child { margin: 0; font-size: 1.1rem; }
+    .vote-explainer { border-left: 3px solid var(--signal); background: color-mix(in srgb, var(--signal) 7%, var(--surface)); border-radius: 0 10px 10px 0; padding: 12px 14px; margin-block: 12px; font-size: .9rem; }
+    .vote-explainer p { color: var(--ink); margin: 6px 0 0; }
+    .vote-explainer a { display: inline-block; margin-top: 8px; font-size: .8rem; }
+    .vote-wording { margin-block: 10px; font-size: .83rem; }
+    .vote-wording summary { cursor: pointer; font-weight: 700; }
+    .vote-wording p { margin-block: 6px; }
     .politics-members { max-height: 420px; overflow: auto; }
     .politics-members table { width: 100%; border-collapse: collapse; font-size: .78rem; }
     .politics-members th, .politics-members td { border-bottom: 1px solid var(--line); padding: 6px; text-align: left; }
     .politics-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
     .politics-controls input, .politics-controls select { min-width: 0; }
     .politics-status { font-size: .75rem; color: var(--muted); }
-    .politics-news-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
-    .politics-news-filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .politics-news-filters { display: flex; flex-wrap: wrap; gap: 6px; }
     .politics-news-filters button { min-height: 34px; padding: 5px 11px; font-size: .78rem; }
     .politics-news-filters button[aria-pressed="true"] { border-color: var(--signal); background: color-mix(in srgb, var(--signal) 18%, var(--surface)); color: var(--ink); }
     .politics-top { align-items: stretch; }
@@ -2147,10 +2155,11 @@
     .politics-news-title { color: var(--ink); font-weight: 700; line-height: 1.35; text-decoration: none; overflow-wrap: anywhere; }
     .politics-news-title:hover { text-decoration: underline; }
     .politics-news-item p { margin: 0; font-size: .8rem; }
-    .politics-news-more { margin-top: 10px; }
+    .politics-news-more { justify-self: start; }
     .politics-news-empty { color: var(--muted); }
     @media (max-width: 760px) {
-      .politics-top, .politics-scores { grid-template-columns: 1fr; }
+      .politics-top, .politics-scores { grid-template-columns: minmax(0, 1fr); }
+      .politics-scores > .politics-list { max-height: min(46vh, 420px); }
       .politics-week { contain: none; max-height: 420px; }
     }
     /* Video Games hub */
@@ -3499,16 +3508,19 @@
     .news-stack { display: grid; gap: 16px; min-width: 0; }
     .news-stack > * { min-width: 0; }
     .channel-news { display: grid; gap: 10px; padding: 16px 18px; border: 1px solid var(--glass-edge, var(--line)); border-radius: var(--glass-radius, 16px); background: var(--glass-base, var(--panel)); box-shadow: var(--glass-shadow, none); min-width: 0; }
-    .channel-news h3 { margin: 0; font: 600 1rem/1.35 var(--font-heading); }
-    .channel-news.is-empty { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 10px 18px; }
+    .channel-news-head h3 { min-width: 0; margin: 0; overflow-wrap: anywhere; font: 600 1rem/1.35 var(--font-heading); }
+    .channel-news.is-empty { gap: 4px; padding-block: 10px; }
     .channel-news.is-empty h3 { font-size: .9rem; }
-    .channel-news.is-empty :is(.channel-news-filters, .channel-news-list, .channel-news-more, .channel-news-toggle) { display: none; }
+    .channel-news.is-empty :is(.channel-news-filters, .channel-news-list, .channel-news-more) { display: none; }
     .channel-news-head { display: flex; align-items: center; gap: 4px 12px; min-width: 0; cursor: pointer; }
-    .channel-news.is-empty .channel-news-head { cursor: default; }
-    .channel-news-count { color: var(--muted); font-size: .75rem; }
-    .channel-news:not(.is-collapsed) .channel-news-count { display: none; }
-    .channel-news-toggle { display: inline-grid; place-items: center; flex: none; width: 32px; height: 32px; min-height: 32px; margin-left: auto; padding: 0; border-radius: 999px; }
-    .channel-news-toggle svg { transition: transform .2s ease; }
+    .channel-news-count { flex: none; color: var(--muted); font-size: .75rem; }
+    .channel-news:not(.is-collapsed) .channel-news-count, .channel-news-count:empty { display: none; }
+    /* Override the standard secondary button padding so the chevron stays centered. */
+    button.secondary.channel-news-toggle {
+      display: inline-flex; align-items: center; justify-content: center; flex: none;
+      width: 36px; height: 36px; min-height: 36px; margin-inline-start: auto; padding: 0; border-radius: 50%;
+    }
+    .channel-news-toggle svg { display: block; flex: none; transition: transform .2s ease; }
     .channel-news.is-collapsed .channel-news-toggle svg { transform: rotate(180deg); }
     .channel-news-body { display: grid; gap: 10px; min-width: 0; }
     .channel-news-body[hidden] { display: none; }
@@ -12968,12 +12980,10 @@
     let politicsNewsSource = "all";
     let politicsNewsLimit = 12;
     function createPoliticsNews() {
-      const section = element("section", "politics-panel politics-news");
+      const section = element("section", "politics-panel politics-news channel-news");
       section.setAttribute("aria-labelledby", "politics-news-title");
-      const head = element("div", "politics-news-head");
       const title = element("h3", "", "Political news");
       title.id = "politics-news-title";
-      head.append(title);
       const filters = element("div", "politics-news-filters");
       filters.setAttribute("role", "group");
       filters.setAttribute("aria-label", "Filter by outlet");
@@ -12983,7 +12993,7 @@
       const more = element("button", "secondary politics-news-more", "Show more");
       more.type = "button";
       more.hidden = true;
-      section.append(head, filters, status, list, more);
+      const updateCount = attachNewsDisclosure(section, "politics", title, [filters, status, list, more]);
       const relative = (iso) => {
         const time = Date.parse(iso || "");
         if (!Number.isFinite(time)) return "";
@@ -13029,6 +13039,7 @@
         };
         const items = (Array.isArray(data?.items) ? data.items : [])
           .filter((item) => item && typeof item.title === "string" && item.title.trim() && typeof item.source === "string" && safeUrl(item.url));
+        updateCount(items.length);
         const render = () => {
           filters.replaceChildren();
           for (const [id, label] of [["all", "All"], ...sources.map((source) => [source.name, source.name])]) {
@@ -13133,7 +13144,7 @@
         const a = element("a", "", label);
         try {
           const parsed = new URL(url);
-          if (parsed.protocol !== "https:" || !["www.congress.gov", "www.senate.gov", "clerk.house.gov", "www.house.gov", "congress.gov"].includes(parsed.hostname)) throw new TypeError("Untrusted source URL");
+          if (parsed.protocol !== "https:" || !["www.congress.gov", "www.senate.gov", "clerk.house.gov", "www.house.gov", "congress.gov", "www.govinfo.gov"].includes(parsed.hostname)) throw new TypeError("Untrusted source URL");
           a.href = parsed.href;
           a.target = "_blank";
           a.rel = "noopener noreferrer";
@@ -13222,14 +13233,24 @@
         for (const chamber of ["All chambers", "House", "Senate"]) filter.append(new Option(chamber, chamber));
         const scores = element("div", "politics-scores");
         const list = element("div", "politics-list");
-        const detail = element("div");
-        detail.setAttribute("aria-live", "polite");
-        detail.append(element("p", "", "Select a vote for its full breakdown."));
+        const detail = element("div", "vote-detail");
+        detail.id = "politics-vote-detail";
+        detail.tabIndex = -1;
         scores.append(list, detail);
-        function showVote(vote, selected) {
+        const voteMeta = (vote, info) => [vote.chamber, vote.date, info.measure, info.kind, vote.result].filter(Boolean).join(" · ");
+        function showVote(vote, selected, info) {
           list.querySelectorAll("button").forEach((button) => button.setAttribute("aria-pressed", String(button === selected)));
-          detail.replaceChildren(element("h4", "", vote.question), element("p", "", `${vote.chamber} · ${vote.date} · ${vote.category} · ${vote.result}`));
-          if (vote.description) detail.append(element("p", "", vote.description));
+          const explanation = element("div", "vote-explainer");
+          explanation.setAttribute("aria-live", "polite");
+          explanation.append(element("strong", "", "What this vote was about"));
+          if (info.context) explanation.append(element("p", "", info.context));
+          explanation.append(element("p", "", info.decision));
+          if (info.source) explanation.append(link(info.source.startsWith("https://www.govinfo.gov/") ? "Read the legislative text" : "Congressional Research Service summary", info.source));
+          const wording = element("details", "vote-wording");
+          wording.append(element("summary", "", "Official wording"), element("p", "", vote.question));
+          if (info.detail) wording.append(element("p", "", info.detail));
+          detail.replaceChildren(element("h4", "", info.topic), element("p", "politics-meta",
+            voteMeta(vote, info)), explanation, wording);
           detail.append(element("p", "", Object.entries(vote.tally || {}).filter(([, value]) => value !== "").map(([name, value]) => `${name}: ${value}`).join(" · ")));
           const bigTally = typeof createPoliticsTallyBar === "function" ? createPoliticsTallyBar(vote.tally, { large: true }) : null;
           if (bigTally) detail.append(bigTally);
@@ -13263,18 +13284,31 @@
         const renderVotes = () => {
           const votes = allVotes.filter((vote) => filter.value === "All chambers" || vote.chamber === filter.value);
           list.replaceChildren();
-          detail.replaceChildren(element("p", "", "Select a vote for its full breakdown."));
+          detail.replaceChildren();
+          list.scrollTop = 0;
           if (!votes.length) list.append(element("p", "", "No published votes are available for this chamber."));
           for (const vote of votes) {
             const button = element("button", "politics-vote");
             button.type = "button";
             button.setAttribute("aria-pressed", "false");
-            button.append(element("strong", "", vote.question), element("small", "", `${vote.chamber} · ${vote.date} · ${vote.category} · ${vote.result}`), element("small", "", Object.entries(vote.tally || {}).filter(([, value]) => value !== "").map(([name, value]) => `${name}: ${value}`).join(" · ")));
+            const info = explainVote(vote);
+            button.setAttribute("aria-controls", detail.id);
+            button.append(element("strong", "", info.topic),
+              element("span", "vote-excerpt", info.context || info.decision),
+              element("small", "", voteMeta(vote, info)),
+              element("small", "", Object.entries(vote.tally || {}).filter(([, value]) => value !== "").map(([name, value]) => `${name}: ${value}`).join(" · ")));
             // Yea / Nay split (politics-viz.js): close votes and lopsided ones read at a glance.
             const tallyBar = typeof createPoliticsTallyBar === "function" ? createPoliticsTallyBar(vote.tally) : null;
             if (tallyBar) button.append(tallyBar);
-            button.addEventListener("click", () => showVote(vote, button));
+            button.addEventListener("click", () => {
+              showVote(vote, button, info);
+              if (matchMedia("(max-width: 760px)").matches) {
+                detail.focus({ preventScroll: true });
+                detail.scrollIntoView({ block: "start", behavior: "instant" });
+              }
+            });
             list.append(button);
+            if (vote === votes[0]) showVote(vote, button, info);
           }
         };
         filter.addEventListener("change", renderVotes);
@@ -13367,7 +13401,7 @@
 
     // Channel views that aren't needed at startup load on first visit (and in the background once the page is idle).
     const lazyScripts = {
-      politics: ["src/politics/politics-viz.js", "src/politics/congress-members.js", "src/politics/election-maps.js"],
+      politics: ["src/politics/politics-viz.js", "src/politics/vote-explainers.js", "src/politics/congress-members.js", "src/politics/election-maps.js"],
       music: ["src/music-lab/visualizer.js", "src/core/music-core.js", "src/music-lab/music-lab.js", "src/music-lab/music-lab-research.js"],
       creator: ["src/creator/creator-studio.js", "src/creator/creator-clips.js"],
       live: ["src/live/live-viz.js", "src/live/live-events.js"],

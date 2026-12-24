@@ -17,6 +17,33 @@ class PoliticsTests(unittest.TestCase):
         self.assertEqual(politics.category("On the Amendment"), "Amendment")
         self.assertEqual(politics.category("Motion to Proceed"), "Procedural or other")
 
+    def test_only_same_day_chamber_passage_gets_a_summary(self):
+        base = {"chamber": "House", "date": "2026-12-01", "question": "On Passage",
+                "result": "Passed", "billUrl": politics.bill_url(119, "H.R. 5")}
+        votes = [dict(base), dict(base, question="On the Amendment"), dict(base, result="Failed"),
+                 dict(base, question="On Motion to Suspend the Rules and Concur in the Senate Amendments")]
+        records = [
+            {"actionDesc": "Passed Senate", "actionDate": base["date"], "text": "This bill is a different version."},
+            {"actionDesc": "Passed House", "actionDate": "2026-11-03", "text": "This bill has a stale summary."},
+            {"actionDesc": "Passed House amended", "actionDate": base["date"],
+             "text": "<p><b>Example Act</b></p><p>This bill funds U.S. bridges &amp; roads. Another provision.</p>"}
+        ]
+        with patch.object(politics, "fetch", return_value=json.dumps({"summaries": records})) as get:
+            politics.vote_summaries(votes, "private")
+        get.assert_called_once_with("https://api.congress.gov/v3/bill/119/hr/5/summaries?format=json", "private")
+        self.assertEqual(votes[0]["summary"], "This bill funds U.S. bridges & roads.")
+        self.assertTrue(all("summary" not in v for v in votes[1:]))
+
+    def test_summary_outage_keeps_vote(self):
+        vote = {"chamber": "House", "date": "2026-12-01", "question": "On Motion to Suspend the Rules and Pass",
+                "result": "Passed", "billUrl": politics.bill_url(119, "S. 15")}
+        with patch.object(politics, "fetch", side_effect=OSError("offline")) as get:
+            politics.vote_summaries([vote], "")
+            get.assert_not_called()
+            politics.vote_summaries([vote], "private")
+            self.assertEqual(get.call_count, 1)
+        self.assertNotIn("summary", vote)
+
     def test_house_vote_parsing(self):
         xml = b"""<rollcall-vote><vote-metadata><congress>119</congress>
         <vote-question>On Passage</vote-question><action-date>10-Nov-2026</action-date>

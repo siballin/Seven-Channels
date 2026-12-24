@@ -121,6 +121,39 @@ function channelNewsSaveCollapsed(channelId, collapsed) {
   try { localStorage.setItem(channelNewsCollapsedKey, JSON.stringify([...ids])); } catch { /* storage full or blocked: the panel still toggles */ }
 }
 
+// Politics has a separate feed and filters, but shares the same disclosure and per-channel preference.
+function attachNewsDisclosure(panel, channelId, title, content) {
+  const head = element("div", "channel-news-head");
+  const count = element("span", "channel-news-count", "");
+  const body = element("div", "channel-news-body");
+  body.id = `channel-news-body-${channelId}`;
+  const toggle = element("button", "secondary channel-news-toggle", "");
+  toggle.type = "button";
+  toggle.setAttribute("aria-controls", body.id);
+  toggle.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  head.append(title, count, toggle);
+  body.append(...content);
+  panel.append(head, body);
+  const setCollapsed = (collapsed) => {
+    body.hidden = collapsed;
+    panel.classList.toggle("is-collapsed", collapsed);
+    toggle.setAttribute("aria-expanded", String(!collapsed));
+    toggle.setAttribute("aria-label", collapsed ? "Expand news" : "Collapse news");
+    toggle.title = collapsed ? "Show news" : "Hide news";
+  };
+  setCollapsed(channelNewsCollapsed().has(channelId));
+  const flip = () => {
+    const collapsed = !body.hidden;
+    setCollapsed(collapsed);
+    channelNewsSaveCollapsed(channelId, collapsed);
+  };
+  // The native button's keyboard and pointer clicks bubble to this same tap target.
+  head.addEventListener("click", flip);
+  return (total) => {
+    count.textContent = total ? `${total} headline${total === 1 ? "" : "s"}` : "";
+  };
+}
+
 function createChannelNews(channelId) {
   const isGuide = channelId === "guide";
   const panel = element("section", "channel-news");
@@ -137,34 +170,7 @@ function createChannelNews(channelId) {
   const more = element("button", "secondary channel-news-more", "Show more");
   more.type = "button";
   more.hidden = true;
-  // Header: the title, a headline count shown while collapsed, and the collapse arrow on the right.
-  const head = element("div", "channel-news-head");
-  const count = element("span", "channel-news-count", "");
-  const body = element("div", "channel-news-body");
-  body.id = `channel-news-body-${channelId}`;
-  const toggle = element("button", "secondary channel-news-toggle", "");
-  toggle.type = "button";
-  toggle.setAttribute("aria-controls", body.id);
-  toggle.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  head.append(title, count, toggle);
-  body.append(filters, status, list, more);
-  panel.append(head, body);
-  const setCollapsed = (collapsed) => {
-    body.hidden = collapsed;
-    panel.classList.toggle("is-collapsed", collapsed);
-    toggle.setAttribute("aria-expanded", String(!collapsed));
-    toggle.setAttribute("aria-label", collapsed ? "Expand news" : "Collapse news");
-    toggle.title = collapsed ? "Show news" : "Hide news";
-  };
-  setCollapsed(channelNewsCollapsed().has(channelId));
-  const flip = () => {
-    const collapsed = !body.hidden;
-    setCollapsed(collapsed);
-    channelNewsSaveCollapsed(channelId, collapsed);
-  };
-  toggle.addEventListener("click", flip);
-  // The whole header row is a bigger tap target; the button stays the accessible control.
-  head.addEventListener("click", (event) => { if (event.target === head || event.target === title || event.target === count) flip(); });
+  const updateCount = attachNewsDisclosure(panel, channelId, title, [filters, status, list, more]);
   const ui = channelNewsUi.get(channelId) || { source: "all", limit: channelNewsStep };
   channelNewsUi.set(channelId, ui);
 
@@ -201,9 +207,9 @@ function createChannelNews(channelId) {
     list.replaceChildren();
     for (const item of shown.slice(0, ui.limit)) list.append(channelNewsCard(item, isGuide));
     if (!shown.length && items.length) list.append(element("li", "channel-news-empty", "No recent headlines from this outlet."));
-    // No headlines at all: shrink to a single line instead of an empty panel.
+    // Keep the disclosure available even when only the feed status is shown.
     panel.classList.toggle("is-empty", !items.length);
-    count.textContent = items.length ? `${items.length} headline${items.length === 1 ? "" : "s"}` : "";
+    updateCount(items.length);
     more.hidden = shown.length <= ui.limit;
     const fetched = Date.parse(channelNewsData?.fetchedAt || "");
     const missing = (block?.sources || []).filter((source) => source.status === "stale" || source.status === "unavailable")
