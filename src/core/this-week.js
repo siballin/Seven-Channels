@@ -180,6 +180,7 @@ function createThisWeek({ signal, extra = [], onItems } = {}) {
   const items = thisWeekLocalItems(days);
   const notes = [];
   let renders = 0;
+  let pending = true;
   function render() {
     renders++;
     body.replaceChildren();
@@ -200,6 +201,7 @@ function createThisWeek({ signal, extra = [], onItems } = {}) {
         element("strong", "", String(order.length)), ` channel${order.length === 1 ? "" : "s"}`);
     } else sum.textContent = "Your next seven days, channel by channel";
     if (!total) {
+      if (pending) return;
       body.append(element("p", "this-week-empty", "Nothing on the calendar this week. Plan a concert, set up a bowling league, follow K-pop artists or favorite a game release to fill this in."));
       return;
     }
@@ -321,19 +323,38 @@ function createThisWeek({ signal, extra = [], onItems } = {}) {
     ["gaming showcases", (typeof gamesShowcasesThisWeek === "function" ? gamesShowcasesThisWeek(days) : Promise.resolve([])).then((list) => ({ items: list, hidden: 0 }))],
     ["movie releases", thisWeekMovies(days, signal)]
   ];
-  Promise.allSettled(sources.map(([, promise]) => promise)).then((results) => {
+  // A slow movie lookup must not hold back games, local plans or other feeds.
+  // Coalesce arrivals and preserve the focused link and horizontal scroll.
+  const waiting = new Set(sources.map(([name]) => name));
+  const failed = [];
+  let frame = 0;
+  function redraw() {
+    frame = 0;
     if (signal?.aborted || !section.isConnected && signal) return;
-    const failed = [];
-    results.forEach((result, index) => {
-      if (result.status === "fulfilled") {
-        items.push(...result.value.items);
-        if (result.value.hidden > 0) notes.push(`${result.value.hidden} more ${sources[index][0]}`);
-      } else if (result.reason?.name !== "AbortError") failed.push(sources[index][0]);
-    });
+    const focused = body.contains(document.activeElement) ? document.activeElement.href : "";
+    const left = body.querySelector(".tw-scroll")?.scrollLeft || 0;
+    pending = waiting.size > 0;
     render();
+    const scroller = body.querySelector(".tw-scroll");
+    if (scroller) scroller.scrollLeft = left;
+    if (focused) [...body.querySelectorAll("a")].find(a => a.href === focused && a.getClientRects().length)?.focus({preventScroll:true});
     onItems?.(items);
-    status.textContent = [notes.length ? `Plus ${notes.join(" and ")} this week.` : "", failed.length ? `Couldn’t load ${failed.join(", ")}.` : ""].filter(Boolean).join(" ");
+    status.textContent = [pending ? `Loading ${[...waiting].join(", ")}…` : "",
+      notes.length ? `Plus ${notes.join(" and ")} this week.` : "",
+      failed.length ? `Couldn’t load ${failed.join(", ")}.` : ""].filter(Boolean).join(" ");
     status.hidden = !status.textContent;
-  });
+  }
+  for (const [name,promise] of sources) {
+    promise.then(result => {
+      if (signal?.aborted) return;
+      items.push(...result.items);
+      if (result.hidden > 0) notes.push(`${result.hidden} more ${name}`);
+    }).catch(error => {
+      if (error?.name !== "AbortError") failed.push(name);
+    }).finally(() => {
+      waiting.delete(name);
+      if (!signal?.aborted && !frame) frame = requestAnimationFrame(redraw);
+    });
+  }
   return section;
 }

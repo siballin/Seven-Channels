@@ -184,7 +184,7 @@ function guideRows(channel, data) {
     if (open.length) rows.push(item("Open bets", open[0].title, `${open.length} open`, "#betting/bets"));
     if (recent.length) {
       const net = recent.reduce((sum,b) => sum + betLedgerProfit(b), 0);
-      rows.push(item("Last 7 days", `${net > 0 ? "+" : ""}${net.toFixed(2)} units`, `${recent.length} settled bets by placement date`, "#betting/performance"));
+      rows.push(item("Last 7 days", `${net > 0 ? "+" : ""}${net.toFixed(2)} units`, `${recent.length} settled ${recent.length === 1 ? "bet" : "bets"} by placement date`, "#betting/performance"));
     }
     if (watched.length) rows.push(item("Watchlist", watched[0].playerName || "Review saved props", `${watched.length} tracked`, propResearchHref(watched[0])));
   }
@@ -530,11 +530,13 @@ function createGuideBriefing(signal) {
     const date = new Date(event.date);
     return [{ kind:"ufc", date:homeDay(date), time:date.toTimeString().slice(0,5), label:"UFC", title:event.name, href:"#sports/ufc/event/espn-" + event.id }];
   });
-  const games = Promise.allSettled([...new Set(["nba",...followedNbaTeams.map(t => t.sport || "nba")])].map(s => guideBoard(s,day)));
+  const leagues = new Set(["nba","nfl", ...followedNbaTeams.map(t => t.sport || "nba")]);
   const extra = [
-    ["Sports",games.then(results => guideGames(results.flatMap(r => r.value || []),followedNbaTeams,day,true)
-      .filter(g => !g.post && (g.mine || g.sport === "nba")).slice(0,6).map(g => ({kind:"match",label:g.sport.toUpperCase(),
-        title:g.title,date:day,time:new Date(g.start).toTimeString().slice(0,5),href:g.href,starred:g.mine})))],
+    ...[...leagues].filter(s => sportsLeagues.some(l => l.id === s)).map(s =>
+      [sportsLeague(s).label,guideBoard(s,day).then(board => guideGames(board,followedNbaTeams,day,true)
+        .filter(g => !g.post && (g.mine || s === "nba" || s === "nfl")).slice(0,6).map(g => ({
+          kind:"match",label:g.sport.toUpperCase(),title:g.title,date:day,time:new Date(g.start).toTimeString().slice(0,5),href:g.href,starred:g.mine
+        })))]),
     ["UFC",mma],["Anime",air],["Senate",politics.then(p => p.events)]
   ].map(([name,p]) => [name,p.then(items => ({items:items.filter(i => thisWeekRange().includes(i.date)), hidden:0}))]);
   const week = createThisWeek({signal,extra,onItems:items => {
@@ -564,7 +566,7 @@ function createGuideBriefing(signal) {
   update(musicLabLoadSnapshot,snapshot => {
     const people = snapshot.people.filter(person => person.status !== "missing" && person.songs.length);
     const person = people[Math.floor(Date.now()/86400000) % people.length];
-    if (person) data.music = guideItem("Featured in Music Lab",person.name, `${person.songs.length} songs · Explore credits`, `#music/person/${person.id}`,{image:person.photo?.url});
+    if (person) data.music = guideItem("Featured in Music Lab",person.name, `${person.songs.length} credited ${person.songs.length === 1 ? "song" : "songs"}`, `#music/person/${person.id}`,{image:person.photo?.url});
   });
   update(() => guideSettle(signal), () => {});
   scoreboard(); refreshPick(); draw();
