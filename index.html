@@ -4105,6 +4105,7 @@
     .nba-history-figure figcaption { font-size: .76rem; color: var(--muted); line-height: 1.4; }
   </style>
   <link rel="stylesheet" href="src/core/design.css">
+  <link rel="stylesheet" href="src/core/guide-briefing.css">
   <link rel="stylesheet" href="src/bowling/bowling-lab.css">
   <link rel="stylesheet" href="src/core/motion.css">
 </head>
@@ -4274,6 +4275,9 @@
   <script src="src/core/pwa.js"></script>
   <script src="src/core/motion.js"></script>
   <script src="src/core/home-screen.js"></script>
+  <script src="src/core/guide-picks.js"></script>
+  <script src="src/core/guide-briefing.js"></script>
+  <script src="src/politics/vote-explainers.js"></script>
   <script src="src/games/games-hub.js"></script>
   <script src="src/games/games-more.js"></script>
   <script>
@@ -7146,6 +7150,8 @@
       wrapper.dataset.activeSport = "nba";
       let saved = "nba";
       try { saved = localStorage.getItem("seven-channels.sports-league.v1") || "nba"; } catch { saved = "nba"; }
+      const linkedLeague = /^#sports\/([a-z]+)\/games\//.exec(location.hash);
+      if (linkedLeague) saved = linkedLeague[1];
       if (saved !== "nba" && entries.some((entry) => entry.league.id === saved)) requestAnimationFrame(() => selectSport(saved));
       return wrapper;
     }
@@ -8835,6 +8841,7 @@
 
     function currentRoute() {
       const route = location.hash.slice(1);
+      if (/^sports\/(nba|nfl|mlb|nhl|cfb|cbb|wcbb|epl|laliga|mls)\/games\/\d{4}-\d{2}-\d{2}\/\d+$/.test(route)) return "sports";
       if (route === "sports-standings" || /^sports-leaders(\/[a-z]+)?$/.test(route) || /^sports\/standings(\/[a-z]+)?$/.test(route) || route === "sports/my-teams" || /^sports\/ufc(\/[\w-]+)*\/?$/.test(route) ||
         /^sports\/nba\/(teams|games)\//.test(route)) return "sports";
       if (/^bowling\/(log|scorer|stats|balls|releases|leagues|arsenal|lane|profile|compare|coach|news)$/.test(route)) return "bowling";
@@ -8850,6 +8857,7 @@
       if (/^creator\/.+/.test(route)) return "creator";
       if (/^live\/.+/.test(route)) return "live";
       if (/^motorsports\/(f1|motogp|nascar|imsa|wec)(\/[\w-]+)?$/.test(route) || /^motorsports\/(f1|motogp|nascar)\/(driver|team)\/[\w-]+$/.test(route)) return "motorsports";
+      if (/^politics\/vote\/[^/]+$/.test(route)) return "politics";
       if (/^politics\/members(\/[A-Z]\d{6})?$/.test(route)) return "politics";
       if (/^politics\/elections(\/midterms|\/(president|senate|house|governor)(\/\d{4})?)?$/.test(route)) return "politics";
       return route === "guide" || channels.some((channel) => channel.id === route) ? route : "guide";
@@ -10264,6 +10272,7 @@
     }
 
     function renderGuide() {
+      guideVisit?.abort();
       const wrappedRoute = /^wrapped(?:\/(\d{4}))?$/.exec(location.hash.slice(1));
       if (wrappedRoute) {
         if (needsLazy("wrapped")) return;
@@ -10271,22 +10280,14 @@
         scrollTo(0, 0);
         return;
       }
-      // Home screen (redesign): widgets, This week, Year in review, every channel at a glance, then the headlines.
-      const summaryCells = { bowling: bowlingGuideCells, music: musicLabGuideCells, creator: creatorGuideCells, live: liveGuideCells, motorsports: motorsportsGuideCells };
-      const rows = channels.map((channel) => {
-        const cells = summaryCells[channel.id]
-          ? summaryCells[channel.id]().map((summary, index) => ({ label: channel.labels[index], title: summary.title || "" }))
-          : ["now", "next", "done"].map((status, index) => {
-            const items = listFor(channel.id, status);
-            return { label: channel.labels[index], title: items.length ? `${items[0].title}${items.length > 1 ? ` +${items.length - 1}` : ""}` : "" };
-          });
-        return { channel, cells };
-      });
+      guideVisit = new AbortController();
+      const briefing = createGuideBriefing(guideVisit.signal);
       const wrappedLink = element("a", "wrapped-banner");
       wrappedLink.href = `#wrapped/${new Date().getFullYear()}`;
       wrappedLink.append(element("strong", "", `Your ${new Date().getFullYear()} in review`), element("span", "", "Concerts, bowling, finished games and shows, Music Lab, bets and uploads"));
       const page = element("div", "news-stack home-page");
-      page.append(createHomeScreen(renderGuide), createThisWeek(), wrappedLink, createHomeChannels(rows), createChannelNews("guide"));
+      page.classList.toggle("guide-hide-scores", !!guideSettings().hide);
+      page.append(createHomeScreen(renderGuide, briefing.top), briefing.section, briefing.week, wrappedLink, createChannelNews("guide"));
       view.replaceChildren(page);
     }
 
@@ -13281,6 +13282,7 @@
           scroll.append(table);
           detail.append(element("h4", "", "Member votes"), scroll);
         }
+        let targetVote = allVotes.find(v => location.hash === "#politics/vote/" + guideVoteKey(v));
         const renderVotes = () => {
           const votes = allVotes.filter((vote) => filter.value === "All chambers" || vote.chamber === filter.value);
           list.replaceChildren();
@@ -13308,7 +13310,7 @@
               }
             });
             list.append(button);
-            if (vote === votes[0]) showVote(vote, button, info);
+            if (vote === (targetVote || votes[0])) showVote(vote, button, info);
           }
         };
         filter.addEventListener("change", renderVotes);
@@ -13392,6 +13394,16 @@
         chamber.addEventListener("change", () => { present.value = chamber.value === "House" ? "435" : "100"; yes.value = "0"; calculate(); });
         calculate(); balance.append(calc, result);
         dashboard.replaceChildren(createPoliticsNews(), top, scoreboard, bills, balance);
+        if (location.hash.startsWith("#politics/vote/") && dashboard.isConnected) {
+          if (!targetVote) scoreboard.prepend(element("p", "", "That vote is no longer in the current snapshot. Showing the latest votes."));
+          requestAnimationFrame(() => {
+            if (!dashboard.isConnected) return;
+            const focus = targetVote ? detail : scoreboard;
+            focus.scrollIntoView({ block:"center" });
+            if (targetVote) detail.focus({preventScroll:true});
+            targetVote = null;
+          });
+        }
       }).catch((error) => {
         console.error("Could not load Politics data.", error);
         loading.textContent = "Politics data is unavailable. The first snapshot may not have been published yet.";
@@ -13401,7 +13413,7 @@
 
     // Channel views that aren't needed at startup load on first visit (and in the background once the page is idle).
     const lazyScripts = {
-      politics: ["src/politics/politics-viz.js", "src/politics/vote-explainers.js", "src/politics/congress-members.js", "src/politics/election-maps.js"],
+      politics: ["src/politics/politics-viz.js", "src/politics/congress-members.js", "src/politics/election-maps.js"],
       music: ["src/music-lab/visualizer.js", "src/core/music-core.js", "src/music-lab/music-lab.js", "src/music-lab/music-lab-research.js"],
       creator: ["src/creator/creator-studio.js", "src/creator/creator-clips.js"],
       live: ["src/live/live-viz.js", "src/live/live-events.js"],
@@ -14239,11 +14251,20 @@
     }
 
     function render() {
+      guideVisit?.abort();
       nbaHubController?.abort();
       sportsHubController?.abort();
       sportsHubController = null;
       const route = currentRoute();
       const rawRoute = location.hash.slice(1);
+      const otherGame = /^sports\/(nfl|mlb|nhl|cfb|cbb|wcbb|epl|laliga|mls)\/games\/(\d{4}-\d{2}-\d{2})\/(\d+)$/.exec(rawRoute);
+      if (otherGame?.[1] === "nfl") {
+        selectedNflDate = otherGame[2];
+        selectedNflGameId = otherGame[3];
+      } else if (otherGame) {
+        sportsLeagueDates.set(otherGame[1], otherGame[2]);
+        sportsLeagueSelected.set(otherGame[1], otherGame[3]);
+      }
       const gameRoute = /^sports\/nba\/games\/(\d{4}-\d{2}-\d{2})\/(\d+)$/.exec(rawRoute);
       if (gameRoute) {
         selectedNbaDate = gameRoute[1];

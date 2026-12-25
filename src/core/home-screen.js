@@ -78,17 +78,12 @@ async function homeTeamsWidget() {
   const follows = typeof followedNbaTeams !== "undefined" ? followedNbaTeams : [];
   if (!follows.length) return null;
   const sports = [...new Set(follows.map((team) => team.sport || "nba"))].slice(0, 4);
-  const today = homeDay(new Date()).replace(/-/g, "");
   const games = [];
   await Promise.all(sports.map(async (sport) => {
     const league = typeof sportsLeague === "function" ? sportsLeague(sport) : null;
     if (!league?.path) return;
     try {
-      const response = await fetch(`https://site.api.espn.com/apis/site/v2/sports/${league.path}/scoreboard?dates=${today}`);
-      if (!response.ok) return;
-      const data = await response.json();
-      for (const event of data.events || []) {
-        const competitors = event.competitions?.[0]?.competitors || [];
+      for (const {event, competitors} of await guideBoard(sport, homeDay(new Date()))) {
         const mine = competitors.find((team) => follows.some((item) => (item.sport || "nba") === sport && item.id === String(team.team?.id)));
         if (mine) games.push({ sport, league, event, mine, competitors });
       }
@@ -119,7 +114,7 @@ async function homeTeamsWidget() {
   score.insertBefore(element("span", "home-widget-note", status.state === "pre" ? "vs" : "at"), score.lastChild);
   tile.append(head, score);
   if (rest.length) tile.append(element("span", "home-widget-note", `Also today: ${rest.slice(0, 2).map((game) => `${game.mine.team?.abbreviation || ""} ${game.event.competitions[0].status?.type?.shortDetail || ""}`).join(" · ")}`));
-  tile.append(homeLink("Game center", "#sports"));
+  tile.append(homeLink("Game center", guideGameHref(main.sport, homeDay(new Date()), main.event.id)));
   return tile;
 }
 
@@ -298,7 +293,7 @@ function homeGreeting(date = new Date()) {
   return hour < 5 ? "Good night" : hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
 }
 
-function createHomeScreen(rerender) {
+function createHomeScreen(rerender, highlights) {
   const root = element("section", `home${homeEditing ? " is-editing" : ""}`);
   root.setAttribute("aria-labelledby", "home-greeting");
   const header = element("header", "home-header");
@@ -313,6 +308,7 @@ function createHomeScreen(rerender) {
   edit.addEventListener("click", () => { homeEditing = !homeEditing; rerender(); });
   header.append(titles, edit);
   root.append(header);
+  if (highlights) root.append(highlights);
 
   const layout = homeLayout();
   const grid = element("div", "home-grid");
@@ -385,45 +381,4 @@ function createHomeScreen(rerender) {
     root.append(tray);
   }
   return root;
-}
-
-// Every channel at a glance: a tile per channel with its number, name, three summary lines and a signal meter
-// (one bar for each line that has something in it).
-function createHomeChannels(rows) {
-  const section = element("section", "home-channels");
-  section.setAttribute("aria-labelledby", "home-channels-title");
-  const head = element("div", "home-section-head");
-  const title = element("h2", "home-section-title", "Every channel");
-  title.id = "home-channels-title";
-  const live = rows.filter(({ cells }) => cells.some((cell) => cell.title)).length;
-  head.append(title, element("p", "home-section-note", `${live} of ${rows.length} with something going on`));
-  const grid = element("div", "home-channel-grid");
-  for (const { channel, cells } of rows) {
-    const filled = cells.filter((cell) => cell.title).length;
-    const link = element("a", `home-channel${filled ? "" : " is-quiet"}`);
-    link.href = `#${channel.id}`;
-    link.dataset.channel = channel.id;
-    const band = element("span", "home-channel-band");
-    const name = element("span", "home-channel-name");
-    if (typeof channelIcon === "function") name.append(channelIcon(channel.id));
-    name.append(element("strong", "", channel.name));
-    const meter = element("span", "home-signal");
-    meter.setAttribute("role", "img");
-    meter.setAttribute("aria-label", `${filled} of ${cells.length} filled`);
-    cells.forEach((_, index) => meter.append(element("i", index < filled ? "is-on" : "")));
-    const number = element("span", "home-channel-num", channel.number);
-    number.setAttribute("aria-label", `Channel ${channel.number}`);
-    band.append(number, name, meter);
-    const lines = element("span", "home-channel-lines");
-    for (const cell of cells) {
-      const line = element("span", `home-channel-line${cell.title ? "" : " is-empty"}`);
-      const label = String(cell.label || "");
-      line.append(element("small", "", label.charAt(0).toUpperCase() + label.slice(1).toLowerCase()), element("span", "", cell.title || "Nothing yet"));
-      lines.append(line);
-    }
-    link.append(band, lines);
-    grid.append(link);
-  }
-  section.append(head, grid);
-  return section;
 }

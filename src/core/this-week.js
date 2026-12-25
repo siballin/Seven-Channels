@@ -36,7 +36,7 @@ function thisWeekLocalItems(days) {
     for (const date of days) {
       if (new Date(`${date}T12:00:00`).getDay() !== league.night) continue;
       if ((league.seasonStart && date < league.seasonStart) || (league.seasonEnd && date > league.seasonEnd)) continue;
-      items.push({ kind: "bowling", label: "League night", date, time: league.time || "", title: league.name,
+      items.push({ kind: "bowling", leagueId: league.id, label: "League night", date, time: league.time || "", title: league.name,
         note: [league.center, league.team ? `Team ${league.team}` : ""].filter(Boolean).join(" · "), href: "#bowling/leagues" });
     }
   });
@@ -44,7 +44,7 @@ function thisWeekLocalItems(days) {
     if (event.status === "published" || !inWeek(event.date)) return;
     const platform = (typeof creatorPlatforms !== "undefined" ? creatorPlatforms.find(([id]) => id === event.type)?.[1] : "") || "Upload";
     items.push({ kind: "creator", label: "Planned upload", date: event.date, time: event.time || "", title: event.title,
-      note: `${platform}${event.status === "draft" ? " · Draft" : ""}`, href: "#creator" });
+      note: `${platform}${event.status === "draft" ? " · Draft" : ""}`, href: "#creator/calendar" });
   });
   return items;
 }
@@ -149,15 +149,15 @@ function thisWeekTime(value) {
   return new Date(2000, 0, 1, Number(match[1]), Number(match[2])).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
 }
 
-const thisWeekOrder = ["concert", "race", "bowling", "creator", "birthday", "kpop", "game", "movie"];
+const thisWeekOrder = ["match", "ufc", "episode", "hearing", "concert", "race", "bowling", "creator", "birthday", "kpop", "game", "movie"];
 
 // Which channel each kind of item belongs to: its row in the programme guide and its colour.
-const thisWeekChannelOf = { concert: "live", race: "motorsports", bowling: "bowling", creator: "creator", birthday: "kpop", kpop: "kpop", game: "games", movie: "movies" };
-const thisWeekChannelNames = { live: "Live Events", motorsports: "Motorsports", bowling: "Bowling", creator: "Creator Studio", kpop: "K-Pop", games: "Video Games", movies: "Movies & TV" };
-const thisWeekRowOrder = ["live", "motorsports", "bowling", "creator", "kpop", "games", "movies"];
+const thisWeekChannelOf = { match: "sports", ufc: "sports", episode: "anime", hearing: "politics", concert: "live", race: "motorsports", bowling: "bowling", creator: "creator", birthday: "kpop", kpop: "kpop", game: "games", movie: "movies" };
+const thisWeekChannelNames = { sports: "Sports", anime: "Anime", politics: "Politics", live: "Live Events", motorsports: "Motorsports", bowling: "Bowling", creator: "Creator Studio", kpop: "K-Pop", games: "Video Games", movies: "Movies & TV" };
+const thisWeekRowOrder = ["sports", "anime", "politics", "live", "motorsports", "bowling", "creator", "kpop", "games", "movies"];
 const thisWeekCellLimit = 3;
 
-function createThisWeek({ signal } = {}) {
+function createThisWeek({ signal, extra = [], onItems } = {}) {
   const section = element("section", "this-week");
   section.setAttribute("aria-labelledby", "this-week-title");
   const head = element("div", "this-week-head");
@@ -312,6 +312,7 @@ function createThisWeek({ signal } = {}) {
   }
   render();
   const sources = [
+    ...extra,
     ["K-pop releases", thisWeekKpop(days, signal).then((list) => ({ items: list, hidden: 0 }))],
     ["idol birthdays", thisWeekIdolBirthdays(days, signal).then((list) => ({ items: list, hidden: 0 }))],
     ["races", (typeof motorsportsThisWeek === "function" ? motorsportsThisWeek(days) : Promise.resolve([])).then((list) => ({ items: list, hidden: 0 }))],
@@ -330,6 +331,7 @@ function createThisWeek({ signal } = {}) {
       } else if (result.reason?.name !== "AbortError") failed.push(sources[index][0]);
     });
     render();
+    onItems?.(items);
     status.textContent = [notes.length ? `Plus ${notes.join(" and ")} this week.` : "", failed.length ? `Couldn’t load ${failed.join(", ")}.` : ""].filter(Boolean).join(" ");
     status.hidden = !status.textContent;
   });
