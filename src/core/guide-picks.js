@@ -1,15 +1,35 @@
 // Guide screening is read-only. Only quoted pregame lines are eligible, never the
-// reference lines used for exploration in Betting. Reuse the analyzer's estimator.
+// reference lines used for exploration in Betting.
 const guideQuoteAge = 4 * 3600000;
-const guideMinEdgePoints = 1;
+const guideMaxStartGap = 15 * 60000;
 function guideFresh(stamp, now, limit = guideQuoteAge) {
   const age = now - Date.parse(stamp);
   return age >= 0 && age <= limit;
 }
 
-function guideRankProps({ slate, odds, injuries, defense, preferred, manual = [], now = Date.now(), blocked = new Set() }) {
+// Sportsbooks may use tipoff while ESPN lists the scheduled broadcast time.
+function guideMatchesGame(row, game, fold, gameDay, now) {
+  const start = Date.parse(row.commence);
+  return start > now && Math.abs(start - Date.parse(game.date)) <= guideMaxStartGap &&
+    gameDay(row.commence) === gameDay(game.date) &&
+    fold(row.home) === fold(game.home.name) && fold(row.away) === fold(game.away.name);
+}
+
+function guideCompareProps(a, b) {
+  return b.hits - a.hits || b.odds - a.odds || Number(b.favored) - Number(a.favored) ||
+    Date.parse(b.stamp) - Date.parse(a.stamp) || a.player.localeCompare(b.player) ||
+    a.market.localeCompare(b.market) || a.line - b.line || a.book.localeCompare(b.book);
+}
+
+function guideRankProps({ slate, odds, injuries, preferred, manual = [], now = Date.now(), blocked = new Set() }) {
   if (!injuries?.teams || !guideFresh(slate?.generatedAt, now, 24 * 3600000)) return [];
   const fold = value => String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  // Hundreds of quotes share just a few start times.
+  const days = new Map();
+  const gameDay = iso => {
+    if (!days.has(iso)) days.set(iso, prGameDay(iso));
+    return days.get(iso);
+  };
   const players = btpSlatePlayers(slate).filter(p => p.slot && !blocked.has(String(p.slot.game.id))
     && homeDay(new Date(p.slot.game.date)) === homeDay(new Date(now)) && Date.parse(p.slot.game.date) > now);
   const byName = new Map();
@@ -21,44 +41,39 @@ function guideRankProps({ slate, odds, injuries, defense, preferred, manual = []
     const def = propMarket(row.market);
     const { line, side, price } = row;
     const stamp = row.manual ? row.createdAt : row.lastUpdate || odds.generatedAt;
-    if (!p || !def || !row.book || !guideFresh(stamp, now) || !propValidOdds(price) || price < -300 ||
+    if (!p || !def || !row.book || !guideFresh(stamp, now) || !propValidOdds(price) || price < -200 ||
         !["over", "under"].includes(side) || !Number.isFinite(line) || line <= 0 || line % 1 !== 0.5) continue;
-    const { game, opp } = p.slot;
+    const { game } = p.slot;
     if (/postpon|cancel|suspend|delay|final/i.test(game.status)) continue;
-    if (row.manual ? row.gameDate !== prGameDay(game.date) :
-        Date.parse(row.commence) !== Date.parse(game.date) || fold(row.home) !== fold(game.home.name) || fold(row.away) !== fold(game.away.name)) continue;
+    if (row.manual ? row.gameDate !== gameDay(game.date) :
+        !guideMatchesGame(row, game, fold, gameDay, now)) continue;
     if ((injuries.teams.get(p.teamId) || []).some(i => (i.id === p.id || fold(i.name) === fold(p.name)) && !/^(available|active|healthy)$/i.test(i.status))) continue;
-    const games = p.games.filter(g => propValue(g, def) !== null && g.day < prGameDay(game.date));
-    if (games.length < 10 || now - Date.parse(games[0].day) > 10 * 86400000) continue;
-    const recent = games.slice(0, 10);
-    const minutes = recent.reduce((n, g) => n + g.min, 0) / 10;
-    const spread = Math.sqrt(recent.reduce((n, g) => n + (g.min - minutes) ** 2, 0) / 10);
-    if (minutes < 20 || spread > minutes * .28 || recent.slice(0, 3).every(g => g.min < minutes * .8)) continue;
-    const allowed = defense?.teams?.[opp.id]?.season;
-    const factor = allowed && defense.league ? def.parts.reduce((n, part) =>
-      n + (Number.isFinite(allowed[part]) && defense.league[part] ? allowed[part] / defense.league[part] : 1), 0) / def.parts.length : 1;
-    const model = propProjection({ games, market: def, minutes, opponentFactor: factor, line, side });
-    const edge = model?.probability - propImplied(price);
-    const hits = recent.filter(g => side === "over" ? propValue(g, def) > line : propValue(g, def) < line).length;
-    if (model?.probability == null || !(edge + Number.EPSILON >= guideMinEdgePoints / 100) || hits < 6) continue;
+    const day = gameDay(game.date);
+    const recent = p.games.filter(g => g.day < day).slice(0, 10);
+    const values = recent.map(g => propValue(g, def));
+    if (values.length !== 10 || values.includes(null)) continue;
+    const hits = values.filter(value => side === "over" ? value > line : value < line).length;
     const book = row.bookTitle || row.book;
     const favored = fold(book) === fold(preferred) || fold(row.book) === fold(preferred);
-    const score = Math.min(.2, edge) * .6 + (hits / 10) * .2 + (1 - spread / minutes) * .15 + Math.min(1, games.length / 20) * .05;
-    const pick = { playerId: p.id, player: p.name, market: def.id, line, side, odds: price, book, stamp, favored, score, hits,
-      edge, projection: model.mean, gameId: game.id, starts: game.date, opponent: opp.abbr };
-    const key = [p.id, def.id, side].join("/");
+    const pick = { playerId:p.id, player:p.name, market:def.id, line, side, odds:Number(price),
+      book, stamp, favored, hits, gameId:game.id, starts:game.date };
+    // Keep only the strongest line per player and market across books and sides.
+    const key = [p.id, def.id].join("/");
     const previous = choices.get(key);
-    if (!previous || (favored !== previous.favored ? favored : score > previous.score)) choices.set(key, pick);
+    if (!previous || guideCompareProps(pick, previous) < 0) choices.set(key, pick);
   }
-  return [...choices.values()].sort((a, b) => b.score - a.score || b.edge - a.edge || a.playerId.localeCompare(b.playerId));
+  return [...choices.values()].sort(guideCompareProps).slice(0, 3);
+}
+
+function guidePropLine(p) {
+  return `${p.side === "over" ? "Over" : "Under"} ${p.line} ${propMarket(p.market).short}`;
 }
 
 function guidePickText(p) {
-  return `${p.player} · ${p.side === "over" ? "Over" : "Under"} ${p.line} ${propMarket(p.market).short}`;
+  return `${p.player} · ${guidePropLine(p)}`;
 }
 
-// A device-local paper record, separate from wagers. Freeze the first qualifying
-// selection seen each day. Only settle on a final box score with all required stats.
+// Finish grading previous paper picks without locking or recording the live list.
 function guideGrade(pick, summary) {
   if (!summary?.header?.competitions?.[0]?.status?.type?.completed) return null;
   for (const team of summary.boxscore?.players || []) {

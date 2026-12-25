@@ -18,22 +18,49 @@ const injuries = {teams:new Map([["1",[]]])};
 const screen = (change={},extra={}) => ctx.guideRankProps({now,preferred:"Fanatics",slate,injuries,odds:{generatedAt:stamp,props:[{...quote,...change}]},...extra});
 const pick = screen()[0];
 assert.equal(pick.playerId,"77");
-// At even odds the break-even probability is 50%. Check the inclusive cutoff.
-const project = ctx.propProjection;
-try {
-  for (const [probability, count] of [[.5099, 0], [.51, 1], [.52, 1]]) {
-    ctx.propProjection = () => ({ mean: 21, probability });
-    assert.equal(screen({price:100}).length, count, "Model probability " + probability);
-  }
-} finally {
-  ctx.propProjection = project;
-}
+assert.equal(pick.hits,8);
+assert.equal(screen({side:"under"})[0].hits,2);
+assert.equal(screen({price:-200}).length,1);
+const shifted = minutes => new Date(Date.parse(date) + minutes * 60000).toISOString();
+for (const gap of [-15,10,15]) assert.equal(screen({commence:shifted(gap)}).length,1);
+assert.equal(screen({}, {slate:{...slate,players:[{...player,lines:player.lines.slice(-9)}]}}).length,0);
+const incomplete = player.lines.map(r => [...r]);
+incomplete.at(-1)[5] = null;
+assert.equal(screen({}, {slate:{...slate,players:[{...player,lines:incomplete}]}}).length,0);
 assert.match(ctx.propResearchHref(pick),/id=77&player=Test\+Player&market=points&line=19.5&side=over&odds=-110&book=fanatics/);
-for (const bad of [{price:-301},{price:0},{commence:"2026-12-24"},{home:"Other"},{lastUpdate:"2026-12-25T10:00:00Z"},{lastUpdate:"tomorrow"},{line:null},{line:22},{player:"Other"},{side:"under"}]) assert.equal(screen(bad).length,0);
+for (const bad of [{price:-201},{commence:shifted(16)},{commence:"invalid"},{away:"Other"},{price:0},{commence:"2026-12-24"},{home:"Other"},{lastUpdate:"2026-12-25T10:00:00Z"},{lastUpdate:"tomorrow"},{line:null},{line:22},{player:"Other"},{side:"invalid"}]) assert.equal(screen(bad).length,0);
 assert.equal(screen({}, {blocked:new Set(["44"])}).length,0);
 assert.equal(screen({}, {odds:{generatedAt:stamp,props:[]}}).length,0);
 assert.equal(screen({}, {injuries:{teams:new Map([["1",[{id:"77",status:"Questionable"}]]])}}).length,0);
-assert.equal(screen({}, {odds:{generatedAt:stamp,props:[{...quote,book:"other",price:105},quote]}})[0].book,"fanatics");
+assert.equal(screen({}, {odds:{generatedAt:stamp,props:[{...quote,book:"other",price:-110},quote]}})[0].book,"fanatics");
+// Only the last ten appearances count. No projections, minutes or edge gate.
+ctx.propProjection = () => { throw Error("Unexpected projection"); };
+const players = [7,9,10,9].map((hits,i) => ({
+  ...player, id:String(80+i), name:"Player "+i,
+  lines:player.lines.map((r,j) => [...r.slice(0,4),12,j >= 16-hits ? 21 : 12])
+}));
+const props = players.map((p,i) => ({...quote,player:p.name,price:[150,-125,-200,105][i]}));
+const rank = rows => screen({}, {slate:{...slate,players},odds:{generatedAt:stamp,props:rows}});
+const bestLines = rank([...props,{...props[2],line:21.5,price:200},{...props[1],book:"other",price:-105}]);
+assert.deepEqual(Array.from(bestLines,p=>[p.playerId,p.hits,p.odds]),[["82",10,-200],["83",9,105],["81",9,-105]]);
+assert.equal(rank(props.slice(0,2)).length,2);
+assert.equal(rank([{...props[1],side:"under"},props[1],{...props[1],line:18.5}]).length,1);
+assert.equal(screen({}, {now:Date.parse(date)}).length,0);
+assert.equal(screen({manual:true,playerId:"77",gameDate:day,createdAt:stamp}).length,1);
+// Each ranked row opens the quoted line, even if the top pick hasn't changed.
+ctx.element = (tag, cls, text) => ({
+  tag, cls, text, dataset:{}, children:[], setAttribute(){}, append(...children){ this.children.push(...children); }
+});
+for (const count of [1,2,3]) {
+  const panel = ctx.guidePropFeature(bestLines.slice(0,count));
+  const links = panel.children.slice(1);
+  assert.equal(links.length,count);
+  links.forEach((link,i) => {
+    assert.equal(link.href,ctx.propResearchHref(bestLines[i]));
+    assert.equal(link.children[1].children[0].text,bestLines[i].hits*10+"%");
+    assert.equal(link.children[1].children[1].text,bestLines[i].hits+"/10");
+  });
+}
 const stats = {header:{competitions:[{status:{type:{completed:true}}}]},boxscore:{players:[{statistics:[{labels:["PTS"],athletes:[{athlete:{id:"77"},stats:["21"]}]}]}]}};
 assert.equal(ctx.guideGrade(pick,stats),"won");
 assert.equal(ctx.guideGrade({...pick,side:"under"},stats),"lost");

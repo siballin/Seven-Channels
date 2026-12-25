@@ -325,26 +325,46 @@ function guideFeature(id, row, action) {
   return link;
 }
 
+const guidePropLabel = "NBA props · Last 10";
+const guideScreenerHref = "#betting/props?view=screener";
+
+function guidePropFeature(picks) {
+  const panel = element("section","guide-feature guide-props");
+  panel.dataset.channel = "betting";
+  panel.setAttribute("aria-label", "Highest NBA prop hit rates over the last 10 games");
+  const header = element("small","",guidePropLabel);
+  const screener = element("a","","Screener →");
+  screener.href = guideScreenerHref;
+  header.append(screener);
+  panel.append(header);
+  for (const pick of picks) {
+    const link = element("a","guide-prop");
+    link.href = propResearchHref(pick);
+    link.title = guidePickText(pick) + " · " + pick.book + " · Updated " + guideClock(pick.stamp);
+    const detail = element("span","guide-prop-detail");
+    detail.append(element("strong","",pick.player),element("em","",
+      `${guidePropLine(pick)} · ${pick.book} ${propFormatOdds(pick.odds)}`));
+    const rate = element("span","guide-prop-rate");
+    rate.append(element("strong","",`${pick.hits * 10}%`),element("em","",`${pick.hits}/10`));
+    link.append(detail,rate);
+    panel.append(link);
+  }
+  return panel;
+}
+
 async function guideScreen(data, signal) {
-  let now = Date.now();
-  const href = "#betting/props?view=screener";
-  const no = (title,note) => guideItem("Pick of the day",title,note,href);
+  const no = (title,note) => guideItem(guidePropLabel,title,note,guideScreenerHref);
   await loadLazy("betting");
   const [slate, odds] = await Promise.all([prSlate(), prLiveOdds()]);
-  now = Date.now();
+  const now = Date.now();
   if (!slate || !guideFresh(slate.generatedAt, now, 86400000)) return no("Waiting for the NBA slate","Today’s player data isn’t available yet.");
   const games = slate.games.filter(g => homeDay(new Date(g.date)) === data.day && Date.parse(g.date) > now);
-  const record = guideReadRecord();
-  const locked = record.find(p => p.day === data.day);
-  if (locked && (Date.parse(locked.starts) <= now || locked.result)) {
-    return guideItem("Today’s paper pick", guidePickText(locked), data.hide ? "Result hidden" : locked.result || "Awaiting final stats",guideGameHref("nba",prGameDay(locked.starts),locked.gameId));
-  }
   if (!games.length) return no("No upcoming NBA games","See saved props and past results.");
   const manual = propGetState().quotes.filter(q => !q.deleted && guideFresh(q.createdAt, now));
   if (!guideFresh(odds?.generatedAt, now) && !manual.length) {
     return no("Waiting for fresh odds", `${games.length} upcoming · ${odds?.generatedAt ? "Prices over 4 hours old or invalid" : "No book prices available"}`);
   }
-  const [injuries,defense,board] = await Promise.all([prInjuries().catch(() => null),prDefense().catch(() => null),guideBoard("nba",data.day).catch(() => [])]);
+  const [injuries,board] = await Promise.all([prInjuries().catch(() => null),guideBoard("nba",data.day).catch(() => [])]);
   if (!injuries?.teams?.size || !board.length) return no("Waiting for a status check","Game or injury updates are unavailable.");
   const eligible = new Set(board.filter(g => {
     const type = g.event.competitions?.[0]?.status?.type || g.event.status?.type;
@@ -352,14 +372,12 @@ async function guideScreen(data, signal) {
   }).map(g => String(g.event.id)));
   const blocked = new Set(games.filter(g => !eligible.has(String(g.id))).map(g => String(g.id)));
   if (signal.aborted) return null;
-  const picks = guideRankProps({ slate, odds, injuries, defense, manual, now, blocked, preferred:propPreferredBook() });
-  const pick = locked ? picks.find(p => ["gameId","playerId","market","line","side","odds","book"].every(k => p[k] === locked[k])) : picks[0];
-  if (!pick || Date.parse(pick.starts) <= Date.now()) return no(locked ? "Earlier pick withdrawn" : "No qualifying pick today",
-    locked ? "Price, line or availability changed. Check the screener." : "No current quote cleared the model and availability checks.");
-  if (!locked && !signal.aborted) guideWriteRecord([{ ...pick, day:data.day }, ...record]);
-  return guideItem("Pick of the day", guidePickText(pick),
-    `${pick.book} ${propFormatOdds(pick.odds)} · ${guideClock(pick.stamp)}\nProjected ${pick.projection.toFixed(1)} · ${pick.hits}/10 recent hits · Est. edge +${(pick.edge*100).toFixed(1)} pp`,
-    propResearchHref(pick));
+  const picks = guideRankProps({ slate, odds, injuries, manual, now:Date.now(), blocked, preferred:propPreferredBook() });
+  const first = picks[0];
+  if (!first) return no("No eligible NBA props","No current line at −200 or better passed the game, player and data checks.");
+  return guideItem("Top hit rate", guidePickText(first),
+    `${first.hits}/10 (${first.hits * 10}%) · ${first.book} ${propFormatOdds(first.odds)} · ${guideClock(first.stamp)}`,
+    propResearchHref(first), { picks });
 }
 
 function guideSettings() {
@@ -379,7 +397,7 @@ function createGuideBriefing(signal) {
   const upcoming = thisWeekLocalItems(thisWeekRange());
   const data = { day, entries: entries.filter(e => e.created !== "Sample" && !String(e.id).startsWith("demo-")),
     games: [], news: {}, series: [], politics: { items: [] }, week: upcoming, air: [], hide: !!settings.hide,
-    pick: guideItem("Pick of the day","Checking the slate…","NBA player props","#betting/props?view=screener") };
+    pick: guideItem(guidePropLabel,"Checking the slate…","NBA player props",guideScreenerHref) };
   const save = () => {
     try { localStorage.setItem("seven-channels.brief.v1",JSON.stringify({ pins:[...pins], hide:data.hide })); } catch { /* session only */ }
   };
@@ -437,10 +455,9 @@ function createGuideBriefing(signal) {
   function draw() {
     if (signal.aborted) return;
     const archived = guideReadRecord();
-    const graded = archived.filter(p => ["won","lost"].includes(p.result));
-    const wins = graded.filter(p => p.result === "won").length;
-    summary.textContent = `How picks work${data.hide || !graded.length ? "" : " · " + wins + "–" + (graded.length-wins) + " on this device"}`;
-    history.replaceChildren(element("p","",`First qualifying NBA prop seen here each day. Requires a current book price (within four hours), a pregame status check, 10+ games, stable minutes and at least 6 hits in the last 10. The model compares its estimate with break-even odds. The estimated edge must be at least ${guideMinEdgePoints} percentage point. Predictions can be wrong. A withdrawn line stays in the paper record at its original price. No wager is placed.`));
+    summary.textContent = "How hit rates work";
+    history.replaceChildren(element("p","","Up to three pregame NBA props, ranked by how often the line hit in the player’s last 10 games. We show one line per player and stat, at −200 or better, updated within four hours. Better odds break ties, then your preferred book. Past results don’t predict the next game."));
+    if (archived.length) history.append(element("strong","","Previous paper picks"));
     for (const p of archived.slice(0,10)) history.append(element("p","",`${p.day} · ${guidePickText(p)} · ${p.book} ${propFormatOdds(p.odds)}${data.hide ? "" : " · " + (p.result || "pending")}`));
     for (const c of channels) {
       const card = cards.get(c.id);
@@ -466,15 +483,15 @@ function createGuideBriefing(signal) {
     const find = choice?.row || (event && vote) || fallback("music");
     const specs = [
       ["sports",spotlight,game ? "Game center" : "Explore sports"],
-      ["betting",data.pick,data.pick.href.includes("?id=") ? "Analyze prop" : data.pick.href.startsWith("#sports") ? "Game center" : "Prop screener"],
+      ["betting",data.pick,"Prop screener"],
       [choice?.id || (event && vote ? "politics" : "music"),{...find,label:"Discovery · " + find.label},"Explore"],
       [event ? thisWeekChannelOf[event.kind] : vote ? "politics" : "live", next,event ? "View details" : vote ? "Read explainer" : "Find a show"]
     ];
     specs.forEach(([id,row,action],i) => {
-      const key = JSON.stringify([row.title,row.note,row.label,row.href,action]);
+      const key = JSON.stringify([row.title,row.note,row.label,row.href,row.picks,action]);
       const old = features.children[i];
       if (old?.dataset.key === key) return;
-      const link = guideFeature(id,row,action);
+      const link = row.picks ? guidePropFeature(row.picks) : guideFeature(id,row,action);
       link.dataset.key = key;
       if (old) old.replaceWith(link); else features.append(link);
     });
@@ -492,8 +509,6 @@ function createGuideBriefing(signal) {
     save(); rank();
     const page = top.closest(".home-page");
     if (page) page.classList.toggle("guide-hide-scores",data.hide);
-    if (data.hide) data.pick = { ...data.pick, note:data.pick.href.startsWith("#sports") ? "Result hidden" : data.pick.note };
-    refreshPick();
     draw();
   };
   let busy = false, checking = false;
@@ -519,7 +534,7 @@ function createGuideBriefing(signal) {
     try {
       data.pick = await Promise.race([guideScreen(data,signal), new Promise((_,reject) => setTimeout(() => reject(Error("Timeout")),15000))]);
     } catch {
-      data.pick = guideItem("Pick of the day","No verified pick","Unable to check all sources.","#betting/props?view=screener");
+      data.pick = guideItem(guidePropLabel,"NBA props unavailable","Unable to check all sources.",guideScreenerHref);
     } finally { checking = false; draw(); }
   }
   const politics = guidePolitics(signal);
