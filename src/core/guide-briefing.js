@@ -440,7 +440,7 @@ function createGuideBriefing(signal) {
     const graded = archived.filter(p => ["won","lost"].includes(p.result));
     const wins = graded.filter(p => p.result === "won").length;
     summary.textContent = `How picks work${data.hide || !graded.length ? "" : " · " + wins + "–" + (graded.length-wins) + " on this device"}`;
-    history.replaceChildren(element("p","","First qualifying NBA prop seen here each day. Requires a current book price (within four hours), a pregame status check, 10+ games, stable minutes and at least 6 hits in the last 10. The model compares its estimate with break-even odds. An estimated edge of 3 percentage points is the minimum. Predictions can be wrong. A withdrawn line stays in the paper record at its original price. No wager is placed."));
+    history.replaceChildren(element("p","",`First qualifying NBA prop seen here each day. Requires a current book price (within four hours), a pregame status check, 10+ games, stable minutes and at least 6 hits in the last 10. The model compares its estimate with break-even odds. The estimated edge must be at least ${guideMinEdgePoints} percentage point. Predictions can be wrong. A withdrawn line stays in the paper record at its original price. No wager is placed.`));
     for (const p of archived.slice(0,10)) history.append(element("p","",`${p.day} · ${guidePickText(p)} · ${p.book} ${propFormatOdds(p.odds)}${data.hide ? "" : " · " + (p.result || "pending")}`));
     for (const c of channels) {
       const card = cards.get(c.id);

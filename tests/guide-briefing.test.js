@@ -18,6 +18,16 @@ const injuries = {teams:new Map([["1",[]]])};
 const screen = (change={},extra={}) => ctx.guideRankProps({now,preferred:"Fanatics",slate,injuries,odds:{generatedAt:stamp,props:[{...quote,...change}]},...extra});
 const pick = screen()[0];
 assert.equal(pick.playerId,"77");
+// At even odds the break-even probability is 50%. Check the inclusive cutoff.
+const project = ctx.propProjection;
+try {
+  for (const [probability, count] of [[.5099, 0], [.51, 1], [.52, 1]]) {
+    ctx.propProjection = () => ({ mean: 21, probability });
+    assert.equal(screen({price:100}).length, count, "Model probability " + probability);
+  }
+} finally {
+  ctx.propProjection = project;
+}
 assert.match(ctx.propResearchHref(pick),/id=77&player=Test\+Player&market=points&line=19.5&side=over&odds=-110&book=fanatics/);
 for (const bad of [{price:-301},{price:0},{commence:"2026-12-24"},{home:"Other"},{lastUpdate:"2026-12-25T10:00:00Z"},{lastUpdate:"tomorrow"},{line:null},{line:22},{player:"Other"},{side:"under"}]) assert.equal(screen(bad).length,0);
 assert.equal(screen({}, {blocked:new Set(["44"])}).length,0);

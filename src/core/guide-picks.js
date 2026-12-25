@@ -1,6 +1,7 @@
 // Guide screening is read-only. Only quoted pregame lines are eligible, never the
 // reference lines used for exploration in Betting. Reuse the analyzer's estimator.
 const guideQuoteAge = 4 * 3600000;
+const guideMinEdgePoints = 1;
 function guideFresh(stamp, now, limit = guideQuoteAge) {
   const age = now - Date.parse(stamp);
   return age >= 0 && age <= limit;
@@ -39,7 +40,7 @@ function guideRankProps({ slate, odds, injuries, defense, preferred, manual = []
     const model = propProjection({ games, market: def, minutes, opponentFactor: factor, line, side });
     const edge = model?.probability - propImplied(price);
     const hits = recent.filter(g => side === "over" ? propValue(g, def) > line : propValue(g, def) < line).length;
-    if (model?.probability == null || !(edge >= .03) || hits < 6) continue;
+    if (model?.probability == null || !(edge + Number.EPSILON >= guideMinEdgePoints / 100) || hits < 6) continue;
     const book = row.bookTitle || row.book;
     const favored = fold(book) === fold(preferred) || fold(row.book) === fold(preferred);
     const score = Math.min(.2, edge) * .6 + (hits / 10) * .2 + (1 - spread / minutes) * .15 + Math.min(1, games.length / 20) * .05;
