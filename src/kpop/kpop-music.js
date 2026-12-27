@@ -118,11 +118,23 @@ async function kpReleasePage(body, id) {
       const featuring = (trackArtists || []).filter((a) => !d.a.some((x) => x[0] === a[0])).map((a) => a[1]);
       if (featuring.length) row.append(element("small", "kp-track-feat", `with ${featuring.join(", ")}`));
       row.append(element("span", "kp-track-len", length ? kpDuration(length) : ""));
+      li.append(row);
       if (rec) {
         const subtitle = (trackArtists || []).map(([_, name, join]) => name + (join || "")).join("") || artistLine;
-        row.append(kpRatingControl({ key: `song:${rec}`, title, subtitle, image: ref.image, release: ref.release }, { compact: true }));
+        const songRef = { key: `song:${rec}`, title, subtitle, image: ref.image, release: ref.release };
+        row.append(kpFavButton(songRef, { label: "Favorite song" }), kpRatingControl(songRef, { compact: true }));
+        const more = element("details", "kp-track-more");
+        const summary = element("summary", "", "More");
+        summary.setAttribute("aria-label", `More actions and review for ${title}`);
+        more.append(summary);
+        more.addEventListener("toggle", () => {
+          if (!more.open || more.childElementCount > 1) return;
+          const shortcuts = element("div", "kp-actions");
+          kpAppendSongActions(shortcuts, songRef, links);
+          more.append(shortcuts, kpReviewBox(songRef, "song"));
+        });
+        li.append(more);
       }
-      li.append(row);
       const credits = mcGroupCredits(d.cr?.[rec] || []).filter((group) => mcCreativeRoles.has(group.role));
       if (credits.length) {
         const dl = element("dl", "kp-track-credits");
@@ -234,6 +246,14 @@ function kpDuration(seconds) {
   const h = Math.floor(s / 3600);
   const m = Math.floor((s % 3600) / 60);
   return h ? `${h}:${String(m).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}` : `${m}:${String(s % 60).padStart(2, "0")}`;
+}
+
+function kpAppendSongActions(actions, ref, links) {
+  const bSide = element("button", "kp-button is-ghost", kpopHas("lists", "b-sides") && kpopGetState().lists.find((l) => l.id === "b-sides")?.items?.some((i) => i.key === ref.key) ? "In favorite B-sides ✓" : "Add to favorite B-sides");
+  bSide.type = "button";
+  bSide.addEventListener("click", () => { kpListAdd("b-sides", "Favorite B-sides", ref); bSide.textContent = "In favorite B-sides ✓"; });
+  actions.append(bSide);
+  for (const [key, label] of [["spotify", "Spotify"], ["appleMusic", "Apple Music"], ["youtube", "YouTube"], ["youtubeMusic", "YouTube Music"]]) if (links?.[key]) actions.append(kpExternal(links[key], `${label} ↗`, "kp-button is-ghost"));
 }
 
 /** 1–10 rating stored in Music Lab's library (so Music Lab shows the same rating). */
@@ -374,12 +394,7 @@ async function kpSongPage(body, id) {
   const ref = { key: `song:${id}`, title: song.title, subtitle: artistLine, image: mcCoverUrl(song.release, 250), release: release?.rel || "" };
   const actions = element("div", "kp-actions");
   actions.append(kpFavButton(ref, { label: "Favorite song" }), kpRatingControl(ref));
-  const bSide = element("button", "kp-button is-ghost", kpopHas("lists", "b-sides") && kpopGetState().lists.find((l) => l.id === "b-sides")?.items?.some((i) => i.key === ref.key) ? "In favorite B-sides ✓" : "Add to favorite B-sides");
-  bSide.type = "button";
-  bSide.addEventListener("click", () => { kpListAdd("b-sides", "Favorite B-sides", ref); bSide.textContent = "In favorite B-sides ✓"; });
-  actions.append(bSide);
-  const links = track?.[6] || {};
-  for (const [key, label] of [["spotify", "Spotify"], ["appleMusic", "Apple Music"], ["youtube", "YouTube"], ["youtubeMusic", "YouTube Music"]]) if (links[key]) actions.append(kpExternal(links[key], `${label} ↗`, "kp-button is-ghost"));
+  kpAppendSongActions(actions, ref, track?.[6]);
   if (typeof creatorStudioAddIdea === "function") actions.append(kpStudioButton(`Reacting to ${artistLine} – ${song.title}`, `${artistLine} – ${song.title}`, `#kpop/song/${id}`, "Song reaction"));
   text.append(actions);
   hero.append(text);

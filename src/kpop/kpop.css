@@ -347,7 +347,10 @@ a.kp-bar-label:hover { color: var(--kp-pink-ink); text-decoration: underline; }
 .kp-hub .kp-tracklist > li { display: grid; gap: 4px; padding: 8px 10px; border-radius: 10px; }
 .kp-hub .kp-tracklist > li:hover { background: var(--kp-sunk); }
 .kp-hub .kp-tracklist > li.is-lead { box-shadow: inset 3px 0 0 var(--kp-era-c); }
-.kp-hub .kp-track-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; }
+.kp-hub .kp-track-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.kp-hub .kp-track-more { margin: 4px 0 6px 38px; }
+.kp-hub .kp-track-more summary { width: fit-content; cursor: pointer; color: var(--kp-pink-ink); font-size: .76rem; font-weight: 800; }
+.kp-hub .kp-track-more .kp-actions { margin: 10px 0; }
 .kp-hub .kp-track-no { min-width: 28px; color: var(--muted); font: 800 .76rem var(--kp-head); }
 .kp-hub .kp-track-title { font-weight: 800; text-decoration: none; }
 .kp-hub .kp-track-title:hover { text-decoration: underline; }
@@ -678,7 +681,7 @@ a.kp-bar-label:hover { color: var(--kp-pink-ink); text-decoration: underline; }
   .kp-hub .kp-journal li:not(.kp-journal-month) { grid-template-columns: 60px minmax(0, 1fr) auto; }
   .kp-hub .kp-journal li:not(.kp-journal-month) small { grid-column: 2 / 3; }
   .kp-hub .kp-rank-item { grid-template-columns: 28px 40px minmax(0, 1fr) auto auto auto; gap: 4px; }
-  .kp-hub .kp-track-credits { margin-left: 0; }
+  .kp-hub .kp-track-more, .kp-hub .kp-track-credits { margin-left: 0; }
   .kp-hub .kp-credit-songs { margin-left: 10px; }
   .kp-hub .kp-disc-timeline li { grid-template-columns: minmax(0, 1fr); }
   .kp-hub .kp-mini-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
