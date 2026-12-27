@@ -118,8 +118,10 @@ async function kpReleasePage(body, id) {
       const featuring = (trackArtists || []).filter((a) => !d.a.some((x) => x[0] === a[0])).map((a) => a[1]);
       if (featuring.length) row.append(element("small", "kp-track-feat", `with ${featuring.join(", ")}`));
       row.append(element("span", "kp-track-len", length ? kpDuration(length) : ""));
-      const item = mcLibraryItem(`song:${rec}`);
-      if (item?.rating) row.append(element("span", "kp-track-rating", `${item.rating}/10`));
+      if (rec) {
+        const subtitle = (trackArtists || []).map(([_, name, join]) => name + (join || "")).join("") || artistLine;
+        row.append(kpRatingControl({ key: `song:${rec}`, title, subtitle, image: ref.image, release: ref.release }, { compact: true }));
+      }
       li.append(row);
       const credits = mcGroupCredits(d.cr?.[rec] || []).filter((group) => mcCreativeRoles.has(group.role));
       if (credits.length) {
@@ -235,11 +237,12 @@ function kpDuration(seconds) {
 }
 
 /** 1–10 rating stored in Music Lab's library (so Music Lab shows the same rating). */
-function kpRatingControl(ref) {
+function kpRatingControl(ref, { compact = false } = {}) {
   const wrap = element("label", "kp-rating");
-  wrap.append(element("span", "", "Your rating"));
   const select = element("select");
-  for (const value of ["", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]) { const o = element("option", "", value ? `${value}/10` : "–"); o.value = value; select.append(o); }
+  if (compact) select.setAttribute("aria-label", `Rate ${ref.title} out of 10`);
+  else wrap.append(element("span", "", "Your rating"));
+  for (const value of ["", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]) { const o = element("option", "", value ? `${value}/10` : compact ? "Rate" : "–"); o.value = value; select.append(o); }
   select.value = String(mcLibraryItem(ref.key)?.rating ?? "");
   select.addEventListener("change", () => {
     mcLibraryUpdate(ref, { rating: select.value ? Number(select.value) : null });

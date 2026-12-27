@@ -353,7 +353,7 @@ a.kp-bar-label:hover { color: var(--kp-pink-ink); text-decoration: underline; }
 .kp-hub .kp-track-title:hover { text-decoration: underline; }
 .kp-hub .kp-track-feat { color: var(--muted); }
 .kp-hub .kp-track-len { margin-left: auto; color: var(--muted); font-size: .76rem; font-variant-numeric: tabular-nums; }
-.kp-hub .kp-track-rating { color: var(--kp-gold); font-size: .72rem; font-weight: 800; }
+.kp-hub .kp-track-row .kp-rating select { width: auto; padding-block: 4px; font-size: .76rem; }
 .kp-hub .kp-track-credits, .kp-hub .kp-credit-summary { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 3px 12px; margin: 0 0 0 38px; font-size: .74rem; }
 .kp-hub .kp-credit-summary { margin: 0; font-size: .82rem; gap: 6px 14px; }
 .kp-hub .kp-track-credits dt, .kp-hub .kp-credit-summary dt { color: var(--muted); font-weight: 800; }
