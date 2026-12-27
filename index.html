@@ -13414,13 +13414,13 @@
     // Channel views that aren't needed at startup load on first visit (and in the background once the page is idle).
     const lazyScripts = {
       politics: ["src/politics/politics-viz.js", "src/politics/congress-members.js", "src/politics/election-maps.js"],
-      music: ["src/music-lab/visualizer.js", "src/core/music-core.js", "src/music-lab/music-lab.js", "src/music-lab/music-lab-research.js"],
+      music: ["src/music-lab/visualizer.js", "src/core/music-core.js", "src/core/lastfm.js", "src/music-lab/music-lab.js", "src/music-lab/music-lab-research.js"],
       creator: ["src/creator/creator-studio.js", "src/creator/creator-clips.js"],
       live: ["src/live/live-viz.js", "src/live/live-events.js"],
       motorsports: ["src/motorsports/trace-data.js", "src/motorsports/race-replay.js", "src/motorsports/motorsports.js", "src/motorsports/motorsports-f1.js", "src/motorsports/motorsports-viz.js"],
       wrapped: ["src/core/year-in-review.js"],
       idols: ["src/kpop/idols.js"],
-      kpop: ["src/core/music-core.js", "src/kpop/idols.js", "src/kpop/kpop-hub.js", "src/kpop/kpop-artists.js", "src/kpop/kpop-music.js", "src/kpop/kpop-credits.js", "src/kpop/kpop-charts.js", "src/kpop/kpop-release.js", "src/kpop/kpop-history.js", "src/kpop/kpop-media.js", "src/kpop/kpop-personal.js"],
+      kpop: ["src/core/music-core.js", "src/core/lastfm.js", "src/kpop/idols.js", "src/kpop/kpop-hub.js", "src/kpop/kpop-artists.js", "src/kpop/kpop-music.js", "src/kpop/kpop-credits.js", "src/kpop/kpop-charts.js", "src/kpop/kpop-release.js", "src/kpop/kpop-history.js", "src/kpop/kpop-media.js", "src/kpop/kpop-personal.js"],
       games: ["src/core/music-core.js", "src/games/games-data.js", "src/games/games-platform.js", "src/games/games-db.js", "src/games/games-discover.js", "src/games/games-library.js", "src/games/games-tech.js", "src/games/games-deals.js", "src/games/games-encyclopedia.js",
         "src/games/games-music.js", "src/games/games-guides.js", "src/games/games-modules.js", "src/games/games-racing.js", "src/games/games-media.js"],
       anime: ["src/movies/movies-db.js", "src/core/music-core.js", "src/anime/anime-data.js", "src/anime/anime-hub.js", "src/anime/anime-db.js", "src/anime/anime-discover.js", "src/anime/anime-season.js", "src/anime/anime-people.js", "src/anime/anime-music.js",

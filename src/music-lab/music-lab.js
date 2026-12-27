@@ -1499,6 +1499,7 @@ function createMusicLabAlbum(id) {
   }
   const tracks = musicLabPanel("Track list & song credits", "music-tracks-title");
   const list = element("ol", "music-tracks");
+  tracks.append(mcLastFm.panel("music-button"));
   for (const track of album.tracks) {
     const item = element("li", "music-track");
     const head2 = element("div", "music-track-head");
@@ -1508,6 +1509,7 @@ function createMusicLabAlbum(id) {
     if (otherArtists && otherArtists !== artistLine) head2.append(element("span", "music-track-artists", otherArtists));
     head2.append(element("span", "music-track-length", musicLabLength(track.length)));
     item.append(head2);
+    item.append(mcLastFm.track(otherArtists || artistLine, track.title));
     const groups = musicLabSongCreditGroups(track.recording, musicLabGetState().corrections.filter((entry) => entry.target === `song:${track.recording.id}`));
     const writers = groups.filter((group) => ["songwriting", "composition"].includes(group.category)).flatMap((group) => group.verified.map((credit) => credit.name));
     // Tracks Music Lab already knows pick up Discogs and Genius credits too.

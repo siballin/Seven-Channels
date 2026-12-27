@@ -109,6 +109,7 @@ async function kpReleasePage(body, id) {
   if (d.tr.length) {
     const lead = new Set(d.lead || []);
     const ol = element("ol", "kp-tracklist");
+    tracks.append(mcLastFm.panel("kp-button is-ghost"));
     for (const [disc, pos, rec, title, length, trackArtists, links] of d.tr) {
       const li = element("li", lead.has(rec) ? "is-lead" : "");
       li.style.setProperty("--n",Math.min(ol.childElementCount,10));
@@ -122,6 +123,7 @@ async function kpReleasePage(body, id) {
       if (rec) {
         const subtitle = (trackArtists || []).map(([_, name, join]) => name + (join || "")).join("") || artistLine;
         const songRef = { key: `song:${rec}`, title, subtitle, image: ref.image, release: ref.release };
+        li.append(mcLastFm.track(subtitle, title));
         row.append(kpFavButton(songRef, { label: "Favorite song" }), kpRatingControl(songRef, { compact: true }));
         const more = element("details", "kp-track-more");
         const summary = element("summary", "", "More");
