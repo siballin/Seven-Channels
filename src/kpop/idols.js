@@ -493,7 +493,6 @@ async function idolsPersonPage(container, id) {
   if (bio) page.append(bio);
   const grid = element("div", "idol-columns");
   grid.append(idolsUpcomingSection([...names, ...groupNames.map((group) => `${group} ${record.name}`)]));
-  if (!record.groups.length || !currentGroups.length) grid.append(idolsToursSection(record.name));
   page.append(grid);
   const discography = idolsDiscographySection(record.links?.musicbrainz);
   if (discography) page.append(discography);
