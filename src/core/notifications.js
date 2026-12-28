@@ -1,12 +1,10 @@
 // Browser notifications while the site is open (opt-in, from the Guide's This week panel).
-// Checks once a minute after load and then every 30 minutes: new shows announced for followed artists
-// (Ticketmaster, needs your key in Live Events settings), K-pop releases out today from followed artists,
+// Checks once a minute after load and then every 30 minutes: K-pop releases out today from followed artists,
 // favorite game releases and gaming showcases today, game price alerts, and today's own plans (concerts, league night, planned uploads).
 // Each alert is sent once; what was sent is remembered on this device only.
 
 const notifyStorageKey = "seven-channels.notifications.v1";
 const notifyTypes = [
-  ["tours", "New shows for artists you follow", "Uses Ticketmaster; near you when a location is set in Live Events."],
   ["kpop", "K-pop releases and birthdays today", "From artists you follow on the K-Pop channel."],
   ["games", "Game releases, showcases and esports today", "Games you starred in the release calendar, gaming shows, and matches for esports teams you follow."],
   ["deals", "Game price alerts", "When a game you set a price alert on drops to your price (PC stores, via CheapShark)."],
@@ -31,7 +29,6 @@ function notifyLoad() {
       enabled: value.enabled === true,
       types,
       sent: value.sent && typeof value.sent === "object" ? value.sent : {},
-      seenEvents: value.seenEvents && typeof value.seenEvents === "object" ? value.seenEvents : {},
       lastCheck: Number.isFinite(value.lastCheck) ? value.lastCheck : 0
     };
   } catch {
@@ -110,34 +107,6 @@ function notifyTodayAlerts(today, { plans = [], leagues = [], schedule = [], kpo
   return alerts;
 }
 
-// New Ticketmaster events for followed artists. The first check for an artist only records what's already listed.
-async function notifyTourAlerts(state) {
-  if (typeof liveLocal !== "function" || !liveLocal().ticketmasterKey) return [];
-  const local = liveLocal();
-  const near = local.location ? { latlong: `${local.location.lat},${local.location.lon}`, radius: String(local.location.radius) } : {};
-  const follows = liveGetState().follows.filter((follow) => follow.following && follow.tmId).slice(0, 25);
-  const alerts = [];
-  for (const follow of follows) {
-    let events;
-    try {
-      events = (await liveSearchEvents({ attractionId: follow.tmId, size: 50, ...near })).events;
-    } catch (error) {
-      console.warn("Tour check failed.", error);
-      break;
-    }
-    const seen = state.seenEvents[follow.tmId];
-    if (seen) {
-      for (const event of events) {
-        if (seen.includes(event.id)) continue;
-        const date = event.date ? new Date(`${event.date}T12:00:00`).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }) : "";
-        alerts.push({ key: `show:${event.id}`, title: `New show: ${follow.name}`, body: [date, event.venue?.name, event.venue?.city].filter(Boolean).join(" · "), href: `#live/event/${event.id}` });
-      }
-    }
-    state.seenEvents[follow.tmId] = [...new Set([...(seen || []), ...events.map((event) => event.id)])];
-  }
-  return alerts;
-}
-
 let notifyRunning = false;
 async function notifyCheck({ force = false } = {}) {
   const state = notifyLoad();
@@ -172,7 +141,6 @@ async function notifyCheck({ force = false } = {}) {
     if (state.types.games && typeof gamesEsportsAlerts === "function") alerts.games.push(...await gamesEsportsAlerts(today));
     const list = [...(state.types.today ? alerts.today : []), ...(state.types.kpop ? alerts.kpop : []), ...(state.types.games ? alerts.games : [])];
     if (state.types.deals && typeof gamesPriceAlertCheck === "function") list.push(...await gamesPriceAlertCheck().catch(() => []));
-    if (state.types.tours) list.push(...await notifyTourAlerts(state));
     // Don't flood: at most five at once; the rest are marked sent and summed up.
     const fresh = list.filter((alert) => !state.sent[alert.key]);
     for (const alert of fresh.slice(0, 5)) if (notifyShow(alert, state)) sent++;
