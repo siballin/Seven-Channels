@@ -85,35 +85,6 @@ function anDashboardView(route, ctx) {
     r2.append(anStat(yearStats.loggedEpisodes, "episodes logged"), anStat(state.tracker.filter((t) => String(t.completedAt || "").startsWith(String(year))).length, "completed"), anStat(yearStats.bestStreak, "best day streak"));
     mini.append(r2);
     nodes.push(mini);
-    // Live Events: anime concerts, screenings and conventions through your Ticketmaster key.
-    const events = anCard("Concerts, screenings & conventions", { kicker: "Live Events" });
-    const form = element("form", "an-filters");
-    const input = element("input", "an-input");
-    input.value = "anime";
-    input.setAttribute("aria-label", "Event search");
-    const go = element("button", "an-button", "Search Ticketmaster");
-    go.type = "submit";
-    const out = element("div");
-    form.append(input, go);
-    form.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      out.replaceChildren(anSkeleton(80));
-      if (typeof liveSearchEvents !== "function") return out.replaceChildren(anEmpty("Live Events isn't available."));
-      try {
-        const result = await liveSearchEvents({ keyword: input.value.trim() || "anime", size: 12 });
-        const list = element("ul", "an-mini-list");
-        for (const ev of result.events || result || []) {
-          const li = element("li");
-          li.append(anExternal(ev.url || "#", ev.name || ev.title || "Event"), element("small", "", [ev.date || ev.start || "", ev.venue || ev.city || ""].filter(Boolean).join(" · ")));
-          list.append(li);
-        }
-        out.replaceChildren(list.children.length ? list : anEmpty("No events found."), anLink("#live", "Plan it in Live Events →", "an-mini-link"));
-      } catch (error) {
-        out.replaceChildren(anEmpty(/key/i.test(String(error?.message)) ? "Add your Ticketmaster key in Live Events to search." : "Event search isn't available right now."), anLink("#live", "Open Live Events", "an-mini-link"));
-      }
-    });
-    events.append(form, out);
-    nodes.push(events);
     const studio = anCard("Creator Studio queue", { kicker: "Video ideas" });
     const ideas = typeof creatorGetState === "function" ? (creatorGetState().ideas || []).filter((i) => i.category === "Anime").slice(-6) : [];
     studio.append(ideas.length ? (() => { const l = element("ul", "an-mini-list"); ideas.forEach((i) => l.append(element("li", "", i.title))); return l; })() : anEmpty("Add review ideas from any title page."), anLink("#creator", "Open Creator Studio →", "an-mini-link"));
