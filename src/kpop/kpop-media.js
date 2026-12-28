@@ -1,7 +1,7 @@
 // K-pop hub: video library, photo gallery, concerts & tours, world map and news.
 // Videos are official-channel uploads (YouTube Data API, embedded with youtube-nocookie). Photos are the credited ones
 // already in the idol directory (Commons, Deezer, Kpop Wiki, your own links); nothing is scraped. Tours use Live
-// Events' Ticketmaster integration (your key) and setlist.fm history; concerts you log are yours. News items are
+// Events plans and setlist.fm history; concerts you log are yours. News items are
 // headlines with links; duplicate coverage of one story is grouped.
 
 const kpVideoState = { kind: "mv", artist: "", year: "", sort: "new", shown: 36 };
@@ -125,15 +125,11 @@ async function kpGalleryView(body) {
 }
 
 async function kpConcertsView(body) {
-  body.replaceChildren(kpHeader("Concerts & tours", [["K-pop", "#kpop"], ["Media", "#kpop/media"], ["Concerts"]]), kpSkeleton(300));
+  body.replaceChildren(kpHeader("Concerts & setlists", [["K-pop", "#kpop"], ["Media", "#kpop/media"], ["Concerts"]]), kpSkeleton(300));
   const directory = await kpDirectory();
   const favs = kpopGetState().favorites.filter((f) => f.id.startsWith("artist:")).map((f) => f.id.slice(7));
   const favArtists = favs.map((id) => directory.groupRecords[id] || null).filter(Boolean);
   const page = element("div", "kp-concerts");
-  const tours = kpSection("Upcoming shows for your favorite artists", { kicker: "Ticketmaster (your key, set in Live Events)" });
-  if (!favArtists.length) tours.append(kpEmpty("Favorite artists on their profiles to see their tour dates here.", kpLink("#kpop/artists", "Browse artists", "kp-button")));
-  else { const grid = element("div", "kp-two"); for (const a of favArtists.slice(0, 6)) { const s = idolsToursSection(a.name); s.prepend(element("h4", "kp-subhead", a.name)); grid.append(s); } tours.append(grid); }
-  page.append(tours);
   const history = kpSection("Recent setlists", { kicker: "setlist.fm (daily snapshot)" });
   const setlists = typeof liveLoadSetlists === "function" ? await liveLoadSetlists() : null;
   const mbids = new Map(favArtists.map((a) => [(String(a.links?.musicbrainz || "").match(/[0-9a-f-]{36}/) || [])[0], a.name]).filter(([m]) => m));
@@ -145,10 +141,10 @@ async function kpConcertsView(body) {
       for (const s of (artist.setlists || []).slice(0, 6)) ul.append(kpMiniRow(kpDate(s.date), [s.venue?.name || s.venue, s.city].filter(Boolean).join(", "), `${(s.sets || []).reduce((n, set) => n + (set.songs || []).length, 0)} songs${s.tour ? ` · ${s.tour}` : ""}`));
       history.append(ul);
     }
-  } else history.append(kpEmpty(setlists?.configured === false ? "setlist.fm history needs the SETLISTFM_API_KEY secret (used by Live Events)." : "No setlists for your favorite artists in the snapshot."));
+  } else history.append(kpEmpty(setlists?.configured === false ? "setlist.fm history is not configured for the daily build." : "No setlists for your favorite artists in the snapshot."));
   page.append(history);
   page.append(kpConcertLog());
-  body.replaceChildren(kpHeader("Concerts & tours", [["K-pop", "#kpop"], ["Media", "#kpop/media"], ["Concerts"]], { sub: "Tour dates from Ticketmaster through Live Events (only officially ticketed shows), setlists from setlist.fm, and your own concert log with ratings and memories." }), page);
+  body.replaceChildren(kpHeader("Concerts & tours", [["K-pop", "#kpop"], ["Media", "#kpop/media"], ["Concerts"]], { sub: "Recent setlists from setlist.fm and your own concert log with ratings and memories." }), page);
 }
 
 /** Your concerts: upcoming saved shows and attended ones with ratings and notes; export to calendar. */
