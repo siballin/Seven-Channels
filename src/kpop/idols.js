@@ -233,39 +233,6 @@ function idolsFollowButton(names) {
   return button;
 }
 
-function idolsToursSection(name) {
-  const section = element("section", "idol-section");
-  section.append(element("h3", "", "Tour dates"));
-  const body = element("div");
-  section.append(body);
-  if (typeof liveLocal !== "function" || !liveLocal().ticketmasterKey) {
-    const link = element("a", "", "Add your Ticketmaster key in Live Events settings");
-    link.href = "#live/settings";
-    const note = element("p", "idol-muted", "Concert dates come from Ticketmaster. ");
-    note.append(link, " to see them here.");
-    body.append(note);
-    return section;
-  }
-  body.append(element("p", "idol-muted", "Checking Ticketmaster…"));
-  liveSearchAttractions(name).then(async (attractions) => {
-    const match = attractions.find((item) => idolsFold(item.name) === idolsFold(name));
-    if (!match) { body.replaceChildren(element("p", "idol-muted", "Not found on Ticketmaster.")); return; }
-    const { events } = await liveSearchEvents({ attractionId: match.tmId, size: 8 });
-    body.replaceChildren();
-    if (!events.length) { body.append(element("p", "idol-muted", "No upcoming shows on Ticketmaster.")); return; }
-    const list = element("ul", "idol-list");
-    for (const event of events.slice(0, 8)) {
-      const item = element("li");
-      const link = element("a", "", [event.venue.name, event.venue.city].filter(Boolean).join(", ") || event.name);
-      link.href = `#live/event/${event.id}`;
-      item.append(link, element("small", "", ` · ${idolsDate(event.date)}`));
-      list.append(item);
-    }
-    body.append(list);
-  }).catch((error) => body.replaceChildren(element("p", "idol-muted", error.message || "Ticketmaster is unavailable right now.")));
-  return section;
-}
-
 // Discography from MusicBrainz (live, cached for the visit). Links open the credits in Music Lab.
 const idolsDiscographyCache = new Map();
 function idolsDiscographySection(musicbrainzUrl) {
@@ -597,7 +564,7 @@ async function idolsGroupPage(container, id) {
   const bio = idolsBio(record);
   if (bio) page.append(bio);
   const grid = element("div", "idol-columns");
-  grid.append(idolsUpcomingSection(names), idolsToursSection(record.name));
+  grid.append(idolsUpcomingSection(names));
   page.append(grid);
   const discography = idolsDiscographySection(record.links?.musicbrainz);
   if (discography) page.append(discography);
