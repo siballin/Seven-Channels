@@ -29,7 +29,7 @@ function kpKind(entity, groupRecord) {
 
 // ---------- directory ----------
 
-const kpPopularGroups = ["BTS", "BLACKPINK", "TWICE", "Stray Kids", "SEVENTEEN", "NewJeans", "TOMORROW X TOGETHER", "ENHYPEN", "aespa", "IVE", "LE SSERAFIM", "Red Velvet", "ITZY", "EXO", "NCT 127", "NCT DREAM", "GOT7", "ATEEZ", "i-dle", "Girls' Generation", "SHINee", "BIGBANG", "MONSTA X", "MAMAMOO", "BABYMONSTER", "ILLIT", "KISS OF LIFE", "RIIZE", "BOYNEXTDOOR", "ZEROBASEONE"]
+const kpPopularGroups = ["BTS","BLACKPINK","TWICE","Stray Kids","SEVENTEEN","NewJeans","TOMORROW X TOGETHER","ENHYPEN","aespa","IVE","LE SSERAFIM","Red Velvet","ITZY","EXO","NCT 127","NCT DREAM","GOT7","ATEEZ","i-dle","Girls' Generation","SHINee","BIGBANG","MONSTA X","MAMAMOO","BABYMONSTER","ILLIT","KISS OF LIFE","RIIZE","BOYNEXTDOOR","ZEROBASEONE","NMIXX","TREASURE","THE BOYZ","PLAVE","P1Harmony","TWS","fromis_9","Dreamcatcher","Kep1er","tripleS","BTOB","DAY6","SF9","CRAVITY","ONEUS","Apink","Super Junior","2PM","WJSN","VIVIZ","FIFTY FIFTY","Xdinary Heroes","CIX","ONF","WayV","KARD","VIXX","ASTRO","B.A.P","INFINITE","B1A4","NU'EST","LOONA","ARTMS","MEOVV","Hearts2Hearts","KickFlip","82MAJOR","QWER"]
   .map((name, index) => [name.toLocaleLowerCase(), index]);
 const kpPopularGroupRank = new Map(kpPopularGroups);
 const kpDirectoryState = { q: "", kind: "", gen: "", from: "", to: "", country: "", agency: "", status: "", members: "", view: "grid", sort: "name", shown: 60 };
