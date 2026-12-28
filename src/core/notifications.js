@@ -32,16 +32,14 @@ function notifyLoad() {
       lastCheck: Number.isFinite(value.lastCheck) ? value.lastCheck : 0
     };
   } catch {
-    return { enabled: false, types: Object.fromEntries(notifyTypes.map(([id]) => [id, true])), sent: {}, seenEvents: {}, lastCheck: 0 };
+    return { enabled: false, types: Object.fromEntries(notifyTypes.map(([id]) => [id, true])), sent: {}, lastCheck: 0 };
   }
 }
 
 function notifySave(state) {
-  // Keep the newest 400 sent keys and 80 artists' seen shows.
   const sent = Object.entries(state.sent).sort((a, b) => b[1] - a[1]).slice(0, 400);
-  const seenEvents = Object.fromEntries(Object.entries(state.seenEvents).slice(-80).map(([id, list]) => [id, list.slice(-200)]));
   try {
-    localStorage.setItem(notifyStorageKey, JSON.stringify({ ...state, sent: Object.fromEntries(sent), seenEvents }));
+    localStorage.setItem(notifyStorageKey, JSON.stringify({ enabled: state.enabled, types: state.types, sent: Object.fromEntries(sent), lastCheck: state.lastCheck }));
   } catch (error) {
     console.warn("Could not save notification settings.", error);
   }
