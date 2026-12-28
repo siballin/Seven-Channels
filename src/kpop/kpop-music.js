@@ -49,6 +49,11 @@ async function kpReleasesView(body) {
     }
     count.textContent = `${list.length.toLocaleString()} releases`;
     grid.replaceChildren(...list.slice(0, kpReleaseState.shown).map((r) => kpReleaseCard(r, names)));
+    // Start the first visible covers immediately; leave the rest lazy to keep the browser's request queue clear.
+    for (const image of [...grid.querySelectorAll(".kp-cover img")].slice(0, 8)) {
+      image.loading = "eager";
+      image.fetchPriority = "high";
+    }
     if (!list.length) grid.append(kpEmpty("No releases match."));
     more.hidden = list.length <= kpReleaseState.shown;
   };
