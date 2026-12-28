@@ -144,7 +144,7 @@ async function kpConcertsView(body) {
   } else history.append(kpEmpty(setlists?.configured === false ? "setlist.fm history is not configured for the daily build." : "No setlists for your favorite artists in the snapshot."));
   page.append(history);
   page.append(kpConcertLog());
-  body.replaceChildren(kpHeader("Concerts & tours", [["K-pop", "#kpop"], ["Media", "#kpop/media"], ["Concerts"]], { sub: "Recent setlists from setlist.fm and your own concert log with ratings and memories." }), page);
+  body.replaceChildren(kpHeader("Concerts & setlists", [["K-pop", "#kpop"], ["Media", "#kpop/media"], ["Concerts"]], { sub: "Recent setlists from setlist.fm and your own concert log with ratings and memories." }), page);
 }
 
 /** Your concerts: upcoming saved shows and attended ones with ratings and notes; export to calendar. */
