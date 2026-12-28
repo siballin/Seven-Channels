@@ -29,6 +29,9 @@ function kpKind(entity, groupRecord) {
 
 // ---------- directory ----------
 
+const kpPopularGroups = ["BTS", "BLACKPINK", "TWICE", "Stray Kids", "SEVENTEEN", "NewJeans", "TOMORROW X TOGETHER", "ENHYPEN", "aespa", "IVE", "LE SSERAFIM", "Red Velvet", "ITZY", "EXO", "NCT 127", "NCT DREAM", "GOT7", "ATEEZ", "i-dle", "Girls' Generation", "SHINee", "BIGBANG", "MONSTA X", "MAMAMOO", "BABYMONSTER", "ILLIT", "KISS OF LIFE", "RIIZE", "BOYNEXTDOOR", "ZEROBASEONE"]
+  .map((name, index) => [name.toLocaleLowerCase(), index]);
+const kpPopularGroupRank = new Map(kpPopularGroups);
 const kpDirectoryState = { q: "", kind: "", gen: "", from: "", to: "", country: "", agency: "", status: "", members: "", view: "grid", sort: "name", shown: 60 };
 
 async function kpDirectoryView(body) {
@@ -77,7 +80,7 @@ async function kpDirectoryView(body) {
   const agency = select([["", "Any agency"], ...agencies.map((a) => [a, a])], kpDirectoryState.agency);
   const status = select([["", "Active or not"], ["active", "Active"], ["inactive", "Disbanded / former"]], kpDirectoryState.status);
   const members = select([["", "Any size"], ["1-3", "1–3 members"], ["4-6", "4–6"], ["7-9", "7–9"], ["10-99", "10+"]], kpDirectoryState.members);
-  const sort = select([["name", "Name"], ["debut-new", "Newest debut"], ["debut-old", "Oldest debut"], ["releases", "Most releases"]], kpDirectoryState.sort);
+  const sort = select([["name", "Name"], ["popularity", "Popular groups"], ["debut-new", "Newest debut"], ["debut-old", "Oldest debut"], ["releases", "Most releases"]], kpDirectoryState.sort);
   controls.append(field("Search", text), field("Type", kind), field("Generation (informal)", gen), field("Debut from", from), field("to", to), field("Country / nationality", country),
     field("Agency", agency), field("Status", status), field("Members", members), field("Sort", sort));
   const viewSeg = kpSeg([["grid", "Grid"], ["compact", "Compact"], ["table", "Table"]], kpDirectoryState.view, (value) => { kpDirectoryState.view = value; draw(); }, "Directory view");
@@ -114,7 +117,8 @@ async function kpDirectoryView(body) {
       return true;
     });
     if (q) list = mcRank(list, q, { limit: 2000 }).map((hit) => hit.record);
-    else list.sort((a, b) => sort.value === "debut-new" ? String(b.d || "").localeCompare(String(a.d || "")) : sort.value === "debut-old" ? String(a.d || "9999").localeCompare(String(b.d || "9999"))
+    else list.sort((a, b) => sort.value === "popularity" ? ((a.t === "group" ? kpPopularGroupRank.get(a.n.toLocaleLowerCase()) ?? Number.MAX_SAFE_INTEGER : Number.MAX_SAFE_INTEGER) - (b.t === "group" ? kpPopularGroupRank.get(b.n.toLocaleLowerCase()) ?? Number.MAX_SAFE_INTEGER : Number.MAX_SAFE_INTEGER)) || a.n.localeCompare(b.n)
+      : sort.value === "debut-new" ? String(b.d || "").localeCompare(String(a.d || "")) : sort.value === "debut-old" ? String(a.d || "9999").localeCompare(String(b.d || "9999"))
       : sort.value === "releases" ? (b.rg || 0) - (a.rg || 0) : a.n.localeCompare(b.n));
     count.textContent = `${list.length.toLocaleString()} artist${list.length === 1 ? "" : "s"}`;
     results.className = `kp-directory is-${kpDirectoryState.view}`;
